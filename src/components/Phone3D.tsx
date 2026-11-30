@@ -13,7 +13,7 @@ export interface Phone3DProps {
   lenses: number;
   swatches: Swatch[];
   officialColors: boolean;
-  layout: { island: "none" | "square" | "pill-v" | "pill-h" | "circle" | "bar"; position: "tl" | "tc"; arrange: "column" | "row" | "grid" | "triangle" | "ring" | "column-plus"; front: "punch" | "pill" | "drop"; verified: string | null; lenses?: number; dark?: boolean };
+  layout: { island: "none" | "square" | "pill-v" | "pill-h" | "circle" | "bar"; position: "tl" | "tc"; arrange: "column" | "row" | "grid" | "triangle" | "ring" | "column-plus"; front: "punch" | "pill" | "drop"; verified: string | null; lenses?: number; dark?: boolean; rings?: number };
 }
 
 /**
@@ -62,7 +62,7 @@ export function Phone3D(p: Phone3DProps) {
         const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, t, 6, radius), bodyMat);
         phone.add(body);
 
-        // Écran : verre noir à coins arrondis, bordure fine.
+        // Écran : allumé, coins arrondis, bordure fine.
         const bezel = Math.max(0.12, w * 0.025);
         const sw = w - bezel * 2, sh = h - bezel * 2, sr = Math.max(radius - bezel, 0.2);
         const shape = new THREE.Shape();
@@ -78,17 +78,25 @@ export function Phone3D(p: Phone3DProps) {
         const canvas = document.createElement("canvas");
         canvas.width = 256; canvas.height = 512;
         const g = canvas.getContext("2d")!;
-        const grad = g.createLinearGradient(0, 0, 256, 512);
-        grad.addColorStop(0, "#2a0b0d"); grad.addColorStop(0.55, "#120708"); grad.addColorStop(1, "#08080a");
+        // Écran allumé générique (aucune interface de fabricant) : fond dégradé, horloge, icônes neutres.
+        const grad = g.createLinearGradient(0, 0, 180, 512);
+        grad.addColorStop(0, "#ffb3a7"); grad.addColorStop(0.38, "#ff5a5f"); grad.addColorStop(0.72, "#b3176a"); grad.addColorStop(1, "#3a1250");
         g.fillStyle = grad; g.fillRect(0, 0, 256, 512);
-        g.fillStyle = "rgba(255,52,52,0.85)"; g.beginPath(); g.arc(128, 300, 46, Math.PI * 0.75, Math.PI * 2.25); g.lineWidth = 10; g.strokeStyle = "rgba(255,52,52,0.85)"; g.stroke();
+        const glow = g.createRadialGradient(190, 120, 0, 190, 120, 180);
+        glow.addColorStop(0, "rgba(255,243,196,0.7)"); glow.addColorStop(1, "rgba(255,243,196,0)");
+        g.fillStyle = glow; g.fillRect(0, 0, 256, 512);
+        g.fillStyle = "rgba(255,255,255,0.12)"; g.beginPath(); g.moveTo(0, 360); g.bezierCurveTo(80, 315, 170, 395, 256, 345); g.lineTo(256, 512); g.lineTo(0, 512); g.fill();
+        g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "600 64px system-ui, sans-serif"; g.fillText("12:30", 128, 140);
+        g.fillStyle = "rgba(255,255,255,0.7)"; g.fillRect(88, 158, 80, 8);
+        g.fillStyle = "rgba(255,255,255,0.32)";
+        for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(26 + i * 56, 440, 36, 36, 10); g.fill(); }
         const screenTex = new THREE.CanvasTexture(canvas);
         screenTex.colorSpace = THREE.SRGBColorSpace;
         const screenGeo = new THREE.ShapeGeometry(shape, 12);
         // UV de la forme : ramenées sur [0,1].
         const uv = screenGeo.attributes.uv;
         for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + sw / 2) / sw, (uv.getY(i) + sh / 2) / sh);
-        const screen = new THREE.Mesh(screenGeo, new THREE.MeshPhysicalMaterial({ map: screenTex, roughness: 0.08, metalness: 0, clearcoat: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: screenTex, emissiveIntensity: 0.35 }));
+        const screen = new THREE.Mesh(screenGeo, new THREE.MeshPhysicalMaterial({ map: screenTex, roughness: 0.08, metalness: 0, clearcoat: 1, emissive: new THREE.Color("#ffffff"), emissiveMap: screenTex, emissiveIntensity: 0.75 }));
         screen.position.z = t / 2 + 0.004;
         phone.add(screen);
         // Caméra avant : poinçon, îlot dynamique ou encoche en goutte.
@@ -121,6 +129,8 @@ export function Phone3D(p: Phone3DProps) {
         else if (arrange === "grid") {
           const rows = Math.ceil(n / 2);
           offs = n === 1 ? [[0, 0]] : Array.from({ length: n }, (_, i) => [((i % 2) - 0.5) * gap, ((rows - 1) / 2 - Math.floor(i / 2)) * gap] as [number, number]);
+          // 3 objectifs en carré : haut gauche, haut droite, bas droite ; le flash occupe la case en bas à gauche.
+          if (n === 3) offs = [[-0.5 * gap, 0.5 * gap], [0.5 * gap, 0.5 * gap], [0.5 * gap, -0.5 * gap]];
         } else if (arrange === "triangle") {
           offs = ([[-0.45 * gap, 0.5 * gap], [-0.45 * gap, -0.5 * gap], [0.5 * gap, 0], [0.5 * gap, gap * 0.9]] as [number, number][]).slice(0, n);
         } else if (arrange === "ring") {
@@ -146,7 +156,9 @@ export function Phone3D(p: Phone3DProps) {
         const barW = L.dark ? w * 0.86 : w - 0.18;
         const islandCx = L.island === "bar" || L.position === "tc" ? 0 : -w / 2 + iw / 2 + margin;
         const islandCy = L.island === "circle" ? h / 2 - ih / 2 - h * 0.05 : L.island === "bar" && L.dark ? h / 2 - ih / 2 - h * 0.07 : h / 2 - ih / 2 - margin * (L.island === "bar" ? 0.5 : 1);
-        const groupCx = L.island === "bar" && L.position === "tl" ? -barW / 2 + iw / 2 + margin * 0.6 : islandCx;
+        // Colonne dans un îlot carré : objectifs à gauche (vu de dos), place laissée au flash à droite.
+        const groupCx = L.island === "bar" && L.position === "tl" ? -barW / 2 + iw / 2 + margin * 0.6
+          : L.island === "square" && arrange === "column" ? islandCx - (iw - (ext.x + pad * 2)) / 2 : islandCx;
         const islandMat = new THREE.MeshPhysicalMaterial({ color: "#2a2b30", metalness: 0.5, roughness: 0.25, clearcoat: 1 });
         // Plateau « bar » : même teinte que le dos, légèrement contrastée pour rester visible (éclaircie si le dos est sombre).
         const tintBar = (hex: string) => {
@@ -181,9 +193,12 @@ export function Phone3D(p: Phone3DProps) {
         }
         const flash = new THREE.Mesh(new THREE.CircleGeometry(lensR * 0.28, 20), new THREE.MeshBasicMaterial({ color: "#f3efe2" }));
         flash.rotation.y = Math.PI;
-        const fx = L.island === "bar" ? barW / 2 - w * 0.1 : L.island === "circle" ? islandCx + iw * 0.3 : groupCx + ext.x / 2 + lensR * 1.9;
-        const fy = L.island === "bar" ? islandCy : L.island === "circle" ? islandCy - iw * 0.3 : islandCy + ext.y / 2;
-        flash.position.set(-fx, fy, (L.island === "bar" || L.island === "circle" ? -t / 2 - 0.13 : -t / 2) - 0.004);
+        const flashInGrid = arrange === "grid" && n === 3;
+        const fx = L.island === "bar" ? barW / 2 - w * 0.1 : L.island === "circle" ? islandCx + iw * 0.3 : flashInGrid ? groupCx - 0.5 * gap : groupCx + ext.x / 2 + lensR * 1.9;
+        const fy = L.island === "bar" ? islandCy : L.island === "circle" ? islandCy - iw * 0.3 : flashInGrid ? islandCy - 0.5 * gap : islandCy + ext.y / 2;
+        // Flash posé sur l'îlot s'il tombe dans ses limites (sinon il serait caché dessous), sinon sur la coque.
+        const onIsland = L.island === "bar" || L.island === "circle" || (L.island !== "none" && Math.abs(fx - islandCx) < iw / 2 && Math.abs(fy - islandCy) < ih / 2);
+        flash.position.set(-fx, fy, (onIsland ? -t / 2 - 0.13 : -t / 2) - 0.004);
         phone.add(flash);
         // Teinte : le plateau d'un « bar » suit la couleur du dos.
         const tintIsland = L.island === "bar" && !L.dark;

@@ -5,7 +5,8 @@
     "position": "tl (haut gauche vu de dos) | tc (haut centre)",
     "arrange": "column | row | grid | triangle | ring | column-plus (colonne + un objectif à côté)",
     "front": "punch (poinçon centré) | pill (îlot dynamique) | drop (encoche en goutte)",
-    "dark": "true : îlot ou plateau noir (verre), quel que soit le coloris"
+    "dark": "true : îlot ou plateau noir (verre), quel que soit le coloris",
+    "rings": "nombre d'objectifs visibles sur la photo officielle (dessinés sur la maquette), relevé le 30/11/2026 ; prime sur le nombre de capteurs de la fiche, qui omet souvent les capteurs secondaires"
   },
   "rules": [
     {
@@ -162,12 +163,120 @@
       "verified": "https://www.mi.com/fr/product-list/phone/"
     },
     {
+      "match": "^poco-x8-pro$",
+      "island": "none",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-x8-pro/",
+      "rings": 2
+    },
+    {
+      "match": "^poco-x8$",
+      "island": "pill-v",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-x8/",
+      "rings": 2
+    },
+    {
+      "match": "^poco-x8s$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "grid",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-x8s/",
+      "rings": 3
+    },
+    {
+      "match": "^poco-f9-pro$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "grid",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-f9-pro/",
+      "rings": 3
+    },
+    {
+      "match": "^poco-f9-ultra$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "grid",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-f9-ultra/",
+      "rings": 4
+    },
+    {
+      "match": "^poco-c95-pro$",
+      "island": "pill-v",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/poco-c95-pro/",
+      "rings": 2
+    },
+    {
+      "match": "^redmi-note-15-pro(-plus)?-5g$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "grid",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/",
+      "rings": 3
+    },
+    {
+      "match": "^redmi-note-17(-pro)?-5g$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-note-17-5g/",
+      "rings": 2
+    },
+    {
+      "match": "^redmi-17-5g$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-17-5g/",
+      "rings": 2
+    },
+    {
+      "match": "^redmi-15-5g$",
+      "island": "pill-v",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-15-5g/",
+      "rings": 3
+    },
+    {
+      "match": "^redmi-a7-pro$",
+      "island": "pill-v",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-a7-pro/",
+      "rings": 2
+    },
+    {
+      "match": "^redmi-15c$",
+      "island": "square",
+      "position": "tl",
+      "arrange": "column",
+      "front": "punch",
+      "verified": "https://www.mi.com/fr/product/redmi-15c/",
+      "rings": 2
+    },
+    {
       "match": "^redmi-(1[2-7]c|a[0-9])",
       "island": "square",
       "position": "tl",
       "arrange": "grid",
       "front": "drop",
-      "verified": "https://www.mi.com/fr/product-list/phone/"
+      "verified": null
     },
     {
       "match": "^(xiaomi|redmi|poco)-",
@@ -175,7 +284,7 @@
       "position": "tl",
       "arrange": "grid",
       "front": "punch",
-      "verified": "https://www.mi.com/fr/product-list/phone/"
+      "verified": null
     },
     {
       "match": "^oppo-find-x8",

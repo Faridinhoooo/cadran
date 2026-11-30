@@ -173,7 +173,7 @@ export default async function Page({ params, searchParams }: Params) {
   const sw = swatches(specs.colors);
   const layout3d = cameraLayout(m.id);
   const mock3d = dimH > 0 && dimW > 0 && dimT > 0
-    ? { name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2), swatches: sw.list, officialColors: sw.official, layout: layout3d }
+    ? { name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
     : null;
   const support = supportFor(id);
   const configs = configsFor(id);

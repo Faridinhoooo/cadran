@@ -13,6 +13,8 @@ export interface CameraLayout {
   lenses?: number;
   /** Îlot ou plateau noir (verre), quel que soit le coloris. */
   dark?: boolean;
+  /** Objectifs visibles sur la photo officielle du modèle : prime sur le nombre de capteurs de la fiche. */
+  rings?: number;
 }
 
 type Rule = CameraLayout & { match: string };
@@ -27,6 +29,6 @@ export function cameraLayout(modelId: string): CameraLayout {
   const { rules, default: def } = load();
   const r = rules.find((x) => new RegExp(x.match).test(modelId));
   if (!r) return def;
-  const { island, position, arrange, front, verified, lenses, dark } = r;
-  return { island, position, arrange, front, verified, ...(lenses ? { lenses } : {}), ...(dark ? { dark } : {}) };
+  const { island, position, arrange, front, verified, lenses, dark, rings } = r;
+  return { island, position, arrange, front, verified, ...(lenses ? { lenses } : {}), ...(dark ? { dark } : {}), ...(rings ? { rings } : {}) };
 }
