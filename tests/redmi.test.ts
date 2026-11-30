@@ -41,8 +41,8 @@ describe("Recherche tolérante REDMI", () => {
 describe("Marques exclues", () => {
   it("exactement les marques demandées, HONOR et POCO conservées", () => {
     expect([...excludedBrands()].sort()).toEqual([
-      "agm", "blackview", "crosscall", "cubot", "doogee", "doro", "fairphone", "fossibot", "hmd", "huawei", "infinix",
-      "leica", "motorola", "oukitel", "spc", "tcl", "unihertz",
+      "agm", "blackview", "cmf", "crosscall", "cubot", "doogee", "doro", "fairphone", "fossibot", "hmd", "htc", "huawei",
+      "iiif150", "infinix", "leica", "motorola", "nubia", "oukitel", "spc", "tcl", "ulefone", "umidigi", "unihertz",
     ]);
     expect(isExcludedBrand("honor")).toBe(false);
     expect(isExcludedBrand("poco")).toBe(false);
