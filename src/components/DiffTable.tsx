@@ -65,7 +65,7 @@ export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] })
                     {r.label}
                     {differs && <span className="sr-only"> (diffère)</span>}
                   </th>
-                  {r.values.map((v, i) => <td key={i} className={`break-words ${cell(i)} ${/^(Non renseigné|Non publié|Aucune offre)/.test(v) ? "text-muted" : ""}`}>{v}</td>)}
+                  {r.values.map((v, i) => <td key={i} className={`break-words ${cell(i)} ${/^(Information non vérifiée|Non renseigné|Non publié|Aucune offre)/.test(v) ? "text-muted" : ""}`}>{v}</td>)}
                 </tr>,
               ];
             })}

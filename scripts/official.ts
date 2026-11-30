@@ -451,7 +451,9 @@ export async function importSamsungSpecs(db: DatabaseSync, stats: Stats) {
 
 // ───────────────────────── Xiaomi France : page « Caractéristiques » officielle ─────────────────────────
 
-export function parseXiaomiSpecs(text: string, modelName: string) {
+// Le nom du modèle n'est plus lu : la 5G se prouve dans la rubrique réseau uniquement (paramètre gardé pour les appels existants).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function parseXiaomiSpecs(text: string, _modelName?: string) {
   // Deux formats de page coexistent sur mi.com/fr : récent (« Hauteur : … ») et 2023 (« 165,66 x 75,96 x 7,85 mm »).
   const t = text.replace(/’/g, "'").replace(/®|™/g, "").replace(/ultra-grand-angle/gi, "ultra grand-angle");
   const v: Record<string, unknown> = {};
@@ -528,8 +530,10 @@ export function parseXiaomiSpecs(text: string, modelName: string) {
     v.video = (k4 ?? video).trim();
   }
   // Réseau
-  if (/5G/.test(modelName) || /Prend en charge la 5G/i.test(t) || /5G ?: ?(?:SA|NSA|Prise en charge|n\d)/i.test(t)) v.five_g = true;
-  else if (/Prend en charge la 4G|4G ?: ?LTE/i.test(t)) v.five_g = false;
+  // 5G : uniquement d'après la rubrique réseau (bandes 5G, « Compatibilité 5G ») — jamais d'après le nom du modèle.
+  const net = t.slice(Math.max(0, t.search(/Réseau et connectivité|Bandes réseau|Réseau/)));
+  if (/5G\s*(Sub[‑-]?6G?|SA|NSA)\s*:\s*n\d|Compatibilité 5G|Prend en charge la 5G|5G ?: ?(?:SA|NSA|Prise en charge|n\d)/i.test(net)) v.five_g = true;
+  else if (/Compatibilité 4G|Prend en charge la 4G|4G ?: ?LTE|4G\/3G\/2G/i.test(net) && !/\b5G\b/.test(net.replace(/Wi[‑-]?Fi[^|]*/gi, ""))) v.five_g = false;
   if (/eSIM/i.test(t.slice(t.indexOf("Réseau")))) v.esim = true;
   if (/\| NFC \| Oui|Prend en charge (?:le )?NFC|\| NFC \|/i.test(t) && !/\| NFC \| Non/.test(t)) v.nfc = true;
   if (/Stockage extensible|microSD/i.test(t)) v.expandable = true;

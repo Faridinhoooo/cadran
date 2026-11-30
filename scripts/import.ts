@@ -14,6 +14,7 @@ import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
+import { auditCatalog } from "./audit";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
@@ -337,6 +338,26 @@ function importFrInventory(db: DatabaseSync) {
       frStatus: m.frStatus, frSource: `${m.presence}${m.presenceDetail ? ` (${m.presenceDetail})` : ""} : ${m.frSource}`,
       releaseLevel: "communautaire",
     }, run.stats);
+  }
+  run.finish();
+}
+
+/**
+ * Modèles 5G ajoutés après vérification (data/sources/catalog-proofs.json, « additions ») : téléphones encore proposés en
+ * France (souvent en reconditionné) mais absents des autres sources, par exemple les iPhone 12 à 14. Seule l'identité est
+ * créée ici ; la publication dépend de l'audit (preuve 5G + preuve France), les caractéristiques des sources officielles.
+ */
+function importVerifiedAdditions(db: DatabaseSync) {
+  const run = startRun(db, "Ajouts vérifiés (5G, France)");
+  const file = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");
+  const adds = fs.existsSync(file) ? ((JSON.parse(fs.readFileSync(file, "utf8")).additions ?? []) as { id: string; brand: string; brandName: string; name: string; series: string; form: string; os: "ios" | "android"; release: string | null; source: string }[]) : [];
+  for (const a of adds) {
+    if (isExcludedBrand(a.brand)) continue;
+    const id = upsertModel(db, {
+      brand: a.brand, brandName: a.brandName, name: a.name, series: a.series, form: a.form, os: a.os,
+      release: a.release, releaseSource: `Année de commercialisation publiée par le constructeur : ${a.source}`, frStatus: "a_verifier", releaseLevel: "officiel",
+    }, run.stats);
+    if (id !== a.id) run.stats.notes.push(`identifiant ${id} différent de ${a.id} : vérifier le fichier de preuves`);
   }
   run.finish();
 }
@@ -1158,6 +1179,7 @@ async function main() {
   if (want("eol")) await importEol(db);
   if (want("editorial")) importEditorial(db);
   if (want("editorial")) importFrInventory(db);
+  if (want("editorial")) importVerifiedAdditions(db);
   if (want("specs")) importSpecs(db);
   // Offres d'abord : les fiches officielles Samsung/Xiaomi et Open Icecat partent des pages et codes des offres.
   if (want("offers")) {
@@ -1236,6 +1258,17 @@ async function main() {
     }
   }
   if (want("media")) await importMedia(db);
+  // Règle « 5G proposé en France » : recalculée à chaque import (preuves relevées + data/sources/catalog-proofs.json).
+  {
+    const run = startRun(db, "Audit du catalogue (5G + France)");
+    // Noms officiels corrigés (identifiant et adresse inchangés) : appliqués après tous les imports, donc conservés à chaque reconstruction.
+    const proofFile = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");
+    const fixes = fs.existsSync(proofFile) ? (JSON.parse(fs.readFileSync(proofFile, "utf8")).models ?? {}) as Record<string, { officialName?: string }> : {};
+    for (const [id, p] of Object.entries(fixes)) if (p.officialName) db.prepare("UPDATE models SET name=? WHERE id=?").run(p.officialName, id);
+    auditCatalog(db, run.stats);
+    run.finish();
+    console.log(`[Audit du catalogue] ${run.stats.notes.join(" ; ")}`);
+  }
   await reportProblems(db, startedAt);
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;
   console.log(`\nCatalogue : ${n("SELECT COUNT(*) n FROM models WHERE is_test=0")} modèles, ${n("SELECT COUNT(*) n FROM offers WHERE available=1 AND is_test=0")} offres actives, ${n("SELECT COUNT(DISTINCT model_id) n FROM media")} modèles illustrés.`);

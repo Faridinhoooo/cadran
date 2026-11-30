@@ -17,14 +17,14 @@ export function dateFr(iso: string): string {
 
 /** « 19 septembre 2025 (date mondiale — date française à vérifier) » */
 export function releaseLabel(m: { release_date: string | null; release_scope: string }): { date: string; note: string | null } {
-  if (!m.release_date) return { date: "Non renseigné", note: null };
+  if (!m.release_date) return { date: "Information non vérifiée", note: null };
   // Année seule (« 2023 ») : affichée telle quelle, sans jour ni mois inventés.
   const d = /^\d{4}$/.test(m.release_date) ? m.release_date
     : /^\d{4}-\d{2}$/.test(m.release_date) ? frenchMonth(m.release_date + "-01") : frenchDate(m.release_date);
   return m.release_scope === "fr" ? { date: d, note: null } : { date: d, note: "Date de sortie mondiale — date française à vérifier" };
 }
 
-export const NR = "Non renseigné";
+export const NR = "Information non vérifiée";
 
 export function specText(key: string, v: unknown): string {
   if (v === null || v === undefined || v === "") return NR;

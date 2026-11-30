@@ -98,7 +98,7 @@ export default function Page() {
           <ul className="mt-3 grid gap-2 list-disc pl-5 text-sm">
             {(ed.known_gaps as string[]).map((g) => <li key={g}>{g}</li>)}
             <li>Modèles sortis après mi-2026 : seuls ceux d&apos;endoflife.date et des boutiques connectées sont présents, souvent sans caractéristiques.</li>
-            <li>Caractéristiques renseignées pour une partie des modèles seulement ; les autres affichent « Non renseigné ».</li>
+            <li>Caractéristiques renseignées pour une partie des modèles seulement ; les autres affichent « Information non vérifiée ».</li>
             <li>Aucun modèle 3D autorisé n&apos;a été trouvé : le bouton « Voir en 3D » n&apos;apparaît donc sur aucune fiche.</li>
           </ul>
         </div>

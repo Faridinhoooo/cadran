@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
+import { auditFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
@@ -176,6 +176,7 @@ export default async function Page({ params, searchParams }: Params) {
     ? { name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
     : null;
   const support = supportFor(id);
+  const audit = auditFor(id);
   const configs = configsFor(id);
   const media = mediaFor(id);
   const sel = configs.find((c) => String(c.storage_gb) === go) ?? configs.find((c) => c.offers.some((o) => isFresh(o, today))) ?? configs[0];
@@ -240,7 +241,10 @@ export default async function Page({ params, searchParams }: Params) {
       level: sec.state === "inconnue" && !sec.announcedYears ? null : support?.level ?? "communautaire", url: support?.source_url ?? null,
     },
     { label: "Sortie", value: m.release_date ? rel.date : "Non communiquée", level: m.release_date ? m.release_level ?? "editorial" : null, url: null },
-    { label: "Vendu en France", value: m.fr_status === "confirme" ? "Oui" : "À vérifier", level: null, url: null },
+    // Deux preuves distinctes de la date de sortie : réseau 5G de la variante, proposition en France depuis 2023.
+    { label: "Réseau mobile", value: audit?.net5g === "oui" ? `5G (vérifié le ${audit.net5g_checked ? dateFr(audit.net5g_checked) : "—"})` : audit?.net5g === "non" ? "4G uniquement" : NR, level: audit?.net5g === "oui" ? "officiel" : null, url: audit?.net5g_url ?? null },
+    { label: "Proposé en France", value: audit?.fr_kind ? `${audit.fr_kind}${audit.fr_date ? `, preuve du ${dateFr(audit.fr_date)}` : ""}` : NR, level: /^boutique officielle|ANFR/.test(audit?.fr_kind ?? "") ? "officiel" : null, url: audit?.fr_url ?? null },
+    ...(audit?.model_code ? [{ label: "Code modèle", value: audit.model_code, level: null, url: null }] : []),
     { label: "Origine de la marque", value: brand.origin_country ?? NR, level: null, url: brand.source_url ?? null },
   ];
 

@@ -145,7 +145,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
       <p className="text-xs text-muted mt-3">
         Caractéristiques annoncées par les fabricants. Prix pour la capacité choisie, offres relevées il y a moins de 7 jours.
-        Une valeur « Non renseigné » n&apos;est jamais comptée comme un avantage.
+        Une valeur « Information non vérifiée » n&apos;est jamais comptée comme un avantage.
       </p>
     </div>
   );

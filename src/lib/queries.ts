@@ -122,6 +122,13 @@ export function specMap(list: SpecRow[], kind: "annonce" | "mesure" = "annonce")
   return Object.fromEntries(list.filter((s) => s.kind === kind).map((s) => [s.key, JSON.parse(s.value)]));
 }
 
+export interface AuditRow { decision: string; net5g: string; net5g_url: string | null; net5g_source: string | null; net5g_checked: string | null; fr_kind: string | null; fr_url: string | null; fr_date: string | null; model_code: string | null; missing: string | null }
+
+/** Décision et preuves « 5G proposé en France » d'une fiche (scripts/audit.ts). */
+export function auditFor(id: string): AuditRow | undefined {
+  return row<AuditRow>("SELECT decision, net5g, net5g_url, net5g_source, net5g_checked, fr_kind, fr_url, fr_date, model_code, missing FROM catalog_audit WHERE model_id=?", id);
+}
+
 export function supportFor(id: string): SupportRow | null {
   return row<SupportRow>("SELECT * FROM support WHERE model_id=?", id) ?? null;
 }

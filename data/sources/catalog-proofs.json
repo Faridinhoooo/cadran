@@ -1,0 +1,2124 @@
+{
+  "_about": "Preuves vérifiées à la main pour la règle « smartphone 5G proposé en France » (scripts/audit.ts). net5g : rubrique réseau de la variante exacte (value false = 4G uniquement). france : preuve d'une proposition en France depuis le 01/01/2023 (kind = boutique officielle, site officiel France, opérateur, enseigne, reconditionneur, place de marché, contrôle ANFR). decision : doublon ou hors_perimetre. Chaque entrée garde son lien et sa date de vérification.",
+  "models": {
+    "apple-iphone-duo": {
+      "code": "A3447, A3719, A3721, A3720",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/148588",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3447, A3719, A3721, A3720"
+      }
+    },
+    "apple-iphone-18-pro-max": {
+      "code": "A3473, A3716, A3718, A3717",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/148591",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3473, A3716, A3718, A3717"
+      }
+    },
+    "apple-iphone-18-pro": {
+      "code": "A3472, A3713, A3715, A3714",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/148590",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3472, A3713, A3715, A3714"
+      }
+    },
+    "apple-iphone-17e": {
+      "code": "A3575, A3635, A3634",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/126470",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3575, A3635, A3634"
+      }
+    },
+    "apple-iphone-17-pro-max": {
+      "code": "A3257, A3525, A3527, A3526",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/125091",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3257, A3525, A3527, A3526"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-17-pro": {
+      "code": "A3256, A3522, A3524, A3523",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/125090",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3256, A3522, A3524, A3523"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-17": {
+      "code": "A3258, A3519, A3521, A3520",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/125089",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3258, A3519, A3521, A3520"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-17-air": {
+      "code": "A3260, A3516, A3518, A3517",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/125092",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3260, A3516, A3518, A3517"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-air",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "officialName": "iPhone Air",
+      "note": "Nom officiel Apple « iPhone Air » (page support 125092) ; identifiant conservé pour ne pas casser l'adresse."
+    },
+    "apple-iphone-16e": {
+      "code": "A3212, A3408, A3410, A3409",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/122208",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3212, A3408, A3410, A3409"
+      },
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250002",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "APPLE IPHONE 16e  (MD1Q4F/A )"
+      }
+    },
+    "apple-iphone-16-pro-max": {
+      "code": "A3084, A3295, A3297, A3296",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/121032",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3084, A3295, A3297, A3296"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-16-pro": {
+      "code": "A3083, A3292, A3294, A3293",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/121031",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3083, A3292, A3294, A3293"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-16-plus": {
+      "code": "A3082, A3289, A3291, A3290",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/121030",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3082, A3289, A3291, A3290"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-16": {
+      "code": "A3081, A3286, A3288, A3287",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/fr-fr/121029",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A3081, A3286, A3288, A3287"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-15-pro-max": {
+      "code": "A2849, A3105, A3108, A3106",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP904?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2849, A3105, A3108, A3106"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-15-pro": {
+      "code": "A2848, A3101, A3104, A3102",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP903?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2848, A3101, A3104, A3102"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-15-plus": {
+      "code": "A2847, A3093, A3096, A3094",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP902?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2847, A3093, A3096, A3094"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-15": {
+      "code": "A2846, A3089, A3092, A3090",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP901?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2846, A3089, A3092, A3090"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-14-pro-max": {
+      "code": "A2651, A2893, A2896, A2895, A2894",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP876?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2651, A2893, A2896, A2895, A2894"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-14-pro": {
+      "code": "A2650, A2889, A2892, A2891, A2890",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP875?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2650, A2889, A2892, A2891, A2890"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-14-plus": {
+      "code": "A2632, A2885, A2888, A2887, A2886",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP874?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2632, A2885, A2888, A2887, A2886"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-14": {
+      "code": "A2649, A2881, A2884, A2883, A2882",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP873?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2649, A2881, A2884, A2883, A2882"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-13-pro-max": {
+      "code": "A2484, A2641, A2644, A2645, A2643",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP848?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2484, A2641, A2644, A2645, A2643"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-13-pro": {
+      "code": "A2483, A2636, A2639, A2640, A2638",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP852?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2483, A2636, A2639, A2640, A2638"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-13": {
+      "code": "A2482, A2631, A2634, A2635, A2633",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP851?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2482, A2631, A2634, A2635, A2633"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-13-mini": {
+      "code": "A2481, A2626, A2629, A2630, A2628",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP847?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2481, A2626, A2629, A2630, A2628"
+      }
+    },
+    "apple-iphone-12-pro-max": {
+      "code": "A2342, A2410, A2412, A2411",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP832?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2342, A2410, A2412, A2411"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-pro-max",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-12-pro": {
+      "code": "A2341, A2406, A2408, A2407",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP831?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2341, A2406, A2408, A2407"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-12": {
+      "code": "A2172, A2402, A2404, A2403",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP830?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2172, A2402, A2404, A2403"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-12-mini": {
+      "code": "A2176, A2398, A2400, A2399",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP829?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2176, A2398, A2400, A2399"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-mini",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "apple-iphone-se-2022": {
+      "code": "A2595, A2782, A2784, A2785, A2783",
+      "net5g": {
+        "value": true,
+        "url": "https://support.apple.com/kb/SP867?locale=fr_FR",
+        "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+        "checked": "2026-11-30",
+        "code": "A2595, A2782, A2784, A2785, A2783"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-se-2022",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s26": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s26-plus": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s26-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s25": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s25-fe": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-fe",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s25-plus": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s24": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s25-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s25-edge": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-edge",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s24-fe": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-fe",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s24-plus": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s24-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s23": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s23-fe": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-fe",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s23-plus": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s23-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s22": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s22-plus": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s22-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s21-plus-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s21-1",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-s21-ultra-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s21-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-a56-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a56",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-a53-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a53",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-a54-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a54",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-fold7": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold7",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-fold6": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold6",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-fold4": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold4",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-fold3-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold3",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-flip7-fe": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip7-fe",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-flip7": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip7",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-flip6": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip6",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-flip5": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip5",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-z-flip4": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip4",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "samsung-galaxy-a55-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a55",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-10-pro-xl": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10-pro-xl",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro XL » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-10-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-10": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-9-pro-xl": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro-xl",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro XL » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-9-pro-fold": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro-fold",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro Fold » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-9-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-9": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-8-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-8-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-8": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-8",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "honor-magic8-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic8-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "honor-magic8-lite": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic8-lite",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "honor-magic6-lite": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic6-lite",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "honor-200-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/honor-200-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "redmi-note-14-pro-plus-5g": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/redmi-note-14-pro-plus",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-17": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/17",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-15": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-15t-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15t-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-15t": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15t",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-15-ultra": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15-ultra",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-14": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-14t-pro": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14t-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-14t": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14t",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-13": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/13",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-13t": {
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/13t",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-11-pro-fold": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro Fold » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "boutique officielle (Google Store France)",
+        "url": "https://store.google.com/fr/product/pixel_11_pro_fold?hl=fr",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-11-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "boutique officielle (Google Store France)",
+        "url": "https://store.google.com/fr/product/pixel_11_pro?hl=fr",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-11": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "boutique officielle (Google Store France)",
+        "url": "https://store.google.com/fr/product/pixel_11?hl=fr",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-10a": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10a » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-10-pro-fold": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro Fold » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-9a": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9a » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250003",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "GOOGLE PIXEL 9a  (GTF7P)"
+      }
+    },
+    "google-pixel-11-pro-xl": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro XL » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "boutique officielle (Google Store France)",
+        "url": "https://store.google.com/fr/product/pixel_11_pro?hl=fr",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-8a": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8a » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM013240005",
+        "date": "2025-04-24",
+        "checked": "2026-11-30",
+        "source": "GOOGLE PIXEL 8A  (G6GPR)"
+      }
+    },
+    "google-pixel-fold": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel Fold » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-7a": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7a » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM013240004",
+        "date": "2025-04-29",
+        "checked": "2026-11-30",
+        "source": "GOOGLE PIXEL 7A  (GHL1X)"
+      }
+    },
+    "google-pixel-6": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-6",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-6-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-6a": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6a » (rubrique réseau)",
+        "checked": "2026-11-30"
+      }
+    },
+    "google-pixel-7": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-7",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "google-pixel-7-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+        "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 Pro » (rubrique réseau)",
+        "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "reconditionneur (Recommerce, France)",
+        "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-7-pro",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "redmi-note-14-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED091250009",
+        "date": "2025-06-26",
+        "checked": "2026-11-30",
+        "source": "XIAOMI REDMI NOTE 14 PRO  (24090RA29G)"
+      }
+    },
+    "samsung-galaxy-a26-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250013",
+        "date": "2025-06-12",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A26 5G  (SM-A266B/DS)"
+      }
+    },
+    "samsung-galaxy-a16": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250007",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A16  (SM-A165F/DSB)"
+      }
+    },
+    "samsung-galaxy-a36-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250008",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A36 5G  (SM-A366B/DS)"
+      }
+    },
+    "redmi-13": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250010",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "XIAOMI REDMI 13  (24040RN64Y)"
+      }
+    },
+    "redmi-a3": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED033250019",
+        "date": "2025-04-10",
+        "checked": "2026-11-30",
+        "source": "REDMI REDMI A3  (23129RN51X)"
+      }
+    },
+    "samsung-galaxy-a15-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM091240004",
+        "date": "2024-10-16",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A15 5G  (SM-A156B/DSN UD)"
+      }
+    },
+    "samsung-galaxy-a35-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-10-15",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG A35 5G  (SM-A356B/DS UD)"
+      }
+    },
+    "redmi-14c": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-10-15",
+        "checked": "2026-11-30",
+        "source": "XIAOMI REDMI 14C  (2409BRN2CY)"
+      }
+    },
+    "samsung-galaxy-a15": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-03",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A15 4G  (SM-A155F/DSN)"
+      }
+    },
+    "samsung-galaxy-a05s": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-03",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A05s  (SM-A057G/DSN)"
+      }
+    },
+    "samsung-galaxy-a25-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-03",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A25 5G  (SM-A256B/DSN)"
+      }
+    },
+    "redmi-12c": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-02",
+        "checked": "2026-11-30",
+        "source": "XIAOMI REDMI 12C  (22126RN91Y)"
+      }
+    },
+    "redmi-13c": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-02",
+        "checked": "2026-11-30",
+        "source": "XIAOMI REDMI 13C  (23108RN04Y)"
+      }
+    },
+    "samsung-galaxy-xcover7": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-03-20",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY XCOVER 7  (SM-G556B)"
+      }
+    },
+    "samsung-galaxy-z-fold5": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-12-19",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY Z FOLD 5  (SM-F946BLBCEUB)"
+      }
+    },
+    "samsung-galaxy-a23-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A23 5G  (SM-A236B/DSN)"
+      }
+    },
+    "samsung-galaxy-a14-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A14 5G  (SM-A146P-DSN)"
+      }
+    },
+    "samsung-galaxy-a34-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-06-21",
+        "checked": "2026-11-30",
+        "source": "SAMSUNG GALAXY A34  (SM-A346B/DSN)"
+      }
+    },
+    "realme-note-50": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED085250005",
+        "date": "2025-07-02",
+        "checked": "2026-11-30",
+        "source": "REALME NOTE 50  (RMX3834)"
+      }
+    },
+    "honor-200-smart": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED091250006",
+        "date": "2025-06-26",
+        "checked": "2026-11-30",
+        "source": "HONOR 200 SMART  (ALT-NX1)"
+      }
+    },
+    "honor-400": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED091250005",
+        "date": "2025-06-26",
+        "checked": "2026-11-30",
+        "source": "HONOR 400  (DNY-NX9)"
+      }
+    },
+    "oppo-reno13-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250014",
+        "date": "2025-06-12",
+        "checked": "2026-11-30",
+        "source": "OPPO RENO 13 PRO 5G  (CPH2697)"
+      }
+    },
+    "nothing-phone-2a-plus": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250008",
+        "date": "2025-06-12",
+        "checked": "2026-11-30",
+        "source": "NOTHING PHONE (2A) PLUS  (A142P)"
+      }
+    },
+    "xiaomi-mix-flip": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250010",
+        "date": "2025-06-12",
+        "checked": "2026-11-30",
+        "source": "XIAOMI MIX FLIP  (2405CPX3DG)"
+      }
+    },
+    "honor-400-lite": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED038250004",
+        "date": "2025-05-22",
+        "checked": "2026-11-30",
+        "source": "HONOR 400 LITE  (ABR-NX1)"
+      }
+    },
+    "oppo-reno12-f": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED013250003",
+        "date": "2025-05-07",
+        "checked": "2026-11-30",
+        "source": "OPPO RENO 12F  (CPH2687)"
+      }
+    },
+    "oppo-reno12": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED013250002",
+        "date": "2025-05-07",
+        "checked": "2026-11-30",
+        "source": "OPPO RENO 12  (CPH2625)"
+      }
+    },
+    "oppo-a80-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED057250005",
+        "date": "2025-04-29",
+        "checked": "2026-11-30",
+        "source": "OPPO A80 5G  (CPH2639)"
+      }
+    },
+    "realme-14-pro-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED033250016",
+        "date": "2025-04-10",
+        "checked": "2026-11-30",
+        "source": "REALME 14 pro 5G  (RMX5051)"
+      }
+    },
+    "honor-magic7-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250001",
+        "date": "2025-03-18",
+        "checked": "2026-11-30",
+        "source": "HONOR MAGIC 7 PRO  (PTP-N49)"
+      }
+    },
+    "honor-200-lite": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM057240017",
+        "date": "2024-11-28",
+        "checked": "2026-11-30",
+        "source": "HONOR 200 LITE  (LLY-NX1)"
+      }
+    },
+    "honor-x6b": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM057240016",
+        "date": "2024-11-28",
+        "checked": "2026-11-30",
+        "source": "HONOR X6B  (JDY-LX1)"
+      }
+    },
+    "honor-magic5-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-10-16",
+        "checked": "2026-11-30",
+        "source": "HONOR MAGIC 5 PRO  (PGT-N19)"
+      }
+    },
+    "asus-zenfone-11-ultra": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM077240013",
+        "date": "2024-10-15",
+        "checked": "2026-11-30",
+        "source": "ASUS ZENFONE 11 ULTRA  (ASUS_AI2401_H)"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/",
+        "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
+        "checked": "2026-11-30"
+      }
+    },
+    "xiaomi-13t-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-03",
+        "checked": "2026-11-30",
+        "source": "XIAOMI 13T PRO  (23078PND5G)"
+      }
+    },
+    "sony-xperia-5-v": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-02",
+        "checked": "2026-11-30",
+        "source": "SONY XPERIA 5V  (XQ-DE54)"
+      }
+    },
+    "sony-xperia-1-v": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-04-02",
+        "checked": "2026-11-30",
+        "source": "SONY XPERIA 1V  (XQ-DQ54 )"
+      }
+    },
+    "nokia-g42-5g": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-03-27",
+        "checked": "2026-11-30",
+        "source": "NOKIA G42  (TA-1581)"
+      }
+    },
+    "honor-magic6-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-03-20",
+        "checked": "2026-11-30",
+        "source": "HONOR MAGIC 6 PRO  (BVL-N49)"
+      }
+    },
+    "honor-magic-v2": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2024-03-20",
+        "checked": "2026-11-30",
+        "source": "HONOR MAGIC V2  (VER-N49)"
+      }
+    },
+    "honor-90": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-10-24",
+        "checked": "2026-11-30",
+        "source": "HONOR 90  (RES-NX9)"
+      }
+    },
+    "vivo-x90-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "VIVO X90 PRO  (V2219)"
+      }
+    },
+    "sony-xperia-10-v": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "SONY XPERIA 10V  (XQ-DC54)"
+      }
+    },
+    "nokia-g22": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "NOKIA G22 (TA-1528) (MAJ)"
+      }
+    },
+    "honor-90-lite": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-09-19",
+        "checked": "2026-11-30",
+        "source": "HONOR 90 LITE  (CRT-NX1)"
+      }
+    },
+    "xiaomi-13-pro": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-06-21",
+        "checked": "2026-11-30",
+        "source": "XIAOMI 13 PRO  (2210132G)"
+      }
+    },
+    "honor-magic5-lite": {
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://data.anfr.fr/",
+        "date": "2023-03-21",
+        "checked": "2026-11-30",
+        "source": "HONOR MAGIC 5 LITE  (RMO-NX1)"
+      }
+    },
+    "xiaomi-13-lite": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/xiaomi-13-lite/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-14-ultra": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-c65": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-c65/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-c75": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-c75/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-m6-pro": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-m6-pro/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-x5-5g": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-x5-5g/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-x5-pro-5g": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-x5-pro-5g/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-x7": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-x7/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-x7-pro": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-x7-pro/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f5": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f5/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f5-pro": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f5-pro/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f6": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f6/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f6-pro": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f6-pro/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f7-pro": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f7-pro/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f7-ultra": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f7-ultra/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "poco-f7": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/poco-f7/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-17-ultra": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/xiaomi-17-ultra/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "xiaomi-13-ultra": {
+      "france": {
+        "kind": "boutique officielle (Xiaomi France)",
+        "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/buy/",
+        "checked": "2026-11-30",
+        "date": "2026-11-30"
+      }
+    },
+    "asus-zenfone-12-ultra": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/",
+        "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
+        "checked": "2026-11-30"
+      }
+    }
+  },
+  "additions": [
+    {
+      "id": "apple-iphone-14-pro-max",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 14 Pro Max",
+      "series": "iPhone 14",
+      "form": "classique",
+      "os": "ios",
+      "release": "2022",
+      "source": "https://support.apple.com/kb/SP876?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-14-pro",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 14 Pro",
+      "series": "iPhone 14",
+      "form": "classique",
+      "os": "ios",
+      "release": "2022",
+      "source": "https://support.apple.com/kb/SP875?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-14-plus",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 14 Plus",
+      "series": "iPhone 14",
+      "form": "classique",
+      "os": "ios",
+      "release": "2022",
+      "source": "https://support.apple.com/kb/SP874?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-14",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 14",
+      "series": "iPhone 14",
+      "form": "classique",
+      "os": "ios",
+      "release": "2022",
+      "source": "https://support.apple.com/kb/SP873?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-se-2022",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone SE (2022)",
+      "series": "iPhone SE",
+      "form": "classique",
+      "os": "ios",
+      "release": "2022",
+      "source": "https://support.apple.com/kb/SP867?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-13-pro-max",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 13 Pro Max",
+      "series": "iPhone 13",
+      "form": "classique",
+      "os": "ios",
+      "release": "2021",
+      "source": "https://support.apple.com/kb/SP848?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-13-pro",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 13 Pro",
+      "series": "iPhone 13",
+      "form": "classique",
+      "os": "ios",
+      "release": "2021",
+      "source": "https://support.apple.com/kb/SP852?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-13",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 13",
+      "series": "iPhone 13",
+      "form": "classique",
+      "os": "ios",
+      "release": "2021",
+      "source": "https://support.apple.com/kb/SP851?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-13-mini",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 13 mini",
+      "series": "iPhone 13",
+      "form": "classique",
+      "os": "ios",
+      "release": "2021",
+      "source": "https://support.apple.com/kb/SP847?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-12-pro-max",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 12 Pro Max",
+      "series": "iPhone 12",
+      "form": "classique",
+      "os": "ios",
+      "release": "2020",
+      "source": "https://support.apple.com/kb/SP832?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-12-pro",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 12 Pro",
+      "series": "iPhone 12",
+      "form": "classique",
+      "os": "ios",
+      "release": "2020",
+      "source": "https://support.apple.com/kb/SP831?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-12",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 12",
+      "series": "iPhone 12",
+      "form": "classique",
+      "os": "ios",
+      "release": "2020",
+      "source": "https://support.apple.com/kb/SP830?locale=fr_FR"
+    },
+    {
+      "id": "apple-iphone-12-mini",
+      "brand": "apple",
+      "brandName": "Apple",
+      "name": "iPhone 12 mini",
+      "series": "iPhone 12",
+      "form": "classique",
+      "os": "ios",
+      "release": "2020",
+      "source": "https://support.apple.com/kb/SP829?locale=fr_FR"
+    },
+    {
+      "id": "samsung-galaxy-s22",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S22",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-S901B/"
+    },
+    {
+      "id": "samsung-galaxy-s22-plus",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S22+",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-S906B/"
+    },
+    {
+      "id": "samsung-galaxy-s22-ultra",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S22 Ultra",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-S908B/"
+    },
+    {
+      "id": "samsung-galaxy-s21-fe-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S21 FE 5G",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-G990B/"
+    },
+    {
+      "id": "samsung-galaxy-s21-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S21 5G",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-G991B/"
+    },
+    {
+      "id": "samsung-galaxy-s21-plus-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S21+ 5G",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-G996B/"
+    },
+    {
+      "id": "samsung-galaxy-s21-ultra-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy S21 Ultra 5G",
+      "series": "Galaxy S",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-G998B/"
+    },
+    {
+      "id": "samsung-galaxy-z-flip4",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy Z Flip4",
+      "series": "Galaxy Z Flip",
+      "form": "clapet",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-F721B/"
+    },
+    {
+      "id": "samsung-galaxy-z-fold4",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy Z Fold4",
+      "series": "Galaxy Z Fold",
+      "form": "pliable",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-F936B/"
+    },
+    {
+      "id": "samsung-galaxy-z-flip3-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy Z Flip3 5G",
+      "series": "Galaxy Z Flip",
+      "form": "clapet",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-F711B/"
+    },
+    {
+      "id": "samsung-galaxy-z-fold3-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy Z Fold3 5G",
+      "series": "Galaxy Z Fold",
+      "form": "pliable",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-F926B/"
+    },
+    {
+      "id": "samsung-galaxy-a53-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy A53 5G",
+      "series": "Galaxy A",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-A536B/"
+    },
+    {
+      "id": "samsung-galaxy-a33-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy A33 5G",
+      "series": "Galaxy A",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-A336B/"
+    },
+    {
+      "id": "samsung-galaxy-a23-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy A23 5G",
+      "series": "Galaxy A",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-A236B/"
+    },
+    {
+      "id": "samsung-galaxy-a13-5g",
+      "brand": "samsung",
+      "brandName": "Samsung",
+      "name": "Galaxy A13 5G",
+      "series": "Galaxy A",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.samsung.com/fr/support/model/SM-A136B/"
+    },
+    {
+      "id": "google-pixel-6",
+      "brand": "google",
+      "brandName": "Google",
+      "name": "Pixel 6",
+      "series": "Pixel",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    },
+    {
+      "id": "google-pixel-6-pro",
+      "brand": "google",
+      "brandName": "Google",
+      "name": "Pixel 6 Pro",
+      "series": "Pixel",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    },
+    {
+      "id": "google-pixel-6a",
+      "brand": "google",
+      "brandName": "Google",
+      "name": "Pixel 6a",
+      "series": "Pixel a",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    },
+    {
+      "id": "google-pixel-7",
+      "brand": "google",
+      "brandName": "Google",
+      "name": "Pixel 7",
+      "series": "Pixel",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    },
+    {
+      "id": "google-pixel-7-pro",
+      "brand": "google",
+      "brandName": "Google",
+      "name": "Pixel 7 Pro",
+      "series": "Pixel",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "apple-iphone-se-2020",
+      "name": "iPhone SE (2020)",
+      "decision": "4G uniquement",
+      "reason": "La fiche technique Apple (rubrique réseaux cellulaires) ne mentionne aucune 5G",
+      "url": "https://support.apple.com/kb/SP820?locale=fr_FR",
+      "checked": "2026-11-30"
+    }
+  ]
+}

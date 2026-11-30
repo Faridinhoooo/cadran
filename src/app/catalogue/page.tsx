@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brandAliases, brands, catalogSummaries, seriesList } from "@/lib/queries";
+import { brandAliases, brands, catalogSummaries } from "@/lib/queries";
 import { searchModels } from "@/lib/search";
 import { euros } from "@/lib/format";
 import { shopLinks, usedLinks } from "@/lib/shop-links";
@@ -8,9 +8,10 @@ import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { deadline, type Deadline } from "@/lib/support";
 import { Crumbs, PhotoFrame } from "@/components/ui";
 import { CompareToggle, CompareTray } from "@/components/CompareTray";
+import { compareByRange, familiesOf, familyById, placeModel } from "@/lib/families";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Catalogue des smartphones", description: "Les smartphones vendus en France depuis 2023 : caractéristiques, durée des mises à jour et prix relevés chez le vendeur quand ils sont fiables. Filtres par marque, budget, système, format et année.", alternates: { canonical: "/catalogue" } };
+export const metadata: Metadata = { title: "Catalogue des smartphones", description: "Les smartphones 5G proposés en France depuis 2023, rangés par marque et par gamme : caractéristiques sourcées, durée des mises à jour et prix relevés chez le vendeur quand ils sont fiables.", alternates: { canonical: "/catalogue" } };
 
 const PAGE = 48;
 type SP = Record<string, string | undefined>;
@@ -20,7 +21,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const today = new Date();
   const all = catalogSummaries();
   const allBrands = brands();
-  const series = seriesList();
   const q = sp.q ?? "";
 
   let list = searchModels(all, q, brandAliases());
@@ -28,34 +28,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     const ids = new Set([sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)]);
     list = list.filter((m) => ids.has(m.brand_id));
   }
-  if (sp.gamme) list = list.filter((m) => m.series_id === sp.gamme);
+  // Les autres filtres d'abord : les compteurs de gammes portent sur les fiches réellement visibles.
+  const familyCount = new Map<string, number>();
   if (sp.os === "ios" || sp.os === "android") list = list.filter((m) => m.os === sp.os);
   if (sp.forme) list = list.filter((m) => m.form_factor === sp.forme);
   if (sp.segment === "entree" || sp.segment === "milieu" || sp.segment === "haut") list = list.filter((m) => segmentOf(m.specs) === sp.segment);
   if (sp.annee) list = list.filter((m) => m.release_date?.startsWith(sp.annee!));
   if (sp.offre === "1") list = list.filter((m) => m.minNew !== null || m.minRefurb !== null);
-  if (sp.fr === "1") list = list.filter((m) => m.fr_status === "confirme");
   const max = Number(sp.max);
   if (max > 0) list = list.filter((m) => [m.minNew, m.minRefurb].some((p) => p !== null && p <= max));
+  for (const m of list) { const f = placeModel(m).family?.id; if (f) familyCount.set(f, (familyCount.get(f) ?? 0) + 1); }
+  if (sp.gamme) list = list.filter((m) => placeModel(m).family?.id === sp.gamme);
   if (sp.tri === "prix") list = [...list].sort((a, b) => (Math.min(a.minNew ?? 1e9, a.minRefurb ?? 1e9) - Math.min(b.minNew ?? 1e9, b.minRefurb ?? 1e9)));
-  // Tri par défaut : les téléphones avec un prix vérifié d'abord (tri stable : l'ordre par date est conservé dans chaque groupe).
-  if (!sp.tri) list = [...list].sort((a, b) => Number(a.minNew === null && a.minRefurb === null) - Number(b.minNew === null && b.minRefurb === null));
   if (sp.tri === "nom") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "fr"));
-
-  const page = Math.max(1, Number(sp.page) || 1);
-  const pages = Math.max(1, Math.ceil(list.length / PAGE));
-  const shown = list.slice((page - 1) * PAGE, page * PAGE);
-  const href = (patch: SP) => {
-    const p = new URLSearchParams(Object.entries({ ...sp, ...patch }).filter(([, v]) => v) as [string, string][]);
-    if (!("page" in patch)) p.delete("page");
-    return `/catalogue?${p}`;
-  };
 
   const brandCount = new Map<string, number>();
   for (const m of all) brandCount.set(m.brand_id, (brandCount.get(m.brand_id) ?? 0) + 1);
   const brand = allBrands.find((b) => b.id === sp.marque);
-  const brandSeries = series.filter((s) => s.brand_id === sp.marque);
-  const serie = series.find((s) => s.id === sp.gamme);
+  // Gammes de la marque choisie (et de ses sous-marques : Xiaomi → REDMI, POCO), avec le nombre de fiches visibles.
+  const brandIds = sp.marque ? [sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)] : [];
+  const brandFamilies = brandIds.flatMap((b) => familiesOf(b)).filter((f) => (familyCount.get(f.id) ?? 0) > 0);
+  const serie = sp.gamme ? familyById(sp.gamme) : null;
   const parentOf = (id: string) => allBrands.find((b) => b.id === id)?.parent_id;
   // Sous-marques rangées sous leur marque mère (Xiaomi → Redmi, POCO ; Nothing → CMF)
   // Marques sans téléphone publié masquées (une marque mère reste si une sous-marque en a).
@@ -65,11 +58,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     .flatMap((b) => [b, ...allBrands.filter((c) => c.parent_id === b.id && has(c.id))])
     .filter((b) => has(b.id) || allBrands.some((c) => c.parent_id === b.id && has(c.id)));
 
+  const brandOrder = navBrands.map((b) => b.id);
+  const byRange = !sp.tri;
+  // Tri par défaut : marque → gamme (ordre de présentation) → génération récente → variante. Appliqué avant la pagination.
+  if (byRange) list = [...list].sort(compareByRange(brandOrder));
+  const page = Math.max(1, Number(sp.page) || 1);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  const shown = list.slice((page - 1) * PAGE, page * PAGE);
+  const href = (patch: SP) => {
+    const p = new URLSearchParams(Object.entries({ ...sp, ...patch }).filter(([, v]) => v) as [string, string][]);
+    if (!("page" in patch)) p.delete("page");
+    return `/catalogue?${p}`;
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 pb-28">
-      <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, ...(brand ? [{ href: href({ gamme: undefined }), label: brand.name }] : []), ...(serie ? [{ label: serie.name }] : [])]} />
+      <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, ...(brand ? [{ href: href({ gamme: undefined }), label: brand.name }] : []), ...(serie ? [{ label: serie.label }] : [])]} />
       <h1 className="display text-4xl sm:text-6xl">Catalogue</h1>
-      <p className="text-muted mt-2 max-w-3xl">Les smartphones vendus en France depuis 2023, avec leurs caractéristiques et la durée de leurs mises à jour. Un prix n&apos;est affiché que s&apos;il est fiable : en vente, en stock, relevé il y a moins de 7 jours, pour une capacité précise. Coche « Avec une offre vérifiée » pour ne voir que ceux-là.</p>
+      <p className="text-muted mt-2 max-w-3xl">Les smartphones 5G proposés en France depuis 2023, rangés par marque puis par gamme. Chaque fiche publiée a une preuve de compatibilité 5G et une preuve de vente en France. Un prix n&apos;est affiché que s&apos;il est fiable : en vente, en stock, relevé il y a moins de 7 jours, pour une capacité précise.</p>
 
       <form action="/catalogue" method="get" className="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto_auto_auto] items-end bg-panel rounded-3xl p-4" role="search">
         {sp.marque && <input type="hidden" name="marque" value={sp.marque} />}
@@ -103,7 +109,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <button className="btn btn-primary">Filtrer</button>
         <div className="md:col-span-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <label className="flex items-center gap-2 min-h-[40px]"><input type="checkbox" name="offre" value="1" defaultChecked={sp.offre === "1"} className="w-5 h-5 accent-[var(--red)]" /> Avec une offre vérifiée</label>
-          <label className="flex items-center gap-2 min-h-[40px]"><input type="checkbox" name="fr" value="1" defaultChecked={sp.fr === "1"} className="w-5 h-5 accent-[var(--red)]" /> Vente en France confirmée</label>
           <label className="flex items-center gap-2">Année
             <select name="annee" defaultValue={sp.annee ?? ""} className="bg-page border border-line rounded-xl px-2 py-2">
               <option value="">Toutes</option>{["2026", "2025", "2024", "2023"].map((y) => <option key={y}>{y}</option>)}
@@ -111,7 +116,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           </label>
           <label className="flex items-center gap-2">Tri
             <select name="tri" defaultValue={sp.tri ?? ""} className="bg-page border border-line rounded-xl px-2 py-2">
-              <option value="">Prix vérifiés d&apos;abord</option><option value="recent">Plus récents</option><option value="prix">Prix croissant</option><option value="nom">Nom</option>
+              <option value="">Par gamme</option><option value="recent">Plus récents</option><option value="prix">Prix croissant</option><option value="nom">Nom</option>
             </select>
           </label>
         </div>
@@ -127,12 +132,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                 <Link href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={`block py-1.5 ${parentOf(b.id) ? "pl-3" : ""} ${sp.marque === b.id ? "text-red font-bold" : "hover:text-red"}`}>
                   {parentOf(b.id) ? "↳ " : ""}{b.name} <span className="text-muted">({brandCount.get(b.id) ?? 0})</span>
                 </Link>
-                {sp.marque === b.id && brandSeries.length > 0 && (
-                  <ul className="pl-4 border-l border-line my-1">
-                    {brandSeries.map((s) => (
-                      <li key={s.id}>
-                        <Link href={href({ gamme: s.id })} aria-current={sp.gamme === s.id ? "true" : undefined} className={`block py-1 ${sp.gamme === s.id ? "text-red font-bold" : "text-muted hover:text-text"}`}>
-                          {s.name} ({s.n})
+                {sp.marque === b.id && brandFamilies.length > 0 && (
+                  <ul className="pl-4 border-l border-line my-1 hidden lg:block">
+                    {brandFamilies.map((f) => (
+                      <li key={f.id}>
+                        <Link href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={`block py-1 ${sp.gamme === f.id ? "text-red font-bold" : "text-muted hover:text-text"}`}>
+                          {f.label} ({familyCount.get(f.id)})
                         </Link>
                       </li>
                     ))}
@@ -145,8 +150,43 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
         <section aria-label="Résultats">
           <p className="text-sm text-muted mb-4" aria-live="polite">{list.length} modèle{list.length > 1 ? "s" : ""}{q && <> pour « {q} »</>}</p>
-          <ul className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-3 gap-4">
-            {shown.map((m) => {
+          {brandFamilies.length > 1 && (
+            <nav aria-label="Gammes" className="lg:hidden -mx-4 px-4 mb-4 flex gap-2 overflow-x-auto no-scrollbar">
+              <Link href={href({ gamme: undefined })} className={`shrink-0 px-3 py-2 min-h-[40px] rounded-full border text-sm font-semibold ${!sp.gamme ? "border-red bg-red-soft" : "border-line"}`}>Toutes les gammes</Link>
+              {brandFamilies.map((f) => (
+                <Link key={f.id} href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined}
+                  className={`shrink-0 px-3 py-2 min-h-[40px] rounded-full border text-sm font-semibold ${sp.gamme === f.id ? "border-red bg-red-soft" : "border-line"}`}>
+                  {f.label} <span className="text-muted">({familyCount.get(f.id)})</span>
+                </Link>
+              ))}
+            </nav>
+          )}
+          {(() => {
+            // Regroupement : une section par gamme (et par marque si aucune marque n'est choisie), une sous-section par génération.
+            type Group = { key: string; brand: string; family: string; famId: string | null; gens: { label: string | null; items: typeof shown }[] };
+            const groups: Group[] = [];
+            for (const m of shown) {
+              const p = byRange ? placeModel(m) : { family: null, genLabel: null };
+              const famLabel = byRange ? p.family?.label ?? `Autres modèles ${m.brand_name}` : "";
+              const k = byRange ? `${m.brand_id}|${famLabel}` : "tout";
+              let g = groups[groups.length - 1];
+              if (!g || g.key !== k) { g = { key: k, brand: m.brand_name, family: famLabel, famId: p.family?.id ?? null, gens: [] }; groups.push(g); }
+              let gen = g.gens[g.gens.length - 1];
+              if (!gen || gen.label !== p.genLabel) { gen = { label: p.genLabel, items: [] }; g.gens.push(gen); }
+              gen.items.push(m);
+            }
+            return groups.map((g, gi) => (
+              <section key={g.key} aria-labelledby={`g-${gi}`} className={gi ? "mt-10" : ""} id={g.famId ? `gamme-${g.famId}` : undefined}>
+                {byRange && (
+                  <h2 id={`g-${gi}`} className="display text-2xl sm:text-3xl mb-3">
+                    {!sp.marque || g.brand !== brand?.name ? <span className="text-muted">{g.brand} · </span> : null}{g.family}
+                  </h2>
+                )}
+                {g.gens.map((gen, ji) => (
+                  <div key={ji} className={ji ? "mt-6" : ""}>
+                    {byRange && gen.label && <h3 className="text-sm font-bold uppercase tracking-wider text-muted mb-2">{gen.label}</h3>}
+                    <ul className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-3 gap-4">
+                      {gen.items.map((m) => {
               const sec = deadline(m.security_end, m.security_end_precision, !!m.security_end_confirmed, today);
               const best = [m.minNew !== null ? { l: "Neuf", p: m.minNew, k: m.newKind } : null, m.minRefurb !== null ? { l: "Reconditionné", p: m.minRefurb, k: m.refurbKind } : null].filter(Boolean) as { l: string; p: number; k: string | null }[];
               return (
@@ -157,10 +197,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   )}
                   <div className="p-4 flex flex-col gap-3 flex-1">
                     <div>
-                      <p className="text-[11px] text-muted uppercase tracking-wider font-semibold">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
-                      <h3 className="font-extrabold text-xl leading-tight mt-0.5">
+                      <p className="text-[11px] text-muted uppercase tracking-wider font-semibold">{m.brand_name}{placeModel(m).family ? ` · ${placeModel(m).family!.label}` : ""}</p>
+                      <h4 className="font-extrabold text-xl leading-tight mt-0.5">
                         <Link href={`/telephone/${m.id}`} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
-                      </h3>
+                      </h4>
                       <p className="text-xs text-muted mt-1">{shortRelease(m.release_date)}</p>
                       {(() => {
                         const seg = segmentOf(m.specs);
@@ -226,8 +266,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   </div>
                 </li>
               );
-            })}
-          </ul>
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+            ));
+          })()}
           {pages > 1 && (
             <nav aria-label="Pagination" className="flex flex-wrap gap-2 mt-6">
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (

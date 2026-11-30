@@ -1,0 +1,243 @@
+2023	Blackview A52 PRO
+2023	Blackview OSCAL FLAT 1C
+2023	Blackview OSCAL S70 PRO
+2023	Blackview OSCAL TIGER 10
+2023	Blackview SHARK 8
+2023	Blackview WAVE 6C
+2023	Crosscall Stellar X5
+2023	Cubot KING KONG 8
+2023	Cubot P80
+2023	Doogee N50
+2023	Doogee S100 PRO
+2023	Fairphone 5
+2023	Honor 70 Lite
+2023	Honor Magic 5 Lite
+2023	Honor Magic 5 Pro
+2023	HTC U23 Pro
+2023	Huawei Mate X3
+2023	Huawei nova 11 Pro
+2023	Huawei NOVA 11I
+2023	Huawei P60 Pro
+2023	IIIF150 Air1 Ultra+
+2023	IIIF150 B2 Ultra
+2023	Motorola Edge 40
+2023	Motorola Edge 40 Neo
+2023	Motorola Edge 40 Pro
+2023	Motorola Moto E13
+2023	Motorola Moto G13
+2023	Motorola Moto G14
+2023	Motorola Moto G23
+2023	Motorola Moto G54
+2023	Motorola Moto G84
+2023	Motorola Razr 40
+2023	Motorola Razr 40 Ultra
+2023	Motorola THINKPHONE
+2023	Nokia G42
+2023	OnePlus Nord 3
+2023	OPPO Reno 10
+2023	OPPO Reno 10 Pro
+2023	Oukitel WP28
+2023	Samsung Galaxy A34
+2023	Samsung Galaxy A54
+2023	Samsung Galaxy Z Flip 5
+2023	Samsung Galaxy Z Fold 5
+2023	TCL 40 NxtPaper
+2023	TCL 40 SE
+2023	TCL 403
+2023	TCL 406s
+2023	TCL 408
+2023	Ulefone NOTE 16 PRO
+2023	vivo X90 Pro
+2023	Xiaomi 13 Ultra
+2023	Xiaomi POCO X5
+2023	Xiaomi POCO X5 Pro
+2023	Xiaomi Redmi Note 13 Pro Plus
+2024	AGM NOTE N1
+2024	Crosscall Stellar-M6
+2024	Crosscall Stellar-M6E
+2024	Doogee N55 PLUS
+2024	FOSSiBOT F106 Pro
+2024	HMD Pulse
+2024	HMD Pulse Plus
+2024	HMD Pulse Pro
+2024	HMD Skyline
+2024	Honor 90 Smart
+2024	Honor Magic 6 Lite
+2024	Honor Magic 6 Pro
+2024	Hotwav NOTE 13
+2024	Huawei Nova 12i
+2024	Huawei Nova 12s
+2024	Huawei Nova12 Se
+2024	Huawei Pura 70
+2024	Huawei Pura 70 Pro
+2024	Huawei Pura 70 Ultra
+2024	Infinix SMART 9
+2024	Motorola Edge 50
+2024	Motorola Edge 50 Fusion
+2024	Motorola Edge 50 Neo
+2024	Motorola Edge 50 Pro
+2024	Motorola Edge 50 Ultra
+2024	Motorola G85
+2024	Motorola Moto E14
+2024	Motorola Moto G24
+2024	Motorola Moto G35
+2024	Motorola Moto G55
+2024	Motorola Moto G75
+2024	Motorola Razr 50
+2024	Motorola Razr 50 Ultra
+2024	Nothing CMF Phone 1
+2024	nubia REDMAGIC 9S Pro
+2024	nubia REDMAGIC 10 Pro
+2024	nubia Z60 Ultra
+2024	OnePlus Nord CE4 Lite
+2024	OPPO Reno 12
+2024	OPPO Reno 12 Pro
+2024	OPPO RENO 12F
+2024	OPPO Reno 12FS 5G
+2024	OPPO Reno 13
+2024	Oukitel C53
+2024	Oukitel C57 PRO
+2024	Oukitel C58
+2024	Oukitel WP36
+2024	realme 12 Pro
+2024	realme 12 Pro Plus
+2024	realme 12x
+2024	Samsung Galaxy A25
+2024	Samsung Galaxy A35
+2024	Samsung Galaxy A55
+2024	Samsung Galaxy XCover 7
+2024	Samsung Galaxy Z Flip 6
+2024	Samsung Galaxy Z Fold 6
+2024	SPC DISCOVERY 2 ME
+2024	TCL 50 5G
+2024	TCL 50 Pro NXTPaper
+2024	TCL 50 SE
+2024	TCL 501
+2024	TCL 505
+2024	Ulefone NOTE 20 PRO
+2024	UMIDIGI G9A
+2024	Unihertz Tank 3 Pro
+2024	Xiaomi Mix Flip
+2024	Xiaomi POCO X6
+2024	Xiaomi POCO X6 Pro
+2024	Xiaomi Redmi Note 14 Pro Plus
+2025	Apple iPhone Air
+2025	Doro Aurora A10
+2025	Doro Aurora A20
+2025	Doro AURORA A30
+2025	Fairphone (Gen. 6)
+2025	Honor Magic 7 Lite
+2025	Honor Magic 7 Pro
+2025	Huawei Mate X6
+2025	Huawei Nova 13
+2025	Huawei Nova 13 Pro
+2025	Huawei Pura 80 Pro
+2025	Huawei Pura 80 Ultra
+2025	Motorola Edge 60
+2025	Motorola Edge 60 Fusion
+2025	Motorola Edge 60 Pro
+2025	Motorola Edge 70
+2025	Motorola Moto E15
+2025	Motorola Moto G05
+2025	Motorola Moto G06
+2025	Motorola moto g06 Power
+2025	Motorola Moto G15
+2025	Motorola moto g15 Power
+2025	Motorola Moto G56
+2025	Motorola Moto G86
+2025	Motorola Razr 60
+2025	Motorola Razr 60 Ultra
+2025	Nothing CMF Phone 2 Pro
+2025	Nothing Phone (3a) Lite
+2025	nubia REDMAGIC 10 Air
+2025	nubia REDMAGIC 10s Pro
+2025	nubia REDMAGIC 11 Pro
+2025	OPPO Reno 14
+2025	OPPO Reno 14 F
+2025	realme 14
+2025	realme 14 Pro
+2025	realme 14 Pro Plus
+2025	realme 14T
+2025	realme 16
+2025	realme GT 7T
+2025	realme P3
+2025	Samsung Galaxy A26
+2025	Samsung Galaxy A36
+2025	Samsung Galaxy A56
+2025	Samsung Galaxy XCover 7 Pro
+2025	Samsung Galaxy Z Flip 7
+2025	Samsung Galaxy Z Flip 7 FE
+2025	Samsung Galaxy Z Fold 7
+2025	TCL 60 SE
+2025	TCL 60 SE NXTPaper
+2025	TCL 60R 5G
+2025	TCL 605
+2025	TCL NXTPAPER 60 Ultra
+2025	Xiaomi 17 Pro Max
+2025	Xiaomi POCO C85
+2025	Xiaomi POCO F8 Pro
+2025	Xiaomi POCO F8 Ultra
+2025	Xiaomi Redmi A5 (2025)
+2025	Xiaomi Redmi Note 15 Pro Plus
+2025	ZTE Nubia Z70s Ultra
+2025	ZTE Nubia Z80 Ultra
+2026	Fairphone (Gen. 6+)
+2026	Honor 600 Smart
+2026	Honor Magic 8 Lite
+2026	Honor Magic 8 Pro
+2026	Honor Magic9 Pro Max
+2026	Leica Leitzphone powered by Xiaomi
+2026	Motorola Edge 70 Fusion
+2026	Motorola Edge 70 Max
+2026	Motorola Edge 70 Plus
+2026	Motorola Edge 70 Pro
+2026	Motorola Moto G17
+2026	Motorola moto g17 Power
+2026	Motorola Moto G37
+2026	Motorola Moto G37 Power
+2026	Motorola Moto G47
+2026	Motorola Moto G67
+2026	Motorola Moto G77
+2026	Motorola Moto G87
+2026	Motorola Razr 70
+2026	Motorola Razr 70 Plus
+2026	Motorola Razr 70 Ultra
+2026	Motorola Razr Fold
+2026	Motorola Signature
+2026	Motorola Signature 27
+2026	nubia REDMAGIC 11 Air
+2026	nubia REDMAGIC 12 Pro
+2026	OPPO Find N6
+2026	OPPO Reno 15
+2026	OPPO Reno 15 F
+2026	OPPO Reno 15 FS
+2026	OPPO Reno 15 Pro
+2026	OPPO Reno 16
+2026	OPPO Reno 16 F
+2026	OPPO Reno 16 Pro
+2026	realme 16 Pro
+2026	realme 16 Pro Plus
+2026	realme C100
+2026	realme P4 Power
+2026	Samsung Galaxy A27
+2026	Samsung Galaxy A37
+2026	Samsung Galaxy A57
+2026	Samsung Galaxy Z Flip 8
+2026	Samsung Galaxy Z Fold 8
+2026	Samsung Galaxy Z Fold 8 Ultra
+2026	Sony Xperia 1 VIII
+2026	Sony Xperia 10 VIII
+2026	SPC Wild Cool
+2026	TCL K70 SE
+2026	TCL NXTPAPER 70 Pro
+2026	TCL P80
+2026	TCL P80 Pro
+2026	TCL P80 Ultra
+2026	Xiaomi POCO C81 Pro
+2026	Xiaomi POCO M8
+2026	Xiaomi POCO M8 Pro
+2026	Xiaomi POCO X8 Pro Max
+2026	Xiaomi Redmi 17C
+2026	Xiaomi Redmi Note 17 Pro
+2026	Xiaomi Redmi Note 17 Pro Max
+2026	ZTE Nubia Air Pro

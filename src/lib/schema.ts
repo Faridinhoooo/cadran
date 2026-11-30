@@ -140,6 +140,13 @@ CREATE TABLE IF NOT EXISTS import_runs (
   notes TEXT
 );
 
+-- Audit « smartphone 5G proposé en France » : décision et preuves par fiche (recalculé à chaque import).
+CREATE TABLE IF NOT EXISTS catalog_audit (
+  model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, public INTEGER NOT NULL, reason TEXT,
+  net5g TEXT, net5g_url TEXT, net5g_source TEXT, net5g_checked TEXT,
+  fr_kind TEXT, fr_url TEXT, fr_date TEXT, model_code TEXT, missing TEXT, updated_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_models_brand ON models(brand_id);
 CREATE INDEX IF NOT EXISTS idx_configs_model ON configs(model_id);
 CREATE INDEX IF NOT EXISTS idx_offers_config ON offers(config_id);

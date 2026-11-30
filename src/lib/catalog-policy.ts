@@ -39,8 +39,13 @@ export function pricedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Dat
   return `m.id IN (SELECT c.model_id FROM offers o JOIN configs c ON c.id=o.config_id WHERE ${reliableOfferSql(p, now)})`;
 }
 
-/** Condition SQL « modèle publié » (alias de table : m). */
+/**
+ * Condition SQL « modèle publié » (alias de table : m) : smartphone 5G proposé en France, établi par l'audit
+ * (scripts/audit.ts, table catalog_audit). Même règle pour le catalogue, la recherche, les fiches, le comparateur,
+ * les compteurs et les recommandations.
+ */
 export function publishedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Date()): string {
-  if (!p.publishOnlyPriced) return "1=1";
-  return pricedModelSql(p, now);
+  const audited = "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
+  if (!p.publishOnlyPriced) return audited;
+  return `${audited} AND ${pricedModelSql(p, now)}`;
 }

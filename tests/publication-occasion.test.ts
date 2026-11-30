@@ -42,6 +42,7 @@ describe("Publication : seuls les téléphones avec un prix actuel fiable", () =
       INSERT INTO models (id, brand_id, name, release_scope, fr_status, created_at, updated_at) VALUES
         ('ok','b','OK','monde','confirme','x','x'), ('vieux','b','Vieux','monde','confirme','x','x'), ('rupture','b','Rupture','monde','confirme','x','x'),
         ('depart','b','Départ','monde','confirme','x','x'), ('ecart','b','Écart','monde','confirme','x','x'), ('sans','b','Sans','monde','confirme','x','x');
+      INSERT INTO catalog_audit (model_id, decision, public, updated_at) SELECT id, 'publiée', 1, 'x' FROM models;
       INSERT INTO configs (id, model_id, storage_gb) VALUES ('ok-128','ok',128), ('vieux-128','vieux',128), ('rupture-128','rupture',128), ('depart-0','depart',0), ('ecart-128','ecart',128);`);
     const o = d.prepare(`INSERT INTO offers (id, config_id, condition, seller, price, url, available, checked_at, source, stock, capacity_status, variant_check)
       VALUES (?, ?, 'neuf', 'V', 100, 'u', ?, ?, 's', ?, ?, ?)`);
@@ -60,7 +61,7 @@ describe("Publication : seuls les téléphones avec un prix actuel fiable", () =
   it("les prix « à partir de » peuvent être acceptés par réglage", () => {
     expect(published({ ...strict, acceptStartingPrices: true })).toEqual(["depart", "ok"]);
   });
-  it("règle désactivée : tout le catalogue est publié", () => {
+  it("règle de prix désactivée : tout le catalogue audité est publié", () => {
     expect(published({ ...strict, publishOnlyPriced: false })).toHaveLength(6);
     expect(reliableOfferSql(strict, now)).toContain("2026-11-19");
   });
@@ -71,6 +72,7 @@ describe("Comptage des téléphones avec un prix fiable", () => {
     const { pricedModelSql } = await import("../src/lib/catalog-policy");
     const p: CatalogPolicy = { publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 7 };
     expect(pricedModelSql(p, new Date("2026-11-26T12:00:00Z"))).toContain("o.capacity_status='confirmee'");
-    expect(publishedModelSql(p)).toBe("1=1");
+    // Sans règle de prix, seule la règle d'audit (5G + France) s'applique.
+    expect(publishedModelSql(p)).toBe("m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)");
   });
 });
