@@ -10,7 +10,7 @@ export const GUIDE_BUDGETS = [150, 200, 250, 300, 400, 500, 700, 1000] as const;
 export const GUIDE_CATEGORIES: { priority: Priority; title: string; blurb: string }[] = [
   { priority: "prix", title: "Le moins cher", blurb: "Le prix le plus bas parmi les offres relevées sous ce budget." },
   { priority: "photo", title: "Pour la photo", blurb: "Téléobjectif, stabilisation optique et ultra grand-angle annoncés par le fabricant." },
-  { priority: "autonomie", title: "Pour l'autonomie", blurb: "La plus grande batterie annoncée rapportée à la taille de l'écran (pas de mesure indépendante)." },
+  { priority: "autonomie", title: "Pour l'autonomie", blurb: "L'autonomie de l'étiquette énergie européenne (protocole commun) ; à défaut, la capacité de la batterie." },
   { priority: "jeux", title: "Pour jouer", blurb: "La puce la plus performante et l'écran le plus fluide." },
   { priority: "une_main", title: "Le plus maniable", blurb: "Le plus étroit et le plus léger, pour l'utiliser à une main." },
   { priority: "longevite", title: "Le suivi le plus long", blurb: "Les correctifs de sécurité annoncés le plus longtemps." },

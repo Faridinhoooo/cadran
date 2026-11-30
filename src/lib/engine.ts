@@ -9,6 +9,8 @@ import { securityDeadline, keepYearsVerdict, type SupportRow, type Deadline } fr
 import { addEuros, withinCents } from "./money";
 
 export const OFFER_MAX_AGE_DAYS = 7;
+/** Rapport médian heures d'autonomie / mAh sur les fiches de l'étiquette énergie UE (39 modèles, novembre 2026). */
+export const AUTONOMY_H_PER_MAH = 0.0103;
 
 export type Condition = "neuf" | "reconditionne" | "occasion";
 export type Priority = "photo" | "autonomie" | "jeux" | "une_main" | "longevite" | "prix";
@@ -214,19 +216,22 @@ export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date):
       const ois = s.ois;
       const cams = typeof s.cameras === "string" ? s.cameras : null;
       if (zoom === null && ois === undefined && cams === null) return null;
-      const zoomScore = zoom === null ? 0 : zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : zoom >= 2 ? 0.5 : 0;
+      // Téléobjectif annoncé sans grossissement publié : compté comme un zoom 2x (minimum d'un téléobjectif).
+      const teleOnly = zoom === null && cams !== null && /t[ée]l[ée]objectif/i.test(cams);
+      const zoomScore = teleOnly ? 0.5 : zoom === null ? 0 : zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : zoom >= 2 ? 0.5 : 0;
       // Équipement annoncé : zoom optique, stabilisation, ultra grand-angle, vidéo 4K à 60 i/s, puis gamme de la puce
       // (traitement d'image). Jamais les mégapixels. Les mêmes éléments sont cités dans l'explication (explain.ts).
-      const v60 = typeof s.video === "string" && /4K[^;]*\b60\s*(fps|ips|i\/s|images)/i.test(s.video);
+      const v60 = video4k60(s);
       return zoomScore * 0.4 + (ois === true ? 0.25 : 0) + (cams && /ultra grand-angle/i.test(cams) ? 0.15 : 0) + (v60 ? 0.1 : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.1;
     }
     case "autonomie": {
+      // Heures d'autonomie selon l'étiquette énergie UE (protocole commun à toutes les marques). Sans fiche : estimation
+      // d'après la capacité, avec le rapport médian heures/mAh observé sur les fiches EPREL (0,0103 h/mAh) minoré de 10 %
+      // par prudence, pour qu'une estimation ne passe jamais devant une mesure équivalente.
       const measured = num(e.model.measured.autonomy_h);
-      if (measured !== null) return 1000 + measured; // une mesure passe toujours devant une estimation
+      if (measured !== null) return measured;
       const mah = num(s.battery_mah);
-      const inch = num(s.screen_in);
-      if (mah === null || inch === null) return null;
-      return mah / (inch * inch);
+      return mah === null ? null : mah * AUTONOMY_H_PER_MAH * 0.9;
     }
     case "jeux": {
       // Indice 0–100 si connu (plus fin), sinon niveau 1–5.
@@ -316,6 +321,14 @@ export interface ScoreParts {
   profile: number;
 }
 
+/** Vidéo 4K à 60 images par seconde ou plus, annoncée (« 4K à 30/60 fps », « 4K jusqu'à 120 i/s »). */
+export function video4k60(specs: Record<string, unknown>): boolean {
+  const v = typeof specs.video === "string" ? specs.video : "";
+  const seg = v.match(/4K[^;]*/i)?.[0] ?? "";
+  const rates = [...seg.matchAll(/(\d+)\s*(?:fps|ips|i\/s|images)/gi)].map((m) => Number(m[1]));
+  return rates.some((r) => r >= 60);
+}
+
 export function rank(answers: Answers, entries: Entry[], today: Date) {
   const prios = answers.priorities.slice(0, 2);
   const weights = prios.length === 2 ? [0.65, 0.35] : [1];
@@ -336,7 +349,7 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
     // Un modèle qui exploite bien le budget (≥ 85 %) passe devant un modèle bien moins cher et un peu meilleur
     // sur un seul critère. Un modèle à moins de 45 % du budget ne reçoit pas ce bonus.
     // Calculé sur le prix le plus bas du modèle : le bonus ne pousse jamais une capacité plus chère du même téléphone.
-    if (prios[0] !== "prix") score += parts.budget = 0.45 * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
+    if (prios[0] !== "prix") score += parts.budget = 0.38 * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
     // Profil (taille, intensité d'usage, durée) : critère complémentaire, moins fort que les priorités.
     if (answers.size || answers.usage || answers.keepYears) score += parts.profile = 0.35 * profileFit(e, answers, today).fit;
     // Départage léger : à valeur égale, la moins chère passe devant.
@@ -352,9 +365,10 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
       const ok = scored.filter((x) => (x.norms[second] ?? 0) >= 0.5);
       if (ok.length) pool = ok;
     }
-    scored = [...pool].sort((a, b) => a.e.total - b.e.total || b.score - a.score);
+    scored = [...pool].sort((a, b) => a.e.total - b.e.total || b.score - a.score || b.e.config.storage_gb - a.e.config.storage_gb);
   } else {
-    scored.sort((a, b) => b.score - a.score || a.e.total - b.e.total);
+    // À score et prix égaux, la plus grande capacité passe devant (ex. 256 et 512 Go affichés au même prix).
+    scored.sort((a, b) => b.score - a.score || a.e.total - b.e.total || b.e.config.storage_gb - a.e.config.storage_gb);
   }
 
   // Une seule ligne par modèle : sa meilleure offre (déjà en tête après le tri).
@@ -391,11 +405,11 @@ export function decisiveSentence(p: Priority, e: Entry, answers: Answers, today:
     }
     case "autonomie": {
       const m = num(e.model.measured.autonomy_h);
-      if (m !== null) return `Il obtient ${m} h d'autonomie lors d'un test indépendant, le meilleur résultat mesuré des modèles admissibles.`;
+      if (m !== null) return `Il tient ${String(m).replace(".", ",")} h selon l'étiquette énergie européenne (protocole commun, valeur déclarée par le fabricant).`;
       const mah = num(s.battery_mah);
       const inch = num(s.screen_in);
       if (mah !== null && inch !== null)
-        return `Sa batterie de ${mah} mAh pour un écran de ${String(inch).replace(".", ",")}″ est parmi les plus généreuses des modèles admissibles. Aucune mesure d'autonomie indépendante comparable n'est disponible : c'est une indication, pas une garantie.`;
+        return `Sa batterie de ${mah} mAh pour un écran de ${String(inch).replace(".", ",")}″ est parmi les plus généreuses des modèles admissibles. Pas encore d'autonomie publiée sur l'étiquette énergie européenne : c'est une indication, pas une garantie.`;
       return "La capacité de sa batterie n'est pas publiée par le fabricant : son autonomie n'a pas pu être comparée.";
     }
     case "jeux": {
@@ -552,7 +566,9 @@ export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today
         ? `Il ressort pour l'usage à une main : ${dec(s.width_mm)} mm de large et ${dec(s.weight_g)} g (données annoncées).`
         : fallback;
     case "autonomie":
-      return num(s.battery_mah) !== null ? `Il ressort pour l'autonomie avec une batterie annoncée de ${s.battery_mah} mAh (pas de mesure indépendante).` : fallback;
+      return num(e.model.measured.autonomy_h) !== null
+        ? `Il ressort pour l'autonomie : ${String(e.model.measured.autonomy_h).replace(".", ",")} h selon l'étiquette énergie européenne.`
+        : num(s.battery_mah) !== null ? `Il ressort pour l'autonomie avec une batterie annoncée de ${s.battery_mah} mAh (pas encore de mesure sur l'étiquette énergie).` : fallback;
     case "jeux":
       return typeof s.chip === "string" ? `Il ressort pour les jeux grâce à sa puce ${s.chip}.` : fallback;
     case "photo": {

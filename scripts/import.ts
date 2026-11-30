@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
+import { importEprel } from "./eprel";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
@@ -1210,6 +1211,7 @@ async function main() {
       ["realme — inventaire et fiches officielles", importRealme],
       ["ASUS — fiches officielles", importAsus],
       ["Open Icecat", importIcecat],
+      ["Étiquette énergie UE (EPREL)", importEprel],
     ] as const) {
       const run = startRun(db, name);
       try {

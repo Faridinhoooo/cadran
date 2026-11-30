@@ -80,8 +80,8 @@ const GROUPS: { title: string; keys: [string, string][] }[] = [
   { title: "Format", keys: [["height_mm", "Hauteur"], ["width_mm", "Largeur"], ["thickness_mm", "Épaisseur"], ["weight_g", "Poids"]] },
   { title: "Performances", keys: [["chip", "Processeur"], ["ram_gb", "Mémoire vive (RAM)"], ["storage", "Stockage"], ["expandable", "Extension microSD"]] },
   { title: "Photo et vidéo", keys: [["cameras", "Appareils photo arrière"], ["ois", "Stabilisation optique"], ["optical_zoom", "Zoom optique"], ["video", "Principaux modes vidéo"]] },
-  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["charge_w", "Puissance de charge filaire"], ["wireless", "Recharge sans fil"], ["autonomy_h", "Autonomie mesurée"]] },
-  { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["nfc", "NFC"], ["ip", "Indice de protection"], ["policy", "Politique de mises à jour"]] },
+  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["wireless", "Recharge sans fil"]] },
+  { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["nfc", "NFC"], ["ip", "Indice de protection"], ["eu_repairability", "Réparabilité (étiquette UE)"], ["eu_drop_class", "Résistance aux chutes (étiquette UE)"], ["eu_update_years", "Mises à jour logicielles (engagement UE)"], ["policy", "Politique de mises à jour"]] },
 ];
 
 function bestBy(offers: OfferRow[], cond: string, today: Date) {

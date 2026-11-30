@@ -150,6 +150,8 @@ export function parseAppleSpecs(text: string, pageModel: string) {
     const b = num(s[4]);
     put(s[1] ?? null, "resolution", `${Math.max(a, b)} × ${Math.min(a, b)}`);
   }
+  // Caméras (même système pour tous les modèles de la page) : principale, ultra grand-angle, téléobjectif optique.
+  const cam = parseAppleCameras(text);
   const promotion = /ProMotion[^|]*120 Hz/.test(text);
   const chip = text.match(/\| Puce (A\d+(?: Pro| Bionic)?) \|/)?.[1] ?? null;
   const ip = text.match(/Indice de protection (IP\d+)/)?.[1] ?? null;
@@ -158,7 +160,35 @@ export function parseAppleSpecs(text: string, pageModel: string) {
     o.refresh_hz = promotion ? 120 : 60;
     if (chip) o.chip = chip;
     if (ip) o.ip = ip;
+    Object.assign(o, cam);
   }
+  return out;
+}
+
+/**
+ * Système photo d'une page « specs » Apple : stabilisation optique, capteurs, zoom optique réel (focale « (4x) » du
+ * téléobjectif, jamais le zoom « de qualité optique » obtenu par recadrage), meilleure cadence vidéo 4K.
+ */
+export function parseAppleCameras(text: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  const section = text.match(/\| Caméra \|([\s\S]*?)\| Caméra avant \|/)?.[1] ?? text.match(/Système caméra[\s\S]{0,3000}/)?.[0] ?? "";
+  if (!section) return out;
+  if (/stabilisation optique de l.image/i.test(section)) out.ois = true;
+  const parts: string[] = [];
+  const main = section.match(/Caméra principale (?:Fusion )?(\d+) MP/);
+  if (main) parts.push(`${main[1]} Mpx Fusion`);
+  const uw = section.match(/ultra[\s‐‑-]*grand[\s‐‑-]*angle (?:Fusion )?(\d+) MP/i);
+  if (uw) parts.push(`${uw[1]} Mpx ultra grand-angle`);
+  const tele = [...section.matchAll(/Téléobjectif (?:Fusion )?(\d+) MP\s*:\s*\d+ mm \((\d+(?:,\d+)?)x\)/gi)];
+  const zooms = tele.map((m) => Number(m[2].replace(",", ".")));
+  if (tele.length) parts.push(`${tele[0][1]} Mpx téléobjectif ${tele[0][2]}x`);
+  if (parts.length) out.cameras = parts.join(", ");
+  if (zooms.length) out.optical_zoom = Math.max(...zooms);
+  else if (main) out.optical_zoom = 1;
+  // Cadences 4K, parfois réparties sur plusieurs cellules : jusqu'à la ligne 1080p suivante.
+  const v4k = text.match(/Enregistrement vidéo (?:Dolby Vision )?4K[\s\S]*?(?=Enregistrement vidéo (?:Dolby Vision )?1080p|$)/)?.[0]?.slice(0, 400) ?? "";
+  const fps = [...v4k.matchAll(/(\d+)\s*(?:ips|i\/s)/g)].map((m) => Number(m[1]));
+  if (fps.length) out.video = `4K jusqu'à ${Math.max(...fps)} i/s`;
   return out;
 }
 
@@ -194,6 +224,34 @@ export async function importAppleSpecs(db: DatabaseSync, stats: Stats) {
 }
 
 // ───────────────────────── Google Store : caractéristiques officielles ─────────────────────────
+
+/**
+ * Système photo d'une page « specs » du Google Store : capteurs, stabilisation optique, zoom optique réel
+ * (« Zoom optique x5 », jamais le zoom « haute résolution » ou numérique), meilleure cadence 4K, diagonale.
+ */
+export function parseGoogleCameras(text: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  const i = text.search(/Caméra arrière/);
+  if (i < 0) return out;
+  const cam = text.slice(i, text.indexOf("Caméra avant", i) > 0 ? text.indexOf("Caméra avant", i) : i + 3000);
+  const parts: string[] = [];
+  const main = cam.match(/grand angle (\d+(?:,\d+)?) Mpx/i);
+  if (main) parts.push(`${main[1]} Mpx principal`);
+  const uw = cam.match(/Ultra grand angle (\d+(?:,\d+)?) Mpx/i);
+  if (uw) parts.push(`${uw[1]} Mpx ultra grand-angle`);
+  const tele = cam.match(/Téléobjectif x?(\d+)? ?de (\d+(?:,\d+)?) Mpx/i);
+  if (tele) parts.push(`${tele[2]} Mpx téléobjectif${tele[1] ? ` ${tele[1]}x` : ""}`);
+  if (parts.length) out.cameras = parts.join(", ");
+  if (/stabilisation optique/i.test(cam)) out.ois = true;
+  const zoom = text.match(/Zoom optique x(\d+(?:,\d+)?)/i);
+  out.optical_zoom = zoom ? num(zoom[1]) : tele ? undefined : 1;
+  if (out.optical_zoom === undefined) delete out.optical_zoom;
+  const v = text.match(/Enregistrement vidéo 4K à ([\d/]+) FPS/i);
+  if (v) out.video = `4K à ${v[1].split("/").join(", ")} i/s`;
+  const inch = text.match(/Écran [^|]{0,40}?de (\d+,\d+) pouces/);
+  if (inch) out.screen_in = num(inch[1]);
+  return out;
+}
 
 export async function importGoogleSpecs(db: DatabaseSync, stats: Stats) {
   const pixels = db.prepare("SELECT id, name FROM models WHERE brand_id='google' AND is_test=0").all() as { id: string; name: string }[];
@@ -231,6 +289,10 @@ export async function importGoogleSpecs(db: DatabaseSync, stats: Stats) {
       const batteries = [...text.matchAll(/(?:(Pixel[^|]*?) \| )?[^|]*?Capacité standard de ([\d ]+) mAh/g)].map((b) => ({ label: b[1]?.trim() ?? null, mah: num(b[2]) }));
       const battery = batteries.find((b) => b.label === p.name) ?? (batteries.length === 1 ? batteries[0] : null);
       if (!block && !battery) continue;
+      // Photo, vidéo et écran : complète seulement ce qui manque (la page comparative Google reste prioritaire).
+      const has = new Set((db.prepare("SELECT key FROM specs WHERE model_id=? AND kind='annonce'").all(p.id) as { key: string }[]).map((r) => r.key));
+      for (const [k, v] of Object.entries(parseGoogleCameras(text)))
+        if (!has.has(k)) upsertSpec(db, p.id, k, v, "Google Store — caractéristiques techniques", url, stats);
       if (block) {
         upsertSpec(db, p.id, "height_mm", block.h, "Google Store — caractéristiques techniques", url, stats);
         upsertSpec(db, p.id, "width_mm", block.w, "Google Store — caractéristiques techniques", url, stats);
@@ -438,8 +500,12 @@ export function parseXiaomiSpecs(text: string, modelName: string) {
   // Appareils photo arrière (section avant « Caméra avant »)
   const rearEnd = t.indexOf("Caméra avant");
   const rear = rearEnd > 0 ? t.slice(Math.max(0, t.indexOf("Caméra arrière")), rearEnd) : t;
-  const cams = [...rear.matchAll(/\| (Caméra principale|Objectif principal|Caméra ultra grand-angle|Objectif ultra grand-angle|Téléobjectif|Caméra téléobjectif|Objectif macro|Caméra macro|Caméra de profondeur|Caméra)(?: de)? (\d+) ?MP/g)]
-    .map((m, i) => `${m[2]} Mpx ${i === 0 && m[1] === "Caméra" ? "principal" : m[1].replace(/^Caméra |^Objectif /, "").replace(/^principale$/, "principal")}`);
+  const cams = [...rear.matchAll(/\| (Caméra principale|Objectif principal|Caméra ultra grand-angle|Objectif ultra grand-angle|Téléobjectif(?: périscopique)?|Caméra téléobjectif|Objectif macro|Caméra macro|Caméra de profondeur|Caméra)(?: de)? (\d+) ?(?:MP|Mpx)\b/g)]
+    .map((m, i) => `${m[2]} Mpx ${i === 0 && m[1] === "Caméra" ? "principal" : m[1].replace(/^Caméra |^Objectif /, "").replace(/^principale$/, "principal").replace(/^Téléobjectif.*$/, "téléobjectif")}`);
+  // Fiches récentes : « Caméra principale Leica de 23 mm | 200 Mpx », « Téléobjectif périscopique Leica de 115 mm | 50 MP ».
+  const blocks = [...rear.matchAll(/\| (Caméra principale|Téléobjectif(?: périscopique)?|Caméra ultra grand-angle)([^|]*)\| (\d+) ?(?:MP|Mpx)\b/g)]
+    .map((m) => ({ kind: m[1].startsWith("Téléobjectif") ? "téléobjectif" : m[1] === "Caméra principale" ? "principal" : "ultra grand-angle", mp: m[3], mm: Number(m[2].match(/(\d+) mm/)?.[1] ?? NaN) }));
+  if (!cams.length && blocks.length) for (const b of blocks) cams.push(`${b.mp} Mpx ${b.kind}`);
   if (!cams.length) {
     const main = rear.match(/(?:caméra|appareil photo)[^|]{0,20}? (\d+) ?MP/i);
     if (main) cams.push(`${main[1]} Mpx principal`);
@@ -447,10 +513,20 @@ export function parseXiaomiSpecs(text: string, modelName: string) {
   if (cams.length) v.cameras = [...new Set(cams)].join(", ");
   if (/\bOIS\b|stabilisation optique/i.test(rear)) v.ois = true;
   const zoom = rear.match(/zoom optique (?:de )?(\d+(?:,\d+)?) ?x/i);
+  // Sans zoom annoncé : rapport des focales équivalentes téléobjectif / principale (75 mm / 23 mm ≈ 3,3x).
+  const mainMm = blocks.find((b) => b.kind === "principal")?.mm;
+  const teleMm = Math.max(...blocks.filter((b) => b.kind === "téléobjectif").map((b) => b.mm).filter(Number.isFinite), -1);
   if (zoom) v.optical_zoom = num(zoom[1]);
+  else if (mainMm && teleMm > mainMm) v.optical_zoom = Math.round((teleMm / mainMm) * 10) / 10;
   else if (cams.length && !/Téléobjectif/i.test(rear)) v.optical_zoom = 1;
-  const video = t.match(/Enregistrement vidéo de la caméra arrière \| ([^|]+?) \|/);
-  if (video) v.video = video[1].trim();
+  const video = t.match(/Enregistrement vidéo de la caméra arrière \| ([^|]+?) \|/)?.[1]
+    ?? rear.match(/Enregistrement vidéo (?:8K|4K)[^|]*/)?.[0]
+    ?? rear.match(/Enregistrement vidéo (?:HD )?1080p[^|]*/)?.[0];
+  if (video) {
+    // Plusieurs lignes 8K / 4K : on garde la ligne 4K, celle qui décrit les cadences utiles.
+    const k4 = rear.match(/Enregistrement vidéo 4K[^|]*/)?.[0];
+    v.video = (k4 ?? video).trim();
+  }
   // Réseau
   if (/5G/.test(modelName) || /Prend en charge la 5G/i.test(t) || /5G ?: ?(?:SA|NSA|Prise en charge|n\d)/i.test(t)) v.five_g = true;
   else if (/Prend en charge la 4G|4G ?: ?LTE/i.test(t)) v.five_g = false;

@@ -124,6 +124,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   }, [step]);
 
   const set = (patch: Partial<State>) => setS((cur) => ({ ...cur, ...patch }));
+  /** Réponse unique : un appui suffit, on passe à la question suivante (jamais d'envoi automatique). */
+  const pick = (patch: Partial<State>) => setS((cur) => ({ ...cur, ...patch, step: cur.step < STEPS.length - 1 && cur.step !== QUICK.length - 1 ? cur.step + 1 : cur.step }));
   const canNext =
     refining ||
     (current === "etat" && s.conditions.length > 0) ||
@@ -146,10 +148,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
 
   /** Priorité principale : un seul choix ; la seconde se précise dans « Affiner ». */
   function setMain(p: Priority) {
-    set({ priorities: [p, ...s.priorities.slice(1).filter((x) => x !== p)] });
+    pick({ priorities: [p, ...s.priorities.slice(1).filter((x) => x !== p)] });
   }
   function setSecond(p: Priority | null) {
-    set({ priorities: p ? [s.priorities[0], p] : [s.priorities[0]] });
+    pick({ priorities: p ? [s.priorities[0], p] : [s.priorities[0]] });
   }
   const budgetOk = budgetCheck.ok;
 
@@ -303,7 +305,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
         <>
           <p className="text-muted mb-6">Ça nous aide à choisir la bonne puissance et la bonne batterie.</p>
           <div className="grid gap-3" role="radiogroup" aria-label="Intensité d'usage">
-            <button type="button" role="radio" className="choice cut-sm" aria-checked={!s.usage} onClick={() => set({ usage: null })}>
+            <button type="button" role="radio" className="choice cut-sm" aria-checked={!s.usage} onClick={() => pick({ usage: null })}>
               <Tick on={!s.usage} />
               <span>
                 <span className="block text-lg font-bold">Sans préférence</span>
@@ -311,7 +313,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
               </span>
             </button>
             {USAGES.map((u) => (
-              <button key={u.id} type="button" role="radio" className="choice cut-sm" aria-checked={s.usage === u.id} onClick={() => set({ usage: u.id })}>
+              <button key={u.id} type="button" role="radio" className="choice cut-sm" aria-checked={s.usage === u.id} onClick={() => pick({ usage: u.id })}>
                 <Tick on={s.usage === u.id} />
                 <span>
                   <span className="block text-lg font-bold">{u.label}</span>
@@ -329,7 +331,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
             const on = z.id === "any" ? !s.size : s.size === z.id;
             return (
               <button key={z.id} type="button" role="radio" className="choice cut-sm" aria-checked={on}
-                onClick={() => set({ size: z.id === "any" ? null : z.id })}>
+                onClick={() => pick({ size: z.id === "any" ? null : z.id })}>
                 <Tick on={on} />
                 <span>
                   <span className="block text-lg font-bold">{z.label}</span>
@@ -349,7 +351,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
               const on = (s.minStorage ?? null) === o.gb;
               return (
                 <button key={String(o.gb)} type="button" role="radio" className="choice cut-sm" aria-checked={on}
-                  onClick={() => set({ minStorage: o.gb })}>
+                  onClick={() => pick({ minStorage: o.gb })}>
                   <Tick on={on} />
                   <span>
                     <span className="block text-lg font-bold">{o.label}</span>
@@ -366,11 +368,11 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
         <>
           <p className="text-muted mb-6">On vérifie que le téléphone recevra encore des mises à jour de sécurité pendant toute cette durée. Acheter neuf ou reconditionné ne remet pas ce compteur à zéro.</p>
           <div className="grid grid-cols-3 sm:grid-cols-7 gap-3" role="radiogroup" aria-label="Nombre d'années">
-            <button type="button" role="radio" aria-checked={!s.keepYears} className="choice cut-sm justify-center items-center col-span-3 sm:col-span-1" onClick={() => set({ keepYears: null })}>
+            <button type="button" role="radio" aria-checked={!s.keepYears} className="choice cut-sm justify-center items-center col-span-3 sm:col-span-1" onClick={() => pick({ keepYears: null })}>
               <span className="font-bold text-center leading-tight">Sans préférence</span>
             </button>
             {[1, 2, 3, 4, 5, 6].map((y) => (
-              <button key={y} type="button" role="radio" aria-checked={s.keepYears === y} className="choice cut-sm justify-center items-center" onClick={() => set({ keepYears: y })}>
+              <button key={y} type="button" role="radio" aria-checked={s.keepYears === y} className="choice cut-sm justify-center items-center" onClick={() => pick({ keepYears: y })}>
                 <span className="text-xl font-extrabold">{y === 6 ? "6 ans +" : `${y} an${y > 1 ? "s" : ""}`}</span>
               </button>
             ))}

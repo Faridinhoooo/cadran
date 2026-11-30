@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { admissibleEntries, offerTotal, shownPrice, verifyEntries, isFresh, type Answers, type CandidateModel, type OfferLite } from "../src/lib/engine";
+import { admissibleEntries, topChoices, offerTotal, shownPrice, verifyEntries, isFresh, type Answers, type CandidateModel, type OfferLite } from "../src/lib/engine";
 import { BUDGET_MAX, BUDGET_MIN, addEuros, parseBudget } from "../src/lib/money";
 import { parseAnswers } from "../src/lib/answers";
 import { priceStatus } from "../src/lib/price";
@@ -134,5 +134,16 @@ describe.skipIf(!hasDb)("Seuils de budget pour chaque offre active de la base", 
     }
     console.info(`[budget] ${tested} offres actives testées aux seuils (${active.filter((o) => offerTotal(o) !== null).length} à total connu, ${active.filter((o) => offerTotal(o) === null).length} à frais inconnus)`);
     expect(tested).toBe(active.length);
+  });
+});
+
+describe("Capacités au même prix", () => {
+  it("à prix égal, la plus grande capacité est proposée (ex. 256 et 512 Go à 1 403 €)", () => {
+    const m = model({ id: "x18", name: "X18", specs: { ois: true, chip_tier: 5 }, configs: [
+      { id: "x18-256", storage_gb: 256, ram_gb: 12, offers: [offer({ id: "x256", price: 1403, shipping: null })] },
+      { id: "x18-512", storage_gb: 512, ram_gb: 12, offers: [offer({ id: "x512", price: 1403, shipping: null })] },
+    ] });
+    expect(topChoices({ ...ask(1500), priorities: ["photo"] }, [m], TODAY)[0].config.storage_gb).toBe(512);
+    expect(topChoices({ ...ask(1500), priorities: ["prix"] }, [m], TODAY)[0].config.storage_gb).toBe(512);
   });
 });

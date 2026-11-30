@@ -39,7 +39,11 @@ export function specText(key: string, v: unknown): string {
     case "battery_mah": return `${n} mAh`;
     case "charge_w": return `${n} W`;
     case "optical_zoom": return v === 1 ? "Aucun (pas de téléobjectif)" : `${n}x`;
-    case "autonomy_h": return `${n} h`;
+    case "autonomy_h": return `${n} h par charge (protocole de l'étiquette énergie UE)`;
+    case "eu_battery_cycles": return `${Number(v).toLocaleString("fr-FR")} cycles avant de descendre à 80 % de capacité`;
+    case "eu_repairability": return `Classe ${n} (de A, la meilleure, à E)`;
+    case "eu_drop_class": return `Classe ${n} (de A, la meilleure, à E)`;
+    case "eu_update_years": return `Au moins ${n} ans après la fin de commercialisation`;
     default: return n;
   }
 }

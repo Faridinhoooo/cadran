@@ -327,6 +327,6 @@ export function redmiInventoryStatus() {
     inventory: inv.models.map((m) => ({ ...m, year: m.year === null ? null : String(m.year) })),
     inCatalog: inv.models.filter((m) => ids.has(modelSlug("REDMI", m.name))).length,
     families, years, toCheck: inv.to_check,
-    excluded: [...excludedBrands()].map((b) => ({ hmd: "HMD", tcl: "TCL" })[b] ?? b[0].toUpperCase() + b.slice(1)),
+    excluded: [...excludedBrands()].map((b) => ({ hmd: "HMD", tcl: "TCL", agm: "AGM", spc: "SPC", fossibot: "FOSSiBOT" } as Record<string, string>)[b] ?? b[0].toUpperCase() + b.slice(1)),
   };
 }

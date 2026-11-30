@@ -6,7 +6,7 @@
 //  - jamais de qualité photo déduite des mégapixels, jamais d'autonomie déduite des seuls mAh ;
 //  - quand les données ne permettent pas de trancher, on le dit en une phrase.
 
-import type { Answers, Choice, Priority } from "./engine";
+import { video4k60, type Answers, type Choice, type Priority } from "./engine";
 import { keepYearsVerdict, securityDeadline, type Deadline } from "./support";
 
 export interface ChoiceExplanation {
@@ -53,14 +53,12 @@ export function photoFeatures(specs: Record<string, unknown>): Feature[] {
   const f: Feature[] = [];
   const z = num(specs.optical_zoom);
   if (z && z > 1) f.push({ key: `tele${z}`, label: `un téléobjectif ${dec(z)}x` });
+  else if (z === null && typeof specs.cameras === "string" && /t[ée]l[ée]objectif/i.test(specs.cameras))
+    f.push({ key: "tele", label: "un téléobjectif (grossissement non publié)" });
   if (specs.ois === true) f.push({ key: "ois", label: "une stabilisation optique" });
   if (typeof specs.cameras === "string" && /ultra grand-angle/i.test(specs.cameras)) f.push({ key: "uw", label: "un ultra grand-angle" });
   if (video4k60(specs)) f.push({ key: "v60", label: "la vidéo 4K à 60 images par seconde" });
   return f;
-}
-/** Vidéo 4K à 60 i/s annoncée (même donnée que le score photo du moteur). */
-export function video4k60(specs: Record<string, unknown>): boolean {
-  return typeof specs.video === "string" && /4K[^;]*\b60\s*(fps|ips|i\/s|images)/i.test(specs.video);
 }
 const de = (label: string) => label.replace(/^une /, "d'une ").replace(/^un /, "d'un ").replace(/^la /, "de la ");
 const hasKey = (list: Feature[], k: string) => list.some((f) => f.key === k);
@@ -121,7 +119,8 @@ function advantages(a: Choice, b: Choice, p0: Priority, today: Date): string[] {
     out.push(`${storage(a.config.storage_gb)} de stockage au lieu de ${storage(b.config.storage_gb)}`);
   if (p0 === "autonomie") {
     const ma = num(a.model.measured.autonomy_h), mb = num(b.model.measured.autonomy_h);
-    if (ma !== null && (mb === null || ma > mb)) out.unshift(`${dec(ma)} h d'autonomie mesurée lors d'un test indépendant`);
+    if (ma !== null && mb !== null && ma - mb >= 2) out.unshift(`${dec(Math.round((ma - mb) * 10) / 10)} h d'autonomie en plus selon l'étiquette énergie européenne`);
+    else if (ma !== null && mb === null) out.unshift(`${dec(ma)} h d'autonomie selon l'étiquette énergie européenne (pas de mesure publiée pour ${le(b.model.name)})`);
   }
   if (p0 === "une_main") {
     const wa = num(sa.width_mm), wb = num(sb.width_mm), ga = num(sa.weight_g), gb = num(sb.weight_g);
@@ -152,7 +151,7 @@ function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
       return `${cap(securityPhrase(sec(c, today), maker(c)))}.`;
     case "autonomie": {
       const m = num(c.model.measured.autonomy_h);
-      if (m !== null) return `Autonomie mesurée lors d'un test indépendant : ${dec(m)} h.`;
+      if (m !== null) return `Autonomie selon l'étiquette énergie européenne : ${dec(m)} h (protocole commun à toutes les marques, valeur déclarée par le fabricant).`;
       const mah = num(s.battery_mah), inch = num(s.screen_in);
       return mah !== null && inch !== null ? `Batterie annoncée de ${mah.toLocaleString("fr-FR")} mAh pour un écran de ${dec(inch)}″.` : null;
     }
@@ -355,7 +354,7 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
     // Donnée absente : la phrase principale le dit déjà, pas de répétition en « limite ».
     let limit: string | null = null;
     if (p0 === "autonomie" && fact && num(c.model.measured.autonomy_h) === null)
-      limit = "Aucune mesure d'autonomie indépendante : une grande batterie ne garantit pas une meilleure tenue.";
+      limit = "Pas encore d'autonomie publiée sur l'étiquette énergie européenne : classé d'après la capacité de sa batterie, qui ne garantit pas la tenue réelle.";
     if (p0 === "longevite" && answers.keepYears) limit = keepYearsVerdict(answers.keepYears, sec(c, today)).text;
 
     // Phrase principale : on n'y répète pas ce qui est déjà dit une fois pour tous.
