@@ -1,0 +1,1020 @@
+{
+  "_about": "Avis des tests publiés (presse spécialisée). Pour chaque source : niveau attribué par PickJust après lecture (tres_bon | correct | faible) sur la photo, la vidéo et l'autonomie réelle, avec le lien du test. Aucun texte ni note n'est recopié. Le verdict affiché est calculé par src/lib/reviews.ts : au moins deux tests, majorité, à égalité le niveau le plus prudent, « avis partagés » si deux tests sont à deux niveaux d'écart. Sites qui bloquent les robots (Les Numériques, 01net, Frandroid, Numerama) non consultés.",
+  "checked": "2026-11-30",
+  "models": {
+    "poco-x8-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_x8_pro-review-2946.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Amazing-price-performance-for-an-inexpensive-smartphone-Xiaomi-Poco-X8-Pro-review.1277617.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "redmi-note-17-pro-5g": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Brilliant-battery-life-incredible-camera-Redmi-Note-17-Pro-5G-smartphone-review.1415600.0.html",
+        "photo": "faible",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/our_redmi_note_17_pro_battery_life_and_charging_tests_are_ready-news-74331.php",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "redmi-note-17-pro-max-5g": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/redmi_note_17_pro_max-review-2993.php",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/A-competitively-priced-battery-powerhouse-without-an-astronomical-MSRP-Xiaomi-Redmi-Note-17-Pro-Max-5G-review.1442015.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/redmi-note-17-pro-max-hands-on-3701789/",
+        "photo": "faible",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "poco-x8": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Xiaomi-Poco-X8-smartphone-review-Probably-the-best-phone-deal-of-2026-for-battery-life-and-display.1426213.0.html",
+        "photo": "faible",
+        "video": "faible",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "redmi-note-17-5g": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/A-backwards-step-but-record-breaking-staying-power-Xiaomi-Redmi-Note-17-5G-review.1437533.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/redmi_note_17_5g_hands_on-review-2987.php",
+        "photo": "correct"
+      }
+    ],
+    "google-pixel-10a": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_10a-review-2943.php",
+        "photo": "correct",
+        "video": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/google-pixel-phones/google-pixel-10a-review",
+        "photo": "faible",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-10a-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "google-pixel-9a": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_9a-review-2825.php",
+        "photo": "tres_bon",
+        "video": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Great-battery-life-and-a-handy-size-Google-Pixel-9a-review.1039364.0.html",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/live/pixel-9a-review-live-blog-performance-cameras-battery-price",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-9a-review",
+        "photo": "correct",
+        "autonomie": "correct"
+      }
+    ],
+    "google-pixel-10": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_10-review-2878.php",
+        "photo": "correct",
+        "video": "correct"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/google-pixel-10-review-3593545/",
+        "photo": "tres_bon",
+        "video": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/google-pixel-phones/google-pixel-10-review",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-10-review",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/google-pixel-10-review_id7661",
+        "autonomie": "faible"
+      }
+    ],
+    "google-pixel-10-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_10_pro-review-2877.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "faible"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/google-pixel-10-pro-review-3594047/",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/google-pixel-phones/google-pixel-10-pro-review-a-great-phone-but-it-doesnt-feel-like-much-of-an-upgrade",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/google-pixel-10-pro-review_id7624",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://notebookcheck.net/Pixel-10-Pro-Powerful-smartphone-with-weak-engine.1128379.0.html",
+        "photo": "tres_bon"
+      }
+    ],
+    "google-pixel-10-pro-fold": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10-pro-fold-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/google-pixel-phones/google-pixel-10-pro-fold-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/google-pixel-10-pro-fold-review_id7731",
+        "photo": "correct",
+        "autonomie": "faible"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/google-pixel-10-pro-fold-review-3605611/",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-a57-5g": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_a57-review-2950.php",
+        "photo": "tres_bon",
+        "video": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Samsung-Galaxy-A57-5G-Review-The-new-mid-range-favorite.1340192.0.html",
+        "photo": "correct",
+        "autonomie": "faible"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-a57-review_id7938",
+        "photo": "correct",
+        "autonomie": "faible"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-a57-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-a57-5g-review-3667288/",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-a37-5g": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_a37-review-2952.php",
+        "photo": "correct",
+        "video": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-a37-review-3726330/",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Strong-but-the-competition-isn-t-sleeping-Samsung-Galaxy-A37-5G-review.1328741.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "samsung-galaxy-a27-5g": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_a27-review-2977.php",
+        "photo": "correct",
+        "video": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Samsung-Galaxy-A27-5G-Reviews-and-Specs.1341183.0.html",
+        "autonomie": "correct"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/news/galaxy-a27-live-_id181394",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-s26": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s26-review-2942.php",
+        "photo": "correct",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Exynos-and-more-battery-power-make-it-a-star-Samsung-Galaxy-S26-review.1284566.0.html",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s26-review",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-review",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-s26-review_id7907",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-s26-plus": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s26_plus-review-2941.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Will-the-Exynos-2600-save-the-unwanted-flagship-Samsung-Galaxy-S26-review.1272005.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-s26-plus-review_id7904",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s26-plus-review",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-s26-review-3650267/",
+        "photo": "correct",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-s26-ultra": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s26_ultra-review-2939.php",
+        "photo": "correct",
+        "video": "faible"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-s26-ultra-review-3652705/",
+        "photo": "faible",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-ultra-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Samsung-Galaxy-S26-Ultra-Top-tier-smartphone-with-unique-features-reviewed.1278802.0.html",
+        "photo": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-s26-ultra-review_id7894",
+        "video": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s26-ultra-review",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "samsung-galaxy-s26-fe": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s26-fe-review-the-perfect-cure-for-samsungs-recent-price-hike-frenzy",
+        "photo": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Is-a-massive-price-drop-the-saviour-for-a-camera-disaster-Samsung-Galaxy-S26-FE-review.1456057.0.html",
+        "photo": "faible",
+        "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s26_fe-review-2999.php",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s26-fe-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-s26-fe-review-3725050/",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "samsung-galaxy-s25": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s25-review-2794.php",
+        "photo": "correct",
+        "video": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/galaxy-s25-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s25-review",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-s25-review_id6900",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-s25-ultra": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s25_ultra-review-2793.php",
+        "photo": "tres_bon",
+        "video": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/galaxy-s25-ultra-review_id6862",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s25-ultra-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s25-ultra-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Samsung-Galaxy-S25-Ultra-review-The-AI-phone-relies-fully-on-artificial-intelligence-and-small-hardware-upgrades.968346.0.html",
+        "photo": "correct",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-s25-edge": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/A-5-8-millimeter-thin-endurance-marvel-Samsung-Galaxy-S25-Edge-smartphone-review.1042425.0.html",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-s25-edge-review",
+        "photo": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s25_edge-review-2834.php",
+        "photo": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-s25-edge-review",
+        "autonomie": "faible"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-s25-edge-review_id7329",
+        "autonomie": "faible"
+      }
+    ],
+    "apple-iphone-17": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_17-review-2886.php",
+        "photo": "correct",
+        "video": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-17-review",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/apple-iphone-17-review_id7677",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/apple-iphone-17-review",
+        "autonomie": "correct"
+      }
+    ],
+    "apple-iphone-17-air": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/iphone-air-review",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Apple-iPhone-Air-review-The-thinnest-smartphone-packs-a-ton-of-power.1152091.0.html",
+        "photo": "correct",
+        "autonomie": "faible"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/apple-iphone-air-review",
+        "autonomie": "faible"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/apple-iphone-air-review_id7688",
+        "autonomie": "correct"
+      }
+    ],
+    "apple-iphone-17e": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_17e-review-2945.php",
+        "photo": "correct",
+        "video": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/apple-iphone-17e-review_id7908",
+        "video": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/ive-tested-the-iphone-17e-pixel-10a-and-galaxy-a57-heres-the-sub-usd700-mid-range-phone-worth-buying",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/i-tested-the-iphone-17e-and-its-an-even-better-budget-iphone-thanks-to-more-storage-faster-performance-and-a-smarter-camera",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "apple-iphone-18-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_18_pro-review-3003.php",
+        "video": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-18-pro-and-iphone-18-pro-max-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/iphone-18-pro-review_id8043",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "apple-iphone-18-pro-max": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_18_pro_max-review-3002.php",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/iphone-18-pro-max-review-bigger-battery-real-camera-controls-and-one-heavyweight-phone_id8053",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-18-pro-and-iphone-18-pro-max-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "apple-iphone-16": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_16-review-2749.php",
+        "photo": "tres_bon",
+        "video": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-16-review",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-16-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/apple-iphone-16-preview_id6566",
+        "autonomie": "faible"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "apple-iphone-16-plus": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_16_plus-review-2751.php",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-16-plus-review-not-as-big-as-the-max-not-as-pricey-either",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-16-plus-review",
+        "photo": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Apple-iPhone-16-Plus.891565.0.html",
+        "photo": "correct"
+      }
+    ],
+    "apple-iphone-16-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_16_pro-review-2752.php",
+        "photo": "tres_bon",
+        "video": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-16-pro-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-16-pro-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/apple-iphone-16-pro-review_id6558",
+        "autonomie": "correct"
+      }
+    ],
+    "apple-iphone-16-pro-max": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-16-pro-max-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/iphone-16-pro-max-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/iphone-16-pro-max-review_id6564",
+        "photo": "correct",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_16_pro_max-review-2750.php",
+        "photo": "tres_bon",
+        "video": "tres_bon"
+      }
+    ],
+    "apple-iphone-duo": [
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/iphone/apple-iphone-duo-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/iphones/apple-iphone-duo-review",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/iphone-duo-review_id8076",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-z-fold7": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_fold7-review-2856.php",
+        "autonomie": "faible"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/news/galaxy-z-fold-7-battery_id170148",
+        "autonomie": "faible"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-galaxy-z-fold-7-review",
+        "autonomie": "faible"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-z-fold-7-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/The-market-leader-strikes-back-Samsung-Galaxy-Z-Fold7-review.1093384.0.html",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-z-flip7": [
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-z-flip-7-review_id7536",
+        "autonomie": "correct"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-z-flip-7-review",
+        "photo": "correct",
+        "autonomie": "faible"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Compact-Flip-phone-loses-ground-Samsung-Galaxy-Z-Flip7-review.1102761.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/i-lived-with-the-galaxy-z-flip-7-for-8-months-6-improvements-im-holding-out-for-with-the-galaxy-z-flip-8",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-z-fold8": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-z-fold-8-review-wide-for-the-win",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_fold8-review-2984.php",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-z-fold-8-review-3708629/",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-z-fold-8-review_id7977",
+        "autonomie": "correct"
+      }
+    ],
+    "samsung-galaxy-z-fold8-ultra": [
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-z-fold-8-ultra-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-z-fold-8-ultra-review",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/samsung-galaxy-z-fold-8-ultra-review-3715709/",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Samsung-Galaxy-Z-Fold8-Ultra-Reviews-and-Specs.1350234.0.html",
+        "photo": "tres_bon"
+      }
+    ],
+    "samsung-galaxy-z-flip8": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_flip8-review-2989.php",
+        "photo": "correct",
+        "video": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/phones/samsung-phones/samsung-galaxy-z-flip-8-review",
+        "photo": "correct",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Ultra-lightweight-smartphone-powerhouse-with-a-6-9-inch-OLED-screen-Samsung-Galaxy-Z-Flip-8-review.1398173.0.html",
+        "photo": "correct"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/samsung-galaxy-flip-8-review_id8020",
+        "autonomie": "correct"
+      }
+    ],
+    "xiaomi-18-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_18_pro-review-3015.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://phonearena.com/reviews/xiaomi-18-pro-review_id8085",
+        "photo": "tres_bon"
+      }
+    ],
+    "xiaomi-18-pro-max": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_18_pro_max-review-3013.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "xiaomi-17t-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_17t_pro-review-2965.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17t-pro-review",
+        "photo": "tres_bon",
+        "autonomie": "correct"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/A-flagship-that-makes-you-forget-its-price-Xiaomi-17T-Pro-Review.1352144.0.html",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/xiaomi-17t-pro-review_id7943",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "xiaomi-17t": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_17t-review-2967.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Price-drop-turns-Leica-camera-phone-into-a-bargain-Xiaomi-17T-review.1363998.0.html",
+        "video": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17t-review",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "poco-f9-pro": [
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f9_pro-review-2997.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Almost-an-ultra-but-not-quite-Xiaomi-Poco-F9-Pro-review.1448179.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/poco-phones/poco-f9-pro-review",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "correct"
+      }
+    ],
+    "poco-f9-ultra": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Poco-F9-Ultra-Review-The-battery-giant-with-high-end-ambitions.1413644.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/poco-f9-ultra-review_id8022",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/poco-phones/poco-f9-ultra-review",
+        "photo": "tres_bon",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f9_ultra-review-2995.php",
+        "photo": "tres_bon",
+        "video": "tres_bon",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "redmi-17-5g": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Xiaomi-Redmi-17-5G-smartphone-review-The-affordable-mobile-phone-with-a-monster-battery.1436146.0.html",
+        "photo": "faible",
+        "video": "faible",
+        "autonomie": "tres_bon"
+      }
+    ],
+    "redmi-15-5g": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Xiaomi-Redmi-15-5G-smartphone-review-A-hot-candidate-for-the-runtime-throne.1144382.0.html",
+        "photo": "faible",
+        "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_15_5g_hands_on-review-2876.php",
+        "photo": "correct",
+        "video": "faible"
+      }
+    ],
+    "redmi-15c-5g": [
+      {
+        "source": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/Up-to-speed-with-5G-Xiaomi-Redmi-15C-5G-keeps-the-classic-headphone-jack.1126350.0.html",
+        "photo": "correct",
+        "autonomie": "tres_bon"
+      }
+    ]
+  }
+}

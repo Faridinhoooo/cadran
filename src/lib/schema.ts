@@ -141,6 +141,12 @@ CREATE TABLE IF NOT EXISTS import_runs (
 );
 
 -- Audit « smartphone 5G proposé en France » : décision et preuves par fiche (recalculé à chaque import).
+CREATE TABLE IF NOT EXISTS press_reviews (
+  model_id TEXT NOT NULL, source TEXT NOT NULL, url TEXT NOT NULL,
+  photo TEXT, video TEXT, autonomie TEXT, checked_at TEXT,
+  PRIMARY KEY (model_id, source)
+);
+
 CREATE TABLE IF NOT EXISTS catalog_audit (
   model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, public INTEGER NOT NULL, reason TEXT,
   net5g TEXT, net5g_url TEXT, net5g_source TEXT, net5g_checked TEXT,

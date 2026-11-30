@@ -7,6 +7,7 @@
 
 import { securityDeadline, keepYearsVerdict, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
+import { reviewSign, type PressReviews } from "./reviews";
 
 export const OFFER_MAX_AGE_DAYS = 7;
 /** Rapport médian heures d'autonomie / mAh sur les fiches de l'étiquette énergie UE (39 modèles, novembre 2026). */
@@ -98,6 +99,8 @@ export interface CandidateModel {
   image: string | null;
   specs: Record<string, unknown>;
   measured: Record<string, unknown>;
+  /** Avis des tests publiés (verdict par aspect) ; absent = aucun test retenu. */
+  reviews?: PressReviews;
   support: SupportRow | null;
   configs: ConfigLite[];
 }
@@ -208,7 +211,36 @@ export function admissibleEntries(answers: Answers, models: CandidateModel[], to
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
-export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date): number | null {
+/** Critères photo et poids (somme 1). Jamais les mégapixels. */
+export type PhotoKey = "zoom" | "ois" | "uw" | "v60" | "chip";
+/** Poids des avis des tests : face à l'équipement (somme 1), un verdict « très bon » ou « faible » pèse 0,35. */
+export const REVIEW_PHOTO_WEIGHT = 0.35;
+export const REVIEW_AUTONOMY_FACTOR = 0.15;
+const PHOTO_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.4, ois: 0.25, uw: 0.15, v60: 0.1, chip: 0.1 };
+
+/** Critères photo dont la valeur est connue (publiée, même si elle est « non ») pour ce modèle. */
+export function photoKnown(s: Record<string, unknown>): Set<PhotoKey> {
+  const k = new Set<PhotoKey>();
+  const cams = typeof s.cameras === "string" && s.cameras.trim() !== "";
+  if (num(s.optical_zoom) !== null || cams) k.add("zoom");
+  if (typeof s.ois === "boolean") k.add("ois");
+  if (cams) k.add("uw");
+  if (typeof s.video === "string" && s.video.trim() !== "") k.add("v60");
+  if (num(s.chip_tier) !== null) k.add("chip");
+  return k;
+}
+
+/**
+ * Critères photo comparables : connus pour TOUS les modèles comparés qui ont des données photo.
+ * Une donnée non publiée chez un concurrent ne doit pas avantager celui qui l'a publiée.
+ */
+export function photoMask(specsList: Record<string, unknown>[]): Set<PhotoKey> {
+  const withData = specsList.filter((s) => num(s.optical_zoom) !== null || s.ois !== undefined || typeof s.cameras === "string");
+  const all = Object.keys(PHOTO_WEIGHTS) as PhotoKey[];
+  return new Set(all.filter((k) => withData.every((s) => photoKnown(s).has(k))));
+}
+
+export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date, mask?: Set<PhotoKey>): number | null {
   const s = e.model.specs;
   switch (p) {
     case "photo": {
@@ -222,16 +254,24 @@ export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date):
       // Équipement annoncé : zoom optique, stabilisation, ultra grand-angle, vidéo 4K à 60 i/s, puis gamme de la puce
       // (traitement d'image). Jamais les mégapixels. Les mêmes éléments sont cités dans l'explication (explain.ts).
       const v60 = video4k60(s);
-      return zoomScore * 0.4 + (ois === true ? 0.25 : 0) + (cams && /ultra grand-angle/i.test(cams) ? 0.15 : 0) + (v60 ? 0.1 : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.1;
+      const parts: Record<PhotoKey, number> = {
+        zoom: zoomScore, ois: ois === true ? 1 : 0, uw: cams && /ultra grand-angle/i.test(cams) ? 1 : 0, v60: v60 ? 1 : 0, chip: (num(s.chip_tier) ?? 0) / 5,
+      };
+      // Avec un masque (classement), seuls les critères connus chez tous les modèles comparés comptent.
+      const equipment = (Object.keys(PHOTO_WEIGHTS) as PhotoKey[]).filter((k) => !mask || mask.has(k)).reduce((t, k) => t + PHOTO_WEIGHTS[k] * parts[k], 0);
+      // Avis des tests publiés : corrige l'équipement annoncé (très bon +, faible −) ; sans test retenu, ni bonus ni pénalité.
+      return equipment + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.photo?.verdict);
     }
     case "autonomie": {
       // Heures d'autonomie selon l'étiquette énergie UE (protocole commun à toutes les marques). Sans fiche : estimation
       // d'après la capacité, avec le rapport médian heures/mAh observé sur les fiches EPREL (0,0103 h/mAh) minoré de 10 %
       // par prudence, pour qu'une estimation ne passe jamais devant une mesure équivalente.
+      // Avis des tests publiés : ±15 % (autonomie réelle jugée très bonne ou faible par au moins deux tests).
+      const press = 1 + REVIEW_AUTONOMY_FACTOR * reviewSign(e.model.reviews?.autonomie?.verdict);
       const measured = num(e.model.measured.autonomy_h);
-      if (measured !== null) return measured;
+      if (measured !== null) return measured * press;
       const mah = num(s.battery_mah);
-      return mah === null ? null : mah * AUTONOMY_H_PER_MAH * 0.9;
+      return mah === null ? null : mah * AUTONOMY_H_PER_MAH * 0.9 * press;
     }
     case "jeux": {
       // Indice 0–100 si connu (plus fin), sinon niveau 1–5.
@@ -332,7 +372,8 @@ export function video4k60(specs: Record<string, unknown>): boolean {
 export function rank(answers: Answers, entries: Entry[], today: Date) {
   const prios = answers.priorities.slice(0, 2);
   const weights = prios.length === 2 ? [0.65, 0.35] : [1];
-  const raws = prios.map((p) => entries.map((e) => rawMetric(p, e, answers, today)));
+  const mask = prios.includes("photo") ? photoMask(entries.map((e) => e.model.specs)) : undefined;
+  const raws = prios.map((p) => entries.map((e) => rawMetric(p, e, answers, today, mask)));
   const norms = raws.map(normalizeAll);
   const minByModel = new Map<string, number>();
   for (const e of entries) minByModel.set(e.model.id, Math.min(minByModel.get(e.model.id) ?? Infinity, e.total));

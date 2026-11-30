@@ -547,6 +547,11 @@ export function parseXiaomiSpecs(text: string, _modelName?: string) {
   }
   const seen = new Set<string>();
   configs = configs.filter((c) => (seen.has(`${c.ram}+${c.storage}`) ? false : (seen.add(`${c.ram}+${c.storage}`), true)));
+  // Type d'écran : jamais de préposition orpheline (« AMOLED de » quand la taille suit sur la page).
+  if (typeof v.screen_tech === "string") {
+    const tech = v.screen_tech.replace(/\s+(?:de|d'|du)\s*$/i, "").trim();
+    if (tech) v.screen_tech = tech; else delete v.screen_tech;
+  }
   return { specs: v, configs };
 }
 

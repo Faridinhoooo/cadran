@@ -178,6 +178,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                 )}
                 <p className={`font-semibold leading-snug ${i === 0 ? "text-[1.05rem]" : ""}`}>{ex.items[i].lead}</p>
                 {ex.items[i].versus && <p className="text-sm leading-snug">{ex.items[i].versus}</p>}
+                {ex.items[i].press && <p className="text-sm leading-snug">{ex.items[i].press}</p>}
                 {ex.items[i].tradeoff && <p className="text-sm leading-snug"><span className="font-semibold">Compromis :</span> {ex.items[i].tradeoff}</p>}
                 {ex.items[i].limit && <p className="text-xs text-muted leading-snug">{ex.items[i].limit}</p>}
               </div>

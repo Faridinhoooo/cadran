@@ -6,8 +6,9 @@
 //  - jamais de qualité photo déduite des mégapixels, jamais d'autonomie déduite des seuls mAh ;
 //  - quand les données ne permettent pas de trancher, on le dit en une phrase.
 
-import { video4k60, type Answers, type Choice, type Priority } from "./engine";
+import { photoKnown, video4k60, type Answers, type Choice, type PhotoKey, type Priority } from "./engine";
 import { keepYearsVerdict, securityDeadline, type Deadline } from "./support";
+import { aspectPhrase, type Aspect, type Level } from "./reviews";
 
 export interface ChoiceExplanation {
   /** Phrase affichée juste après le modèle et le prix : répond à la priorité du visiteur. */
@@ -18,6 +19,8 @@ export interface ChoiceExplanation {
   limit: string | null;
   /** Compromis principal, s'il est documenté. */
   tradeoff: string | null;
+  /** Avis des tests publiés (presse spécialisée), ou ce qui manque pour la priorité du visiteur. */
+  press: string | null;
 }
 
 export interface ChoicesExplanation {
@@ -63,6 +66,18 @@ export function photoFeatures(specs: Record<string, unknown>): Feature[] {
 const de = (label: string) => label.replace(/^une /, "d'une ").replace(/^un /, "d'un ").replace(/^la /, "de la ");
 const hasKey = (list: Feature[], k: string) => list.some((f) => f.key === k);
 const minus = (a: Feature[], b: Feature[]) => a.filter((f) => !hasKey(b, f.key));
+const featKey = (f: Feature): PhotoKey => (f.key.startsWith("tele") ? "zoom" : (f.key as PhotoKey));
+
+/**
+ * Équipements photo comparables entre a et b : seulement les critères publiés pour les deux (comme le classement).
+ * `unknown` : ce que a annonce mais qu'on ne peut pas comparer, faute de donnée publiée pour b.
+ */
+function comparablePhoto(a: Choice, b: Choice) {
+  const ka = photoKnown(a.model.specs), kb = photoKnown(b.model.specs);
+  const ok = (f: Feature) => ka.has(featKey(f)) && kb.has(featKey(f));
+  const fa = photoFeatures(a.model.specs), fb = photoFeatures(b.model.specs);
+  return { fa: fa.filter(ok), fb: fb.filter(ok), unknown: minus(fa, fb).filter((f) => !ok(f)) };
+}
 
 
 const tier = (c: Choice) => num(c.model.specs.chip_tier);
@@ -106,7 +121,8 @@ function advantages(a: Choice, b: Choice, p0: Priority, today: Date): string[] {
   const sa = a.model.specs;
   const sb = b.model.specs;
   if (p0 === "photo") {
-    const extra = minus(photoFeatures(sa), photoFeatures(sb));
+    const { fa, fb } = comparablePhoto(a, b);
+    const extra = minus(fa, fb);
     if (extra.length) out.push(joinFr(extra.map((f) => f.label)));
   }
   const ta = tier(a), tb = tier(b);
@@ -183,7 +199,7 @@ const NO_DATA: Record<Priority, string> = {
 function tiedOnPriority(p0: Priority, a: Choice, b: Choice, today: Date): boolean {
   switch (p0) {
     case "photo": {
-      const fa = photoFeatures(a.model.specs), fb = photoFeatures(b.model.specs);
+      const { fa, fb } = comparablePhoto(a, b);
       return !minus(fa, fb).length && !minus(fb, fa).length;
     }
     case "longevite": {
@@ -227,11 +243,15 @@ function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers,
   const decisive = dProfile > 0.02 && dProfile >= dBudget && dProfile >= dPrio ? "profil" : dBudget > 0.02 && dBudget > dPrio ? "budget" : "priorite";
 
   if (p0 === "photo") {
-    const fa = photoFeatures(a.model.specs), fb = photoFeatures(b.model.specs);
+    const { fa, fb, unknown } = comparablePhoto(a, b);
     const extra = minus(fa, fb);
-    if (extra.length) bits.push(`Contrairement ${le(b.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")}, il offre ${joinFr(extra.map((f) => f.label))}.`);
-    else bits.push("Nos données ne permettent pas de départager leur qualité photo.");
     const ta = tier(a), tb = tier(b);
+    const chipEdge = ta !== null && tb !== null && ta > tb;
+    if (extra.length) bits.push(`Contrairement ${le(b.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")}, il offre ${joinFr(extra.map((f) => f.label))}.`);
+    else bits.push(chipEdge ? `Équipement photo équivalent à celui ${le(b.model.name).replace(/^le /, "du ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} sur les critères publiés pour les deux.` : "Nos données ne permettent pas de départager leur qualité photo.");
+    if (unknown.length) bits.push(`Non compté dans le classement, faute de donnée publiée pour ${le(b.model.name)} : ${joinFr(unknown.map((f) => f.label))}.`);
+    const ra = reviewLevel(a, "photo"), rb = reviewLevel(b, "photo");
+    if (ra && rb && ra !== rb) bits.push(`Les tests publiés jugent sa photo ${LEVEL_FR[ra]}, contre ${LEVEL_FR[rb]} pour ${le(b.model.name)}.`);
     if (!extra.length && ta !== null && tb !== null && ta > tb)
       bits.push(decisive === "priorite"
         ? `Il passe devant grâce à sa puce ${chipName(a)}, d'une gamme au-dessus (niveau ${ta}/5 contre ${tb}/5), que notre classement photo prend en compte pour le traitement des images.`
@@ -324,6 +344,27 @@ const PRIORITY_LABELS_SHORT: Record<Priority, string> = {
 
 // ───────── Point d'entrée ─────────
 
+/** « Avis des tests (3) : photo très bonne, autonomie très bonne. » — la priorité du visiteur en premier. */
+export function pressLine(p0: Priority, c: Choice): string | null {
+  const r = c.model.reviews ?? {};
+  const first: Aspect[] = p0 === "photo" ? ["photo", "video"] : p0 === "autonomie" ? ["autonomie"] : [];
+  const order = [...first, ...(["photo", "video", "autonomie"] as Aspect[]).filter((a) => !first.includes(a))];
+  const known = order.filter((a) => r[a]);
+  const missing = first.find((a) => !r[a]);
+  const why = p0 === "photo" ? "sa photo" : "son autonomie réelle";
+  const note = missing === first[0] ? `Pas assez de tests publiés pour juger ${why} : classé sur ${p0 === "photo" ? "l'équipement annoncé" : "les mesures et la batterie annoncées"}.` : null;
+  if (!known.length) return note;
+  const n = new Set(known.flatMap((a) => r[a]!.sources.map((s) => s.source))).size;
+  const line = `Avis des tests (${n}) : ${known.map((a) => aspectPhrase(a, r[a]!.verdict)).join(", ")}.`;
+  return note ? `${line} ${note}` : line;
+}
+
+const reviewLevel = (c: Choice, a: Aspect): Level | null => {
+  const v = c.model.reviews?.[a]?.verdict;
+  return v && v !== "partage" ? v : null;
+};
+const LEVEL_FR: Record<Level, string> = { tres_bon: "très bonne", correct: "correcte", faible: "faible" };
+
 export function explainChoices(choices: Choice[], answers: Answers, today: Date): ChoicesExplanation {
   const p0 = answers.priorities[0];
   const n = choices.length;
@@ -380,7 +421,7 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
       lead = m ? m[1] : versus ?? "";
       versus = m ? m[2] : null;
     }
-    return { lead, versus, limit, tradeoff: tradeoff(p0, c, answers, today) };
+    return { lead, versus, limit, tradeoff: tradeoff(p0, c, answers, today), press: pressLine(p0, c) };
   });
   return { shared, items };
 }

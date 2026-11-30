@@ -11,6 +11,7 @@ import type { CandidateModel, ConfigLite, OfferLite } from "./engine";
 import type { SupportRow } from "./support";
 import type { BrandAliasInfo } from "./text";
 import { estimateMarket, type MarketEstimate } from "./market";
+import { summarize, type Level, type PressReviews } from "./reviews";
 
 export interface BrandRow {
   id: string;
@@ -129,6 +130,13 @@ export function auditFor(id: string): AuditRow | undefined {
   return row<AuditRow>("SELECT decision, net5g, net5g_url, net5g_source, net5g_checked, fr_kind, fr_url, fr_date, model_code, missing FROM catalog_audit WHERE model_id=?", id);
 }
 
+/** Avis des tests publiés pour un modèle, résumés par aspect (verdict, nombre de tests, liens). */
+export function pressReviewsFor(id: string): PressReviews {
+  let list: { source: string; url: string; photo: Level | null; video: Level | null; autonomie: Level | null }[] = [];
+  try { list = rows("SELECT source, url, photo, video, autonomie FROM press_reviews WHERE model_id=? ORDER BY source", id); } catch { return {}; }
+  return summarize(list.map((r) => ({ source: r.source, url: r.url, photo: r.photo ?? undefined, video: r.video ?? undefined, autonomie: r.autonomie ?? undefined })));
+}
+
 export function supportFor(id: string): SupportRow | null {
   return row<SupportRow>("SELECT * FROM support WHERE model_id=?", id) ?? null;
 }
@@ -184,6 +192,7 @@ export function candidates(): CandidateModel[] {
       id, name: m.name, brand_id: m.brand_id, brand_name: m.brand_name, os: m.os, form_factor: m.form_factor,
       image: thumbs.get(id)?.thumb_url ?? null, specs: specMap(sp), measured: specMap(sp, "mesure"),
       support: supportFor(id),
+      reviews: pressReviewsFor(id),
       // Un prix « à partir de » n'est pas rattaché à une capacité : écarté si la règle de publication l'exige.
       configs: configsFor(id).map((c) => ({ ...c, offers: c.offers.filter((o) => policy.acceptStartingPrices || o.capacity_status !== "prix_de_depart") })),
     };

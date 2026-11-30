@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { auditFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
+import { ASPECTS, verdictLabel } from "@/lib/reviews";
+import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
@@ -177,6 +178,7 @@ export default async function Page({ params, searchParams }: Params) {
     : null;
   const support = supportFor(id);
   const audit = auditFor(id);
+  const press = pressReviewsFor(id);
   const configs = configsFor(id);
   const media = mediaFor(id);
   const sel = configs.find((c) => String(c.storage_gb) === go) ?? configs.find((c) => c.offers.some((o) => isFresh(o, today))) ?? configs[0];
@@ -361,6 +363,40 @@ export default async function Page({ params, searchParams }: Params) {
           <ShopLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null}
             title={offers.some((o) => o.available) ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
         </div>
+      </section>
+
+      <section aria-labelledby="tests" className="mt-12">
+        <h2 id="tests" className="display text-2xl sm:text-3xl">Avis des tests</h2>
+        <p className="text-sm text-muted mt-1 max-w-3xl">
+          Ce qu&apos;en disent les tests publiés par la presse spécialisée, résumé par PickJust (au moins deux tests pour un verdict).
+          Un avis de testeur n&apos;est pas une mesure : il complète l&apos;équipement annoncé.
+        </p>
+        {ASPECTS.some((a) => press[a]) ? (
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {ASPECTS.map((a) => {
+              const r = press[a];
+              const name = a === "video" ? "Vidéo" : a === "photo" ? "Photo" : "Autonomie réelle";
+              return (
+                <div key={a} className="bg-panel rounded-3xl p-4">
+                  <dt className="text-sm text-muted">{name}</dt>
+                  <dd className={`font-bold text-lg ${r?.verdict === "tres_bon" ? "text-ok" : r?.verdict === "faible" ? "text-warn" : ""}`}>
+                    {r ? verdictLabel(r.verdict) : <span className="text-muted font-normal text-base">Pas assez de tests</span>}
+                  </dd>
+                  {r && (
+                    <dd className="text-xs text-muted mt-1">
+                      {r.count} tests :{" "}
+                      {r.sources.map((s, i) => (
+                        <span key={s.url + a}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-text">{s.source}</a></span>
+                      ))}
+                    </dd>
+                  )}
+                </div>
+              );
+            })}
+          </dl>
+        ) : (
+          <p className="mt-3 text-muted">Pas encore assez de tests publiés pour ce modèle : seul l&apos;équipement annoncé est pris en compte.</p>
+        )}
       </section>
 
       <details id="tout" className="group mt-12 scroll-mt-20">

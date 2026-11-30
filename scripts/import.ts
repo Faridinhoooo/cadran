@@ -347,6 +347,28 @@ function importFrInventory(db: DatabaseSync) {
  * France (souvent en reconditionné) mais absents des autres sources, par exemple les iPhone 12 à 14. Seule l'identité est
  * créée ici ; la publication dépend de l'audit (preuve 5G + preuve France), les caractéristiques des sources officielles.
  */
+/** Avis des tests publiés (data/sources/reviews.json) : niveaux par source, liens ; le verdict est calculé à l'affichage. */
+function importPressReviews(db: DatabaseSync) {
+  const run = startRun(db, "Avis des tests publiés");
+  const file = path.join(process.cwd(), "data", "sources", "reviews.json");
+  db.exec("DELETE FROM press_reviews");
+  if (fs.existsSync(file)) {
+    const j = JSON.parse(fs.readFileSync(file, "utf8")) as { checked?: string; models: Record<string, { source: string; url: string; photo?: string; video?: string; autonomie?: string }[]> };
+    const ok = new Set(["tres_bon", "correct", "faible"]);
+    const lvl = (v?: string) => (v && ok.has(v) ? v : null);
+    const ins = db.prepare("INSERT OR REPLACE INTO press_reviews (model_id, source, url, photo, video, autonomie, checked_at) VALUES (?,?,?,?,?,?,?)");
+    for (const [id, list] of Object.entries(j.models)) {
+      if (!db.prepare("SELECT 1 FROM models WHERE id=?").get(id)) { run.stats.notes.push(`avis des tests : fiche absente ${id}`); continue; }
+      for (const r of list) {
+        if (!/^https:\/\//.test(r.url)) { run.stats.notes.push(`avis sans lien ignoré : ${id} / ${r.source}`); continue; }
+        ins.run(id, r.source, r.url, lvl(r.photo), lvl(r.video), lvl(r.autonomie), j.checked ?? null);
+        run.stats.updated++;
+      }
+    }
+  }
+  run.finish();
+}
+
 function importVerifiedAdditions(db: DatabaseSync) {
   const run = startRun(db, "Ajouts vérifiés (5G, France)");
   const file = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");
@@ -1260,6 +1282,7 @@ async function main() {
   if (want("media")) await importMedia(db);
   // Règle « 5G proposé en France » : recalculée à chaque import (preuves relevées + data/sources/catalog-proofs.json).
   {
+    importPressReviews(db);
     const run = startRun(db, "Audit du catalogue (5G + France)");
     // Noms officiels corrigés (identifiant et adresse inchangés) : appliqués après tous les imports, donc conservés à chaque reconstruction.
     const proofFile = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");

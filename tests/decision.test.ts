@@ -80,7 +80,9 @@ describe("Explications : pourquoi le N°1 passe devant", () => {
   });
   it("le N°1 : aucune qualité photo déduite, critère décisif et écart de 40 € avant livraison", () => {
     const t = `${ex.items[0].lead} ${ex.items[0].versus ?? ""}`;
-    expect(t).toMatch(/Nos données ne permettent pas de départager leur qualité photo/);
+    // Équipement identique : la puce décide, sans phrase contradictoire « ne permettent pas de départager ».
+    expect(t).toMatch(/Équipement photo équivalent à celui du REDMI Note 15 Pro\+ 5G sur les critères publiés pour les deux/);
+    expect(t).not.toMatch(/ne permettent pas de départager/);
     expect(t).toMatch(/niveau 4\/5 contre 3\/5/);
     expect(t).toMatch(/40 € de moins que le REDMI Note 15 Pro\+ 5G avant livraison/);
     expect(t).not.toMatch(/Mpx|mégapixel/i);
