@@ -312,6 +312,34 @@ function importEditorial(db: DatabaseSync) {
   run.finish();
 }
 
+/**
+ * Inventaire « Les smartphones en France 2018-2026 » (data/sources/fr-inventory.json) : modèles vendus en France depuis
+ * 2023 absents des autres sources. Preuve forte (ANFR, catalogue constructeur France, distribution documentée) : confirmé ;
+ * offre de place de marché seule : à vérifier. L'année de sortie seule est conservée (jamais un jour inventé).
+ */
+function importFrInventory(db: DatabaseSync) {
+  const run = startRun(db, "Inventaire France 2018-2026");
+  const inv = readJson("fr-inventory.json") as {
+    source_name: string;
+    models: { brand: string; brandName: string; name: string; series: string; form: string; year: number; frStatus: "confirme" | "a_verifier"; presence: string; presenceDetail: string | null; frSource: string; yearSource: string | null }[];
+  };
+  const known = new Set((db.prepare("SELECT id FROM brands").all() as { id: string }[]).map((b) => b.id));
+  for (const m of inv.models) {
+    if (isExcludedBrand(m.brand)) continue;
+    if (!known.has(m.brand)) {
+      run.stats.notes.push(`marque absente de brands.json, modèle ignoré : ${m.name}`);
+      continue;
+    }
+    upsertModel(db, {
+      brand: m.brand, brandName: m.brandName, name: m.name, series: m.series, form: m.form, os: "android",
+      release: String(m.year), releaseSource: `Année de sortie indiquée par ${m.yearSource ?? inv.source_name}`,
+      frStatus: m.frStatus, frSource: `${m.presence}${m.presenceDetail ? ` (${m.presenceDetail})` : ""} : ${m.frSource}`,
+      releaseLevel: "communautaire",
+    }, run.stats);
+  }
+  run.finish();
+}
+
 function importSpecs(db: DatabaseSync) {
   const run = startRun(db, "caractéristiques constructeur");
   const s = readJson("specs.json");
@@ -1128,6 +1156,7 @@ async function main() {
   if (want("brands")) importBrands(db);
   if (want("eol")) await importEol(db);
   if (want("editorial")) importEditorial(db);
+  if (want("editorial")) importFrInventory(db);
   if (want("specs")) importSpecs(db);
   // Offres d'abord : les fiches officielles Samsung/Xiaomi et Open Icecat partent des pages et codes des offres.
   if (want("offers")) {

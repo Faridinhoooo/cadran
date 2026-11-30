@@ -245,6 +245,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 const MONTHS_SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 function shortRelease(d: string | null) {
   if (!d) return "Date de sortie non renseignée";
+  if (/^\d{4}$/.test(d)) return `Sortie ${d} (mondiale)`;
   return `Sortie ${MONTHS_SHORT[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)} (mondiale)`;
 }
 function securityShort(d: Deadline) {

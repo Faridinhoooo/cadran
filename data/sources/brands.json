@@ -264,6 +264,179 @@
       "headquarters": "Huizhou, Chine",
       "source_url": "https://fr.wikipedia.org/wiki/TCL_Technology",
       "aliases": []
+    },
+    {
+      "id": "agm",
+      "name": "AGM",
+      "origin_country": null,
+      "origin_note": "Pays de fondation à vérifier.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "blackview",
+      "name": "Blackview",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": [
+        "oscal"
+      ]
+    },
+    {
+      "id": "cubot",
+      "name": "Cubot",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "doogee",
+      "name": "Doogee",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "doro",
+      "name": "Doro",
+      "origin_country": "Suède",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "fossibot",
+      "name": "FOSSiBOT",
+      "origin_country": null,
+      "origin_note": "Pays de fondation à vérifier.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": [
+        "fossi bot"
+      ]
+    },
+    {
+      "id": "htc",
+      "name": "HTC",
+      "origin_country": "Taïwan",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "iiif150",
+      "name": "IIIF150",
+      "origin_country": null,
+      "origin_note": "Pays de fondation à vérifier.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": [
+        "iiif 150"
+      ]
+    },
+    {
+      "id": "infinix",
+      "name": "Infinix",
+      "origin_country": null,
+      "origin_note": "Pays de fondation à vérifier.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "leica",
+      "name": "Leica",
+      "origin_country": "Allemagne",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": [
+        "leitz",
+        "leitzphone"
+      ]
+    },
+    {
+      "id": "nubia",
+      "name": "nubia",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": [
+        "redmagic",
+        "red magic",
+        "zte"
+      ]
+    },
+    {
+      "id": "oukitel",
+      "name": "Oukitel",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "spc",
+      "name": "SPC",
+      "origin_country": "Espagne",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "ulefone",
+      "name": "Ulefone",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "umidigi",
+      "name": "UMIDIGI",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
+    },
+    {
+      "id": "unihertz",
+      "name": "Unihertz",
+      "origin_country": "Chine",
+      "origin_note": "Pays de fondation renseigné par PickJust ; source à ajouter.",
+      "owner_group": null,
+      "headquarters": null,
+      "source_url": null,
+      "aliases": []
     }
   ]
 }
