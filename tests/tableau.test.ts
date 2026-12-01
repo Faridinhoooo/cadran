@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DatabaseSync } from "node:sqlite";
-import { importTableau, parseCameras, parseRow, readTableau, TABLEAU_SOURCE } from "../scripts/tableau";
+import { importReleves, importTableau, parseCameras, parseRow, readTableau, TABLEAU_SOURCE } from "../scripts/tableau";
 
 const row = (l: string) => parseRow(l.split("|"));
 
@@ -42,5 +42,17 @@ describe("tableau 2023–2026", () => {
     expect(db.prepare("SELECT value FROM specs WHERE model_id='realme-14-5g' AND key='battery_mah'").get()).toEqual({ value: "6000" });
     const again = importTableau(db);
     expect(again.filled).toEqual([]);
+  });
+  it("relevés officiels : champs vides seulement, niveau officiel avec l'URL", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`CREATE TABLE models (id TEXT, brand_id TEXT, name TEXT, is_test INTEGER DEFAULT 0);
+      CREATE TABLE specs (model_id TEXT, key TEXT, value TEXT, kind TEXT, source_name TEXT, source_url TEXT, checked_at TEXT, level TEXT, PRIMARY KEY (model_id, key, kind));
+      INSERT INTO models (id, brand_id, name) VALUES ('google-pixel-7','google','Pixel 7');
+      INSERT INTO specs VALUES ('google-pixel-7','weight_g','199','annonce','Autre',NULL,NULL,'officiel');`);
+    const r = importReleves(db);
+    expect(r.unknown.length).toBeGreaterThan(0);
+    expect(db.prepare("SELECT value FROM specs WHERE model_id='google-pixel-7' AND key='weight_g'").get()).toEqual({ value: "199" });
+    expect(db.prepare("SELECT value, level, source_url FROM specs WHERE model_id='google-pixel-7' AND key='battery_mah'").get()).toEqual({ value: "4355", level: "officiel", source_url: "https://support.google.com/pixelphone/answer/7158570?hl=fr" });
+    expect(importReleves(db).filled).toBe(0);
   });
 });

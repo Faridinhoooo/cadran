@@ -112,3 +112,25 @@ export function importTableau(db: DatabaseSync): TableauResult {
   }
   return res;
 }
+
+// ───────────── Relevés manuels sur pages officielles (data/sources/official-releves.json) ─────────────
+
+interface Releves { checked_at: string; sources: Record<string, string>; models: Record<string, { src: string; url: string; values: Record<string, unknown> }> }
+
+/**
+ * Valeurs relevées à la main sur une page officielle (assistance Apple, aide Pixel…) pour des modèles sans page produit
+ * encore en ligne. Niveau « officiel » avec l'URL de la page ; complète uniquement les champs vides.
+ */
+export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), "data", "sources", "official-releves.json")) {
+  const data = JSON.parse(fs.readFileSync(file, "utf8")) as Releves;
+  const exists = db.prepare("SELECT 1 FROM models WHERE id=?");
+  const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,'annonce',?,?,?,'officiel')
+    ON CONFLICT(model_id, key, kind) DO NOTHING`);
+  const res = { filled: 0, unknown: [] as string[] };
+  for (const [id, m] of Object.entries(data.models)) {
+    if (!exists.get(id)) { res.unknown.push(id); continue; }
+    for (const [k, v] of Object.entries(m.values))
+      res.filled += Number(put.run(id, k, JSON.stringify(v), data.sources[m.src], m.url, data.checked_at).changes);
+  }
+  return res;
+}

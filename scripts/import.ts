@@ -15,7 +15,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
-import { importTableau, TABLEAU_SOURCE } from "./tableau";
+import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
@@ -1273,6 +1273,16 @@ async function main() {
         run.stats.notes.push((e as Error).message);
         run.finish("echec");
       }
+    }
+    // Relevés manuels sur pages officielles (modèles sans page produit en ligne) : champs vides seulement.
+    {
+      const run = startRun(db, "Relevés sur pages officielles (champs vides)");
+      const r = importReleves(db);
+      run.stats.updated = r.filled;
+      run.stats.notes.push(`${r.filled} champs complétés`);
+      if (r.unknown.length) run.stats.notes.push(`fiches inconnues : ${r.unknown.join(", ")}`);
+      run.finish();
+      console.log(`[Relevés officiels] ${run.stats.notes.join(" ; ")}`);
     }
     // Classe de puce recalculée pour toute puce connue (y compris relevée sur une page officielle).
     // Indice PickJust de puissance (0–100) et niveau 1–5 qui en découle, d'après le nom de puce normalisé.
