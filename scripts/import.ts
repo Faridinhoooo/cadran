@@ -15,6 +15,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
+import { importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
@@ -22,7 +23,7 @@ import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
 import { configuredFeeds, downloadFeed, feedToOffers, parseCsv, toFeedRow, type FeedRow } from "./feeds";
-import { fetchOppoSpecs, oppoInventory, parseOppoSpecs } from "./oppo";
+import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
 import { ASUS_MODELS, fetchAsusSpecs, parseAsusSpecs } from "./asus";
@@ -856,6 +857,13 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
     const { specs, configs } = parseOppoSpecs(page.text, e.name);
     const source = `OPPO — caractéristiques officielles (site ${page.locale})`;
     for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, source, page.url, stats);
+    // Charge : la page produit annonce la puissance SUPERVOOC, parfois absente de la page « Caractéristiques ».
+    const overview = await fetchOppoOverview(page.url);
+    const sv = overview ? parseSupervoocW(overview.text) : null;
+    if (overview && sv && sv > Number(specs.charge_w ?? 0))
+      upsertSpec(db, id, "charge_w", sv, `OPPO — page produit officielle (site ${page.locale})`, overview.url, stats);
+    // Page produit relue sans valeur claire : une ancienne valeur qui en venait n'est plus justifiée.
+    else if (overview) db.prepare("DELETE FROM specs WHERE model_id=? AND key='charge_w' AND kind='annonce' AND source_name LIKE 'OPPO — page produit officielle%'").run(id);
     for (const c of configs)
       db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=excluded.ram_gb").run(`${id}-${c.storage}`, id, c.storage, c.ram);
     db.prepare(`INSERT INTO support (model_id, source_name, source_url, checked_at, level)
@@ -1278,6 +1286,24 @@ async function main() {
       put.run(r.model_id, "chip_score", JSON.stringify(sc));
       put.run(r.model_id, "chip_tier", JSON.stringify(tierFromScore(sc)));
     }
+  }
+  // Tableau 2023–2026 (document fourni) : complète seulement les champs encore vides, après toutes les sources officielles.
+  {
+    const run = startRun(db, "Tableau 2023–2026 (champs vides)");
+    const r = importTableau(db);
+    run.stats.updated = r.filled.length;
+    run.stats.notes.push(`${r.matched} fiches reconnues, ${r.filled.length} champs complétés, ${r.conflicts.length} écarts signalés (non appliqués)`);
+    if (r.unmatched.length) run.stats.notes.push(`sans fiche : ${r.unmatched.join(", ")}`);
+    const dir = path.join(process.cwd(), "audit");
+    if (fs.existsSync(dir)) {
+      const cell = (v: unknown) => `"${String(v).replace(/"/g, '""')}"`;
+      fs.writeFileSync(path.join(dir, "tableau-ecarts.csv"), ["fiche;modele;champ;valeur_site;source_site;valeur_tableau",
+        ...r.conflicts.map((c) => [c.id, c.name, c.key, c.ours, c.source, c.tableau].map(cell).join(";"))].join("\n") + "\n");
+      fs.writeFileSync(path.join(dir, "tableau-complements.csv"), ["fiche;champ;valeur", ...(db.prepare("SELECT model_id, key, value FROM specs WHERE source_name=? ORDER BY model_id, key").all(TABLEAU_SOURCE) as { model_id: string; key: string; value: string }[])
+        .map((f) => [f.model_id, f.key, f.value].map(cell).join(";"))].join("\n") + "\n");
+    }
+    run.finish();
+    console.log(`[Tableau 2023–2026] ${run.stats.notes.join(" ; ")}`);
   }
   if (want("media")) await importMedia(db);
   // Règle « 5G proposé en France » : recalculée à chaque import (preuves relevées + data/sources/catalog-proofs.json).

@@ -56,6 +56,9 @@ export function parseAsusSpecs(pageText: string, modelName: string) {
   if (res) v.resolution = `${res[1]} × ${res[2]}`;
   const hz = [...scr.matchAll(/(\d{2,3}) ?Hz/gi)].map((m) => Number(m[1])).filter((x) => x <= 165);
   if (hz.length) v.refresh_hz = Math.max(...hz);
+  // Fréquence réservée au mode jeu (« 185Hz in Game Genie ») : publiée à part, jamais confondue avec celle des réglages.
+  const game = scr.match(/(\d{2,3}) ?Hz in Game Genie/i);
+  if (game && Number(game[1]) > Number(v.refresh_hz ?? 0)) v.refresh_game_hz = Number(game[1]);
   const tech = scr.match(/\b(AMOLED|OLED|LCD)\b/i);
   if (tech) v.screen_tech = tech[1].toUpperCase();
 

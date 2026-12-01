@@ -215,7 +215,9 @@ export default async function Page({ params, searchParams }: Params) {
     }
     if (key === "ram_gb" && sel?.ram_gb && !(key in specs)) return { value: specText("ram_gb", sel.ram_gb), kind: "annonce", level: "editorial", url: null, checked: null };
     const r = specRow(key, "annonce");
-    return r ? { value: specText(key, specs[key]), kind: "annonce", level: r.level, url: r.source_url, checked: r.checked_at } : none;
+    // Fréquence : maximum des réglages, et celui d'un mode jeu dédié quand le fabricant le publie à part.
+    const extra = key === "refresh_hz" && specs.refresh_game_hz ? ` (${specText(key, specs.refresh_game_hz)} en mode jeu)` : "";
+    return r ? { value: specText(key, specs[key]) + extra, kind: "annonce", level: r.level, url: r.source_url, checked: r.checked_at } : none;
   };
 
   const specValues = GROUPS.flatMap((g) => g.keys).map(([k, label]) => ({ label, r: row(k) }));

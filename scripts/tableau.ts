@@ -1,0 +1,114 @@
+// Tableau « Smartphones 2023 → 2026 » (document fourni par le propriétaire du site) : complète uniquement les champs vides
+// des fiches existantes. Une valeur déjà présente (officielle, autorisée ou saisie) n'est jamais remplacée : un écart est
+// seulement signalé dans audit/tableau-ecarts.csv. Les valeurs approximatives (≈), non communiquées ou imprécises sont ignorées.
+import fs from "node:fs";
+import path from "node:path";
+import type { DatabaseSync } from "node:sqlite";
+import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
+
+export const TABLEAU_SOURCE = "Tableau « Smartphones 2023–2026 » (document fourni à PickJust, décembre 2026)";
+
+export interface TableauRow { brand: string; name: string; values: Record<string, string | number> }
+
+const num = (s: string) => Number(s.replace(/\s/g, "").replace(",", "."));
+const vague = (s: string) => /≈|n\.c\./i.test(s);
+
+/** Valeurs exploitables d'une ligne du tableau (clés identiques à la table specs). */
+export function parseRow(cols: string[]): Record<string, string | number> {
+  const [, , , screen, chip, ram, photo, battery, weight] = cols;
+  const v: Record<string, string | number> = {};
+  if (!vague(screen)) {
+    const size = screen.match(/^([\d,]+)"/);
+    if (size) v.screen_in = num(size[1]);
+    const hz = screen.match(/(\d+) Hz/);
+    if (hz) v.refresh_hz = Number(hz[1]);
+    const tech = screen.match(/\b(pOLED|LTPO|AMOLED\+?|OLED|LCD)\b/);
+    if (tech && !/pliable/.test(screen)) v.screen_tech = tech[1] === "LTPO" ? "OLED LTPO" : tech[1];
+  }
+  // Puce : une seule puce nommée (pas « A / B », ni « selon marché »).
+  if (chip && !/\/|selon/.test(chip)) v.chip = chip.replace(/\s*\((?:Europe|\d+ nm)\)/, "").trim();
+  const r = ram.match(/^(\d+)(?:-\d+)?(?: Go)? \//);
+  if (r && !vague(ram.split("/")[0])) v.ram_gb = Number(r[1]);
+  const cams = parseCameras(photo);
+  if (cams) { v.cameras = cams.text; v.optical_zoom = cams.zoom; }
+  if (!vague(battery)) {
+    const b = battery.match(/^([\d\s]+) mAh/);
+    if (b) v.battery_mah = num(b[1]);
+    const w = battery.match(/\/ ([\d,]+) W/); // charge filaire (pas « MagSafe » ni « Qi2 »)
+    if (w) v.charge_w = num(w[1]);
+  }
+  const g = weight.match(/^(\d+) g$/);
+  if (g) v.weight_g = Number(g[1]);
+  return v;
+}
+
+/** « 50 + 12 UW + 10 (3x) + 5 macro » → texte lisible et zoom optique ; null si un capteur n'est pas chiffré. */
+export function parseCameras(s: string): { text: string; zoom: number } | null {
+  const parts = s.split(" + ");
+  const out: string[] = [];
+  let zoom = 1;
+  for (const [i, p] of parts.entries()) {
+    const m = p.trim().match(/^([\d,]+)(?: \(1"\))?(?: (UW|macro))?(?: \(([\d,]+)x\))?$/);
+    if (!m) return null;
+    const mp = m[1].replace(".", ",");
+    if (m[3]) { zoom = Math.max(zoom, num(m[3])); out.push(`${mp} Mpx téléobjectif ${m[3]}x`); }
+    else if (m[2] === "UW") out.push(`${mp} Mpx ultra grand-angle`);
+    else if (m[2] === "macro") out.push(`${mp} Mpx macro`);
+    else out.push(i === 0 ? `${mp} Mpx principal` : `${mp} Mpx`);
+  }
+  return { text: out.join(", "), zoom };
+}
+
+export function readTableau(file = path.join(process.cwd(), "data", "sources", "tableau-2023-2026.txt")): (TableauRow & { cols: string[] })[] {
+  return fs.readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#")).map((l) => {
+    const cols = l.split("|").map((c) => c.trim());
+    return { brand: cols[0], name: cols[1], cols, values: parseRow(cols) };
+  });
+}
+
+const key = (brand: string, name: string) => name.toLowerCase().replace(new RegExp(`^${brand}\\s+`), "").replace(/\s+/g, " ").trim();
+
+/** Fiche existante correspondant à une ligne : nom identique, ou même nom + « 5G » s'il n'existe pas de variante sans 5G. */
+export function matchModel(db: DatabaseSync, brand: string, name: string): string | null {
+  const rows = db.prepare("SELECT id, name FROM models WHERE brand_id=? AND is_test=0").all(brand) as { id: string; name: string }[];
+  const k = key(brand, name);
+  const exact = rows.find((r) => key(brand, r.name) === k);
+  if (exact) return exact.id;
+  if (/5g$/.test(k)) return null;
+  return rows.find((r) => key(brand, r.name) === `${k} 5g`)?.id ?? null;
+}
+
+const TOL: Record<string, number> = { battery_mah: 0.02, weight_g: 0.015, screen_in: 0.01, charge_w: 0, refresh_hz: 0, ram_gb: 0, optical_zoom: 0.05 };
+
+export interface TableauResult { matched: number; unmatched: string[]; filled: { id: string; key: string; value: unknown }[]; conflicts: { id: string; name: string; key: string; ours: unknown; source: string; tableau: unknown }[] }
+
+export function importTableau(db: DatabaseSync): TableauResult {
+  const res: TableauResult = { matched: 0, unmatched: [], filled: [], conflicts: [] };
+  const scores = (JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "sources", "chip-scores.json"), "utf8")) as { scores: ChipScores }).scores;
+  const get = db.prepare("SELECT value, source_name FROM specs WHERE model_id=? AND key=? AND kind='annonce'");
+  const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,'annonce',?,NULL,NULL,'editorial')
+    ON CONFLICT(model_id, key, kind) DO NOTHING`);
+  for (const row of readTableau()) {
+    const id = matchModel(db, row.brand, row.name);
+    if (!id) { res.unmatched.push(`${row.brand} ${row.name}`); continue; }
+    res.matched++;
+    for (const [k, v] of Object.entries(row.values)) {
+      const prev = get.get(id, k) as { value: string; source_name: string } | undefined;
+      if (!prev) {
+        put.run(id, k, JSON.stringify(v), TABLEAU_SOURCE);
+        res.filled.push({ id, key: k, value: v });
+        if (k === "chip") {
+          const sc = chipScore(String(v), scores);
+          if (sc !== null) for (const [ck, cv] of [["chip_score", sc], ["chip_tier", tierFromScore(sc)]] as const)
+            if (!get.get(id, ck)) put.run(id, ck, JSON.stringify(cv), "Indice PickJust de puissance des puces (indicatif)");
+        }
+        continue;
+      }
+      if (prev.source_name === TABLEAU_SOURCE || !(k in TOL)) continue;
+      const ours = Number(JSON.parse(prev.value));
+      if (Number.isFinite(ours) && Math.abs(ours - Number(v)) > TOL[k] * Math.max(ours, 1))
+        res.conflicts.push({ id, name: row.name, key: k, ours, source: prev.source_name, tableau: v });
+    }
+  }
+  return res;
+}

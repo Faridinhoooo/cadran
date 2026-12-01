@@ -53,6 +53,20 @@ describe("Fiches officielles realme, ASUS, HONOR", () => {
     const { specs } = parseAsusSpecs(page("asus-rog-phone-9.txt"), "ASUS ROG Phone 9");
     expect(specs).toMatchObject({ battery_mah: 5800, chip: "Snapdragon 8 Elite", weight_g: 227, screen_in: 6.78 });
     expect(String(specs.cameras)).toMatch(/^50 Mpx principal, 13 Mpx ultra grand-angle/);
+    expect(specs).toMatchObject({ refresh_hz: 165, refresh_game_hz: 185 });
+  });
+  it("OPPO : puissance SUPERVOOC de la page produit", async () => {
+    const { parseSupervoocW } = await import("../scripts/oppo");
+    expect(parseSupervoocW("Batterie 5600 mAh + 80W SUPERVOOCTM | Charge rapide SUPERVOOCTM 80W signifie")).toBe(80);
+    expect(parseSupervoocW("Protocoles : SUPERVOOCTM 2.0, PPS jusqu'à 55W")).toBeNull();
+    // Menu du site : accessoires d'autres puissances, à ignorer ; texte aplati avec séparateurs.
+    expect(parseSupervoocW("OPPO SUPERVOOC 100W Power Adapter Kit | OPPO SUPERVOOC 80W Charger | 5600 mAh | 17 | + 80W SUPERVOOC | TM | Flash Charge")).toBe(80);
+    expect(parseSupervoocW("OPPO SUPERVOOC 100W Power Adapter Kit | Charge rapide | 3 | SUPERVOOC | TM | 45W | 1000 nits")).toBe(45);
+    expect(parseSupervoocW("OPPO SUPERVOOC 100W Power Adapter Kit | OPPO SUPERVOOC 80W Charger")).toBeNull();
+    // Tableau comparatif (Reno10 67 W face au Reno10 Pro 80 W) : la note légale du modèle tranche.
+    expect(parseSupervoocW("Charge rapide 67W SUPERVOOC | TM | 1 | Battery | 4600mAh | 80W SUPERVOOC | TM | Flash Charge | 1. La mention « Charge rapide 67W SUPERVOOC | TM | » signifie que la puissance")).toBe(67);
+    // Valeurs différentes sans note : aucune retenue.
+    expect(parseSupervoocW("Charge rapide SUPERVOOC | TM | 45W | 22 | la charge rapide SUPERVOOC | TM | 80W, une courte")).toBeNull();
   });
   it("HONOR 200 : valeurs data-value de la copie datée", async () => {
     const { parseHonorSpecs, readHonorCache } = await import("../scripts/honor");

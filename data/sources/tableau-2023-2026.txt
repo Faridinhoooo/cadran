@@ -1,0 +1,233 @@
+# Tableau « Smartphones 2023 → 2026 — Fiches techniques » (document PDF fourni par le propriétaire du site, décembre 2026).
+# Une ligne par modèle : marque | modèle | sortie | écran | puce | RAM / stockage | photo arrière (MP) | batterie / charge | poids
+# Utilisé uniquement pour compléter les champs vides d'une fiche existante (jamais pour remplacer une donnée officielle) : scripts/tableau.ts.
+apple|iPhone 15|09/2023|6,1" OLED 60 Hz|A16 Bionic|6 Go / 128-512 Go|48 + 12 UW|3 349 mAh / 20 W|171 g
+apple|iPhone 15 Plus|09/2023|6,7" OLED 60 Hz|A16 Bionic|6 Go / 128-512 Go|48 + 12 UW|4 383 mAh / 20 W|201 g
+apple|iPhone 15 Pro|09/2023|6,1" OLED 120 Hz|A17 Pro|8 Go / 128 Go-1 To|48 + 12 UW + 12 (3x)|3 274 mAh / 20 W|187 g
+apple|iPhone 15 Pro Max|09/2023|6,7" OLED 120 Hz|A17 Pro|8 Go / 256 Go-1 To|48 + 12 UW + 12 (5x)|4 441 mAh / 20 W|221 g
+apple|iPhone 16|09/2024|6,1" OLED 60 Hz|A18|8 Go / 128-512 Go|48 + 12 UW|3 561 mAh / MagSafe 25 W|170 g
+apple|iPhone 16 Plus|09/2024|6,7" OLED 60 Hz|A18|8 Go / 128-512 Go|48 + 12 UW|4 674 mAh / MagSafe 25 W|199 g
+apple|iPhone 16 Pro|09/2024|6,3" OLED 120 Hz|A18 Pro|8 Go / 128 Go-1 To|48 + 48 UW + 12 (5x)|3 582 mAh / MagSafe 25 W|199 g
+apple|iPhone 16 Pro Max|09/2024|6,9" OLED 120 Hz|A18 Pro|8 Go / 256 Go-1 To|48 + 48 UW + 12 (5x)|4 685 mAh / MagSafe 25 W|227 g
+apple|iPhone 16e|02/2025|6,1" OLED 60 Hz|A18 (GPU 4 cœurs)|8 Go / 128-512 Go|48|4 005 mAh|167 g
+apple|iPhone 17|09/2025|6,3" OLED 120 Hz|A19|8 Go / 256-512 Go|48 + 48 UW|≈3 700 mAh / 40 W|177 g
+apple|iPhone Air|09/2025|6,5" OLED 120 Hz|A19 Pro|12 Go / 256 Go-1 To|48|≈3 150 mAh|165 g
+apple|iPhone 17 Pro|09/2025|6,3" OLED 120 Hz|A19 Pro|12 Go / 256 Go-1 To|48 + 48 UW + 48 (4x)|≈4 000 mAh / 40 W|204 g
+apple|iPhone 17 Pro Max|09/2025|6,9" OLED 120 Hz|A19 Pro|12 Go / 256 Go-2 To|48 + 48 UW + 48 (4x)|≈4 800-5 100 mAh / 40 W|231 g
+apple|iPhone 17e|03/2026|6,1" OLED 60 Hz|A19 (GPU 4 cœurs)|n.c. / 256-512 Go|48|n.c. / MagSafe 15 W|169 g
+apple|iPhone 18 Pro|09/2026|6,3" OLED 120 Hz|A20 Pro (2 nm)|n.c. / 256 Go-2 To|48 + 48 UW + 48 (4x)|n.c. (34 h vidéo) / Qi2 25 W|211 g
+apple|iPhone 18 Pro Max|09/2026|6,9" OLED 120 Hz|A20 Pro (2 nm)|n.c. / 256 Go-2 To|48 + 48 UW + 48 (4x)|n.c. (43 h vidéo) / Qi2 25 W|249 g
+apple|iPhone Duo|09/2026|7,6" pliable + 5,4" ext., 120 Hz|A20 Pro|n.c. / 256 Go-2 To|48 + 48 UW|n.c. (jusqu'à 44 h vidéo)|254 g
+asus|Zenfone 10|06/2023|5,9" AMOLED 144 Hz|Snapdragon 8 Gen 2|8-16 / 128-512 Go|50 + 13 UW|4 300 mAh / 30 W|172 g
+asus|ROG Phone 7|04/2023|6,78" AMOLED 165 Hz|Snapdragon 8 Gen 2|12-16 / 256-512 Go|50 + 13 UW + 5 macro|6 000 mAh / 65 W|239 g
+asus|ROG Phone 7 Ultimate|04/2023|6,78" AMOLED 165 Hz|Snapdragon 8 Gen 2|16 / 512 Go|50 + 13 UW + 5 macro|6 000 mAh / 65 W|246 g
+asus|ROG Phone 8|01/2024|6,78" AMOLED 165 Hz|Snapdragon 8 Gen 3|12-16 / 256 Go|50 + 13 UW + 32 (3x)|5 500 mAh / 65 W|225 g
+asus|ROG Phone 8 Pro|01/2024|6,78" AMOLED 165 Hz|Snapdragon 8 Gen 3|16-24 / 512 Go-1 To|50 + 13 UW + 32 (3x)|5 500 mAh / 65 W|225 g
+asus|Zenfone 11 Ultra|03/2024|6,78" AMOLED 144 Hz|Snapdragon 8 Gen 3|12-16 / 256-512 Go|50 + 13 UW + 32 (3x)|5 500 mAh / 65 W|224 g
+asus|ROG Phone 9|11/2024|6,78" AMOLED 185 Hz|Snapdragon 8 Elite|12-16 / 256-512 Go|50 + 13 UW + 5 macro|5 800 mAh / 65 W|227 g
+asus|ROG Phone 9 Pro|11/2024|6,78" AMOLED 185 Hz|Snapdragon 8 Elite|16-24 / 512 Go-1 To|50 + 13 UW + 32 (3x)|5 800 mAh / 65 W|227 g
+asus|Zenfone 12 Ultra|02/2025|6,78" AMOLED 144 Hz|Snapdragon 8 Elite|12-16 / 256-512 Go|50 + 13 UW + 32 (3x)|5 500 mAh / 65 W|220 g
+google|Pixel 7a|05/2023|6,1" OLED 90 Hz|Tensor G2|8 / 128 Go|64 + 13 UW|4 385 mAh / 18 W|193 g
+google|Pixel Fold|06/2023|7,6" pliable + 5,8" ext.|Tensor G2|12 / 256-512 Go|48 + 10,8 UW + 10,8 (5x)|4 821 mAh / 30 W|283 g
+google|Pixel 8|10/2023|6,2" OLED 120 Hz|Tensor G3|8 / 128-256 Go|50 + 12 UW|4 575 mAh / 27 W|187 g
+google|Pixel 8 Pro|10/2023|6,7" LTPO 120 Hz|Tensor G3|12 / 128 Go-1 To|50 + 48 UW + 48 (5x)|5 050 mAh / 30 W|213 g
+google|Pixel 8a|05/2024|6,1" OLED 120 Hz|Tensor G3|8 / 128-256 Go|64 + 13 UW|4 492 mAh / 18 W|188 g
+google|Pixel 9|08/2024|6,3" OLED 120 Hz|Tensor G4|12 / 128-256 Go|50 + 48 UW|4 700 mAh / 27 W|198 g
+google|Pixel 9 Pro|08/2024|6,3" LTPO 120 Hz|Tensor G4|16 / 128 Go-1 To|50 + 48 UW + 48 (5x)|4 700 mAh / 27 W|199 g
+google|Pixel 9 Pro XL|08/2024|6,8" LTPO 120 Hz|Tensor G4|16 / 128 Go-1 To|50 + 48 UW + 48 (5x)|5 060 mAh / 37 W|221 g
+google|Pixel 9 Pro Fold|09/2024|8" pliable + 6,3" ext.|Tensor G4|16 / 256-512 Go|48 + 10,5 UW + 10,8 (5x)|4 650 mAh / 21 W|257 g
+google|Pixel 9a|04/2025|6,3" OLED 120 Hz|Tensor G4|8 / 128-256 Go|48 + 13 UW|5 100 mAh / 23 W|186 g
+google|Pixel 10|08/2025|6,3" OLED 120 Hz|Tensor G5|12 / 128-256 Go|48 + 13 UW + 10,8 (5x)|4 970 mAh / 29 W|204 g
+google|Pixel 10 Pro|08/2025|6,3" LTPO 120 Hz|Tensor G5|16 / 128 Go-1 To|50 + 48 UW + 48 (5x)|4 870 mAh / 30 W|207 g
+google|Pixel 10 Pro XL|08/2025|6,8" LTPO 120 Hz|Tensor G5|16 / 256 Go-1 To|50 + 48 UW + 48 (5x)|5 200 mAh / 45 W|232 g
+google|Pixel 10 Pro Fold|10/2025|8" pliable + 6,4" ext.|Tensor G5|16 / 256 Go-1 To|48 + 10,5 UW + 10,8 (5x)|5 015 mAh / 30 W|258 g
+google|Pixel 10a|03/2026|6,3" pOLED 120 Hz|Tensor G4|8 / 128-256 Go|48 + 13 UW|5 100 mAh|183 g
+google|Pixel 11|08/2026|6,3" OLED 120 Hz|Tensor G6 (3 nm)|12 / 128-256 Go|Triple (grand-angle + UW + télé)|4 985 mAh|197 g
+google|Pixel 11 Pro|08/2026|6,3" LTPO 120 Hz|Tensor G6 (3 nm)|12-16 / 256 Go-1 To|50 + 48 UW + 48 (5x)|≈4 850 mAh / Qi2.2 25 W|204 g
+google|Pixel 11 Pro XL|08/2026|6,8" LTPO 120 Hz|Tensor G6 (3 nm)|16 / 256 Go-1 To|50 + 48 UW + 48 (5x)|≈5 100 mAh|n.c.
+google|Pixel 11 Pro Fold|08/2026|8" pliable + 6,5" ext.|Tensor G6 (3 nm)|16 / 256 Go-1 To|48 + 10,5 UW + 10,8 (5x)|4 806 mAh / 30 W|239 g
+honor|Magic5 Lite|01/2023|6,67" AMOLED 120 Hz|Snapdragon 695|6-8 / 128-256 Go|64 + 5 UW + 2|5 100 mAh / 40 W|175 g
+honor|Magic Vs|03/2023|7,9" pliable + 6,45" ext.|Snapdragon 8+ Gen 1|12 / 512 Go|54 + 8 (3x) + 12 UW|5 000 mAh / 66 W|261 g
+honor|Magic5 Pro|05/2023|6,81" LTPO 120 Hz|Snapdragon 8 Gen 2|12 / 512 Go|50 + 50 UW + 50 (3,5x)|5 100 mAh / 66 W|219 g
+honor|HONOR 90 Lite|06/2023|6,7" LCD 90 Hz|Dimensity 6020|8 / 256 Go|100 + 5 UW + 2|4 500 mAh / 35 W|179 g
+honor|HONOR 90|07/2023|6,7" AMOLED 120 Hz|Snapdragon 7 Gen 1 Accelerated|8-12 / 256-512 Go|200 + 12 UW + 2|5 000 mAh / 66 W|183 g
+honor|HONOR X8a|2023|6,7" LCD 90 Hz|Helio G88|6 / 128 Go|100 + 5 UW + 2|4 500 mAh / 22,5 W|196 g
+honor|Magic V2|01/2024|7,92" pliable + 6,43" ext.|Snapdragon 8 Gen 2|16 / 512 Go|50 + 50 UW + 20 (2,5x)|5 000 mAh / 66 W|231 g
+honor|Magic6 Lite|01/2024|6,78" AMOLED 120 Hz|Snapdragon 6 Gen 1|8 / 256 Go|108 + 5 UW + 2|5 300 mAh / 35 W|185 g
+honor|Magic6 Pro|02/2024|6,8" LTPO 120 Hz|Snapdragon 8 Gen 3|12 / 512 Go|50 + 50 UW + 180 (2,5x)|5 600 mAh / 80 W|225 g
+honor|HONOR 200 Lite|04/2024|6,7" AMOLED 90 Hz|Dimensity 6080|8 / 256 Go|108 + 5 UW + 2|4 500 mAh / 35 W|166 g
+honor|HONOR 200|06/2024|6,7" AMOLED 120 Hz|Snapdragon 7 Gen 3|8-12 / 256-512 Go|50 + 50 (2,5x) + 12 UW|5 200 mAh / 100 W|187 g
+honor|HONOR 200 Pro|06/2024|6,78" AMOLED 120 Hz|Snapdragon 8s Gen 3|12 / 512 Go|50 + 50 (2,5x) + 12 UW|5 200 mAh / 100 W|199 g
+honor|HONOR 200 Smart|09/2024|6,8" LCD 120 Hz|Snapdragon 4 Gen 2|4 / 256 Go|50 + 2|5 200 mAh / 35 W|193 g
+honor|Magic V3|09/2024|7,92" pliable + 6,43" ext.|Snapdragon 8 Gen 3|12 / 512 Go|50 + 40 UW + 50 (3,5x)|5 150 mAh / 66 W|226 g
+honor|Magic7 Lite|01/2025|6,78" AMOLED 120 Hz|Snapdragon 6 Gen 1|8 / 512 Go|108 + 5 UW|6 600 mAh / 66 W|189 g
+honor|Magic7 Pro|01/2025|6,8" LTPO 120 Hz|Snapdragon 8 Elite|12 / 512 Go|50 + 50 UW + 200 (3x)|5 270 mAh / 100 W|223 g
+honor|HONOR 400 Lite|04/2025|6,7" AMOLED 120 Hz|Dimensity 7025-Ultra|8 / 256 Go|108 + 5 UW|5 230 mAh / 35 W|171 g
+honor|HONOR 400|05/2025|6,55" AMOLED 120 Hz|Snapdragon 7 Gen 3|8-12 / 256-512 Go|200 + 12 UW|5 300 mAh / 66 W|184 g
+honor|HONOR 400 Pro|05/2025|6,7" AMOLED 120 Hz|Snapdragon 8 Gen 3|12 / 512 Go|200 + 50 (3x) + 12 UW|5 300 mAh / 100 W|205 g
+honor|Magic V5|08/2025|7,95" pliable + 6,43" ext.|Snapdragon 8 Elite|16 / 512 Go|50 + 50 UW + 64 (3x)|5 820 mAh / 66 W|217 g
+honor|Magic8 Lite|12/2025|6,79" AMOLED 120 Hz|Snapdragon 6 Gen 4|8 / 256-512 Go|108 + 5 UW|7 500 mAh / 66 W|189 g
+honor|Magic8 Pro|01/2026|6,71" LTPO 120 Hz|Snapdragon 8 Elite Gen 5|12 / 512 Go|50 + 50 UW + 200 (3,7x)|6 270 mAh (UE) / 100 W|n.c.
+honor|HONOR 600|04/2026|6,57" AMOLED 120 Hz|Snapdragon 7 Gen 4|8-12 / 256-512 Go|200 + 12 UW|6 400 mAh (UE) / 80 W|n.c.
+honor|HONOR 600 Pro|04/2026|6,57" AMOLED 120 Hz|Snapdragon 8 Elite|12 / 256-512 Go|200 + UW + télé (zoom 120x)|6 400 mAh (UE) / 80 W, sans fil 50 W|n.c.
+oppo|Find N2 Flip|03/2023|6,8" pliable + 3,26" ext.|Dimensity 9000+|8 / 256 Go|50 + 8 UW|4 300 mAh / 44 W|191 g
+oppo|Reno10|07/2023|6,7" AMOLED 120 Hz|Dimensity 7050|8 / 256 Go|64 + 8 UW + 32 (2x)|5 000 mAh / 67 W|185 g
+oppo|Reno10 Pro|07/2023|6,7" AMOLED 120 Hz|Snapdragon 778G|12 / 256 Go|50 + 8 UW + 32 (2x)|4 600 mAh / 80 W|185 g
+oppo|A58|08/2023|6,72" LCD 90 Hz|Helio G85|6 / 128 Go|50 + 2|5 000 mAh / 33 W|192 g
+oppo|A79 5G|10/2023|6,72" LCD 90 Hz|Dimensity 6020|4-8 / 128-256 Go|50 + 2|5 000 mAh / 33 W|193 g
+oppo|Reno11 F|02/2024|6,7" AMOLED 120 Hz|Dimensity 7050|8 / 256 Go|64 + 8 UW + 2|5 000 mAh / 67 W|177 g
+oppo|A60|2024|6,67" LCD 90 Hz|Snapdragon 680|8 / 256 Go|50 + 2|5 000 mAh / 45 W|186 g
+oppo|A80 5G|2024|6,67" LCD 120 Hz|Dimensity 6300|8 / 256 Go|50 + 2|5 000 mAh / 45 W|186 g
+oppo|Reno12 F|06/2024|6,67" AMOLED 120 Hz|Dimensity 6300|8 / 256 Go|50 + 8 UW + 2|5 000 mAh / 45 W|187 g
+oppo|Reno12|06/2024|6,7" AMOLED 120 Hz|Dimensity 7300-Energy|12 / 256 Go|50 + 8 UW + 2|5 000 mAh / 80 W|177 g
+oppo|Reno12 Pro|06/2024|6,7" AMOLED 120 Hz|Dimensity 7300-Energy|12 / 512 Go|50 + 8 UW + 50 (2x)|5 000 mAh / 80 W|180 g
+oppo|Find X8|11/2024|6,59" AMOLED 120 Hz|Dimensity 9400|12-16 / 256-512 Go|50 + 50 UW + 50 (3x)|5 630 mAh / 80 W|193 g
+oppo|Find X8 Pro|11/2024|6,78" AMOLED 120 Hz|Dimensity 9400|16 / 512 Go|50 + 50 UW + 50 (3x) + 50 (6x)|5 910 mAh / 80 W|215 g
+oppo|Reno13 F|02/2025|6,67" AMOLED 120 Hz|Helio G100 (4G) / Dim. 6300 (5G)|8 / 256 Go|50 + 8 UW + 2|5 800 mAh / 45 W|192 g
+oppo|Find N5|03/2025|8,12" pliable + 6,62" ext.|Snapdragon 8 Elite|16 / 512 Go|50 + 8 UW + 50 (3x)|5 600 mAh / 80 W|229 g
+oppo|Reno13|03/2025|6,59" AMOLED 120 Hz|Dimensity 8350|12 / 256-512 Go|50 + 8 UW|5 600 mAh / 80 W|181 g
+oppo|Reno13 Pro|03/2025|6,83" AMOLED 120 Hz|Dimensity 8350|12 / 512 Go|50 + 8 UW + 50 (3,5x)|5 800 mAh / 80 W|195 g
+oppo|A5 Pro|2025|6,67" LCD 120 Hz|Dimensity 6300|8 / 256 Go|50 + 2|5 800 mAh / 45 W|195 g
+oppo|Reno14 F|07/2025|6,57" AMOLED 120 Hz|Snapdragon 6 Gen 1|8 / 256-512 Go|50 + 8 UW + 2|6 000 mAh / 45 W|180 g
+oppo|Reno14|07/2025|6,59" AMOLED 120 Hz|Dimensity 8350|12 / 256-512 Go|50 + 8 UW + 50 (3,5x)|6 000 mAh / 80 W|187 g
+oppo|Reno14 Pro|07/2025|6,83" AMOLED 120 Hz|Dimensity 8450|12 / 512 Go|50 + 50 UW + 50 (3,5x)|6 200 mAh / 80 W|201 g
+oppo|Find X9|11/2025|6,59" AMOLED 120 Hz|Dimensity 9500|12-16 / 512 Go|50 + 50 UW + 50 (3x)|7 025 mAh / 80 W|≈203 g
+oppo|Find X9 Pro|11/2025|6,78" AMOLED 120 Hz|Dimensity 9500|16 / 512 Go|50 + 50 UW + 200 (3x)|7 500 mAh / 80 W|224 g
+oppo|Reno15 Pro|01/2026|6,32" AMOLED|Dimensity 8450|12 / 256-512 Go|200 + UW + télé|6 200 mAh / 80 W|n.c.
+oppo|Find X9 Ultra|05/2026|6,82" LTPO QHD+ 144 Hz|Snapdragon 8 Elite Gen 5|12-16 / 256 Go-1 To|200 + 200 (3x) + 50 (10x) + 50 UW|7 050 mAh / 100 W, sans fil 50 W|235 g
+realme|C55|03/2023|6,72" LCD 90 Hz|Helio G88|6-8 / 128-256 Go|64 + 2|5 000 mAh / 33 W|190 g
+realme|C53|2023|6,74" LCD 90 Hz|Unisoc T612|6 / 128 Go|50|5 000 mAh / 33 W|182 g
+realme|realme 11 Pro|06/2023|6,7" AMOLED 120 Hz|Dimensity 7050|8 / 256 Go|100 + 2|5 000 mAh / 67 W|183 g
+realme|realme 11 Pro+|06/2023|6,7" AMOLED 120 Hz|Dimensity 7050|12 / 512 Go|200 + 8 UW + 2|5 000 mAh / 100 W|183 g
+realme|realme 11|08/2023|6,4" AMOLED 90 Hz|Helio G99|8 / 256 Go|108 + 2|5 000 mAh / 67 W|177 g
+realme|C67|12/2023|6,72" LCD 90 Hz|Snapdragon 685|8 / 256 Go|108 + 2|5 000 mAh / 33 W|185 g
+realme|realme 12 Pro|02/2024|6,7" AMOLED 120 Hz|Snapdragon 6 Gen 1|8-12 / 256 Go|50 + 8 UW + 32 (2x)|5 000 mAh / 67 W|190 g
+realme|realme 12 Pro+|02/2024|6,7" AMOLED 120 Hz|Snapdragon 7s Gen 2|8-12 / 256-512 Go|50 + 8 UW + 64 (3x)|5 000 mAh / 67 W|196 g
+realme|C65|04/2024|6,67" LCD 90 Hz|Helio G85|6-8 / 128-256 Go|50 + 2|5 000 mAh / 45 W|185 g
+realme|C61|2024|6,74" LCD 90 Hz|Unisoc T612|4-8 / 128-256 Go|50|5 000 mAh / 15 W|187 g
+realme|GT 6|06/2024|6,78" AMOLED 120 Hz|Snapdragon 8s Gen 3|8-16 / 256-512 Go|50 + 8 UW + 50 (2x)|5 500 mAh / 120 W|199 g
+realme|realme 13 Pro|09/2024|6,7" AMOLED 120 Hz|Snapdragon 7s Gen 2|8-12 / 256-512 Go|50 + 8 UW|5 200 mAh / 45 W|186 g
+realme|realme 13 Pro+|09/2024|6,7" AMOLED 120 Hz|Snapdragon 7s Gen 2|8-12 / 256-512 Go|50 + 8 UW + 50 (3x)|5 200 mAh / 80 W|190 g
+realme|Note 60|2024|6,74" LCD 90 Hz|Unisoc T612|4 / 128 Go|32|5 000 mAh / 10 W|187 g
+realme|C75|2024|6,72" LCD 90 Hz|Helio G92 Max|8 / 256 Go|50|6 000 mAh / 45 W|196 g
+realme|GT 7 Pro|11/2024|6,78" AMOLED 120 Hz|Snapdragon 8 Elite|12-16 / 256-512 Go|50 + 8 UW + 50 (3x)|5 800 mAh (UE) / 120 W|222 g
+realme|realme 14 Pro|02/2025|6,77" AMOLED 120 Hz|Dimensity 7300 Energy|8-12 / 256-512 Go|50 + 2|6 000 mAh / 45 W|179 g
+realme|realme 14 Pro+|02/2025|6,83" AMOLED 120 Hz|Snapdragon 7s Gen 3|8-12 / 256-512 Go|50 + 8 UW + 50 (3x)|6 000 mAh / 80 W|194 g
+realme|realme 14|04/2025|6,67" AMOLED 120 Hz|Snapdragon 6 Gen 4|8-12 / 256-512 Go|50 + 2|6 000 mAh / 45 W|196 g
+realme|GT 7|05/2025|6,78" AMOLED 120 Hz|Dimensity 9400+|12-16 / 256-512 Go|50 + 8 UW + 50 (2x)|7 000 mAh / 120 W|205 g
+realme|GT 7T|05/2025|6,8" AMOLED 120 Hz|Dimensity 8400 Max|12 / 256-512 Go|50 + 8 UW|7 000 mAh / 120 W|205 g
+realme|realme 15|09/2025|6,8" AMOLED 144 Hz|Dimensity 7300+|8-12 / 256 Go|50 + 8 UW|7 000 mAh / 80 W|187 g
+realme|realme 15 Pro|09/2025|6,8" AMOLED 144 Hz|Snapdragon 7 Gen 4|8-12 / 256-512 Go|50 + 50 UW|7 000 mAh / 80 W|187 g
+realme|GT 8 Pro|11/2025|6,79" AMOLED QHD+ 144 Hz|Snapdragon 8 Elite Gen 5|12-16 / 256-512 Go|50 + 50 UW + 200 (3x)|7 000 mAh / 120 W|214 g
+realme|realme 16 Pro|02/2026|6,78" AMOLED 144 Hz|Dimensity 7300 Max|8 / 256-512 Go|200 + 8 UW|6 500 mAh (UE)|n.c.
+realme|realme 16 Pro+|02/2026|6,8" AMOLED 144 Hz|Snapdragon 7 Gen 4|8-12 / 256-512 Go|200 + 8 UW + 50 (3,5x)|7 000 mAh / 80 W|203 g
+samsung|Galaxy A14 5G|01/2023|6,6" LCD 90 Hz|Exynos 1330|4 / 64-128 Go|50 + 2 + 2|5 000 mAh / 15 W|205 g
+samsung|Galaxy S23|02/2023|6,1" AMOLED 120 Hz|Snapdragon 8 Gen 2 for Galaxy|8 / 128-512 Go|50 + 12 UW + 10 (3x)|3 900 mAh / 25 W|168 g
+samsung|Galaxy S23+|02/2023|6,6" AMOLED 120 Hz|Snapdragon 8 Gen 2 for Galaxy|8 / 256-512 Go|50 + 12 UW + 10 (3x)|4 700 mAh / 45 W|196 g
+samsung|Galaxy S23 Ultra|02/2023|6,8" AMOLED QHD+ 120 Hz|Snapdragon 8 Gen 2 for Galaxy|8-12 / 256 Go-1 To|200 + 12 UW + 10 (3x) + 10 (10x)|5 000 mAh / 45 W|233 g
+samsung|Galaxy A34 5G|03/2023|6,6" AMOLED 120 Hz|Dimensity 1080|6 / 128-256 Go|48 + 8 UW + 5 macro|5 000 mAh / 25 W|199 g
+samsung|Galaxy A54 5G|03/2023|6,4" AMOLED 120 Hz|Exynos 1380|8 / 128-256 Go|50 + 12 UW + 5 macro|5 000 mAh / 25 W|202 g
+samsung|Galaxy Z Flip5|08/2023|6,7" pliable + 3,4" ext.|Snapdragon 8 Gen 2 for Galaxy|8 / 256-512 Go|12 + 12 UW|3 700 mAh / 25 W|187 g
+samsung|Galaxy Z Fold5|08/2023|7,6" pliable + 6,2" ext.|Snapdragon 8 Gen 2 for Galaxy|12 / 256 Go-1 To|50 + 12 UW + 10 (3x)|4 400 mAh / 25 W|253 g
+samsung|Galaxy A05s|10/2023|6,7" LCD 90 Hz|Snapdragon 680|4 / 64-128 Go|50 + 2 + 2|5 000 mAh / 25 W|194 g
+samsung|Galaxy S23 FE|10/2023|6,4" AMOLED 120 Hz|Exynos 2200|8 / 128-256 Go|50 + 12 UW + 8 (3x)|4 500 mAh / 25 W|209 g
+samsung|Galaxy A15 / A15 5G|12/2023|6,5" AMOLED 90 Hz|Helio G99 / Dimensity 6100+|4 / 128 Go|50 + 5 UW + 2|5 000 mAh / 25 W|200 g
+samsung|Galaxy A25 5G|12/2023|6,5" AMOLED 120 Hz|Exynos 1280|6 / 128-256 Go|50 + 8 UW + 2|5 000 mAh / 25 W|197 g
+samsung|Galaxy XCover7|01/2024|6,6" LCD|Dimensity 6100+|6 / 128 Go|50|4 050 mAh / 15 W|240 g
+samsung|Galaxy S24|01/2024|6,2" AMOLED 120 Hz|Exynos 2400|8 / 128-512 Go|50 + 12 UW + 10 (3x)|4 000 mAh / 25 W|167 g
+samsung|Galaxy S24+|01/2024|6,7" AMOLED QHD+ 120 Hz|Exynos 2400|12 / 256-512 Go|50 + 12 UW + 10 (3x)|4 900 mAh / 45 W|196 g
+samsung|Galaxy S24 Ultra|01/2024|6,8" AMOLED QHD+ 120 Hz|Snapdragon 8 Gen 3 for Galaxy|12 / 256 Go-1 To|200 + 12 UW + 10 (3x) + 50 (5x)|5 000 mAh / 45 W|232 g
+samsung|Galaxy A35 5G|03/2024|6,6" AMOLED 120 Hz|Exynos 1380|6-8 / 128-256 Go|50 + 8 UW + 5 macro|5 000 mAh / 25 W|209 g
+samsung|Galaxy A55 5G|03/2024|6,6" AMOLED 120 Hz|Exynos 1480|8 / 128-256 Go|50 + 12 UW + 5 macro|5 000 mAh / 25 W|213 g
+samsung|Galaxy Z Flip6|07/2024|6,7" pliable + 3,4" ext.|Snapdragon 8 Gen 3 for Galaxy|12 / 256-512 Go|50 + 12 UW|4 000 mAh / 25 W|187 g
+samsung|Galaxy Z Fold6|07/2024|7,6" pliable + 6,3" ext.|Snapdragon 8 Gen 3 for Galaxy|12 / 256 Go-1 To|50 + 12 UW + 10 (3x)|4 400 mAh / 25 W|239 g
+samsung|Galaxy A06|08/2024|6,7" LCD 90 Hz|Helio G85|4 / 64-128 Go|50 + 2|5 000 mAh / 25 W|189 g
+samsung|Galaxy S24 FE|10/2024|6,7" AMOLED 120 Hz|Exynos 2400e|8 / 128-512 Go|50 + 12 UW + 8 (3x)|4 700 mAh / 25 W|213 g
+samsung|Galaxy A16 5G|10/2024|6,7" AMOLED 90 Hz|Exynos 1330|4-8 / 128-256 Go|50 + 5 UW + 2|5 000 mAh / 25 W|200 g
+samsung|Galaxy S25|02/2025|6,2" AMOLED 120 Hz|Snapdragon 8 Elite for Galaxy|12 / 128-512 Go|50 + 12 UW + 10 (3x)|4 000 mAh / 25 W|162 g
+samsung|Galaxy S25+|02/2025|6,7" AMOLED QHD+ 120 Hz|Snapdragon 8 Elite for Galaxy|12 / 256-512 Go|50 + 12 UW + 10 (3x)|4 900 mAh / 45 W|190 g
+samsung|Galaxy S25 Ultra|02/2025|6,9" AMOLED QHD+ 120 Hz|Snapdragon 8 Elite for Galaxy|12 / 256 Go-1 To|200 + 50 UW + 10 (3x) + 50 (5x)|5 000 mAh / 45 W|218 g
+samsung|Galaxy A26 5G|03/2025|6,7" AMOLED 120 Hz|Exynos 1380|6-8 / 128-256 Go|50 + 8 UW + 2|5 000 mAh / 25 W|200 g
+samsung|Galaxy A36 5G|03/2025|6,7" AMOLED 120 Hz|Snapdragon 6 Gen 3|6-8 / 128-256 Go|50 + 8 UW + 5 macro|5 000 mAh / 45 W|195 g
+samsung|Galaxy A56 5G|03/2025|6,7" AMOLED 120 Hz|Exynos 1580|8 / 128-256 Go|50 + 12 UW + 5 macro|5 000 mAh / 45 W|198 g
+samsung|Galaxy S25 Edge|05/2025|6,7" AMOLED QHD+ 120 Hz|Snapdragon 8 Elite for Galaxy|12 / 256-512 Go|200 + 12 UW|3 900 mAh / 25 W|163 g
+samsung|Galaxy Z Fold7|07/2025|8" pliable + 6,5" ext.|Snapdragon 8 Elite for Galaxy|12-16 / 256 Go-1 To|200 + 12 UW + 10 (3x)|4 400 mAh / 25 W|215 g
+samsung|Galaxy Z Flip7|07/2025|6,9" pliable + 4,1" ext.|Exynos 2500|12 / 256-512 Go|50 + 12 UW|4 300 mAh / 25 W|188 g
+samsung|Galaxy Z Flip7 FE|07/2025|6,7" pliable + 3,4" ext.|Exynos 2400|8 / 128-256 Go|50 + 12 UW|4 000 mAh / 25 W|187 g
+samsung|Galaxy A07|08/2025|6,7" LCD 90 Hz|Helio G99|4 / 64-128 Go|50 + 2|5 000 mAh / 25 W|184 g
+samsung|Galaxy A17 5G|08/2025|6,7" AMOLED 90 Hz|Exynos 1330|4-8 / 128-256 Go|50 + 5 UW + 2|5 000 mAh / 25 W|192 g
+samsung|Galaxy S25 FE|09/2025|6,7" AMOLED 120 Hz|Exynos 2400|8 / 128-512 Go|50 + 12 UW + 8 (3x)|4 900 mAh / 45 W|190 g
+samsung|Galaxy S26|03/2026|6,3" AMOLED 120 Hz|Exynos 2600 (Europe)|12 / 256-512 Go|50 + 12 UW + 10 (3x)|4 300 mAh / 25 W|167 g
+samsung|Galaxy S26+|03/2026|6,7" AMOLED QHD+ 120 Hz|Exynos 2600 (Europe)|12 / 256-512 Go|50 + 12 UW + 10 (3x)|4 900 mAh / 45 W|190 g
+samsung|Galaxy S26 Ultra|03/2026|6,9" AMOLED QHD+ 120 Hz, Privacy Display|Snapdragon 8 Elite Gen 5 for Galaxy|12-16 / 256 Go-1 To|200 + 50 UW + 10 (3x) + 50 (5x)|5 000 mAh / 60 W|214 g
+samsung|Galaxy A37 5G|03/2026|6,7" AMOLED 120 Hz|Exynos 1480|6-8 / 128-256 Go|50 + 8 UW + 5 macro|5 000 mAh / 45 W|196 g
+samsung|Galaxy A57 5G|03/2026|6,7" AMOLED+ 120 Hz|Exynos 1680|8-12 / 128-256 Go|50 + 12 UW + 5 macro|5 000 mAh / 45 W|179 g
+samsung|Galaxy Z Fold8|08/2026|7,6" pliable 4:3 + 5,5" ext.|Snapdragon 8 Elite Gen 5 for Galaxy|12-16 / 256-512 Go|50 + 50 UW|4 800 mAh / 45 W|201 g
+samsung|Galaxy Z Fold8 Ultra|08/2026|8" pliable + 6,5" ext.|Snapdragon 8 Elite Gen 5 for Galaxy|12-16 / 256 Go-1 To|200 + 50 UW + 10 (3x)|5 000 mAh / 45 W|215 g
+samsung|Galaxy Z Flip8|08/2026|6,9" pliable + 4,1" ext.|Snapdragon 8 Gen 5 (selon marché)|12 / 256-512 Go|50 + 12 UW|4 300 mAh / 25 W|180 g
+samsung|Galaxy S26 FE|09/2026|6,7" AMOLED 120 Hz|Exynos 2500|8 / 128-512 Go|Triple 50 MP princ.|4 900 mAh / 45 W|193 g
+xiaomi|Xiaomi 13|03/2023|6,36" AMOLED 120 Hz|Snapdragon 8 Gen 2|8 / 256 Go|50 + 10 (3,2x) + 12 UW|4 500 mAh / 67 W|189 g
+xiaomi|Xiaomi 13 Pro|03/2023|6,73" LTPO 120 Hz|Snapdragon 8 Gen 2|12 / 256 Go|50 (1") + 50 (3,2x) + 50 UW|4 820 mAh / 120 W|229 g
+xiaomi|Xiaomi 13 Lite|03/2023|6,55" AMOLED 120 Hz|Snapdragon 7 Gen 1|8 / 128-256 Go|50 + 8 UW + 2|4 500 mAh / 67 W|171 g
+xiaomi|Xiaomi 13T|09/2023|6,67" AMOLED 144 Hz|Dimensity 8200-Ultra|8-12 / 256 Go|50 + 50 (2x) + 12 UW|5 000 mAh / 67 W|197 g
+xiaomi|Xiaomi 13T Pro|09/2023|6,67" AMOLED 144 Hz|Dimensity 9200+|12-16 / 512 Go-1 To|50 + 50 (2x) + 12 UW|5 000 mAh / 120 W|206 g
+xiaomi|Xiaomi 14|02/2024|6,36" LTPO 120 Hz|Snapdragon 8 Gen 3|12 / 256-512 Go|50 + 50 (3,2x) + 50 UW|4 610 mAh / 90 W|193 g
+xiaomi|Xiaomi 14 Ultra|02/2024|6,73" LTPO 120 Hz|Snapdragon 8 Gen 3|16 / 512 Go|50 (1") + 50 UW + 50 (3,2x) + 50 (5x)|5 000 mAh / 90 W|219 g
+xiaomi|Xiaomi 14T|09/2024|6,67" AMOLED 144 Hz|Dimensity 8300-Ultra|12 / 256-512 Go|50 + 50 (2x) + 12 UW|5 000 mAh / 67 W|195 g
+xiaomi|Xiaomi 14T Pro|09/2024|6,67" AMOLED 144 Hz|Dimensity 9300+|12 / 256 Go-1 To|50 + 50 (2,6x) + 12 UW|5 000 mAh / 120 W|209 g
+xiaomi|Xiaomi MIX Flip|09/2024|6,86" pliable + 4,01" ext.|Snapdragon 8 Gen 3|12 / 512 Go|50 + 50 (2x)|4 780 mAh / 67 W|192 g
+xiaomi|Xiaomi 15|03/2025|6,36" AMOLED 120 Hz|Snapdragon 8 Elite|12 / 256-512 Go|50 + 50 (2,6x) + 50 UW|5 240 mAh / 90 W|191 g
+xiaomi|Xiaomi 15 Ultra|03/2025|6,73" LTPO 120 Hz|Snapdragon 8 Elite|16 / 512 Go-1 To|50 (1") + 50 UW + 50 (3x) + 200 (4,3x)|5 410 mAh / 90 W|226 g
+xiaomi|Xiaomi 15T|09/2025|6,83" AMOLED 120 Hz|Dimensity 8400-Ultra|12 / 256-512 Go|50 + 50 (2x) + 12 UW|5 500 mAh / 67 W|194 g
+xiaomi|Xiaomi 15T Pro|09/2025|6,83" AMOLED 144 Hz|Dimensity 9400+|12 / 256 Go-1 To|50 + 50 (5x) + 12 UW|5 500 mAh / 90 W|210 g
+xiaomi|Xiaomi 17|02/2026|6,3" AMOLED 120 Hz|Snapdragon 8 Elite Gen 5|12 / 256-512 Go|Triple 50 MP Leica|6 330 mAh / 100 W, sans fil 50 W|n.c.
+xiaomi|Xiaomi 17 Ultra|02/2026|6,9" LTPO 120 Hz|Snapdragon 8 Elite Gen 5|16 / 512 Go|50 (1") + 200 (zoom 75-100 mm) + UW|6 000 mAh / 90 W, sans fil 50 W|n.c.
+xiaomi|Xiaomi 17T|05/2026|6,59" AMOLED 120 Hz|Dimensity 8500-Ultra|12 / 256-512 Go|50 + 50 (5x) + 12 UW|6 500 mAh / 67 W|n.c.
+xiaomi|Xiaomi 17T Pro|05/2026|6,83" AMOLED 144 Hz|Dimensity 9500|12 / 512 Go-1 To|50 + 50 (5x) + UW|7 000 mAh / 100 W|219 g
+poco|POCO X5 5G|02/2023|6,67" AMOLED 120 Hz|Snapdragon 695|6-8 / 128-256 Go|48 + 8 UW + 2|5 000 mAh / 33 W|189 g
+poco|POCO X5 Pro|02/2023|6,67" AMOLED 120 Hz|Snapdragon 778G|6-8 / 128-256 Go|108 + 8 UW + 2|5 000 mAh / 67 W|181 g
+poco|POCO F5|05/2023|6,67" AMOLED 120 Hz|Snapdragon 7+ Gen 2|8-12 / 256 Go|64 + 8 UW + 2|5 000 mAh / 67 W|181 g
+poco|POCO F5 Pro|05/2023|6,67" AMOLED QHD+ 120 Hz|Snapdragon 8+ Gen 1|12 / 256-512 Go|64 + 8 UW + 2|5 160 mAh / 67 W|204 g
+poco|POCO C65|11/2023|6,74" LCD 90 Hz|Helio G85|6-8 / 128-256 Go|50 + 2|5 000 mAh / 18 W|192 g
+poco|POCO X6 5G|01/2024|6,67" AMOLED 120 Hz|Snapdragon 7s Gen 2|8-12 / 256-512 Go|64 + 8 UW + 2|5 100 mAh / 67 W|181 g
+poco|POCO X6 Pro|01/2024|6,67" AMOLED 120 Hz|Dimensity 8300-Ultra|8-12 / 256-512 Go|64 + 8 UW + 2|5 000 mAh / 67 W|186 g
+poco|POCO M6 Pro|01/2024|6,67" AMOLED 120 Hz|Helio G99-Ultra|8-12 / 256-512 Go|64 + 8 UW + 2|5 000 mAh / 67 W|179 g
+poco|POCO F6|05/2024|6,67" AMOLED 120 Hz|Snapdragon 8s Gen 3|8-12 / 256-512 Go|50 + 8 UW|5 000 mAh / 90 W|179 g
+poco|POCO F6 Pro|05/2024|6,67" AMOLED QHD+ 120 Hz|Snapdragon 8 Gen 2|12-16 / 256 Go-1 To|50 + 8 UW + 2|5 000 mAh / 120 W|209 g
+poco|POCO C75|2024|6,88" LCD 120 Hz|Helio G81-Ultra|6-8 / 128-256 Go|50|5 160 mAh / 18 W|204 g
+poco|POCO X7|01/2025|6,67" AMOLED 1,5K 120 Hz|Dimensity 7300-Ultra|8-12 / 256-512 Go|50 + 8 UW + 2|5 110 mAh / 45 W|190 g
+poco|POCO X7 Pro|01/2025|6,67" AMOLED 1,5K 120 Hz|Dimensity 8400-Ultra|8-12 / 256-512 Go|50 + 8 UW|6 000 mAh / 90 W|195 g
+poco|POCO F7 Pro|03/2025|6,67" AMOLED QHD+ 120 Hz|Snapdragon 8 Gen 3|12 / 256-512 Go|50 + 8 UW|6 000 mAh / 90 W|206 g
+poco|POCO F7 Ultra|03/2025|6,67" AMOLED QHD+ 120 Hz|Snapdragon 8 Elite|12-16 / 256-512 Go|50 + 50 (2,5x) + 32 UW|5 300 mAh / 120 W|212 g
+poco|POCO F7|06/2025|6,83" AMOLED 1,5K 120 Hz|Snapdragon 8s Gen 4|12 / 256-512 Go|50 + 8 UW|6 500 mAh / 90 W|215 g
+poco|POCO C85|2025|6,9" LCD 120 Hz|Helio G81-Ultra|6-8 / 128-256 Go|50|6 000 mAh / 33 W|205 g
+poco|POCO F8 Pro|11/2025|6,59" AMOLED 1,5K 120 Hz|Snapdragon 8 Elite|12 / 256-512 Go|50 + 50 (2,5x) + 8 UW|6 210 mAh / 100 W|n.c.
+poco|POCO F8 Ultra|11/2025|6,9" AMOLED 1,5K 120 Hz|Snapdragon 8 Elite Gen 5|12-16 / 256-512 Go|50 + 50 (2,5x) + 50 UW|6 500 mAh / 100 W|n.c.
+poco|POCO X8 Pro|03/2026|6,59" AMOLED 1,5K 120 Hz|Dimensity 8500-Ultra|8-12 / 256-512 Go|50 + 8 UW|6 500 mAh / 100 W|201 g
+poco|POCO X8 Pro Max|03/2026|6,83" AMOLED 1,5K 120 Hz|Dimensity 9500s|12 / 256-512 Go|50 + 8 UW|8 500 mAh / 100 W|n.c.
+redmi|Redmi 12C|01/2023|6,71" LCD 60 Hz|Helio G85|3-4 / 64-128 Go|50|5 000 mAh / 10 W|192 g
+redmi|Redmi Note 12|03/2023|6,67" AMOLED 120 Hz|Snapdragon 685|4-8 / 64-256 Go|50 + 8 UW + 2|5 000 mAh / 33 W|183 g
+redmi|Redmi Note 12 5G|03/2023|6,67" AMOLED 120 Hz|Snapdragon 4 Gen 1|4-8 / 128-256 Go|48 + 8 UW + 2|5 000 mAh / 33 W|188 g
+redmi|Redmi Note 12 Pro 5G|03/2023|6,67" AMOLED 120 Hz|Dimensity 1080|6-8 / 128-256 Go|50 + 8 UW + 2|5 000 mAh / 67 W|187 g
+redmi|Redmi Note 12 Pro+ 5G|03/2023|6,67" AMOLED 120 Hz|Dimensity 1080|8 / 256 Go|200 + 8 UW + 2|5 000 mAh / 120 W|208 g
+redmi|Redmi Note 12S|05/2023|6,43" AMOLED 90 Hz|Helio G96|8 / 256 Go|108 + 8 UW + 2|5 000 mAh / 33 W|176 g
+redmi|Redmi 12|07/2023|6,79" LCD 90 Hz|Helio G88|4-8 / 128-256 Go|50 + 8 UW + 2|5 000 mAh / 18 W|198 g
+redmi|Redmi 13C|11/2023|6,74" LCD 90 Hz|Helio G85|4-8 / 128-256 Go|50 + 2|5 000 mAh / 18 W|192 g
+redmi|Redmi Note 13|01/2024|6,67" AMOLED 120 Hz|Snapdragon 685|6-8 / 128-256 Go|108 + 8 UW + 2|5 000 mAh / 33 W|188 g
+redmi|Redmi Note 13 5G|01/2024|6,67" AMOLED 120 Hz|Dimensity 6080|6-8 / 128-256 Go|108 + 8 UW + 2|5 000 mAh / 33 W|174 g
+redmi|Redmi Note 13 Pro|01/2024|6,67" AMOLED 120 Hz|Helio G99-Ultra|8-12 / 256-512 Go|200 + 8 UW + 2|5 000 mAh / 67 W|188 g
+redmi|Redmi Note 13 Pro 5G|01/2024|6,67" AMOLED 120 Hz|Snapdragon 7s Gen 2|8-12 / 256-512 Go|200 + 8 UW + 2|5 100 mAh / 67 W|187 g
+redmi|Redmi Note 13 Pro+ 5G|01/2024|6,67" AMOLED incurvé 120 Hz|Dimensity 7200-Ultra|8-12 / 256-512 Go|200 + 8 UW + 2|5 000 mAh / 120 W|204 g
+redmi|Redmi A3|2024|6,71" LCD 90 Hz|Helio G36|3-4 / 64-128 Go|8|5 000 mAh / 10 W|193 g
+redmi|Redmi 13|06/2024|6,79" LCD 90 Hz|Helio G91-Ultra|6-8 / 128-256 Go|108 + 2|5 030 mAh / 33 W|205 g
+redmi|Redmi 14C|09/2024|6,88" LCD 120 Hz|Helio G81-Ultra|4-8 / 128-256 Go|50|5 160 mAh / 18 W|207 g
+redmi|Redmi Note 14|01/2025|6,67" AMOLED 120 Hz|Helio G99-Ultra|6-8 / 128-256 Go|108 + 2 + 2|5 500 mAh / 33 W|196 g
+redmi|Redmi Note 14 5G|01/2025|6,67" AMOLED 120 Hz|Dimensity 7025-Ultra|6-8 / 128-256 Go|108 + 2 + 2|5 110 mAh / 45 W|190 g
+redmi|Redmi Note 14 Pro|01/2025|6,67" AMOLED 1,5K 120 Hz|Helio G100-Ultra|8-12 / 256-512 Go|200 + 8 UW + 2|5 500 mAh / 45 W|190 g
+redmi|Redmi Note 14 Pro 5G|01/2025|6,67" AMOLED 1,5K 120 Hz|Dimensity 7300-Ultra|8-12 / 256-512 Go|200 + 8 UW + 2|5 110 mAh / 45 W|190 g
+redmi|Redmi Note 14 Pro+ 5G|01/2025|6,67" AMOLED 1,5K 120 Hz|Snapdragon 7s Gen 3|8-12 / 256-512 Go|200 + 8 UW + 2|5 110 mAh / 120 W|205 g
+redmi|Redmi A5|2025|6,88" LCD 120 Hz|Unisoc T7250|3-4 / 64-128 Go|32|5 200 mAh / 15 W|193 g
+redmi|Redmi 15C|08/2025|6,9" LCD 120 Hz|Helio G81-Ultra|4-8 / 128-256 Go|50|6 000 mAh / 33 W|≈205 g
+redmi|Redmi 15|08/2025|6,9" LCD 144 Hz|Snapdragon 685|6-8 / 128-256 Go|50|7 000 mAh / 33 W|214 g
+redmi|Redmi Note 15 Pro 5G|01/2026|6,83" AMOLED 1,5K 120 Hz|Dimensity 7400-Ultra|8-12 / 256-512 Go|200 + 8 UW|6 580 mAh / 45 W|n.c.
+redmi|Redmi Note 15 Pro+ 5G|01/2026|6,83" AMOLED 1,5K 120 Hz|Snapdragon 7s Gen 4|8-12 / 256-512 Go|200 + 8 UW|6 500 mAh / 100 W|n.c.

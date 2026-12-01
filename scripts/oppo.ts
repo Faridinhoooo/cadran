@@ -132,6 +132,36 @@ export function oppoInventory(root = process.cwd()): { models: OppoEntry[] } {
   return JSON.parse(fs.readFileSync(path.join(root, "data", "sources", "oppo-fr.json"), "utf8"));
 }
 
+/**
+ * Puissance SUPERVOOC annoncée sur la page produit (« 80W SUPERVOOC »). Certaines pages « Caractéristiques » ne citent
+ * que la charge PPS (ex. Reno13 : « PPS jusqu'à 55W ») sans la puissance SUPERVOOC du chargeur officiel.
+ */
+export function parseSupervoocW(text: string): number | null {
+  // Les menus du site listent des accessoires (« SUPERVOOC 100W Power Adapter Kit », « SUPERVOOC 80W Charger ») : exclus.
+  const acc = String.raw`(?!\s*(?:Power|Charger|Chargeur|Adapt|Kit|C[âa]ble|Cable))`;
+  // Texte aplati : « + 80W SUPERVOOC | TM | Flash Charge », « Charge rapide SUPERVOOC | TM | 45W ».
+  const tm = String.raw`(?:\s*\|?\s*(?:TM|™))?\s*\|?\s*`;
+  const re = new RegExp(String.raw`(\d{2,3}) ?W\s*SUPERVOOC${tm}(?:Flash Charge)?${acc}|SUPERVOOC${tm}(?:de )?(\d{2,3}) ?W\b${acc}`, "gi");
+  const hits = [...text.matchAll(re)].map((m) => ({ w: Number(m[1] ?? m[2]), after: text.slice(m.index! + m[0].length, m.index! + m[0].length + 30) }))
+    .filter((h) => h.w <= 240);
+  // 1) Note légale du modèle (« … 80W signifie que la puissance de sortie du chargeur … ») ; 2) sinon, valeur unique sur la page.
+  // Plusieurs valeurs sans note (tableau comparatif avec un autre modèle, par ex.) : rien n'est retenu.
+  const notes = new Set(hits.filter((h) => /^[\s|»"]*(?:TM[\s|]*)?»?\s*signifie/i.test(h.after)).map((h) => h.w));
+  if (notes.size === 1) return [...notes][0];
+  const all = new Set(hits.map((h) => h.w));
+  return notes.size === 0 && all.size === 1 ? [...all][0] : null;
+}
+
+export async function fetchOppoOverview(specsUrl: string): Promise<{ url: string; text: string } | null> {
+  const url = specsUrl.replace(/specs\/?$/, "");
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9" }, signal: AbortSignal.timeout(30_000) });
+    return res.ok ? { url, text: flatText(await res.text()) } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Page « Caractéristiques » d'un modèle : première édition francophone qui répond. */
 export async function fetchOppoSpecs(slug: string): Promise<{ url: string; locale: string; text: string } | null> {
   for (const loc of OPPO_LOCALES) {
