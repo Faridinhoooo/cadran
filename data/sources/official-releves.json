@@ -1,30 +1,476 @@
 {
-  "_about": "Valeurs relevées à la main sur les pages officielles des fabricants (assistance Apple, aide Pixel de Google) pour des modèles que les imports automatiques ne couvrent pas, faute de page produit encore en ligne. Complète uniquement les champs vides. Non publiés par le fabricant, donc laissés vides : batterie et RAM des iPhone, puissance de charge filaire (Apple et Google n'indiquent que la puissance de l'adaptateur conseillé).",
-  "checked_at": "2026-12-01",
-  "sources": {
-    "apple": "Apple — caractéristiques techniques (support.apple.com)",
-    "google": "Google — caractéristiques techniques matérielles des Pixel (support.google.com)"
+ "_about": "Valeurs relevées à la main sur les pages officielles des fabricants (assistance Apple, aide Pixel de Google, salle de presse Samsung, pages produit HONOR, Xiaomi et realme) pour des modèles que les imports automatiques ne couvrent pas, faute de page produit encore en ligne. Complète uniquement les champs vides. Non publiés par le fabricant, donc laissés vides : batterie et RAM des iPhone, puissance de charge filaire (Apple et Google n'indiquent que la puissance de l'adaptateur conseillé).",
+ "checked_at": "2026-12-01",
+ "sources": {
+  "apple": "Apple — caractéristiques techniques (support.apple.com)",
+  "google": "Google — caractéristiques techniques matérielles des Pixel (support.google.com)",
+  "samsung": "Samsung Newsroom — fiche de lancement officielle (news.samsung.com)",
+  "honor": "HONOR — page produit officielle (honor.com/fr)",
+  "xiaomi": "Xiaomi — caractéristiques techniques (mi.com/fr)",
+  "realme": "realme — caractéristiques techniques (realme.com/fr)"
+ },
+ "models": {
+  "apple-iphone-14-pro-max": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111846",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED",
+    "refresh_hz": 120,
+    "chip": "A16 Bionic",
+    "weight_g": 240,
+    "cameras": "48 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x",
+    "optical_zoom": 3
+   }
   },
-  "models": {
-    "apple-iphone-14-pro-max": { "src": "apple", "url": "https://support.apple.com/fr-fr/111846", "values": { "screen_in": 6.7, "screen_tech": "OLED", "refresh_hz": 120, "chip": "A16 Bionic", "weight_g": 240, "cameras": "48 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x", "optical_zoom": 3 } },
-    "apple-iphone-14-pro": { "src": "apple", "url": "https://support.apple.com/fr-fr/111849", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 120, "chip": "A16 Bionic", "weight_g": 206, "cameras": "48 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x", "optical_zoom": 3 } },
-    "apple-iphone-14-plus": { "src": "apple", "url": "https://support.apple.com/fr-fr/111854", "values": { "screen_in": 6.7, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A15 Bionic", "weight_g": 203, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "apple-iphone-14": { "src": "apple", "url": "https://support.apple.com/fr-fr/111850", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A15 Bionic", "weight_g": 172, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "apple-iphone-se-2022": { "src": "apple", "url": "https://support.apple.com/fr-fr/111866", "values": { "screen_in": 4.7, "screen_tech": "LCD", "refresh_hz": 60, "chip": "A15 Bionic", "weight_g": 144, "cameras": "12 Mpx principal", "optical_zoom": 1 } },
-    "apple-iphone-13-pro-max": { "src": "apple", "url": "https://support.apple.com/fr-fr/111870", "values": { "screen_in": 6.7, "screen_tech": "OLED", "refresh_hz": 120, "chip": "A15 Bionic", "weight_g": 238, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x", "optical_zoom": 3 } },
-    "apple-iphone-13-pro": { "src": "apple", "url": "https://support.apple.com/fr-fr/111871", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 120, "chip": "A15 Bionic", "weight_g": 203, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x", "optical_zoom": 3 } },
-    "apple-iphone-13": { "src": "apple", "url": "https://support.apple.com/fr-fr/111872", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A15 Bionic", "weight_g": 174, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "apple-iphone-12-pro-max": { "src": "apple", "url": "https://support.apple.com/fr-fr/111874", "values": { "screen_in": 6.7, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A14 Bionic", "weight_g": 226, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 2,5x", "optical_zoom": 2.5 } },
-    "apple-iphone-12-pro": { "src": "apple", "url": "https://support.apple.com/fr-fr/111875", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A14 Bionic", "weight_g": 187, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 2x", "optical_zoom": 2 } },
-    "apple-iphone-12": { "src": "apple", "url": "https://support.apple.com/fr-fr/111876", "values": { "screen_in": 6.1, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A14 Bionic", "weight_g": 162, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "apple-iphone-12-mini": { "src": "apple", "url": "https://support.apple.com/fr-fr/111877", "values": { "screen_in": 5.4, "screen_tech": "OLED", "refresh_hz": 60, "chip": "A14 Bionic", "weight_g": 133, "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "google-pixel-7-pro": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "screen_in": 6.7, "screen_tech": "OLED LTPO", "refresh_hz": 120, "chip": "Tensor G2", "ram_gb": 12, "battery_mah": 5000, "weight_g": 212, "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle, 48 Mpx téléobjectif 5x", "optical_zoom": 5 } },
-    "google-pixel-7": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "screen_in": 6.3, "screen_tech": "OLED", "refresh_hz": 90, "chip": "Tensor G2", "ram_gb": 8, "battery_mah": 4355, "weight_g": 197, "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "google-pixel-6": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "screen_in": 6.4, "screen_tech": "OLED", "refresh_hz": 90, "chip": "Tensor", "ram_gb": 8, "battery_mah": 4614, "weight_g": 207, "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle", "optical_zoom": 1 } },
-    "google-pixel-11-pro": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "battery_mah": 4850 } },
-    "google-pixel-11-pro-xl": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "battery_mah": 5115, "weight_g": 226 } },
-    "google-pixel-11-pro-fold": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "refresh_hz": 120 } },
-    "google-pixel-10-pro-fold": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "refresh_hz": 120 } },
-    "google-pixel-9-pro-fold": { "src": "google", "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr", "values": { "refresh_hz": 120, "screen_tech": "OLED LTPO" } }
+  "apple-iphone-14-pro": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111849",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 120,
+    "chip": "A16 Bionic",
+    "weight_g": 206,
+    "cameras": "48 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x",
+    "optical_zoom": 3
+   }
+  },
+  "apple-iphone-14-plus": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111854",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A15 Bionic",
+    "weight_g": 203,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "apple-iphone-14": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111850",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A15 Bionic",
+    "weight_g": 172,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "apple-iphone-se-2022": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111866",
+   "values": {
+    "screen_in": 4.7,
+    "screen_tech": "LCD",
+    "refresh_hz": 60,
+    "chip": "A15 Bionic",
+    "weight_g": 144,
+    "cameras": "12 Mpx principal",
+    "optical_zoom": 1
+   }
+  },
+  "apple-iphone-13-pro-max": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111870",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED",
+    "refresh_hz": 120,
+    "chip": "A15 Bionic",
+    "weight_g": 238,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x",
+    "optical_zoom": 3
+   }
+  },
+  "apple-iphone-13-pro": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111871",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 120,
+    "chip": "A15 Bionic",
+    "weight_g": 203,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 3x",
+    "optical_zoom": 3
+   }
+  },
+  "apple-iphone-13": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111872",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A15 Bionic",
+    "weight_g": 174,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "apple-iphone-12-pro-max": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111874",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A14 Bionic",
+    "weight_g": 226,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 2,5x",
+    "optical_zoom": 2.5
+   }
+  },
+  "apple-iphone-12-pro": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111875",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A14 Bionic",
+    "weight_g": 187,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle, 12 Mpx téléobjectif 2x",
+    "optical_zoom": 2
+   }
+  },
+  "apple-iphone-12": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111876",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A14 Bionic",
+    "weight_g": 162,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "apple-iphone-12-mini": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111877",
+   "values": {
+    "screen_in": 5.4,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A14 Bionic",
+    "weight_g": 133,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "google-pixel-7-pro": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED LTPO",
+    "refresh_hz": 120,
+    "chip": "Tensor G2",
+    "ram_gb": 12,
+    "battery_mah": 5000,
+    "weight_g": 212,
+    "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle, 48 Mpx téléobjectif 5x",
+    "optical_zoom": 5
+   }
+  },
+  "google-pixel-7": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "screen_in": 6.3,
+    "screen_tech": "OLED",
+    "refresh_hz": 90,
+    "chip": "Tensor G2",
+    "ram_gb": 8,
+    "battery_mah": 4355,
+    "weight_g": 197,
+    "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "google-pixel-6": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "screen_in": 6.4,
+    "screen_tech": "OLED",
+    "refresh_hz": 90,
+    "chip": "Tensor",
+    "ram_gb": 8,
+    "battery_mah": 4614,
+    "weight_g": 207,
+    "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1
+   }
+  },
+  "google-pixel-11-pro": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "battery_mah": 4850
+   }
+  },
+  "google-pixel-11-pro-xl": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "battery_mah": 5115,
+    "weight_g": 226
+   }
+  },
+  "google-pixel-11-pro-fold": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "google-pixel-10-pro-fold": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "google-pixel-9-pro-fold": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "refresh_hz": 120,
+    "screen_tech": "OLED LTPO"
+   }
+  },
+  "samsung-galaxy-s22": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/global/new-samsung-galaxy-s22-and-s22-plus-deliver-revolutionary-camera-experiences-day-and-night",
+   "values": {
+    "charge_w": 25
+   }
+  },
+  "samsung-galaxy-s22-plus": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/global/new-samsung-galaxy-s22-and-s22-plus-deliver-revolutionary-camera-experiences-day-and-night",
+   "values": {
+    "charge_w": 45
+   }
+  },
+  "samsung-galaxy-s22-ultra": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/global/samsung-galaxy-s22-ultra-offers-the-ultimate-and-most-premium-s-series-experience-yet",
+   "values": {
+    "charge_w": 45
+   }
+  },
+  "samsung-galaxy-z-fold3-5g": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/global/the-next-chapter-in-mobile-innovation-unfold-your-world-with-galaxy-z-fold3-5g-and-galaxy-z-flip3-5g",
+   "values": {
+    "charge_w": 25
+   }
+  },
+  "samsung-galaxy-s21-plus-5g": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/fr/galaxy-s21-5g",
+   "values": {
+    "chip": "Exynos 2100"
+   }
+  },
+  "samsung-galaxy-s21-ultra-5g": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/fr/galaxy-s21-5g",
+   "values": {
+    "chip": "Exynos 2100"
+   }
+  },
+  "samsung-galaxy-z-flip4": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/global/introducing-samsung-galaxy-z-flip4-and-galaxy-z-fold4-the-most-versatile-devices-changing-the-way-we-interact-with-smartphones",
+   "values": {
+    "optical_zoom": 1
+   }
+  },
+  "samsung-galaxy-a53-5g": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/ca/galaxy-a53-5g-awesome-mobile-experiences-open-to-everyone",
+   "values": {
+    "optical_zoom": 1,
+    "charge_w": 25
+   }
+  },
+  "samsung-galaxy-a23-5g": {
+   "src": "samsung",
+   "url": "https://news.samsung.com/fr/galaxy-a23-5g",
+   "values": {
+    "charge_w": 25
+   }
+  },
+  "xiaomi-18-pro": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-18-pro/specs/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "xiaomi-18-pro-max": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/specs/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "xiaomi-13-ultra": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/specs/",
+   "values": {
+    "refresh_hz": 120,
+    "charge_w": 90,
+    "optical_zoom": 5.2
+   }
+  },
+  "xiaomi-mix-flip": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-mix-flip/specs/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "xiaomi-17": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-17/specs/",
+   "values": {
+    "optical_zoom": 2.6
+   }
+  },
+  "redmi-12-5g": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/redmi-12-5g/specs/",
+   "values": {
+    "refresh_hz": 90
+   }
+  },
+  "redmi-15-5g": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/redmi-15-5g/specs/",
+   "values": {
+    "refresh_hz": 144
+   }
+  },
+  "redmi-17-5g": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/redmi-17-5g/specs/",
+   "values": {
+    "ram_gb": 4
+   }
+  },
+  "poco-f8-ultra": {
+   "src": "xiaomi",
+   "url": "https://www.mi.com/fr/product/poco-f8-ultra/specs/",
+   "values": {
+    "weight_g": 218
+   }
+  },
+  "realme-16-5g": {
+   "src": "realme",
+   "url": "https://www.realme.com/fr/realme-16-5g/specs",
+   "values": {
+    "screen_in": 6.6,
+    "chip": "Dimensity 6400 Turbo",
+    "ram_gb": 8,
+    "screen_tech": "AMOLED"
+   }
+  },
+  "realme-gt-6t": {
+   "src": "realme",
+   "url": "https://www.realme.com/fr/realme-gt-6t/specs",
+   "values": {
+    "ram_gb": 8
+   }
+  },
+  "realme-12-plus-5g": {
+   "src": "realme",
+   "url": "https://www.realme.com/fr/realme-12-plus/specs",
+   "values": {
+    "ram_gb": 6
+   }
+  },
+  "realme-12x-5g": {
+   "src": "realme",
+   "url": "https://www.realme.com/fr/realme-12x/specs",
+   "values": {
+    "ram_gb": 6
+   }
+  },
+  "realme-14t-5g": {
+   "src": "realme",
+   "url": "https://www.realme.com/fr/realme-14t-5g/specs",
+   "values": {
+    "ram_gb": 8
+   }
+  },
+  "honor-magic-v3": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic-v3/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-magic-v5": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic-v5/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-magic-v6": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic-v6/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-600-lite": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-600-lite/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-600-smart-5g": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-600-smart-5g/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-400-smart-5g": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-400-smart-5g/",
+   "values": {
+    "refresh_hz": 120,
+    "screen_in": 6.77
+   }
+  },
+  "honor-magic6-rsr-porsche-design": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic6-rsr-porsche-design/",
+   "values": {
+    "refresh_hz": 120
+   }
+  },
+  "honor-magic7-rsr-porsche-design": {
+   "src": "honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic7-rsr-porsche-design/",
+   "values": {
+    "refresh_hz": 120
+   }
   }
+ }
 }
