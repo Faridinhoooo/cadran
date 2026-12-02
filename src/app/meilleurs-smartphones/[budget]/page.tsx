@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const b = Number((await params).budget);
   if (!isGuideBudget(b)) return { title: "Guide introuvable", robots: { index: false } };
   return {
-    title: `Meilleurs smartphones à ${b} € (${MONTH()})`,
-    description: `Quel smartphone acheter avec ${b} € ? Le moins cher, le meilleur pour la photo, l'autonomie, les jeux et le suivi logiciel, d'après les prix relevés aujourd'hui en France.`,
+    title: `Meilleurs smartphones à ${euros(b)} (${MONTH()})`,
+    description: `Quel smartphone acheter avec ${euros(b)} ? Le moins cher, le meilleur pour la photo, l'autonomie, les jeux et le suivi logiciel, d'après les prix relevés aujourd'hui en France.`,
     alternates: { canonical: `/meilleurs-smartphones/${b}` },
   };
 }

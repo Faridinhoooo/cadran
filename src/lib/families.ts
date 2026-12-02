@@ -93,6 +93,7 @@ export const FAMILIES: Family[] = [
   { id: "nokia-c", brand: "nokia", label: "Nokia C", match: /Nokia C\d/i },
   { id: "vivo-x", brand: "vivo", label: "vivo X", match: /vivo X\d/i, gen: num(/vivo X(\d+)/i), genLabel: (g) => `vivo X${g}` },
   { id: "vivo-v", brand: "vivo", label: "vivo V", match: /vivo V\d/i, gen: num(/vivo V(\d+)/i), genLabel: (g) => `vivo V${g}` },
+  { id: "vivo-y", brand: "vivo", label: "vivo Y", match: /vivo Y\d/i, gen: num(/vivo Y(\d+)/i), genLabel: (g) => `vivo Y${g}` },
 ];
 
 /** Ordre des variantes dans une génération (plus petit = plus haut). Modèle de base = 50. */

@@ -7,7 +7,12 @@
   "samsung": "Samsung Newsroom — fiche de lancement officielle (news.samsung.com)",
   "honor": "HONOR — page produit officielle (honor.com/fr)",
   "xiaomi": "Xiaomi — caractéristiques techniques (mi.com/fr)",
-  "realme": "realme — caractéristiques techniques (realme.com/fr)"
+  "realme": "realme — caractéristiques techniques (realme.com/fr)",
+  "vivo": "vivo — caractéristiques techniques (vivo.com/fr)",
+  "vivo-global": "vivo — caractéristiques techniques (vivo.com, site mondial)",
+  "vivo-europe": "vivo España — caractéristiques officielles (version européenne)",
+  "oneplus-uk": "OnePlus — caractéristiques officielles (oneplus.com/uk)",
+  "nothing-fr": "Nothing — caractéristiques officielles (boutique France, fr.nothing.tech)"
  },
  "models": {
   "apple-iphone-14-pro-max": {
@@ -470,6 +475,568 @@
    "url": "https://www.honor.com/fr/phones/honor-magic7-rsr-porsche-design/",
    "values": {
     "refresh_hz": 120
+   }
+  },
+  "vivo-x90-pro": {
+   "src": "vivo",
+   "url": "https://www.vivo.com/fr/products/param/x90-pro",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2800 × 1260",
+    "chip": "Dimensity 9200",
+    "ram_gb": 12,
+    "weight_g": 214.85,
+    "height_mm": 164.07,
+    "width_mm": 74.3,
+    "thickness_mm": 9.34,
+    "battery_mah": 4870,
+    "charge_w": 120,
+    "wireless": true,
+    "cameras": "50 Mpx + 50 Mpx + 12 Mpx",
+    "nfc": true,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-v29-lite-5g": {
+   "src": "vivo",
+   "url": "https://www.vivo.com/fr/products/param/v29-lite-5g",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "resolution": "2400 × 1080",
+    "chip": "Snapdragon 695",
+    "ram_gb": 8,
+    "weight_g": 177,
+    "height_mm": 164.24,
+    "width_mm": 74.79,
+    "thickness_mm": 7.89,
+    "battery_mah": 5000,
+    "charge_w": 44,
+    "cameras": "64 Mpx + 2 Mpx + 2 Mpx",
+    "ois": true,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-v23-5g": {
+   "src": "vivo",
+   "url": "https://www.vivo.com/fr/products/param/v235g",
+   "values": {
+    "screen_in": 6.44,
+    "screen_tech": "AMOLED",
+    "resolution": "2400 × 1080",
+    "chip": "Dimensity 920",
+    "ram_gb": 12,
+    "weight_g": 179,
+    "height_mm": 157.2,
+    "width_mm": 72.42,
+    "thickness_mm": 7.39,
+    "battery_mah": 4200,
+    "charge_w": 44,
+    "cameras": "64 Mpx + 8 Mpx (ultra grand-angle) + 2 Mpx (macro)",
+    "five_g": true
+   }
+  },
+  "vivo-x80": {
+   "src": "vivo-global",
+   "url": "https://www.vivo.com/en/products/param/x80",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2400 × 1080",
+    "chip": "Dimensity 9000",
+    "ram_gb": 12,
+    "weight_g": 206,
+    "height_mm": 164.95,
+    "width_mm": 75.23,
+    "thickness_mm": 8.3,
+    "battery_mah": 4500,
+    "charge_w": 80,
+    "cameras": "50 Mpx + 12 Mpx + 12 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "vivo-x500-pro-max": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x500-pro-max",
+   "values": {
+    "screen_in": 6.85,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 144,
+    "resolution": "3168 × 1440",
+    "chip": "Dimensity 9600 Pro",
+    "ram_gb": 12,
+    "weight_g": 224,
+    "charge_w": 90,
+    "wireless": true,
+    "cameras": "50 Mpx + 50 Mpx + 200 Mpx",
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-x500-pro": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x500-pro",
+   "values": {
+    "screen_in": 6.36,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 144,
+    "resolution": "2660 × 1216",
+    "chip": "Dimensity 9600 Pro",
+    "ram_gb": 12,
+    "weight_g": 192,
+    "charge_w": 90,
+    "wireless": true,
+    "cameras": "50 Mpx + 50 Mpx + 64 Mpx",
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-x300-ultra": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x300-ultra",
+   "values": {
+    "screen_in": 6.82,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 144,
+    "resolution": "3168 × 1440",
+    "chip": "Snapdragon 8 Elite Gen 5",
+    "ram_gb": 16,
+    "weight_g": 232,
+    "charge_w": 100,
+    "wireless": true,
+    "cameras": "200 Mpx + 50 Mpx + 200 Mpx + 5 Mpx",
+    "nfc": true,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-x300-pro": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x300-pro",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2800 × 1260",
+    "chip": "Dimensity 9500",
+    "ram_gb": 16,
+    "weight_g": 226,
+    "height_mm": 161.98,
+    "width_mm": 75.48,
+    "thickness_mm": 7.99,
+    "battery_mah": 5440,
+    "charge_w": 90,
+    "wireless": true,
+    "cameras": "50 Mpx + 50 Mpx + 200 Mpx",
+    "nfc": true,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-x300-fe": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x300-fe",
+   "values": {
+    "screen_in": 6.31,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2640 × 1216",
+    "chip": "Snapdragon 8 Gen 5",
+    "ram_gb": 12,
+    "weight_g": 191,
+    "height_mm": 150.83,
+    "width_mm": 71.76,
+    "thickness_mm": 7.99,
+    "charge_w": 90,
+    "wireless": true,
+    "cameras": "50 Mpx + 8 Mpx + 50 Mpx",
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-v70": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/v70",
+   "values": {
+    "screen_in": 6.59,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2750 × 1260",
+    "chip": "Snapdragon 7 Gen 4",
+    "charge_w": 90,
+    "five_g": true
+   }
+  },
+  "vivo-v70-fe": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/v70-fe",
+   "values": {
+    "screen_in": 6.83,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2800 × 1260",
+    "chip": "Dimensity 7360-Turbo",
+    "ram_gb": 8,
+    "weight_g": 200,
+    "height_mm": 163.7,
+    "width_mm": 76.2,
+    "thickness_mm": 7.59,
+    "battery_mah": 7000,
+    "charge_w": 90,
+    "five_g": true
+   }
+  },
+  "vivo-v70-lite-5g": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/v70-lite-5g",
+   "values": {
+    "screen_in": 6.77,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2392 × 1080",
+    "chip": "Dimensity 7400-Turbo",
+    "ram_gb": 6,
+    "weight_g": 194,
+    "battery_mah": 6500,
+    "charge_w": 90,
+    "nfc": true,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "vivo-y31-5g": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/y31-5g",
+   "values": {
+    "screen_in": 6.72,
+    "screen_tech": "LCD",
+    "refresh_hz": 120,
+    "resolution": "2408 × 1080",
+    "chip": "Snapdragon 4 Gen 2",
+    "ram_gb": 6,
+    "weight_g": 209,
+    "battery_mah": 6500,
+    "charge_w": 44,
+    "cameras": "50 Mpx + 2 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "vivo-y21-5g": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/y21-5g",
+   "values": {
+    "screen_in": 6.74,
+    "screen_tech": "LCD",
+    "refresh_hz": 120,
+    "resolution": "1600 × 720",
+    "chip": "Dimensity 6300",
+    "ram_gb": 4,
+    "weight_g": 209,
+    "height_mm": 167.4,
+    "width_mm": 77.1,
+    "thickness_mm": 8.39,
+    "battery_mah": 6500,
+    "charge_w": 44,
+    "cameras": "50 Mpx + 0,08 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "oneplus-nord-ce3-lite-5g": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/nord-ce-3-lite-5g/specs",
+   "values": {
+    "screen_in": 6.72,
+    "screen_tech": "LCD",
+    "resolution": "2400 × 1080",
+    "refresh_hz": 120,
+    "height_mm": 165.5,
+    "width_mm": 76,
+    "thickness_mm": 8.3,
+    "weight_g": 195,
+    "chip": "Snapdragon 695",
+    "ram_gb": 8,
+    "battery_mah": 5000,
+    "charge_w": 67,
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "oneplus-nord-3-5g": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/nord-3-5g/specs",
+   "values": {
+    "screen_in": 6.74,
+    "screen_tech": "AMOLED",
+    "resolution": "2772 × 1240",
+    "refresh_hz": 120,
+    "height_mm": 162.6,
+    "width_mm": 75.1,
+    "thickness_mm": 8.1,
+    "weight_g": 193.5,
+    "chip": "Dimensity 9000",
+    "ram_gb": 8,
+    "battery_mah": 5000,
+    "charge_w": 80,
+    "cameras": "50 Mpx + 8 Mpx + 2 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "oneplus-open": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/open/specs",
+   "values": {
+    "screen_in": 7.82,
+    "screen_tech": "AMOLED",
+    "resolution": "2440 × 2268",
+    "refresh_hz": 120,
+    "height_mm": 153.4,
+    "width_mm": 73.3,
+    "thickness_mm": 11.9,
+    "weight_g": 239,
+    "chip": "Snapdragon 8 Gen 2",
+    "ram_gb": 16,
+    "battery_mah": 4805,
+    "charge_w": 67,
+    "esim": true,
+    "five_g": true
+   }
+  },
+  "oneplus-nord-4": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/nord-4/specs",
+   "values": {
+    "screen_in": 6.74,
+    "screen_tech": "AMOLED",
+    "resolution": "2772 × 1240",
+    "refresh_hz": 120,
+    "height_mm": 162.6,
+    "width_mm": 75,
+    "thickness_mm": 7.99,
+    "weight_g": 199.5,
+    "chip": "Snapdragon 7+ Gen 3",
+    "ram_gb": 12,
+    "battery_mah": 5500,
+    "charge_w": 100,
+    "cameras": "50 Mpx + 8 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "oneplus-nord-5": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/nord-5/specs",
+   "values": {
+    "screen_in": 6.83,
+    "screen_tech": "AMOLED",
+    "resolution": "2800 × 1272",
+    "refresh_hz": 144,
+    "height_mm": 163.41,
+    "width_mm": 77.04,
+    "thickness_mm": 8.1,
+    "weight_g": 211,
+    "chip": "Snapdragon 8s Gen 3",
+    "ram_gb": 8,
+    "battery_mah": 5200,
+    "esim": false,
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "oneplus-nord-ce5": {
+   "src": "oneplus-uk",
+   "url": "https://www.oneplus.com/uk/nord-ce5/specs",
+   "values": {
+    "screen_in": 6.77,
+    "resolution": "2392 × 1080",
+    "refresh_hz": 120,
+    "height_mm": 163.58,
+    "width_mm": 76.02,
+    "thickness_mm": 8.27,
+    "weight_g": 199,
+    "chip": "Dimensity 8350 Apex",
+    "ram_gb": 8,
+    "battery_mah": 5200,
+    "charge_w": 80,
+    "cameras": "50 Mpx + 8 Mpx",
+    "nfc": true,
+    "five_g": true
+   }
+  },
+  "nothing-phone-3": {
+   "src": "nothing-fr",
+   "url": "https://fr.nothing.tech/products/phone-3",
+   "values": {
+    "screen_in": 6.67,
+    "screen_tech": "AMOLED",
+    "resolution": "2800 × 1260",
+    "refresh_hz": 120,
+    "height_mm": 160.6,
+    "width_mm": 75.59,
+    "thickness_mm": 8.99,
+    "weight_g": 218,
+    "chip": "Snapdragon 8s Gen 4",
+    "ram_gb": 12,
+    "cameras": "50 Mpx + 50 Mpx + 50 Mpx",
+    "ois": true,
+    "optical_zoom": 3,
+    "battery_mah": 5150,
+    "charge_w": 65,
+    "wireless": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "five_g": true
+   }
+  },
+  "nothing-phone-4a": {
+   "src": "nothing-fr",
+   "url": "https://fr.nothing.tech/products/phone-4a",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "resolution": "2720 × 1224",
+    "refresh_hz": 120,
+    "height_mm": 163.9,
+    "width_mm": 77.5,
+    "thickness_mm": 8.5,
+    "weight_g": 205,
+    "chip": "Snapdragon 7s Gen 4",
+    "ram_gb": 8,
+    "ois": true,
+    "optical_zoom": 3.5,
+    "battery_mah": 5080,
+    "charge_w": 50,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP64",
+    "five_g": true
+   }
+  },
+  "nothing-phone-4a-pro": {
+   "src": "nothing-fr",
+   "url": "https://fr.nothing.tech/products/phone-4a-pro",
+   "values": {
+    "screen_in": 6.83,
+    "screen_tech": "AMOLED",
+    "resolution": "2800 × 1260",
+    "refresh_hz": 144,
+    "height_mm": 163.6,
+    "width_mm": 76.6,
+    "thickness_mm": 7.9,
+    "weight_g": 210,
+    "chip": "Snapdragon 7 Gen 4",
+    "ram_gb": 12,
+    "ois": true,
+    "optical_zoom": 3.5,
+    "battery_mah": 5080,
+    "charge_w": 50,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP65",
+    "five_g": true
+   }
+  },
+  "nothing-phone-4b": {
+   "src": "nothing-fr",
+   "url": "https://fr.nothing.tech/products/phone-4b",
+   "values": {
+    "screen_in": 6.77,
+    "screen_tech": "AMOLED",
+    "resolution": "2344 × 1080",
+    "refresh_hz": 120,
+    "height_mm": 164.4,
+    "width_mm": 78.2,
+    "thickness_mm": 8.6,
+    "weight_g": 210,
+    "chip": "Snapdragon 6 Gen 4",
+    "ram_gb": 8,
+    "ois": true,
+    "battery_mah": 5200,
+    "charge_w": 33,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP64",
+    "five_g": true
+   }
+  },
+  "apple-iphone-13-mini": {
+   "src": "apple",
+   "url": "https://support.apple.com/fr-fr/111873",
+   "values": {
+    "screen_in": 5.4,
+    "screen_tech": "OLED",
+    "refresh_hz": 60,
+    "chip": "A15 Bionic",
+    "weight_g": 140,
+    "cameras": "12 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1,
+    "five_g": true
+   }
+  },
+  "google-pixel-6-pro": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "screen_in": 6.7,
+    "screen_tech": "OLED",
+    "resolution": "3120 × 1440",
+    "refresh_hz": 120,
+    "height_mm": 163.9,
+    "width_mm": 75.9,
+    "thickness_mm": 8.9,
+    "weight_g": 210,
+    "chip": "Tensor",
+    "ram_gb": 12,
+    "battery_mah": 5003,
+    "cameras": "50 Mpx principal, 12 Mpx ultra grand-angle, 48 Mpx téléobjectif",
+    "optical_zoom": 4,
+    "wireless": true,
+    "five_g": true
+   }
+  },
+  "google-pixel-6a": {
+   "src": "google",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+   "values": {
+    "screen_in": 6.1,
+    "screen_tech": "OLED",
+    "resolution": "2400 × 1080",
+    "refresh_hz": 60,
+    "weight_g": 178,
+    "chip": "Tensor",
+    "ram_gb": 6,
+    "battery_mah": 4410,
+    "cameras": "12,2 Mpx principal, 12 Mpx ultra grand-angle",
+    "optical_zoom": 1,
+    "five_g": true
+   }
+  },
+  "vivo-x200-pro": {
+   "src": "vivo-europe",
+   "url": "https://www.vivo.com/es/products/param/x200-pro",
+   "values": {
+    "screen_in": 6.78,
+    "screen_tech": "AMOLED",
+    "resolution": "2800 × 1260",
+    "refresh_hz": 120,
+    "height_mm": 162.36,
+    "width_mm": 75.95,
+    "thickness_mm": 8.49,
+    "weight_g": 228,
+    "chip": "Dimensity 9400",
+    "ram_gb": 16,
+    "cameras": "50 Mpx + 50 Mpx + 200 Mpx",
+    "ip": "IP68",
+    "five_g": true
    }
   }
  }

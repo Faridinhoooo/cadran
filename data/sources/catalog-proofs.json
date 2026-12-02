@@ -372,6 +372,13 @@
         "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
         "checked": "2026-11-30",
         "code": "A2481, A2626, A2629, A2630, A2628"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/iphone-13-mini",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 245 €)"
       }
     },
     "apple-iphone-12-pro-max": {
@@ -1080,6 +1087,13 @@
         "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
         "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel Fold » (rubrique réseau)",
         "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-fold",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 596.85 €)"
       }
     },
     "google-pixel-7a": {
@@ -1117,6 +1131,13 @@
         "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
         "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 Pro » (rubrique réseau)",
         "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-6-pro",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 228 €)"
       }
     },
     "google-pixel-6a": {
@@ -1125,6 +1146,13 @@
         "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
         "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6a » (rubrique réseau)",
         "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-6a",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 164 €)"
       }
     },
     "google-pixel-7": {
@@ -1546,6 +1574,12 @@
         "date": "2023-09-19",
         "checked": "2026-11-30",
         "source": "VIVO X90 PRO  (V2219)"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/fr/products/param/x90-pro",
+        "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+        "checked": "2026-12-02"
       }
     },
     "sony-xperia-10-v": {
@@ -1743,6 +1777,589 @@
         "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/",
         "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
         "checked": "2026-11-30"
+      }
+    },
+    "vivo-v29-lite-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/fr/products/param/v29-lite-5g",
+        "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "site officiel France",
+        "url": "https://www.vivo.com/fr/products/v29-lite-5g",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-v23-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/fr/products/param/v235g",
+        "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "site officiel France",
+        "url": "https://www.vivo.com/fr/products/v235g",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-x80": {
+      "code": "V2145",
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/en/products/param/x80",
+        "source": "vivo — caractéristiques officielles (site mondial, rubrique réseau ; le X80 n'existe qu'en version 5G)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "contrôle ANFR (prélevé sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM057230009",
+        "date": "2023-11-30",
+        "checked": "2026-12-02",
+        "source": "VIVO X80  (V2145)"
+      }
+    },
+    "vivo-x500-pro-max": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x500-pro-max",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur iCube), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-x500-pro-max-5g-12-go-512-go-6-85-gris",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-x500-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x500-pro",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-x500-pro-5g-12-go-256-go-6-36-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-x300-ultra": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x300-ultra",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-x300-ultra-5g-16-go-1-to-6-82-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-x300-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x300-pro",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-x300-pro-5g-16gb-512gb-6-78-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-x300-fe": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x300-fe",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-x300-fe-5g-12gb-512gb-6-31-violet",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-v70": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/v70",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur NOWBUY), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-v70-5g-8gb-256gb-659-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-v70-fe": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/v70-fe",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-v70-fe-5g-8gb-256gb-683-bleu",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-v70-lite-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/v70-lite-5g",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-v70-lite-5g-6gb-256gb-6-77-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-y31-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/y31-5g",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Digital Bay), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-y31-5g-6gb-256gb-672-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "vivo-y21-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/y21-5g",
+        "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+        "url": "https://www.pccomponentes.fr/vivo-y21-5g-4-go-256-go-6-74-noir",
+        "checked": "2026-12-02",
+        "date": "2026-12-02"
+      }
+    },
+    "oppo-a78-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oppo-a78-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 183 €)"
+      }
+    },
+    "oppo-a98-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oppo-a98",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 209 €)"
+      }
+    },
+    "oppo-find-n3": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oppo-find-n3",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 729 €)"
+      }
+    },
+    "oppo-reno10": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oppo-reno10",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 254 €)"
+      }
+    },
+    "oppo-reno12-f-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oppo-reno12-f-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 330 €)"
+      }
+    },
+    "poco-x6-pro-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/xiaomi-poco-x6-pro",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 322 €)"
+      }
+    },
+    "samsung-galaxy-a13-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a13-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 156.12 €)"
+      }
+    },
+    "samsung-galaxy-a16-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a16-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 197 €)"
+      }
+    },
+    "samsung-galaxy-a33-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a33-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 138.96 €)"
+      }
+    },
+    "samsung-galaxy-s21-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-s21-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 189 €)"
+      }
+    },
+    "samsung-galaxy-s21-fe-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-s21-fe-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 211 €)"
+      }
+    },
+    "samsung-galaxy-xcover7-pro": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-xcover7-pro",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 367 €)"
+      }
+    },
+    "samsung-galaxy-z-flip3-5g": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/galaxy-z-flip3-5g",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 189 €)"
+      }
+    },
+    "oneplus-11": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/11/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-11",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 416 €)"
+      }
+    },
+    "oneplus-12": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/12/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-12",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 429 €)"
+      }
+    },
+    "oneplus-12r": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/12r/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-12r",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 374 €)"
+      }
+    },
+    "oneplus-13": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/13/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-13",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 695.86 €)"
+      }
+    },
+    "oneplus-13r": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/13r/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-13r",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 458 €)"
+      }
+    },
+    "oneplus-nord-3-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-3-5g/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-3",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 191 €)"
+      }
+    },
+    "oneplus-nord-4": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-4/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-4",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 346 €)"
+      }
+    },
+    "oneplus-nord-5": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-5/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-5",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 413 €)"
+      }
+    },
+    "oneplus-nord-ce3-lite-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-ce-3-lite-5g/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-ce-3-lite",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 156 €)"
+      }
+    },
+    "oneplus-nord-ce5": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-ce5/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-ce5",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 287 €)"
+      }
+    },
+    "oneplus-open": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/open/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/oneplus-open",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 951 €)"
+      }
+    },
+    "oneplus-15": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/15/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      }
+    },
+    "oneplus-15r": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/15r/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      }
+    },
+    "oneplus-nord-ce4-lite-5g": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.oneplus.com/uk/nord-ce4-lite-5g/specs",
+        "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+        "checked": "2026-12-02"
+      }
+    },
+    "nothing-phone-2": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 365 €)"
+      }
+    },
+    "nothing-phone-2a": {
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2a",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 381.04 €)"
+      }
+    },
+    "nothing-phone-3": {
+      "net5g": {
+        "value": true,
+        "url": "https://fr.nothing.tech/products/phone-3",
+        "source": "Nothing — page produit officielle (bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+        "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-3",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 573.85 €)"
+      }
+    },
+    "nothing-phone-4a": {
+      "net5g": {
+        "value": true,
+        "url": "https://fr.nothing.tech/products/phone-4a",
+        "source": "Nothing — page produit officielle (bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "site officiel France (boutique Nothing)",
+        "url": "https://fr.nothing.tech/products/phone-4a",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Nothing France — boutique officielle, en vente le 2026-12-02 (449 €)"
+      }
+    },
+    "nothing-phone-4a-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://fr.nothing.tech/products/phone-4a-pro",
+        "source": "Nothing — page produit officielle (bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "site officiel France (boutique Nothing)",
+        "url": "https://fr.nothing.tech/products/phone-4a-pro",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Nothing France — boutique officielle, en vente le 2026-12-02 (649 €)"
+      }
+    },
+    "nothing-phone-4b": {
+      "net5g": {
+        "value": true,
+        "url": "https://fr.nothing.tech/products/phone-4b",
+        "source": "Nothing — page produit officielle (bandes 5G NR)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "site officiel France (boutique Nothing)",
+        "url": "https://fr.nothing.tech/products/phone-4b",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Nothing France — boutique officielle, en vente le 2026-12-02 (329 €)"
+      }
+    },
+    "vivo-x200-pro": {
+      "net5g": {
+        "value": true,
+        "url": "https://www.vivo.com/es/products/param/x200-pro",
+        "source": "vivo España — caractéristiques officielles (rubrique réseau, bandes 5G)",
+        "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "import : vendu sur un site français (Back Market FR, reconditionné), version européenne",
+        "url": "https://www.backmarket.fr/fr-fr/p/vivo-x200-pro",
+        "date": "2026-12-02",
+        "checked": "2026-12-02",
+        "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 898 €)"
       }
     }
   },
@@ -2109,6 +2726,149 @@
       "os": "android",
       "release": null,
       "source": "https://support.google.com/pixelphone/answer/7158570?hl=fr"
+    },
+    {
+      "id": "vivo-v29-lite-5g",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo V29 Lite 5G",
+      "series": "V",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/fr/products/v29-lite-5g"
+    },
+    {
+      "id": "vivo-v23-5g",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo V23 5G",
+      "series": "V",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/fr/products/v235g"
+    },
+    {
+      "id": "vivo-x80",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X80",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/en/products/param/x80"
+    },
+    {
+      "id": "vivo-x500-pro-max",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X500 Pro Max",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/x500-pro-max"
+    },
+    {
+      "id": "vivo-x500-pro",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X500 Pro",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/x500-pro"
+    },
+    {
+      "id": "vivo-x300-ultra",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X300 Ultra",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/x300-ultra"
+    },
+    {
+      "id": "vivo-x300-pro",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X300 Pro",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/x300-pro"
+    },
+    {
+      "id": "vivo-x300-fe",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo X300 FE",
+      "series": "X",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/x300-fe"
+    },
+    {
+      "id": "vivo-v70",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo V70",
+      "series": "V",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/v70"
+    },
+    {
+      "id": "vivo-v70-fe",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo V70 FE",
+      "series": "V",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/v70-fe"
+    },
+    {
+      "id": "vivo-v70-lite-5g",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo V70 Lite 5G",
+      "series": "V",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/v70-lite-5g"
+    },
+    {
+      "id": "vivo-y31-5g",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo Y31 5G",
+      "series": "Y",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/y31-5g"
+    },
+    {
+      "id": "vivo-y21-5g",
+      "brand": "vivo",
+      "brandName": "vivo",
+      "name": "vivo Y21 5G",
+      "series": "Y",
+      "form": "classique",
+      "os": "android",
+      "release": null,
+      "source": "https://www.vivo.com/es/products/param/y21-5g"
     }
   ],
   "rejected": [

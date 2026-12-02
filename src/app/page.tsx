@@ -7,7 +7,7 @@ import { dateTimeFr, euros } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 const QUICK = [200, 300, 400, 600, 800];
-const SHOWCASE = [200, 400, 700, 1000];
+const SHOWCASE = [300, 600, 1000, 2500];
 
 const lowest = (m: ModelSummary) => Math.min(m.minNew ?? Infinity, m.minRefurb ?? Infinity);
 

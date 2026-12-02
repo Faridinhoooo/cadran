@@ -32,6 +32,7 @@ export function parseAnswers(p: Params): Answers | null {
     excludeBrands: list(p.sauf),
     usage: (["leger", "moyen", "intensif"] as const).find((u) => u === one(p.usage)) ?? null,
     size: (["compact", "standard", "grand"] as const).find((u) => u === one(p.taille)) ?? null,
+    forWho: (["enfant", "senior"] as const).find((u) => u === one(p.pour)) ?? null,
   };
 }
 
@@ -48,6 +49,7 @@ export function toParams(a: Answers): URLSearchParams {
   if (a.excludeBrands?.length) q.set("sauf", a.excludeBrands.join(","));
   if (a.usage) q.set("usage", a.usage);
   if (a.size) q.set("taille", a.size);
+  if (a.forWho) q.set("pour", a.forWho);
   return q;
 }
 

@@ -5,7 +5,7 @@ import {
   type Answers, type CandidateModel, type Entry, type Priority,
 } from "./engine";
 
-export const GUIDE_BUDGETS = [150, 200, 250, 300, 400, 500, 700, 1000] as const;
+export const GUIDE_BUDGETS = [150, 200, 250, 300, 400, 500, 600, 700, 1000, 2500] as const;
 
 export const GUIDE_CATEGORIES: { priority: Priority; title: string; blurb: string }[] = [
   { priority: "prix", title: "Le moins cher", blurb: "Le prix le plus bas parmi les offres relevées sous ce budget." },

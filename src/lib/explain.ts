@@ -269,6 +269,7 @@ function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers,
     if (e) bits.push(`Pour le garder ${answers.keepYears} an${answers.keepYears! > 1 ? "s" : ""}, il passe devant ${le(b.model.name)} grâce à ${e}.`);
     else if (answers.size) bits.push("Il correspond mieux à la taille d'écran que tu as choisie.");
     else if (answers.usage) bits.push("Il correspond mieux à l'intensité d'usage que tu as indiquée.");
+    else if (answers.forWho) bits.push(answers.forWho === "enfant" ? "Il est mieux adapté à un enfant ou un ado (résistance, prix)." : "Il est mieux adapté à un proche âgé (taille d'écran, batterie).");
   }
   if (priceBit) bits.push(priceBit);
   // Un N°1 plus cher qu'un N°2 équivalent : c'est le bonus « proche du plafond » du classement qui l'a placé devant.

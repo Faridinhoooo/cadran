@@ -46,10 +46,20 @@ export interface Answers {
   usage?: Usage | null;
   /** Taille d'écran préférée. */
   size?: SizePref | null;
+  /** Pour qui est le téléphone (absent = pour soi). */
+  forWho?: ForWho | null;
 }
 
 export type Usage = "leger" | "moyen" | "intensif";
 export type SizePref = "compact" | "standard" | "grand";
+export type ForWho = "enfant" | "senior";
+
+/** Chiffre d'étanchéité de l'indice IP (IP68 → 8, IPX8 → 8, IP66/IP68 → 8) ; null si inconnu. */
+export function waterDigit(ip: unknown): number | null {
+  if (typeof ip !== "string") return null;
+  const d = [...ip.matchAll(/IP[\dX](\d)/gi)].map((m) => Number(m[1]));
+  return d.length ? Math.max(...d) : null;
+}
 
 export interface OfferLite {
   id: string;
@@ -316,9 +326,9 @@ function normalizeAll(values: (number | null)[]): (number | null)[] {
  * Adéquation au profil (0 à 1) : taille d'écran, intensité d'usage, durée de conservation. Sert de critère
  * complémentaire aux priorités ; une donnée inconnue compte pour 0,5 (ni bonus ni pénalité).
  */
-export function profileFit(e: Entry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "usage" | "duree", number>> } {
+export function profileFit(e: Entry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> } {
   const s = e.model.specs;
-  const parts: Partial<Record<"taille" | "usage" | "duree", number>> = {};
+  const parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> = {};
   const inch = num(s.screen_in);
   if (answers.size) {
     if (inch === null || e.model.form_factor === "pliable") parts.taille = 0.5;
@@ -341,6 +351,17 @@ export function profileFit(e: Entry, answers: Answers, today: Date): { fit: numb
     // crédit modéré (0,75), jamais celui d'une échéance confirmée. Rien de publié : neutre (0,5).
     parts.duree = d.monthsLeft !== null ? clamp01(d.monthsLeft / (answers.keepYears * 12))
       : d.announcedYears && d.announcedYears >= answers.keepYears ? 0.75 : 0.5;
+  }
+  if (answers.forWho === "enfant") {
+    // Robustesse (étanchéité annoncée) et prix contenu. Indice inconnu : neutre.
+    const w = waterDigit(s.ip);
+    const robust = w === null ? 0.5 : w >= 7 ? 1 : w >= 5 ? 0.75 : w >= 4 ? 0.5 : 0.35;
+    parts.pour = (robust + clamp01(1 - e.total / answers.budget)) / 2;
+  } else if (answers.forWho === "senior") {
+    // Grand écran lisible et grosse batterie (moins de recharges à penser).
+    const mah = num(s.battery_mah);
+    const screen = inch === null || e.model.form_factor === "pliable" ? 0.5 : clamp01((inch - 6.0) / 0.6);
+    parts.pour = (screen + (mah === null ? 0.5 : clamp01((mah - 4000) / 1500))) / 2;
   }
   const vals = Object.values(parts);
   return { fit: vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0.5, parts };
@@ -391,8 +412,8 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
     // sur un seul critère. Un modèle à moins de 45 % du budget ne reçoit pas ce bonus.
     // Calculé sur le prix le plus bas du modèle : le bonus ne pousse jamais une capacité plus chère du même téléphone.
     if (prios[0] !== "prix") score += parts.budget = 0.38 * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
-    // Profil (taille, intensité d'usage, durée) : critère complémentaire, moins fort que les priorités.
-    if (answers.size || answers.usage || answers.keepYears) score += parts.profile = 0.35 * profileFit(e, answers, today).fit;
+    // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
+    if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = 0.35 * profileFit(e, answers, today).fit;
     // Départage léger : à valeur égale, la moins chère passe devant.
     score += 0.02 * (1 - e.total / answers.budget);
     return { e, score, norms: n, parts };

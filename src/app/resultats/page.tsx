@@ -171,6 +171,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           {([["compact", "Compact"], ["standard", "Standard"], ["grand", "Grand écran"]] as const).map(([z, l]) => <Opt key={z} href={q({ size: z })} on={answers.size === z}>{l}</Opt>)}
           <Opt href={q({ size: null })} on={!answers.size}>Sans préférence</Opt>
         </EditRow>
+        <EditRow label="Pour qui" value={answers.forWho === "enfant" ? "Un enfant ou un ado" : answers.forWho === "senior" ? "Un proche âgé" : "Pour moi"}>
+          <Opt href={q({ forWho: null })} on={!answers.forWho}>Pour moi</Opt>
+          <Opt href={q({ forWho: "enfant" })} on={answers.forWho === "enfant"}>Un enfant ou un ado</Opt>
+          <Opt href={q({ forWho: "senior" })} on={answers.forWho === "senior"}>Un proche âgé</Opt>
+        </EditRow>
         <EditRow label="Le garder" value={answers.keepYears ? `${answers.keepYears} an${answers.keepYears > 1 ? "s" : ""}` : "Sans préférence"}>
           <Opt href={q({ keepYears: null })} on={!answers.keepYears}>Sans préférence</Opt>
           {[1, 2, 3, 4, 5, 6].map((y) => <Opt key={y} href={q({ keepYears: y })} on={answers.keepYears === y}>{y} an{y > 1 ? "s" : ""}</Opt>)}

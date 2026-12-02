@@ -104,7 +104,7 @@ describe("Modifier une priorité", () => {
     expect(r2.picks[0].explanation[0]).toContain("batterie");
   });
   it("les réponses font l'aller-retour par l'URL", () => {
-    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact" };
+    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior" };
     expect(parseAnswers(Object.fromEntries(toParams(a)))).toEqual(a);
   });
 });

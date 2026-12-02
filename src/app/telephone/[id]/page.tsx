@@ -291,6 +291,18 @@ export default async function Page({ params, searchParams }: Params) {
             })}
           </p>
 
+          {/^import/.test(audit?.fr_kind ?? "") && (
+            <aside className="mt-4 rounded-2xl border border-warn/40 bg-warn-soft p-4 text-sm max-w-2xl" aria-label="Modèle d'importation">
+              <p className="font-semibold text-warn">Modèle d&apos;importation</p>
+              <p className="mt-1">
+                Pas vendu officiellement par la marque en France, mais disponible sur un site marchand français en version
+                européenne/globale (menus en français, Google Play, 5G compatible avec les réseaux français).
+                Avant d&apos;acheter : vérifie la mention « version globale » ou « européenne » chez le vendeur, la garantie
+                proposée (souvent celle du vendeur, pas du fabricant) et le service après-vente en France.
+              </p>
+            </aside>
+          )}
+
           <KeySpecs specs={specs} ram={sel?.ram_gb ?? (typeof specs.ram_gb === "number" ? specs.ram_gb : null)}
             storages={configs.map((c) => c.storage_gb)} selected={sel?.storage_gb || null} scales={scales()} />
 

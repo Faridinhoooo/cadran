@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Answers, Condition, OsChoice, Priority, SizePref, Usage } from "@/lib/engine";
+import type { Answers, Condition, ForWho, OsChoice, Priority, SizePref, Usage } from "@/lib/engine";
 import { toParams } from "@/lib/answers";
 import { budgetInput, parseBudget } from "@/lib/money";
 
@@ -42,6 +42,12 @@ const SIZES: { id: SizePref | "any"; label: string; help: string }[] = [
   { id: "any", label: "Sans préférence", help: "La taille ne compte pas pour moi." },
 ];
 
+const FOR_WHO: { id: ForWho | null; label: string; help: string }[] = [
+  { id: null, label: "Pour moi", help: "Le classement suit seulement tes priorités." },
+  { id: "enfant", label: "Pour un enfant ou un ado", help: "Plus résistant (étanche à l'eau et à la poussière) et à un prix raisonnable." },
+  { id: "senior", label: "Pour un parent ou un proche âgé", help: "Grand écran plus lisible et grosse batterie, pour moins penser à recharger." },
+];
+
 const STORAGE: { gb: number | null; label: string; help: string }[] = [
   { gb: null, label: "Sans préférence", help: "Aucune capacité minimum imposée." },
   { gb: 128, label: "Un usage courant", help: "Photos, vidéos et applis du quotidien : 128 Go minimum." },
@@ -54,8 +60,8 @@ type State = Answers & { step: number };
 /** Parcours rapide : 3 questions après le budget. */
 const QUICK = ["etat", "priorites", "os"] as const;
 /** Affiner (facultatif) : une question sautée vaut « Sans préférence ». */
-type RefineStep = "stockage" | "taille" | "usage" | "annees" | "seconde";
-const REFINE_DEFAULT: RefineStep[] = ["stockage", "taille", "usage", "annees", "seconde"];
+type RefineStep = "pourqui" | "stockage" | "taille" | "usage" | "annees" | "seconde";
+const REFINE_DEFAULT: RefineStep[] = ["pourqui", "stockage", "taille", "usage", "annees", "seconde"];
 /** La précision la plus utile au profil vient en premier. */
 const REFINE_FIRST: Partial<Record<Priority, RefineStep>> = { longevite: "annees", une_main: "taille", jeux: "usage", autonomie: "usage", photo: "stockage", prix: "stockage" };
 function refineOrder(p: Priority | undefined): RefineStep[] {
@@ -86,6 +92,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     excludeBrands: initial.excludeBrands ?? [],
     usage: initial.usage ?? null,
     size: initial.size ?? null,
+    forWho: initial.forWho ?? null,
     step: 0,
   }));
   const [budgetText, setBudgetText] = useState(() => budgetRaw ?? frBudget(initial.budget ?? 0));
@@ -132,6 +139,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     (current === "priorites" && s.priorities.length > 0) ||
     (current === "os" && !!s.os);
   const refined = [
+    s.forWho ? (s.forWho === "enfant" ? "pour un enfant ou un ado" : "pour un proche âgé") : null,
     s.size ? (s.size === "compact" ? "écran compact" : s.size === "grand" ? "grand écran" : "écran standard") : null,
     s.minStorage ? `${s.minStorage} Go minimum` : null,
     s.usage ? `usage ${s.usage === "leger" ? "léger" : s.usage}` : null,
@@ -178,6 +186,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     stockage: "Combien de photos, vidéos et applis gardes-tu ?",
     annees: "Combien d'années veux-tu le garder, à partir d'aujourd'hui ?",
     seconde: "As-tu une seconde priorité ?",
+    pourqui: "Pour qui est ce téléphone ?",
   };
   /** Exigence (exclut des modèles) ou préférence (change seulement l'ordre). */
   const kind: Partial<Record<string, string>> = {
@@ -186,6 +195,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     usage: "Préférence : change l'ordre des choix, n'exclut aucun modèle.",
     annees: "Préférence : on compare au suivi de sécurité restant, sans exclure de modèle.",
     seconde: "Préférence : compte pour un tiers du classement environ.",
+    pourqui: "Préférence : change l'ordre des choix, n'exclut aucun modèle.",
   };
 
   return (
@@ -336,6 +346,23 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
                 <span>
                   <span className="block text-lg font-bold">{z.label}</span>
                   <span className="block text-muted text-sm mt-0.5">{z.help}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {current === "pourqui" && (
+        <div className="grid gap-3 mt-6" role="radiogroup" aria-label="Pour qui">
+          {FOR_WHO.map((o) => {
+            const on = (s.forWho ?? null) === o.id;
+            return (
+              <button key={String(o.id)} type="button" role="radio" className="choice cut-sm" aria-checked={on} onClick={() => pick({ forWho: o.id })}>
+                <Tick on={on} />
+                <span>
+                  <span className="block text-lg font-bold">{o.label}</span>
+                  <span className="block text-muted text-sm mt-0.5">{o.help}</span>
                 </span>
               </button>
             );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
-import { CONDITION_LABELS } from "@/lib/engine";
+import { CONDITION_LABELS, waterDigit } from "@/lib/engine";
 import { euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
@@ -26,6 +26,7 @@ export function ProfileSummary({ answers }: { answers: Answers }) {
     `orienté ${answers.priorities.map((p) => PRIO_PROFILE[p]).join(" puis ")}`,
     answers.usage ? `usage ${answers.usage === "leger" ? "léger" : answers.usage === "moyen" ? "moyen" : "intensif"}` : null,
     answers.size ? (answers.size === "compact" ? "écran compact" : answers.size === "grand" ? "grand écran" : "écran standard") : null,
+    answers.forWho ? (answers.forWho === "enfant" ? "pour un enfant ou un ado" : "pour un proche âgé") : null,
     answers.minStorage ? `${storageLabel(answers.minStorage)} minimum` : null,
     answers.keepYears ? `à garder ${answers.keepYears} an${answers.keepYears > 1 ? "s" : ""}` : null,
     answers.os === "ios" ? "iPhone" : answers.os === "android" ? "Android" : null,
@@ -66,6 +67,15 @@ function profileNotes(c: Choice, answers: Answers, s: Scales, today: Date): stri
     const ok = answers.size === "compact" ? inch <= 6.3 : answers.size === "grand" ? inch >= 6.7 : inch >= 6.3 && inch < 6.7;
     out.push(ok ? `Écran de ${dec(inch)}″ : la taille ${answers.size === "compact" ? "compacte" : answers.size === "grand" ? "grand écran" : "standard"} que tu cherches.`
       : `Écran de ${dec(inch)}″ : un peu hors de la taille souhaitée, mais c'est le meilleur compromis pour le reste.`);
+  }
+  if (answers.forWho === "enfant") {
+    const w = waterDigit(sp.ip);
+    if (w !== null && w >= 7) out.push(`Pour un enfant ou un ado : étanche (${sp.ip}), il supporte mieux une chute dans l'eau.`);
+    else if (w !== null) out.push(`Pour un enfant ou un ado : résistance à l'eau limitée (${sp.ip}), une coque et une protection d'écran sont conseillées.`);
+    else out.push("Pour un enfant ou un ado : étanchéité non communiquée, une coque et une protection d'écran sont conseillées.");
+  } else if (answers.forWho === "senior") {
+    const bits = [inch !== null ? `un écran de ${dec(inch)}″` : null, mah !== null ? `une batterie de ${mah.toLocaleString("fr-FR")} mAh` : null].filter(Boolean);
+    if (bits.length) out.push(`Pour un proche âgé : ${bits.join(" et ")}.`);
   }
   if (answers.minStorage && c.config.storage_gb >= answers.minStorage) out.push(`${storageLabel(c.config.storage_gb)} de stockage, pour ton minimum de ${storageLabel(answers.minStorage)}.`);
   if (answers.keepYears && answers.priorities[0] !== "longevite") out.push(keepYearsVerdict(answers.keepYears, securityDeadline(c.model.support, today)).text);
