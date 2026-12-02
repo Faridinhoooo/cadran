@@ -94,8 +94,10 @@ describe("Règle de publication (base en mémoire)", () => {
 });
 
 describe.skipIf(!existsSync("data/catalog.db"))("Cas réels de la base", () => {
-  const db = new DatabaseSync("data/catalog.db", { readOnly: true });
-  const dec = (id: string) => (db.prepare("SELECT decision FROM catalog_audit WHERE model_id=?").get(id) as { decision: string } | undefined)?.decision;
+  // Ouverte au premier test : le corps d'un describe ignoré s'exécute quand même (sans base en CI).
+  let _db: DatabaseSync | null = null;
+  const db = () => (_db ??= new DatabaseSync("data/catalog.db", { readOnly: true }));
+  const dec = (id: string) => (db().prepare("SELECT decision FROM catalog_audit WHERE model_id=?").get(id) as { decision: string } | undefined)?.decision;
   it("REDMI Note 13 Pro 5G publié, sa variante 4G hors catalogue", () => {
     expect(dec("redmi-note-13-pro-5g")).toBe("publiée");
     expect(dec("redmi-note-13-pro")).toBe("4G uniquement");
