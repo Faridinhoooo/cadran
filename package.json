@@ -10,6 +10,7 @@
     "import": "tsx scripts/import.ts",
     "test": "vitest run",
     "refresh:offers": "tsx scripts/import.ts --only=offers",
+    "history:prices": "tsx scripts/price-history.ts",
     "vercel-build": "tsx scripts/import.ts --only=brands,eol,editorial,specs,official,offers --deploy && next build"
   },
   "dependencies": {

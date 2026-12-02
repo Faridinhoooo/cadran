@@ -1,17 +1,52 @@
 name: Actualisation quotidienne des prix
 
-# Déclenche chaque matin un nouveau déploiement Vercel : le build réimporte prix et fiches
-# (npm run vercel-build) et ne met en ligne que si le contrôle qualité passe.
+# Chaque matin :
+#  1. relève les prix des boutiques officielles et complète l'historique des prix (data/sources/price-history.json) ;
+#  2. si l'historique a changé, le commit sur main déclenche le déploiement Vercel ;
+#     sinon, le Deploy Hook Vercel relance un déploiement (le build réimporte prix et fiches).
 on:
   schedule:
     - cron: "0 5 * * *" # 06:00 heure de Paris en hiver, 07:00 en été
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: actualisation
+  cancel-in-progress: false
+
 jobs:
-  redeployer:
+  actualiser:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Relever les prix
+        # Un vendeur injoignable ne doit pas bloquer l'historique des autres : l'import journalise ses échecs.
+        run: npx tsx scripts/import.ts --only=brands,editorial,specs,offers
+        continue-on-error: true
+      - name: Compléter l'historique des prix
+        run: npm run history:prices
+      - name: Enregistrer l'historique
+        id: commit
+        run: |
+          if git diff --quiet -- data/sources/price-history.json; then
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "pickjust-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources/price-history.json
+          git commit -m "Historique des prix du $(date -u +%F)"
+          git push
+          echo "changed=1" >> "$GITHUB_OUTPUT"
       - name: Appeler le Deploy Hook Vercel
+        if: steps.commit.outputs.changed != '1'
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |

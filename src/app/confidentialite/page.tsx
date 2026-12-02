@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Confidentialité et cookies", descri
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Confidentialité et cookies" updated="25 novembre 2026">
+    <LegalPage title="Confidentialité et cookies" updated="2 décembre 2026">
       <section>
         <h2>En bref</h2>
         <ul>
@@ -22,6 +22,9 @@ export default function Page() {
         <ul>
           <li><strong>Questionnaire</strong> (stockage de session) : tes réponses en cours, pour revenir en arrière sans les perdre. Effacé à la fermeture de l&apos;onglet.</li>
           <li><strong>Comparateur</strong> (stockage local) : la liste des téléphones à comparer. Tu peux la vider avec le bouton « Vider ».</li>
+          <li><strong>Suivis de prix</strong> (stockage local) : les téléphones dont tu surveilles le prix et ton prix cible. La page « Mes suivis »
+            télécharge la liste complète des prix actuels et fait la comparaison sur ton appareil : tes suivis ne sont jamais envoyés. Tu peux
+            retirer chaque suivi avec « Ne plus suivre ».</li>
         </ul>
         <p>Ces éléments sont strictement nécessaires au service que tu demandes ; ils ne sont jamais transmis à nos serveurs ni à des tiers.</p>
       </section>

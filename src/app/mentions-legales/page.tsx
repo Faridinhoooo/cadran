@@ -54,6 +54,15 @@ export default function Page() {
         </p>
       </section>
       <section>
+        <h2>Rémunération et indépendance</h2>
+        <p>
+          {c.affiliate
+            ? "Certains liens vers les vendeurs sont des liens d'affiliation, signalés comme tels : PickJust peut percevoir une commission si tu achètes après avoir cliqué, sans surcoût pour toi. Les commissions n'influencent ni le classement, ni les avis, ni les alternatives proposées."
+            : "PickJust ne perçoit aucune commission et n'affiche aucune publicité : les liens vers les vendeurs sont neutres."}{" "}
+          Le détail des critères est publié sur la page <a href="/classement">Comment nous classons</a>.
+        </p>
+      </section>
+      <section>
         <h2>Signaler une erreur</h2>
         <p>Un prix, une caractéristique ou une date inexacte ? Écris-nous à l&apos;adresse de contact ci-dessus en indiquant la fiche concernée.</p>
       </section>

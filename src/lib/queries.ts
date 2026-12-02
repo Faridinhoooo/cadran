@@ -346,3 +346,24 @@ export function redmiInventoryStatus() {
     excluded: [...excludedBrands()].map((b) => ({ hmd: "HMD", tcl: "TCL", agm: "AGM", spc: "SPC", fossibot: "FOSSiBOT", umidigi: "UMIDIGI", cmf: "CMF", htc: "HTC", iiif150: "IIIF150" } as Record<string, string>)[b] ?? b[0].toUpperCase() + b.slice(1)),
   };
 }
+
+export interface BestPrice { amount: number; kind: PriceKind; seller: string; url: string }
+
+/**
+ * Meilleur prix actuel par capacité et par état, mêmes règles que le catalogue (offres fiables et récentes).
+ * Sert au suivi des prix : la liste complète est renvoyée, la liste des suivis du visiteur ne quitte pas son navigateur.
+ */
+export function currentBestPrices(): Record<string, { model_id: string; name: string; storage_gb: number; neuf?: BestPrice; reconditionne?: BestPrice }> {
+  const out: ReturnType<typeof currentBestPrices> = {};
+  for (const r of rows<{ config_id: string; model_id: string; name: string; storage_gb: number; condition: string; price: number; mandatory_fees: number | null; shipping: number | null; capacity_status: string; seller: string; url: string }>(
+    `SELECT o.config_id, c.model_id, m.name, c.storage_gb, o.condition, o.price, o.mandatory_fees, o.shipping, o.capacity_status, o.seller, o.url
+      FROM offers o JOIN configs c ON c.id=o.config_id JOIN models m ON m.id=c.model_id
+      WHERE ${reliableOfferSql(catalogPolicy())} AND ${excludedSql("m.brand_id")} AND ${publishedModelSql()}`)) {
+    if (r.condition !== "neuf" && r.condition !== "reconditionne") continue;
+    const p = priceStatus(r);
+    const e = (out[r.config_id] ??= { model_id: r.model_id, name: r.name, storage_gb: r.storage_gb });
+    const cur = e[r.condition];
+    if (!cur || p.amount < cur.amount || (p.amount === cur.amount && p.kind === "total")) e[r.condition] = { amount: p.amount, kind: p.kind, seller: r.seller, url: r.url };
+  }
+  return out;
+}

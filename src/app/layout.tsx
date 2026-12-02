@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </p>
             </div>
             {[
-              ["Choisir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"]]],
+              ["Choisir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"], ["/suivis", "Mes suivis de prix"]]],
               ["Guides", [["/meilleurs-smartphones", "Meilleurs par budget"], ["/meilleurs-smartphones/300", "À 300 €"], ["/meilleurs-smartphones/500", "À 500 €"]]],
               ["Transparence", [["/couverture", "Sources et méthode"], ["/classement", "Comment nous classons"], ["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]]],
             ].map(([title, links]) => (

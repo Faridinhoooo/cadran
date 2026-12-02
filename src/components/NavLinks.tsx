@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { WatchCount } from "./PriceWatch";
 
 const NAV = [
   { href: "/trouver", label: "Trouver mon smartphone", short: "Trouver", match: ["/trouver", "/resultats"] },
@@ -26,6 +27,7 @@ export function NavLinks() {
           </Link>
         );
       })}
+      <WatchCount />
     </nav>
   );
 }

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { allModels } from "@/lib/queries";
 import { siteConfig } from "@/lib/site-config";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
+import { altPool } from "@/lib/alt-pool";
+import { duelPairs, duelSlug } from "@/lib/insights";
 
 export const dynamic = "force-dynamic";
 
@@ -15,5 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const guides = ["/meilleurs-smartphones", ...GUIDE_BUDGETS.map((b) => `/meilleurs-smartphones/${b}`)].map((p) => ({
     url: `${base}${p}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9,
   }));
-  return [...pages, ...guides, ...models];
+  // Duels « X vs Y » : chaque modèle face à ses alternatives (pas toutes les paires possibles).
+  const duels = duelPairs(altPool()).map(([a, b]) => ({ url: `${base}/duel/${duelSlug(a, b)}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.5 }));
+  return [...pages, ...guides, ...models, ...duels];
 }

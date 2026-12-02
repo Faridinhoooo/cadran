@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Comment nous classons les offres" updated="25 novembre 2026">
+    <LegalPage title="Comment nous classons les offres" updated="2 décembre 2026">
       <section>
         <h2>Qui est référencé</h2>
         <ul>
@@ -31,6 +31,27 @@ export default function Page() {
           <li>« Frais à vérifier » : le prix affiché respecte ton budget mais le vendeur ne publie pas tous ses frais.</li>
           <li>L&apos;ordre suit tes priorités : prix le plus bas, photo, autonomie, jeux, usage à une main ou durée de suivi logiciel. Chaque carte explique en une phrase pourquoi le modèle ressort.</li>
           <li>Le classement ne dépend d&apos;aucune rémunération.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Avis en une phrase, alternatives et duels</h2>
+        <ul>
+          <li>L&apos;avis en une phrase et les listes « Achète-le si / Évite-le si » sont générés à partir des données de la fiche : caractéristiques
+            sourcées, dates de fin des correctifs de sécurité et avis de la presse (au moins deux tests concordants). Une donnée inconnue
+            n&apos;est jamais présentée comme un défaut.</li>
+          <li>Les alternatives comparent le plus bas prix relevé et l&apos;indice PickJust de puissance de la puce, à système d&apos;exploitation
+            identique : « moins cher » signifie au moins 15 % moins cher avec une puce de niveau proche ; « un cran au-dessus », au plus 35 % plus
+            cher avec une puce nettement plus puissante ; « plus petit », un écran plus petit d&apos;au moins 0,3″.</li>
+          <li>Les pages de duel reprennent le comparateur pour deux modèles ; aucune marque ne peut demander ou payer un duel.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Historique et suivi des prix</h2>
+        <ul>
+          <li>Chaque jour, le prix le plus bas de chaque capacité (neuf et reconditionné) est enregistré à la date de son relevé. Un jour sans
+            relevé ne crée aucun point : la courbe n&apos;est jamais complétée par estimation.</li>
+          <li>Le repère « plus bas prix relevé » n&apos;apparaît qu&apos;après 14 jours de suivi.</li>
+          <li>Le suivi de prix fonctionne sans compte : ton prix cible reste dans ton navigateur et l&apos;alerte s&apos;affiche quand tu reviens sur PickJust.</li>
         </ul>
       </section>
       <section>

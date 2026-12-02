@@ -14,6 +14,7 @@ import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
 import { shopLinks } from "@/lib/shop-links";
 import { keepYearsVerdict } from "@/lib/support";
+import { ShareButton } from "@/components/ShareButton";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ton résultat", robots: { index: false, follow: true } };
@@ -126,7 +127,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="display text-2xl sm:text-3xl">Ton résultat</h1>
-        <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
+        <div className="flex flex-wrap gap-2">
+          <ShareButton title="Mon résultat PickJust" text={choices[0] ? `PickJust me conseille le ${choices[0].model.name}` : undefined} label="Partager mon résultat" />
+          <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
+        </div>
       </div>
       {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} usedIphones={usedIphoneModels()} />}
     <div className="mt-12 grid lg:grid-cols-[340px_1fr] gap-8 items-start">

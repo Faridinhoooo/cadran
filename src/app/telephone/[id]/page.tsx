@@ -23,6 +23,14 @@ import { CompareToggle, CompareTray } from "@/components/CompareTray";
 import { MARKET_WINDOW_DAYS } from "@/lib/market";
 import { siteConfig } from "@/lib/site-config";
 import { buildFaq } from "@/lib/faq";
+import { alternatives, verdict } from "@/lib/insights";
+import { altPool } from "@/lib/alt-pool";
+import { loadHistory } from "@/lib/price-history";
+import { PriceHistory } from "@/components/PriceHistory";
+import { Alternatives, SupportTimeline, VerdictBox } from "@/components/Insights";
+import { PriceWatchButton } from "@/components/PriceWatch";
+import { ShareButton } from "@/components/ShareButton";
+import { thumbnails } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -119,7 +127,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
             <dt className="text-muted">Vérifié le</dt><dd>{dateTimeFr(best.checked_at)}</dd>
             <dt className="text-muted">Source</dt><dd>{sourceLabel(best.source)}</dd>
           </dl>
-          <a href={best.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
+          <a href={best.url} target="_blank" rel={siteConfig().affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
             Voir l&apos;offre<span className="sr-only"> chez {best.seller} (nouvel onglet)</span>
           </a>
           {others.length > 0 && <p className="text-xs text-muted">{others.length} autre{others.length > 1 ? "s" : ""} offre{others.length > 1 ? "s" : ""} vérifiée{others.length > 1 ? "s" : ""} pour cette capacité.</p>}
@@ -199,6 +207,24 @@ export default async function Page({ params, searchParams }: Params) {
     if (b.stale.length) return [null, "Prix à actualiser"];
     return [null, null];
   };
+  /** Montant de la meilleure offre récente d'un état (même règle que la tuile), null sans offre. */
+  const amountOf = (cond: "neuf" | "reconditionne"): number | null => {
+    const b = bestBy(offers, cond, today);
+    if (b.best) return priceStatus(b.best).amount;
+    const u = [...b.unknownTotal].sort((x, y) => shownPrice(x) - shownPrice(y))[0];
+    return u ? priceStatus(u).amount : null;
+  };
+  const priceNew = amountOf("neuf"), priceRefurb = amountOf("reconditionne");
+  const currentBest = priceNew !== null || priceRefurb !== null ? Math.min(priceNew ?? Infinity, priceRefurb ?? Infinity) : null;
+  const v = verdict({
+    specs, measured, security: sec, reviews: press, ram: sel?.ram_gb ?? (typeof specs.ram_gb === "number" ? specs.ram_gb : null),
+    imported: /^import/.test(audit?.fr_kind ?? ""),
+  });
+  const pool = altPool();
+  const self = pool.find((x) => x.id === id);
+  const alts = self ? alternatives(self, pool) : [];
+  const history = sel ? loadHistory()[sel.id] ?? {} : {};
+  const affiliate = siteConfig().affiliate;
 
   const specRow = (key: string, kind: SpecRow["kind"]) => specRows.find((r) => r.key === key && r.kind === kind) ?? null;
   type Row = { value: string; kind: SpecRow["kind"] | null; level: string | null; url: string | null; checked: string | null };
@@ -303,6 +329,8 @@ export default async function Page({ params, searchParams }: Params) {
             </aside>
           )}
 
+          {v && <VerdictBox v={v} />}
+
           <KeySpecs specs={specs} ram={sel?.ram_gb ?? (typeof specs.ram_gb === "number" ? specs.ram_gb : null)}
             storages={configs.map((c) => c.storage_gb)} selected={sel?.storage_gb || null} scales={scales()} />
 
@@ -334,12 +362,32 @@ export default async function Page({ params, searchParams }: Params) {
               </div>
             ))}
           </div>
+          {priceNew !== null && priceRefurb !== null && priceRefurb < priceNew && (
+            <p className="text-sm mt-2">
+              <span className="font-semibold text-ok">{euros(Math.round(priceNew - priceRefurb))} d&apos;économie en reconditionné</span>{" "}
+              <span className="text-muted">(−{Math.round((1 - priceRefurb / priceNew) * 100)} % par rapport au neuf, même capacité)</span>
+            </p>
+          )}
           <p className="text-xs text-muted mt-1.5">Prix {sel ? `en ${storageLabel(sel.storage_gb)}` : ""} : « frais inclus » quand le vendeur publie tous ses frais, sinon « hors frais ». <a href="#prix" className="underline">Détail des offres</a> · <a href="#occasion-liens" className="underline">En occasion</a> · <a href="#ailleurs" className="underline">Comparer ailleurs</a></p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <MoreSpecsButton target="tout">Toutes les caractéristiques ↓</MoreSpecsButton>
             <CompareToggle id={id} name={m.name} />
+            <ShareButton title={`${m.name} sur PickJust`} text={v?.headline} />
           </div>
+          {sel && (
+            <div className="mt-3">
+              <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} />
+            </div>
+          )}
+          <p className="text-xs text-muted mt-3">
+            {affiliate
+              ? "Certains liens vers les vendeurs sont affiliés : PickJust peut toucher une commission, sans effet sur le classement ni sur le prix payé."
+              : "Classement et prix indépendants : PickJust ne touche aucune commission sur les ventes."}{" "}
+            <Link href="/classement" className="underline">Comment nous classons</Link>
+          </p>
+
+          <SupportTimeline release={m.release_date} sec={sec} today={today} />
         </div>
       </div>
 
@@ -377,6 +425,10 @@ export default async function Page({ params, searchParams }: Params) {
             title={offers.some((o) => o.available) ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
         </div>
       </section>
+
+      {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
+
+      <Alternatives id={id} items={alts} thumbs={thumbnails()} />
 
       <section aria-labelledby="tests" className="mt-12">
         <h2 id="tests" className="display text-2xl sm:text-3xl">Avis des tests</h2>
