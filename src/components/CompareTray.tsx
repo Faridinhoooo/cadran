@@ -57,7 +57,7 @@ export function CompareTray() {
   const ids = useSelection();
   if (!ids.length) return null;
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 bg-page/95 backdrop-blur-xl border-t border-line shadow-[0_-12px_30px_-18px_rgba(15,15,18,0.3)]">
+    <div className="fixed bottom-0 inset-x-0 z-40 bg-page/95 backdrop-blur-xl border-t border-line shadow-[0_-12px_30px_-18px_var(--shadow)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
         <p className="text-sm font-semibold">{ids.length} téléphone{ids.length > 1 ? "s" : ""} sélectionné{ids.length > 1 ? "s" : ""} (2 ou 3 pour comparer)</p>
         <button type="button" onClick={() => write([])} className="text-sm underline text-muted ml-auto">Vider</button>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { siteUrl } from "@/lib/site-config";
 
 // Polices intégrées au site (licence SIL OFL) : le build ne dépend plus du téléchargement depuis Google Fonts.
@@ -20,24 +21,28 @@ export const metadata: Metadata = {
   description: "Entre ton budget, réponds à 3 questions rapides et découvre quel smartphone acheter, dans quel état et pourquoi.",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }], width: "device-width", initialScale: 1 };
 
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable}`}>
+    <html lang="fr" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen flex flex-col">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-secondary">
           Aller au contenu
         </a>
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-2 sm:gap-x-6 h-14 sm:h-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PickJust, accueil" className="shrink-0">
               <span className="sm:hidden"><Logo size={22} /></span>
               <span className="hidden sm:block"><Logo size={28} /></span>
             </Link>
             <NavLinks />
+            <ThemeToggle />
           </div>
         </header>
         <main id="contenu" className="flex-1">

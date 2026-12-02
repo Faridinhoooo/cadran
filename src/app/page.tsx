@@ -60,7 +60,7 @@ export default function Home() {
           </div>
           <div className="relative mx-auto w-full max-w-[22rem] rise rise-2 hidden sm:block">
             <div className="halo absolute -inset-24" aria-hidden />
-            <PhoneIllustration className="relative w-[82%] mx-auto drop-shadow-[0_40px_60px_rgba(15,15,18,0.22)] float" />
+            <PhoneIllustration className="relative w-[82%] mx-auto drop-shadow-[0_40px_60px_var(--shadow)] float" />
           </div>
         </div>
       </section>
@@ -110,7 +110,7 @@ export default function Home() {
                 </div>
                 <div className="px-6 pt-5 pb-7 mt-auto flex flex-col items-center gap-3 text-center">
                   <p className="text-sm text-muted">{s.inBand ? <>{s.inBand} entre {s.floor ? euros(s.floor) : "0 €"} et {euros(s.budget)}</> : "Aucun dans cette tranche"}</p>
-                  <span className="btn btn-ghost min-h-[40px] text-sm group-hover:bg-ink group-hover:text-white transition-colors" aria-hidden>Voir la sélection</span>
+                  <span className="btn btn-ghost min-h-[40px] text-sm group-hover:bg-ink group-hover:text-on-ink transition-colors" aria-hidden>Voir la sélection</span>
                 </div>
               </Link>
             </li>
@@ -120,7 +120,7 @@ export default function Home() {
       </section>
 
       {/* ——— Comment ça marche : bandeau sombre pleine largeur ——— */}
-      <section aria-labelledby="comment" className="mt-24 sm:mt-32 bg-ink text-white">
+      <section aria-labelledby="comment" className="mt-24 sm:mt-32 bg-band text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28">
           <div className="max-w-3xl">
             <p className="eyebrow !text-[#ff6b70]">Méthode</p>

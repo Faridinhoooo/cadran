@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SegmentBadge } from "@/components/SegmentBadge";
 import Link from "next/link";
 import { brandAliases, brands, catalogSummaries } from "@/lib/queries";
 import { searchModels } from "@/lib/search";
@@ -143,7 +144,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         </section>
       )}
 
-      <div className="mt-6 grid lg:grid-cols-[230px_1fr] gap-8 items-start">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] gap-8 items-start">
         <nav aria-label="Marques et gammes" className="text-sm">
           <h2 className="font-bold uppercase tracking-wider text-muted text-xs mb-2">Marques</h2>
           <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-4">
@@ -226,9 +227,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                       {(() => {
                         const seg = segmentOf(m.specs);
                         return seg ? (
-                          <p className={`mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full ${seg === "haut" ? "bg-red-soft text-red" : seg === "milieu" ? "bg-amber-50 text-warn" : "bg-panel-2 text-muted"}`}>
-                            <span aria-hidden>{seg === "haut" ? "▲▲▲" : seg === "milieu" ? "▲▲" : "▲"}</span>{SEGMENT_LABELS[seg]}
-                          </p>
+                          <SegmentBadge seg={seg} small />
                         ) : null;
                       })()}
                     </div>

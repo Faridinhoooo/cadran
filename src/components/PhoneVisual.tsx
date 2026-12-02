@@ -25,11 +25,11 @@ export function PhoneVisual({ visual, alt, className = "", caption = true }: { v
   const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
   const mark = watermarkLabel(alt);
   return (
-    <div style={{ containerType: "inline-size" }} className={`relative overflow-hidden bg-[linear-gradient(160deg,#f1f1f3,#dcdce0)] ${className}`}>
+    <div style={{ containerType: "inline-size" }} className={`relative overflow-hidden bg-visual ${className}`}>
       {showIllustration && caption && (
         <span
           aria-hidden
-          className="absolute inset-x-0 bottom-[9%] px-[6%] text-center display leading-none whitespace-nowrap overflow-hidden text-ink/25 select-none"
+          className="absolute inset-x-0 bottom-[9%] px-[6%] text-center display leading-none whitespace-nowrap overflow-hidden text-black/25 select-none"
           style={{ fontSize: `clamp(0.7rem, ${mark.length > 10 ? 6 : 8}cqw, 2.5rem)` }}
         >
           {mark}
@@ -44,7 +44,7 @@ export function PhoneVisual({ visual, alt, className = "", caption = true }: { v
         className={`absolute inset-0 w-full h-full ${showIllustration ? `object-contain ${caption ? "px-[8%] pt-[7%] pb-[24%]" : "p-[8%]"}` : visual.type === "photo" && visual.cover ? "object-cover" : "object-contain p-[6%] mix-blend-multiply"}`}
       />
       {showIllustration && caption && (
-        <span className="absolute bottom-1 inset-x-0 text-center text-[9px] leading-none font-semibold text-ink/55">Illustration indicative</span>
+        <span className="absolute bottom-1 inset-x-0 text-center text-[9px] leading-none font-semibold text-black/55">Illustration indicative</span>
       )}
     </div>
   );

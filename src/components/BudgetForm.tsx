@@ -21,7 +21,7 @@ export function BudgetForm({ defaultValue, id = "budget" }: { defaultValue?: num
             defaultValue={defaultValue ? budgetInput(defaultValue) : undefined}
             placeholder="400"
             aria-describedby={`${id}-aide`}
-            className="w-full h-[60px] bg-transparent text-ink text-2xl font-semibold pl-6 pr-12 outline-none placeholder:text-ink/35 tabular-nums"
+            className="w-full h-[60px] bg-transparent text-text text-2xl font-semibold pl-6 pr-12 outline-none placeholder:text-muted/60 tabular-nums"
           />
           <span aria-hidden className="absolute right-6 top-1/2 -translate-y-1/2 text-muted text-2xl font-semibold">€</span>
         </div>

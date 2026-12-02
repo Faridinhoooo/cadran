@@ -20,7 +20,7 @@ export function NavLinks() {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`px-2 sm:px-4 py-2 rounded-full transition-colors ${on ? "bg-ink text-white" : "text-muted hover:text-text hover:bg-panel"}`}
+            className={`px-1.5 sm:px-4 py-2 rounded-full transition-colors ${on ? "bg-ink text-on-ink" : "text-muted hover:text-text hover:bg-panel"}`}
           >
             {"short" in n ? <><span className="sm:hidden">{n.short}</span><span className="hidden sm:inline">{n.label}</span></> : n.label}
           </Link>

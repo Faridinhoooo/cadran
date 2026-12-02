@@ -71,7 +71,7 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
 
   return (
     <div>
-      <div className="relative aspect-[4/3] sm:aspect-square bg-[linear-gradient(160deg,#f1f1f3,#dcdce0)] grid place-items-center overflow-hidden cut">
+      <div className="relative aspect-[4/3] sm:aspect-square bg-visual grid place-items-center overflow-hidden cut">
         {mode === "3d" && model3d ? (
           createElement("model-viewer", {
             src: model3d.url,
@@ -90,10 +90,10 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
         ) : (
           <>
             <img src={illustrationFor(form)} alt={`Illustration indicative (${name})`} className="w-full h-full object-contain p-[10%]" />
-            <span className="absolute bottom-2 right-3 text-xs font-semibold text-ink/60">Illustration indicative — aucun visuel autorisé disponible</span>
+            <span className="absolute bottom-2 right-3 text-xs font-semibold text-black/60">Illustration indicative — aucun visuel autorisé disponible</span>
           </>
         )}
-        {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-ink font-bold" role="status">Chargement de la vue 3D…</p>}
+        {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-black font-bold" role="status">Chargement de la vue 3D…</p>}
       </div>
 
       {photos.length > 1 && mode !== "3d" && (

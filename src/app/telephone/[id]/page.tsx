@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SegmentBadge } from "@/components/SegmentBadge";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
@@ -278,10 +279,7 @@ export default async function Page({ params, searchParams }: Params) {
           {(() => {
             const seg = segmentOf(specs);
             return seg ? (
-              <p className={`mt-2 inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full ${seg === "haut" ? "bg-red-soft text-red" : seg === "milieu" ? "bg-amber-50 text-warn" : "bg-panel-2 text-muted"}`}
-                title="D'après l'indice PickJust de puissance de la puce">
-                <span aria-hidden>{seg === "haut" ? "▲▲▲" : seg === "milieu" ? "▲▲" : "▲"}</span>{SEGMENT_LABELS[seg]}
-              </p>
+              <SegmentBadge seg={seg} title="D'après l'indice PickJust de puissance de la puce" />
             ) : null;
           })()}
 
