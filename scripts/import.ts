@@ -18,7 +18,7 @@ import { auditCatalog } from "./audit";
 import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
-import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
+import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src/lib/chips";
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
@@ -405,10 +405,13 @@ function importSpecs(db: DatabaseSync) {
       upsert.run(id, f, JSON.stringify(v), s.source_name, url);
     });
     const chip = values[fields.indexOf("chip")] as string | null;
-    const sc = chip ? chipScore(chip, (readJson("chip-scores.json") as { scores: ChipScores }).scores) : null;
+    const idx = chipIndexes(readJson("chip-scores.json") as { mesures: ChipMeasures });
+    const sc = chip ? chipScore(chip, idx.general) : null;
     if (sc !== null) {
       upsert.run(id, "chip_score", JSON.stringify(sc), "Indice PickJust de puissance des puces (indicatif)", null);
       upsert.run(id, "chip_tier", JSON.stringify(tierFromScore(sc)), "Indice PickJust de puissance des puces (indicatif)", null);
+      const gm = chipScore(chip, idx.gaming);
+      if (gm !== null) upsert.run(id, "chip_gaming", JSON.stringify(gm), "Indice PickJust de puissance des puces (indicatif)", null);
     }
     const ram = values[fields.indexOf("ram_gb")] as number | null;
     for (const gb of (values[fields.indexOf("storage")] as number[]) ?? []) {
@@ -1286,7 +1289,7 @@ async function main() {
     }
     // Classe de puce recalculée pour toute puce connue (y compris relevée sur une page officielle).
     // Indice PickJust de puissance (0–100) et niveau 1–5 qui en découle, d'après le nom de puce normalisé.
-    const scores = (readJson("chip-scores.json") as { scores: ChipScores }).scores;
+    const { general: scores, gaming } = chipIndexes(readJson("chip-scores.json") as { mesures: ChipMeasures });
     const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, ?, ?, 'annonce', 'Indice PickJust de puissance des puces (indicatif)', NULL, NULL, 'editorial')
         ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name`);
     // Niveau du libellé officiel en priorité (plus précis qu'une saisie éditoriale ancienne).
@@ -1295,6 +1298,8 @@ async function main() {
       if (sc === null) continue;
       put.run(r.model_id, "chip_score", JSON.stringify(sc));
       put.run(r.model_id, "chip_tier", JSON.stringify(tierFromScore(sc)));
+      const gm = chipScore(JSON.parse(r.value), gaming);
+      if (gm !== null) put.run(r.model_id, "chip_gaming", JSON.stringify(gm));
     }
   }
   // Tableau 2023–2026 (document fourni) : complète seulement les champs encore vides, après toutes les sources officielles.

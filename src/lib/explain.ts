@@ -172,9 +172,9 @@ function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
       return mah !== null && inch !== null ? `Batterie annoncée de ${mah.toLocaleString("fr-FR")} mAh pour un écran de ${dec(inch)}″.` : null;
     }
     case "jeux": {
-      const sc = num(s.chip_score), hz = num(s.refresh_hz);
+      const sc = num(s.chip_gaming) ?? num(s.chip_score), hz = num(s.refresh_hz);
       return typeof s.chip === "string"
-        ? `Pour les jeux, puce ${s.chip}${sc !== null ? ` (indice PickJust ${sc}/100)` : ""}${hz && hz >= 120 ? ` et écran ${hz} Hz` : ""}.`
+        ? `Pour les jeux, puce ${s.chip}${sc !== null ? ` (indice ${num(s.chip_gaming) !== null ? "jeux " : ""}PickJust ${sc}/100)` : ""}${hz && hz >= 120 ? ` et écran ${hz} Hz` : ""}.`
         : null;
     }
     case "une_main": {

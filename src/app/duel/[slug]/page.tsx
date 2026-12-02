@@ -57,6 +57,9 @@ export default async function Page({ params }: Params) {
   if (ca !== null && cb !== null)
     facts.push(ca === cb ? `Puissance : puces de même niveau (indice PickJust ${ca}/100).`
       : `Puissance : avantage ${ca > cb ? pa.name : pb.name} (indice PickJust ${Math.max(ca, cb)} contre ${Math.min(ca, cb)}).`);
+  const ga = num(pa?.specs.chip_gaming), gb = num(pb?.specs.chip_gaming);
+  if (ga !== null && gb !== null && Math.abs(ga - gb) >= 5)
+    facts.push(`Jeux 3D : avantage ${ga > gb ? pa.name : pb.name} (indice jeux ${Math.max(ga, gb)} contre ${Math.min(ga, gb)}, partie graphique mesurée).`);
   const ba = num(pa?.specs.battery_mah), bb = num(pb?.specs.battery_mah);
   if (ba !== null && bb !== null && Math.abs(ba - bb) >= 0.05 * Math.min(ba, bb))
     facts.push(`Batterie annoncée : ${ba > bb ? pa.name : pb.name} (${Math.max(ba, bb).toLocaleString("fr-FR")} mAh contre ${Math.min(ba, bb).toLocaleString("fr-FR")}), une capacité, pas une mesure d'autonomie.`);

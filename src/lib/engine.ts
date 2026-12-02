@@ -284,8 +284,8 @@ export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date, 
       return mah === null ? null : mah * AUTONOMY_H_PER_MAH * 0.9 * press;
     }
     case "jeux": {
-      // Indice 0–100 si connu (plus fin), sinon niveau 1–5.
-      const sc = num(s.chip_score);
+      // Indice jeux mesuré (sous-score GPU) si connu, sinon indice général, sinon niveau 1–5.
+      const sc = num(s.chip_gaming) ?? num(s.chip_score);
       const tier = sc !== null ? sc / 20 : num(s.chip_tier);
       if (tier === null) return null;
       const hz = num(s.refresh_hz) ?? 60;

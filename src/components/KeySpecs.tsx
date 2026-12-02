@@ -54,7 +54,7 @@ export function describe(p: {
 
 export function KeySpecs({ specs, ram, storages, selected, scales }: { specs: Record<string, unknown>; ram: number | null; storages: number[]; selected: number | null; scales: Scales }) {
   const chip = normalizeChip(specs.chip) ?? (typeof specs.chip === "string" ? specs.chip : null);
-  const score = num(specs.chip_score), tier = num(specs.chip_tier), mah = num(specs.battery_mah), w = num(specs.charge_w);
+  const score = num(specs.chip_score), tier = num(specs.chip_tier), gaming = num(specs.chip_gaming), mah = num(specs.battery_mah), w = num(specs.charge_w);
   const st = storages.filter((x) => x > 0);
   return (
     <section aria-labelledby="essentiel" className="mt-6">
@@ -67,6 +67,10 @@ export function KeySpecs({ specs, ram, storages, selected, scales }: { specs: Re
             <dd><Gauge value={position(score, scales.chip)} label="Puissance du processeur"
               detail={`Indice ${score}/100${tier ? ` (${CHIP_LEVELS[tier]})` : ""} : plus puissant que ${percentileBelow(score, scales.chip.values)} % des smartphones du catalogue.`}
               from="Moins puissant" to="Plus puissant" /></dd>
+          )}
+          {gaming !== null && (
+            <dd className="text-sm text-muted mt-2">Indice jeux (partie graphique mesurée) : <strong className="text-ink">{gaming}/100</strong>
+              {score !== null && gaming <= score - 12 ? " · plus à l'aise au quotidien qu'en jeu 3D exigeant." : ""}</dd>
           )}
         </div>
         <div className="bg-panel rounded-3xl p-4 col-span-2">

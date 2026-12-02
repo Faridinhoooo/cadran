@@ -13,9 +13,22 @@ describe("verdict", () => {
       specs: { chip_score: 80, chip_tier: 4, chip: "Puce X", refresh_hz: 120, width_mm: 70, weight_g: 170, ip: "IP68" },
       security: securityDeadline(support({ security_end: "2033-08-01", security_end_precision: "mois" }), TODAY),
     })!;
-    expect(v.headline).toMatch(/^Un haut de gamme qui mise sur un suivi logiciel long et la puissance\.$/);
-    expect(v.buyIf.join(" ")).toContain("puce Puce X (indice PickJust 80/100), écran 120 Hz");
+    expect(v.headline).toBe("Un haut de gamme qui mise sur un suivi logiciel long et un format compact.");
+    expect(v.buyIf.join(" ")).toContain("rapide au quotidien");
     expect(v.avoidIf).toEqual([]);
+  });
+
+  it("« jeux exigeants » d'après l'indice jeux mesuré (GPU), pas d'après la gamme", () => {
+    const sec = securityDeadline(null, TODAY);
+    const tensor = verdict({ ...base, specs: { chip: "Tensor G5", chip_score: 67, chip_tier: 4, chip_gaming: 50, refresh_hz: 120 }, security: sec })!;
+    expect(tensor.buyIf.join(" ")).not.toMatch(/jeux exigeants/);
+    expect(tensor.buyIf.join(" ")).toMatch(/rapide au quotidien/);
+    expect(tensor.avoidIf.join(" ")).toMatch(/partie graphique moyenne dans les tests \(indice jeux 50\/100\)/);
+    const elite = verdict({ ...base, specs: { chip: "Snapdragon 8 Elite", chip_score: 91, chip_tier: 5, chip_gaming: 92, refresh_hz: 144 }, security: sec })!;
+    expect(elite.buyIf[0]).toBe("tu joues à des jeux exigeants : puce Snapdragon 8 Elite parmi les plus puissantes du marché (indice jeux PickJust 92/100), écran 144 Hz");
+    // Puce de rang 5 en général mais GPU en retrait : pas de « jeux exigeants ».
+    const cpuOnly = verdict({ ...base, specs: { chip: "Puce Y", chip_score: 86, chip_tier: 5, chip_gaming: 70 }, security: sec })!;
+    expect(JSON.stringify(cpuOnly)).not.toMatch(/jeux exigeants/);
   });
 
   it("une donnée inconnue n'est ni un atout ni un défaut technique", () => {

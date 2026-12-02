@@ -30,6 +30,25 @@ export function normalizeChip(raw: unknown): string | null {
 
 export type ChipScores = Record<string, number>;
 
+/** Mesures publiées (AnTuTu v11, milliers de points) : [total, GPU, source]. Voir data/sources/chip-scores.json. */
+export type ChipMeasures = Record<string, [total: number, gpu: number, source: string]>;
+
+const clamp = (n: number) => Math.max(1, Math.min(100, Math.round(n)));
+/** Indice général 0–100 : score AnTuTu total, échelle logarithmique (200 000 pts → 0, 4,2 millions → 100). */
+export const generalIndex = (totalK: number) => clamp((100 * Math.log(totalK / 200)) / Math.log(21));
+/** Indice jeux 0–100 : score GPU, échelle logarithmique (20 000 pts → 0, 1,6 million → 100). */
+export const gamingIndex = (gpuK: number) => clamp((100 * Math.log(gpuK / 20)) / Math.log(80));
+
+/** Tables d'indices (général et jeux) à partir du fichier de mesures. */
+export function chipIndexes(file: { mesures: ChipMeasures }): { general: ChipScores; gaming: ChipScores } {
+  const general: ChipScores = {}, gaming: ChipScores = {};
+  for (const [k, [t, g]] of Object.entries(file.mesures)) {
+    general[k] = generalIndex(t);
+    gaming[k] = gamingIndex(g);
+  }
+  return { general, gaming };
+}
+
 /** Indice 0–100 d'une puce, ou null si elle n'est pas classée. */
 export function chipScore(raw: unknown, scores: ChipScores): number | null {
   const n = normalizeChip(raw);

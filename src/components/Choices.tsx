@@ -256,7 +256,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
       )}
       <p className="text-xs text-muted">
         Jauges : position du modèle entre le moins et le plus performant des smartphones du catalogue PickJust (hors téléphones gaming).
-        Puissance : indice PickJust de 0 à 100, établi d&apos;après la gamme et la génération des puces (indicatif, pas un test mesuré). Batterie : capacité annoncée par le fabricant, pas une mesure d&apos;autonomie.
+        Puissance : indice PickJust de 0 à 100, calculé d&apos;après les scores AnTuTu publiés par des tests gratuits (garumax, 91mobiles), avec un indice jeux séparé tiré de la partie graphique. Batterie : capacité annoncée par le fabricant, pas une mesure d&apos;autonomie.
       </p>
     </section>
   );

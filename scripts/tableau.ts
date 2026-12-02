@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { chipScore, tierFromScore, type ChipScores } from "../src/lib/chips";
+import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src/lib/chips";
 
 export const TABLEAU_SOURCE = "Tableau « Smartphones 2023–2026 » (document fourni à PickJust, décembre 2026)";
 
@@ -98,7 +98,7 @@ export interface TableauResult { matched: number; unmatched: string[]; filled: {
 
 export function importTableau(db: DatabaseSync): TableauResult {
   const res: TableauResult = { matched: 0, unmatched: [], filled: [], conflicts: [] };
-  const scores = (JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "sources", "chip-scores.json"), "utf8")) as { scores: ChipScores }).scores;
+  const { general: scores, gaming } = chipIndexes(JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "sources", "chip-scores.json"), "utf8")) as { mesures: ChipMeasures });
   const get = db.prepare("SELECT value, source_name FROM specs WHERE model_id=? AND key=? AND kind='annonce'");
   const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,'annonce',?,NULL,NULL,'editorial')
     ON CONFLICT(model_id, key, kind) DO NOTHING`);
@@ -114,7 +114,8 @@ export function importTableau(db: DatabaseSync): TableauResult {
         res.filled.push({ id, key: k, value: v });
         if (k === "chip") {
           const sc = chipScore(String(v), scores);
-          if (sc !== null) for (const [ck, cv] of [["chip_score", sc], ["chip_tier", tierFromScore(sc)]] as const)
+          const gm = chipScore(String(v), gaming);
+          if (sc !== null) for (const [ck, cv] of [["chip_score", sc], ["chip_tier", tierFromScore(sc)], ...(gm !== null ? [["chip_gaming", gm] as const] : [])] as const)
             if (!get.get(id, ck)) put.run(id, ck, JSON.stringify(cv), "Indice PickJust de puissance des puces (indicatif)");
         }
         continue;

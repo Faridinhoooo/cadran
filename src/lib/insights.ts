@@ -32,7 +32,7 @@ interface Point {
   /** Pour la liste : « tu veux tenir longtemps loin d'une prise (6 000 mAh annoncés) ». */
   long: string;
   /** Thème, pour ne jamais dire une chose et son contraire. */
-  theme: "photo" | "jeux" | "batterie" | "suivi" | "format" | "eau" | "charge" | "garantie" | "memoire";
+  theme: "photo" | "jeux" | "rapidite" | "batterie" | "suivi" | "format" | "eau" | "charge" | "garantie" | "memoire";
 }
 
 export interface Verdict {
@@ -57,9 +57,16 @@ function strengths(i: VerdictInput): Point[] {
   else if (zoom !== null && zoom >= 3 && photo !== "faible")
     out.push({ w: 6, theme: "photo", short: "un vrai zoom optique", long: `tu photographies souvent de loin : téléobjectif ${dec(zoom)}x annoncé` });
 
-  const tier = num(s.chip_tier), hz = num(s.refresh_hz), score = num(s.chip_score);
-  if (tier !== null && tier >= 4 && score !== null)
-    out.push({ w: 8, theme: "jeux", short: "la puissance", long: `tu joues à des jeux exigeants ou gardes beaucoup d'applis ouvertes : ${typeof s.chip === "string" ? `puce ${s.chip}` : "puce"} (indice PickJust ${score}/100)${hz && hz >= 120 ? `, écran ${hz} Hz` : ""}` });
+  const tier = num(s.chip_tier), hz = num(s.refresh_hz), score = num(s.chip_score), gaming = num(s.chip_gaming);
+  const chipLabel = typeof s.chip === "string" ? `puce ${s.chip}` : "puce";
+  // « Jeux exigeants » : seulement si l'indice jeux mesuré (sous-score GPU des tests publiés) est de tout premier
+  // rang (≥ 85). Une puce rapide au quotidien mais au GPU moyen (ex. Google Tensor, pensée pour la photo et l'IA)
+  // est présentée comme rapide, pas comme une puce de joueur.
+  const gamer = gaming !== null ? gaming >= 85 : tier !== null && tier >= 5;
+  if (gamer && score !== null)
+    out.push({ w: 8, theme: "jeux", short: "la puissance", long: `tu joues à des jeux exigeants : ${chipLabel} parmi les plus puissantes du marché (indice jeux PickJust ${gaming ?? score}/100)${hz && hz >= 120 ? `, écran ${hz} Hz` : ""}` });
+  else if (tier !== null && tier >= 4 && score !== null)
+    out.push({ w: 4, theme: "rapidite", short: "la rapidité", long: `tu veux un téléphone rapide au quotidien et beaucoup d'applis ouvertes : ${chipLabel} (indice PickJust ${score}/100)` });
 
   const auto = i.reviews.autonomie?.verdict;
   const mah = num(s.battery_mah);
@@ -98,8 +105,10 @@ function weaknesses(i: VerdictInput): Point[] {
   if (i.reviews.autonomie?.verdict === "faible")
     out.push({ w: 9, theme: "batterie", short: "une autonomie juste", long: `tu es loin d'une prise toute la journée : autonomie jugée faible par ${i.reviews.autonomie.count} tests` });
 
-  const tier = num(s.chip_tier);
+  const tier = num(s.chip_tier), gm = num(s.chip_gaming);
   if (tier !== null && tier <= 2) out.push({ w: 6, theme: "jeux", short: "une puce modeste", long: `tu joues à des jeux 3D récents : puce d'entrée de gamme (niveau ${tier}/5)` });
+  else if (gm !== null && gm < 55 && tier !== null && tier >= 4)
+    out.push({ w: 5, theme: "jeux", short: "une puce moins à l'aise en jeu 3D", long: `tu joues beaucoup à des jeux 3D exigeants : rapide au quotidien, mais partie graphique moyenne dans les tests (indice jeux ${gm}/100)` });
 
   const g = num(s.weight_g), w = num(s.width_mm);
   if (g !== null && g >= 215) out.push({ w: 5, theme: "format", short: "un poids élevé", long: `tu veux un téléphone léger : ${dec(g)} g` });
