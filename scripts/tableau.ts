@@ -66,7 +66,16 @@ export function readTableau(file = path.join(process.cwd(), "data", "sources", "
   });
 }
 
-const key = (brand: string, name: string) => name.toLowerCase().replace(new RegExp(`^${brand}\\s+`), "").replace(/\s+/g, " ").trim();
+const key = (brand: string, name: string) => name.toLowerCase().replace(/\s*\([^)]*\)/g, "").replace(new RegExp(`^${brand}\\s+`), "").replace(/\s+/g, " ").trim();
+
+/** « Redmi 15C / 15C 5G » → ["Redmi 15C", "Redmi 15C 5G"] : une ligne qui regroupe deux variantes vaut pour chacune. */
+export function variantNames(name: string): string[] {
+  const [first, ...rest] = name.split(" / ");
+  if (!rest.length) return [name];
+  const words = first.split(" ");
+  const prefix = words.slice(0, -1).join(" ");
+  return [first, ...rest.map((r) => (r.split(" ")[0] === words[words.length - 1] || /^[A-Z]?\d/.test(r) ? `${prefix} ${r}`.trim() : r))];
+}
 
 /** Fiche existante correspondant à une ligne : nom identique, ou même nom + « 5G » s'il n'existe pas de variante sans 5G. */
 export function matchModel(db: DatabaseSync, brand: string, name: string): string | null {
@@ -76,6 +85,11 @@ export function matchModel(db: DatabaseSync, brand: string, name: string): strin
   if (exact) return exact.id;
   if (/5g$/.test(k)) return null;
   return rows.find((r) => key(brand, r.name) === `${k} 5g`)?.id ?? null;
+}
+
+/** Toutes les fiches visées par une ligne (une par variante nommée). */
+export function matchModels(db: DatabaseSync, brand: string, name: string): string[] {
+  return [...new Set(variantNames(name).map((n) => matchModel(db, brand, n)).filter((x): x is string => !!x))];
 }
 
 const TOL: Record<string, number> = { battery_mah: 0.02, weight_g: 0.015, screen_in: 0.01, charge_w: 0, refresh_hz: 0, ram_gb: 0, optical_zoom: 0.05 };
@@ -89,8 +103,9 @@ export function importTableau(db: DatabaseSync): TableauResult {
   const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,'annonce',?,NULL,NULL,'editorial')
     ON CONFLICT(model_id, key, kind) DO NOTHING`);
   for (const row of readTableau()) {
-    const id = matchModel(db, row.brand, row.name);
-    if (!id) { res.unmatched.push(`${row.brand} ${row.name}`); continue; }
+    const ids = matchModels(db, row.brand, row.name);
+    if (!ids.length) { res.unmatched.push(`${row.brand} ${row.name}`); continue; }
+    for (const id of ids) {
     res.matched++;
     for (const [k, v] of Object.entries(row.values)) {
       const prev = get.get(id, k) as { value: string; source_name: string } | undefined;
@@ -108,6 +123,7 @@ export function importTableau(db: DatabaseSync): TableauResult {
       const ours = Number(JSON.parse(prev.value));
       if (Number.isFinite(ours) && Math.abs(ours - Number(v)) > TOL[k] * Math.max(ours, 1))
         res.conflicts.push({ id, name: row.name, key: k, ours, source: prev.source_name, tableau: v });
+    }
     }
   }
   return res;

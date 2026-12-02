@@ -31,7 +31,10 @@ export function describe(p: {
   const score = num(s.chip_score), mah = num(s.battery_mah), inch = num(s.screen_in), hz = num(s.refresh_hz), w = num(s.charge_w);
   const kind = p.form === "pliable" ? "pliable" : p.form === "clapet" ? "à clapet" : null;
   const parts: string[] = [];
-  parts.push(`Le ${p.name} est un smartphone${kind ? ` ${kind}` : ""}${p.segment ? ` ${SEGMENT_LABELS[p.segment].toLowerCase()}` : ""} de ${p.brand}${p.releaseLabel ? `, sorti en ${p.releaseLabel}` : ""}.`);
+  // Élision devant une voyelle (« L'iPhone », « d'Apple ») ; « le 11 mars 2026 » pour une date au jour près, sinon « en mars 2026 ».
+  const vowel = (x: string) => /^[aeiouyàâéèêîôû]/i.test(x);
+  const when = p.releaseLabel ? (/^\d{1,2}(?:er)? \S+ \d{4}$/.test(p.releaseLabel) ? `le ${p.releaseLabel}` : `en ${p.releaseLabel}`) : null;
+  parts.push(`${vowel(p.name) ? "L'" : "Le "}${p.name} est un smartphone${kind ? ` ${kind}` : ""}${p.segment ? ` ${SEGMENT_LABELS[p.segment].toLowerCase()}` : ""} ${vowel(p.brand) ? "d'" : "de "}${p.brand}${when ? `, sorti ${when}` : ""}.`);
   const core = [
     chip ? `la puce ${chip}${score !== null ? ` (indice de puissance ${score}/100)` : ""}` : null,
     p.ram ? `${p.ram} Go de mémoire vive` : null,

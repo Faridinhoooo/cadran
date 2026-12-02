@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DatabaseSync } from "node:sqlite";
-import { importReleves, importTableau, parseCameras, parseRow, readTableau, TABLEAU_SOURCE } from "../scripts/tableau";
+import { importReleves, importTableau, variantNames, parseCameras, parseRow, readTableau, TABLEAU_SOURCE } from "../scripts/tableau";
 
 const row = (l: string) => parseRow(l.split("|"));
 
@@ -24,10 +24,15 @@ describe("tableau 2023–2026", () => {
     expect(parseCameras("200 + 12 UW + 10 (3x) + 50 (5x)")).toEqual({ text: "200 Mpx principal, 12 Mpx ultra grand-angle, 10 Mpx téléobjectif 3x, 50 Mpx téléobjectif 5x", zoom: 5 });
     expect(parseCameras(`50 (1") + 50 (3,2x) + 50 UW`)?.zoom).toBe(3.2);
   });
+  it("une ligne à deux variantes vaut pour chacune", () => {
+    expect(variantNames("Redmi 15C / 15C 5G")).toEqual(["Redmi 15C", "Redmi 15C 5G"]);
+    expect(variantNames("Galaxy A15 / A15 5G")).toEqual(["Galaxy A15", "Galaxy A15 5G"]);
+    expect(variantNames("Pixel 9a")).toEqual(["Pixel 9a"]);
+  });
   it("toutes les lignes du fichier se lisent", () => {
     const rows = readTableau();
-    expect(rows.length).toBe(230);
-    expect(rows.every((r) => r.cols.length === 9)).toBe(true);
+    expect(rows.length).toBe(231);
+    expect(rows.every((r) => r.cols.length === 10)).toBe(true);
   });
   it("complète seulement les champs vides et signale les écarts", () => {
     const db = new DatabaseSync(":memory:");
