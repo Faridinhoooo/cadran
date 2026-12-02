@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { siteUrl } from "@/lib/site-config";
 
@@ -48,33 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenu" className="flex-1">
           {children}
         </main>
-        <footer className="mt-24 bg-panel">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div>
-              <Link href="/" aria-label="PickJust, accueil"><Logo size={30} /></Link>
-              <p className="text-sm text-muted mt-3 max-w-xs">
-                Le bon smartphone pour ton budget. Prix en euros, marché français. Aucune inscription, aucune donnée personnelle collectée.
-              </p>
-            </div>
-            {[
-              ["Choisir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"], ["/suivis", "Mes suivis de prix"]]],
-              ["Guides", [["/meilleurs-smartphones", "Meilleurs par budget"], ["/meilleurs-smartphones/300", "À 300 €"], ["/meilleurs-smartphones/500", "À 500 €"]]],
-              ["Transparence", [["/couverture", "Sources et méthode"], ["/classement", "Comment nous classons"], ["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]]],
-            ].map(([title, links]) => (
-              <nav key={title as string} aria-label={title as string}>
-                <p className="text-sm font-semibold">{title as string}</p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {(links as string[][]).map(([href, label]) => (
-                    <li key={href}><Link href={href} className="text-muted hover:text-text transition-colors">{label}</Link></li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
-          <div className="border-t border-line">
-            <p className="mx-auto max-w-7xl px-4 sm:px-6 py-4 text-xs text-muted">© {new Date().getFullYear()} PickJust · Les prix peuvent changer chez le vendeur : vérifie toujours le montant final avant de payer.</p>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );
