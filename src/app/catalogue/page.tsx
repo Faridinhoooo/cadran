@@ -122,6 +122,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         </div>
       </form>
 
+      {!sp.marque && !q && (
+        <section aria-labelledby="marques" className="mt-8">
+          <h2 id="marques" className="display text-2xl sm:text-3xl mb-4">Les marques</h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            {navBrands.filter((b) => !b.parent_id).map((b) => {
+              const subs = allBrands.filter((c) => c.parent_id === b.id && has(c.id));
+              const total = (brandCount.get(b.id) ?? 0) + subs.reduce((t, c) => t + (brandCount.get(c.id) ?? 0), 0);
+              return (
+                <li key={b.id}>
+                  <Link href={href({ marque: b.id, gamme: undefined })}
+                    className="group h-full min-h-[104px] bg-panel border border-line rounded-2xl px-3 py-4 flex flex-col items-center justify-center gap-1.5 text-center hover:border-text/30 hover:bg-panel-2 transition-colors">
+                    <span className="text-xl sm:text-2xl font-extrabold tracking-tight leading-none group-hover:text-red">{b.name}</span>
+                    <span className="text-xs text-muted">{total} modèle{total > 1 ? "s" : ""}{subs.length ? ` · avec ${subs.map((c) => c.name).join(", ")}` : ""}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       <div className="mt-6 grid lg:grid-cols-[230px_1fr] gap-8 items-start">
         <nav aria-label="Marques et gammes" className="text-sm">
           <h2 className="font-bold uppercase tracking-wider text-muted text-xs mb-2">Marques</h2>

@@ -21,6 +21,7 @@ import { SpecSheet, type SpecLine } from "@/components/SpecSheet";
 import { CompareToggle, CompareTray } from "@/components/CompareTray";
 import { MARKET_WINDOW_DAYS } from "@/lib/market";
 import { siteConfig } from "@/lib/site-config";
+import { buildFaq } from "@/lib/faq";
 
 export const dynamic = "force-dynamic";
 
@@ -441,6 +442,33 @@ export default async function Page({ params, searchParams }: Params) {
 
         </div>
       </details>
+
+      {(() => {
+        const t = (c: "neuf" | "reconditionne") => { const [p, sub] = tile(c); return p ? `${p}${sub ? ` (${sub})` : ""}` : null; };
+        const faq = buildFaq({ name: m.name, brand: m.brand_name, release: m.release_date ? rel.date : null, specs, net5g: audit?.net5g ?? null, priceNew: t("neuf"), priceRefurb: t("reconditionne") });
+        if (!faq.length) return null;
+        return (
+          <section aria-labelledby="faq" className="mt-12">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+              "@context": "https://schema.org", "@type": "FAQPage",
+              mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }).replace(/</g, "\\u003c") }} />
+            <h2 id="faq" className="display text-2xl sm:text-3xl mb-4">Questions fréquentes</h2>
+            <div className="bg-panel rounded-3xl divide-y divide-line overflow-hidden">
+              {faq.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-5 py-4 min-h-[56px] flex items-center justify-between gap-4 font-semibold hover:bg-panel-2">
+                    <span>{f.q}</span>
+                    <span aria-hidden className="text-muted shrink-0 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="px-5 pb-4 -mt-1 text-text/85 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="text-xs text-muted mt-2">Réponses générées à partir des caractéristiques sourcées de cette fiche.</p>
+          </section>
+        );
+      })()}
       <CompareTray />
     </div>
   );

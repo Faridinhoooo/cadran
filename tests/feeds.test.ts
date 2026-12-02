@@ -79,6 +79,15 @@ describe("Open Icecat et Google Store", () => {
     });
     expect(m.specs).toMatchObject({ screen_in: 6.7, battery_mah: 5000, weight_g: 192, width_mm: 77.9, ip: "IP54" });
     expect(m).toMatchObject({ storageGb: 128, securityEnd: "2031-08-31", gtins: ["8806097640257"] });
+    // « Zoom 2x qualité optique » (recadrage du 50 Mpx répété en 3e caméra) : pas un téléobjectif.
+    const cam = (a: string, b: string, c: string, zoom: string) => mapIcecat({
+      GeneralInfo: { IcecatId: 2, Brand: "Samsung", BrandPartCode: "SM-F741B", GTIN: [], Title: "t" },
+      FeaturesGroups: [{ Features: [f(12435, a), f(27588, b), f(35935, c), f(1, zoom, "Zoom optique")] }],
+    }).specs;
+    expect(cam("50 MP", "12 MP", "50 MP", "2x")).toMatchObject({ optical_zoom: 1, cameras: "50 Mpx + 12 Mpx" });
+    // Vrai téléobjectif 2x (Z Fold3 : trois capteurs 12 Mpx) et téléobjectif 3x : inchangés.
+    expect(cam("12 MP", "12 MP", "12 MP", "2x")).toMatchObject({ optical_zoom: 2, cameras: "12 Mpx + 12 Mpx + 12 Mpx" });
+    expect(cam("50 MP", "10 MP", "12 MP", "3x")).toMatchObject({ optical_zoom: 3 });
   });
   it("Google Store : prix « à partir de » seulement si la page est celle du modèle", () => {
     const html = `<title>Pixel 9a - Google Store</title><div data-test="price">À partir de 399 €</div> Livraison standard gratuite`;

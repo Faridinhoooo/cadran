@@ -53,12 +53,18 @@ export function mapIcecat(p: IcecatProduct) {
   if (fam && byId.get("47")) v.chip = `${fam} ${byId.get("47")}`.trim();
   if (byId.get("7861")) v.ram_gb = n(byId.get("7861"));
   if (byId.get("730")) v.expandable = true;
-  const cams = ["12435", "27588", "35935"].map((id) => byId.get(id)).filter(Boolean) as string[];
-  if (cams.length) v.cameras = cams.map((c) => `${n(c)} Mpx`).join(" + ");
+  let cams = (["12435", "27588", "35935"].map((id) => byId.get(id)).filter(Boolean) as string[]).map((c) => n(c));
   const stab = `${byId.get("8062") ?? ""} ${byId.get("1578") ?? ""}`;
   if (/optical|optique|OIS/i.test(stab)) v.ois = true;
   const optZoom = byName.get("zoom optique");
   if (optZoom) v.optical_zoom = n(optZoom);
+  // « Zoom 2x qualité optique » de Samsung : recadrage du capteur principal (50 Mpx ou plus), pas un téléobjectif.
+  // Icecat le déclare comme zoom optique 2 et répète le capteur principal en troisième caméra.
+  if (v.optical_zoom === 2 && cams.length === 3 && cams[2] === cams[0] && cams[0] >= 48) {
+    v.optical_zoom = 1;
+    cams = cams.slice(0, 2);
+  }
+  if (cams.length) v.cameras = cams.map((c) => `${c} Mpx`).join(" + ");
   if (byId.get("40629")) v.five_g = /5G/.test(byId.get("40629")!);
   if (/eSIM/i.test(`${byId.get("9166") ?? ""} ${byName.get("type de carte sim") ?? ""}`)) v.esim = true;
   const nfc = byName.get("communication en champ proche (nfc)") ?? byName.get("nfc");
