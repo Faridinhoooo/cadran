@@ -1347,7 +1347,7 @@ async function main() {
       const run = startRun(db, "Relevés sur pages officielles (champs vides)");
       const r = importReleves(db);
       run.stats.updated = r.filled + r.replaced;
-      run.stats.notes.push(`${r.filled} champs complétés, ${r.replaced} saisies éditoriales remplacées`);
+      run.stats.notes.push(`${r.filled} champs complétés, ${r.replaced} saisies éditoriales remplacées, ${r.configs} capacité(s) ajoutée(s)`);
       if (r.unknown.length) run.stats.notes.push(`fiches inconnues : ${r.unknown.join(", ")}`);
       run.finish();
       console.log(`[Relevés officiels] ${run.stats.notes.join(" ; ")}`);

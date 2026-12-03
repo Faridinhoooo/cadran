@@ -132,7 +132,9 @@ export function importTableau(db: DatabaseSync): TableauResult {
 
 // ───────────── Relevés manuels sur pages officielles (data/sources/official-releves.json) ─────────────
 
-interface Releves { checked_at: string; sources: Record<string, string>; models: Record<string, { src: string; url: string; values: Record<string, unknown>; replaceEditorial?: string[]; note?: string }> }
+interface Releves { checked_at: string; sources: Record<string, string>; models: Record<string, { src: string; url: string; values: Record<string, unknown>; replaceEditorial?: string[]; note?: string;
+  /** Capacités (et RAM) lues sur la page officielle : ajoutées seulement si absentes, jamais modifiées. */
+  configs?: { storage: number; ram: number | null }[] }> }
 
 /**
  * Valeurs relevées à la main sur une page officielle (assistance Apple, aide Pixel…) pour des modèles sans page produit
@@ -147,7 +149,8 @@ export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), 
     ON CONFLICT(model_id, key, kind) DO NOTHING`);
   const replace = db.prepare(`UPDATE specs SET value=?, source_name=?, source_url=?, checked_at=?, level='officiel'
     WHERE model_id=? AND key=? AND kind='annonce' AND level='editorial'`);
-  const res = { filled: 0, replaced: 0, unknown: [] as string[] };
+  let addConfig: ReturnType<DatabaseSync["prepare"]> | null = null;
+  const res = { filled: 0, replaced: 0, configs: 0, unknown: [] as string[] };
   for (const [id, m] of Object.entries(data.models)) {
     if (!exists.get(id)) { res.unknown.push(id); continue; }
     const src = m.note ? `${data.sources[m.src]} — ${m.note}` : data.sources[m.src];
@@ -155,6 +158,10 @@ export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), 
       const added = Number(put.run(id, k, JSON.stringify(v), src, m.url, data.checked_at).changes);
       res.filled += added;
       if (!added && m.replaceEditorial?.includes(k)) res.replaced += Number(replace.run(JSON.stringify(v), src, m.url, data.checked_at, id, k).changes);
+    }
+    for (const c of m.configs ?? []) {
+      addConfig ??= db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING");
+      res.configs += Number(addConfig.run(`${id}-${c.storage}`, id, c.storage, c.ram).changes);
     }
   }
   return res;

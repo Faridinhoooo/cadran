@@ -71,4 +71,14 @@ describe("tableau 2023–2026", () => {
     expect(db.prepare("SELECT value, level FROM specs WHERE model_id='samsung-galaxy-a26-5g' AND key='chip'").get()).toEqual({ value: '"Exynos 1380"', level: "officiel" });
     expect(db.prepare("SELECT value FROM specs WHERE model_id='samsung-galaxy-a57-5g' AND key='chip'").get()).toEqual({ value: '"Autre"' });
   });
+  it("relevés officiels : capacités ajoutées seulement si absentes", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`CREATE TABLE models (id TEXT, brand_id TEXT, name TEXT, is_test INTEGER DEFAULT 0);
+      CREATE TABLE specs (model_id TEXT, key TEXT, value TEXT, kind TEXT, source_name TEXT, source_url TEXT, checked_at TEXT, level TEXT, PRIMARY KEY (model_id, key, kind));
+      CREATE TABLE configs (id TEXT PRIMARY KEY, model_id TEXT, storage_gb INTEGER, ram_gb INTEGER);
+      INSERT INTO models (id, brand_id, name) VALUES ('samsung-galaxy-z-flip7-fe','samsung','Galaxy Z Flip7 FE');`);
+    expect(importReleves(db).configs).toBe(1);
+    expect(db.prepare("SELECT storage_gb, ram_gb FROM configs WHERE model_id='samsung-galaxy-z-flip7-fe'").all().map((r) => ({ ...r }))).toEqual([{ storage_gb: 128, ram_gb: 8 }]);
+    expect(importReleves(db).configs).toBe(0);
+  });
 });

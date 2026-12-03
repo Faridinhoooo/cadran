@@ -15,7 +15,9 @@
   "nothing-fr": "Nothing — caractéristiques officielles (boutique France, fr.nothing.tech)",
   "samsung-support-be": "Samsung Belgique — assistance officielle (samsung.com/be_fr)",
   "samsung-newsroom-id": "Samsung Newsroom Indonesia — communiqué officiel (news.samsung.com/id)",
-  "samsung-ie": "Samsung Irlande — fiche produit officielle (samsung.com/ie, référence européenne EUB)"
+  "samsung-ie": "Samsung Irlande — fiche produit officielle (samsung.com/ie, référence européenne EUB)",
+  "google-store": "Google Store France — caractéristiques techniques (store.google.com/fr)",
+  "samsung-fr": "Samsung France — fiche technique officielle (samsung.com/fr)"
  },
  "models": {
   "apple-iphone-14-pro-max": {
@@ -1085,6 +1087,48 @@
     "chip"
    ],
    "note": "« AP: Exynos 1380 (Global), Exynos 1280 (LA) » pour la référence européenne SM-A266BZKCEUB (relevé le 2026-12-03)"
+  },
+  "google-pixel-9a": {
+   "src": "google-store",
+   "url": "https://store.google.com/fr/product/pixel_9a_specs?hl=fr",
+   "note": "grand angle 48 Mpx ƒ/1,7 avec stabilisation optique, ultra grand-angle 13 Mpx ƒ/2,2 120°, caméra avant 13 Mpx, zoom haute résolution x8 (numérique) ; relevé le 03-12-2026",
+   "values": {
+    "cameras": "48 Mpx principal, 13 Mpx ultra grand-angle",
+    "ois": true,
+    "optical_zoom": 1
+   },
+   "replaceEditorial": [
+    "cameras",
+    "ois",
+    "optical_zoom"
+   ]
+  },
+  "google-pixel-10": {
+   "src": "google-store",
+   "url": "https://store.google.com/fr/product/pixel_10_specs?hl=fr",
+   "note": "grand angle 48 Mpx ƒ/1,7, ultra grand-angle 13 Mpx ƒ/2,2 120°, téléobjectif 10,8 Mpx zoom optique x5 stabilisé, caméra avant 10,5 Mpx, zoom haute résolution x20 ; relevé le 03-12-2026",
+   "values": {
+    "cameras": "48 Mpx principal, 13 Mpx ultra grand-angle, 10,8 Mpx téléobjectif 5x",
+    "ois": true,
+    "optical_zoom": 5
+   },
+   "replaceEditorial": [
+    "cameras",
+    "ois",
+    "optical_zoom"
+   ]
+  },
+  "samsung-galaxy-z-flip7-fe": {
+   "src": "samsung-fr",
+   "url": "https://www.samsung.com/fr/smartphones/galaxy-z-flip7-fe/specs/",
+   "note": "section « Stockage/Mémoire » : 8 Go de mémoire, 128 Go de stockage ; relevé le 03-12-2026",
+   "values": {},
+   "configs": [
+    {
+     "storage": 128,
+     "ram": 8
+    }
+   ]
   }
  }
 }
