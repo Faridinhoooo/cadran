@@ -145,7 +145,9 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
 
   // 1. Apple
   try {
-    const html = await (await fetch("https://support.apple.com/fr-fr/108044", { headers: { "User-Agent": UA, "Accept-Language": "fr-FR" } })).text();
+    const res = await fetch("https://support.apple.com/fr-fr/108044", { headers: { "User-Agent": UA, "Accept-Language": "fr-FR" }, signal: AbortSignal.timeout(30_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
     for (const [name, codes] of parseAppleModelNumbers(html)) {
       const id = findByName(["apple"], name === "iPhone Air" ? "iPhone 17 Air" : name);
       for (const c of codes) add(c, id);
@@ -198,6 +200,10 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
     const score = (x: EprelRecord) => (x.availabilityInEUEEACountries === "ALL" ? 1e9 : 0) + Number(x.eprelRegistrationNumber);
     if (!prev || score(r) > score(prev)) chosen.set(id, r);
   }
+  // 5 bis. Rattachements déjà validés (numéro d'enregistrement EPREL du relevé versionné) : correspondance exacte,
+  // utilisée quand la source des codes est indisponible (ex. page Apple refusée). Les garde-fous s'appliquent ensuite.
+  const byRegistration = linkByRegistration(records, chosen, root, known);
+  if (byRegistration) stats.notes.push(`${byRegistration} modèle(s) rattaché(s) par leur numéro d'enregistrement EPREL déjà validé`);
 
   const today = new Date().toISOString().slice(0, 10);
   const put = (id: string, key: string, kind: "annonce" | "mesure", value: unknown, url: string, overwriteOfficial: boolean) =>
@@ -237,6 +243,25 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
   if (process.env.VERCEL !== "1") writeEprelReleve(db, root);
   if (process.env.EPREL_DEBUG) for (const [id, r] of chosen) stats.notes.push(`  ${id} ← ${r.supplierOrTrademark} ${r.modelIdentifier} (${r.ratedBatteryCapacity} mAh, ${r.batteryEndurancePerCycleInHours} h)`);
   stats.notes.push(`${records.length} fiches smartphone EPREL ; ${chosen.size} modèles du catalogue rattachés ; ${unmatched} fiches sans correspondance certaine (ignorées) ; ${rejected} écartées par les garde-fous ; ${codeToModel.size} codes connus`);
+}
+
+/** Complète `chosen` avec les modèles du relevé versionné dont la fiche (même numéro d'enregistrement) est présente
+ *  dans la réponse de l'API. Ne remplace jamais un rattachement déjà trouvé ; une fiche déjà prise par un autre modèle est ignorée. */
+export function linkByRegistration(records: EprelRecord[], chosen: Map<string, EprelRecord>, root: string, known: Set<string>): number {
+  const f = relevePath(root);
+  if (!fs.existsSync(f)) return 0;
+  const rel = JSON.parse(fs.readFileSync(f, "utf8")) as EprelReleve;
+  const byReg = new Map(records.map((r) => [String(r.eprelRegistrationNumber), r]));
+  const taken = new Set([...chosen.values()].map((r) => String(r.eprelRegistrationNumber)));
+  let n = 0;
+  for (const [id, m] of Object.entries(rel.models)) {
+    const r = byReg.get(String(m.registration));
+    if (!known.has(id) || chosen.has(id) || !r || taken.has(String(m.registration))) continue;
+    chosen.set(id, r);
+    taken.add(String(m.registration));
+    n++;
+  }
+  return n;
 }
 
 /** Clés EPREL : [clé, nature, remplace une valeur déjà relevée ?] (capacité et IP : la fiche constructeur prime). */

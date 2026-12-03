@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { checkVariant, filterIndexLines, importIcecatVariants, mapIcecat, probeSamsungVariants, samsungBase, samsungRegion, type IcecatProduct } from "../scripts/icecat";
-import { applyEprelReleve, eprelAuth, fetchEprel, EPREL_RELEVE_MAX_JOURS } from "../scripts/eprel";
+import { applyEprelReleve, eprelAuth, fetchEprel, linkByRegistration, EPREL_RELEVE_MAX_JOURS } from "../scripts/eprel";
 import { botUserAgent } from "../src/lib/user-agent";
 import { openDb } from "../src/lib/db";
 
@@ -95,6 +95,20 @@ describe("EPREL : API officielle seulement avec clé, sinon relevé versionné d
     expect(db.prepare("SELECT value, source_url FROM specs WHERE key='autonomy_h'").get()).toEqual({ value: "40", source_url: "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/42" });
     // La capacité publiée par le fabricant reste prioritaire.
     expect(db.prepare("SELECT value FROM specs WHERE key='battery_mah'").get()).toEqual({ value: "5000" });
+  });
+  it("mode clé : rattachement par numéro d'enregistrement déjà validé, sans écraser ni dédoubler", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "eprel-reg-"));
+    fs.mkdirSync(path.join(root, "data", "sources"), { recursive: true });
+    fs.writeFileSync(path.join(root, "data", "sources", "eprel-releve.json"), JSON.stringify({ _about: "", checked_at: "2026-11-30", models: {
+      m1: { registration: "42", checked_at: "x", values: {} }, m2: { registration: "43", checked_at: "x", values: {} },
+      m3: { registration: "44", checked_at: "x", values: {} }, inconnu: { registration: "45", checked_at: "x", values: {} } } }));
+    const rec = (n: number) => ({ eprelRegistrationNumber: String(n) }) as unknown as Parameters<typeof linkByRegistration>[0][number];
+    const chosen = new Map([["m2", rec(99)], ["autre", rec(44)]]);
+    expect(linkByRegistration([rec(42), rec(43), rec(44), rec(45)], chosen, root, new Set(["m1", "m2", "m3", "autre"]))).toBe(1);
+    expect(chosen.get("m1")?.eprelRegistrationNumber).toBe("42"); // ajouté
+    expect(chosen.get("m2")?.eprelRegistrationNumber).toBe("99"); // rattachement existant conservé
+    expect(chosen.has("m3")).toBe(false); // fiche 44 déjà prise par un autre modèle
+    expect(chosen.has("inconnu")).toBe(false); // modèle absent du catalogue
   });
 });
 
