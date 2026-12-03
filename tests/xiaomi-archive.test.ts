@@ -61,3 +61,20 @@ describe("historique des prix", () => {
     expect(isStale("2026-11-25", new Date("2026-12-03T12:00:00Z"))).toBe(true);
   });
 });
+
+describe("identifiants candidats Xiaomi", () => {
+  const f = JSON.parse(fs.readFileSync(path.join("data", "sources", "identifiants-candidats.json"), "utf8")) as { identifiers: { scheme: string; value: string; status: string; regulatory_ref: string | null }[] };
+  const ok13 = (e: string) => /^\d{13}$/.test(e) && (10 - ([...e.slice(0, 12)].reduce((s, d, i) => s + Number(d) * (i % 2 ? 3 : 1), 0) % 10)) % 10 === Number(e[12]);
+  it("clés EAN-13 valides, aucun identifiant validé automatiquement, références réglementaires séparées", () => {
+    for (const x of f.identifiers) {
+      if (x.scheme === "gtin") expect(ok13(x.value), x.value).toBe(true);
+      expect(["a_valider", "incomplet"]).toContain(x.status);
+      expect(x.regulatory_ref ?? "").not.toContain(x.value);
+    }
+  });
+  it("aucune correspondance validée sans décision manuelle", () => {
+    const m = JSON.parse(fs.readFileSync(path.join("data", "sources", "correspondances-flux.json"), "utf8")) as { matches: { value: string }[] };
+    const cand = new Set(f.identifiers.map((x) => x.value));
+    expect(m.matches.filter((x) => cand.has(x.value))).toEqual([]);
+  });
+});

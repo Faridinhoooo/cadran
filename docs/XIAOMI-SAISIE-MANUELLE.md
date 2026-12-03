@@ -96,3 +96,50 @@ Pour les autres fiches Xiaomi de l'archive (68), aucune action n'est urgente. El
    - Les caractéristiques Open Icecat s'ajoutent dès que l'EAN est connu.
    - Une fois toutes les fiches confirmées, l'archive pourra être retirée (sur ta décision).
 5. **Autres constructeurs.** Apple, Samsung et le Google Store acceptent aujourd'hui notre robot. S'ils le refusent un jour, le même mécanisme s'appliquera : ajout du domaine à `REFUSED_HOSTS` (`src/lib/user-agent.ts`), arrêt des requêtes, saisie manuelle ou flux autorisé.
+
+## 5. Dossier de recherche manuelle du 3 décembre 2026 : ce qui a été intégré
+
+### Ce qui a pu être contrôlé
+
+- **EPREL (API officielle).** J'ai lu les fiches de 8 modèles : la référence réglementaire, la marque vérifiée, la disponibilité « ALL » et la date de mise sur le marché de l'UE.
+  - **REDMI 17 5G** : sa date passe de « corroborée » à **officielle**, avec le mois de mise sur le marché de l'UE (août 2026, fiche 2751236, déclarée le 06-08-2026). Les sources de presse précédentes sont conservées.
+  - **POCO X8** : EPREL déclare une mise sur le marché de l'UE au 01-10-2026, alors que deux sources de presse indiquent une vente en Europe dès septembre 2026. La date corroborée (septembre) est conservée et l'écart est signalé.
+  - **REDMI Note 15 Pro et Note 15 Pro+** : EPREL déclare le 13-12-2025 pour l'UE, et la date française officielle déjà enregistrée est janvier 2026. Les deux portées restent distinctes, sans changement.
+- **EAN.** Les 31 EAN ont une clé de contrôle EAN-13 valide. Open Icecat en connaît 23, mais leur contenu est réservé à l'offre payante, que je n'ai pas consultée. Aucun EAN n'a donc pu être confirmé par une source contrôlable.
+- **Caractéristiques.** Le dossier concorde avec l'archive officielle mi.com pour la batterie, la recharge, l'écran, la fréquence, la photo et l'IP. Aucune valeur n'a été modifiée, car mi.com ne peut plus être contrôlé.
+  - **Contradiction à trancher par capture :** recharge du Xiaomi 17T, 50 W dans l'archive contre 67 W dans le dossier.
+  - **Valeurs non retenues :** la RAM des variantes 512 Go et 1 To des POCO F9 Ultra et Xiaomi 17T Pro, la RAM du Note 17 Pro, la variante 8/256 Go du Note 14 Pro et du POCO X8, et la variante 8/512 Go du POCO X8 Pro et du Note 15 Pro. Elles restent à confirmer par capture.
+
+### Identifiants : `data/sources/identifiants-candidats.json` et `/admin/rapprochements`
+
+- **15 EAN « à valider »** (variante complète, cohérente avec les capacités relevées) :
+
+| Fiche | EAN et variante |
+|---|---|
+| REDMI 15C 5G | 6932554458607 (4/128 noir), 6932554458614 (4/256 noir), 6932554459604 (4/256 violet) |
+| REDMI 15 5G | 6932554452131 (4/128 noir), 6932554454234 (8/256 gris) |
+| REDMI 17 5G | 6939093008690 (4/128 noir) |
+| REDMI Note 15 5G | 6932554469658 (6/128 violet) |
+| REDMI Note 17 5G | 6939093020425 (6/256 noir) |
+| REDMI Note 15 Pro+ 5G | 6932554481605 (8/256 marron) |
+| REDMI 13C 5G | 6941812776049 (4/128 noir), 6941812776001 (4/128 argent) |
+| Xiaomi 17T | 6932554448417 (12/256 noir), 6932554448967 (12/256 blanc), 6932554447939 (12/512 noir) |
+| Xiaomi 17T Pro | 6932554424053 (12/256 noir) |
+
+  Ne valide un EAN que si tu as vu au moins deux sources indépendantes, ou une source constructeur, qui le rattachent à cette variante exacte.
+- **16 EAN « incomplets »** : capacité ou RAM absente, variante non relevée, contradiction ou source unique. Le motif est indiqué pour chacun. Ils ne peuvent pas être validés en l'état.
+- **3 références fabricant « incomplètes »** : MZB0PFUEU, MZB0MIGEU et RN15PRO5G8256N. La dernière a le format d'un code marchand.
+- La file `/admin/rapprochements` est locale. Le fichier versionné garde la même liste, au cas où elle serait perdue.
+
+### Captures qui manquent encore
+
+Ce sont des captures que tu fais toi-même dans ton navigateur ; aucune n'est à demander à un robot.
+
+1. **Date de lancement française** : REDMI 15C 5G (FAQ KA-909795 ou KA-897024 ; je ne garderai que le mois), REDMI 15 5G, REDMI 13C 5G, REDMI Note 14 Pro 5G, POCO F9 Pro et POCO F9 Ultra (page « poco-f9-series-launch »), Xiaomi 17T Pro (page « xiaomi-17t-series-launch »).
+2. **Variantes et RAM** (page d'achat ou « caractéristiques ») :
+   - POCO F9 Ultra, Xiaomi 17T Pro et REDMI Note 17 Pro ;
+   - POCO X8 : 8/256 Go et 12/256 Go ;
+   - REDMI Note 14 Pro : variante 8/256 Go.
+3. **Recharge du Xiaomi 17T** (page « caractéristiques »).
+4. **REDMI 13C 5G** : sa référence 23124RN87G (étiquette énergie) et sa commercialisation française actuelle. Son support de sécurité n'apparaît pas dans la liste Xiaomi Security Center relevée : il reste bloqué tant que 24 mois restants ne sont pas établis.
+5. **Engagement de mises à jour du système (« maj_os »)** : il manque pour REDMI 15C, REDMI 15, REDMI 13C, Note 14 Pro, POCO F9 Pro et F9 Ultra. L'engagement de sécurité ne le remplace pas.

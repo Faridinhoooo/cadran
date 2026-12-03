@@ -1,0 +1,710 @@
+{
+ "_about": "Identifiants commerciaux (EAN/GTIN, référence fabricant) relevés à la main pour les fiches Xiaomi, REDMI et POCO, distincts des références réglementaires (regulatory_ref : numéro de modèle de l'étiquette énergie). AUCUN n'est validé : chaque identifiant reste une proposition de rapprochement (fichier local data/flux-propositions, écran /admin/rapprochements) jusqu'à une validation manuelle, seule à écrire correspondances-flux.json. Clé EAN-13 contrôlée ; Open Icecat interrogé (contenu Xiaomi réservé à l'offre payante, non consultée). Aucune donnée marchande.",
+ "checked_at": "2026-12-03",
+ "identifiers": [
+  {
+   "scheme": "gtin",
+   "value": "6932554458607",
+   "model_id": "redmi-15c-5g",
+   "regulatory_ref": "2508CRN2BE",
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)",
+    "fiche marchande citée : https://www.fnac.com/Xiaomi-Redmi-15C-5G-128GB-4GB-Dual-SIM-Noir/a21962966/w-4"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554458614",
+   "model_id": "redmi-15c-5g",
+   "regulatory_ref": "2508CRN2BE",
+   "ram_gb": 4,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)",
+    "fiche marchande citée : https://www.e.leclerc/fp/xiaomi-redmi-15c-5g-4-256-midnight-black-6932554458614"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554459604",
+   "model_id": "redmi-15c-5g",
+   "regulatory_ref": "2508CRN2BE",
+   "ram_gb": 4,
+   "storage_gb": 256,
+   "color": "violet",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)",
+    "fiche marchande citée : https://www.movertix.com/fr/redmi-15c-5g-double-sim-violet-avec-256go-et-4go-ram.html"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554452131",
+   "model_id": "redmi-15-5g",
+   "regulatory_ref": "25057RN09E",
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554454234",
+   "model_id": "redmi-15-5g",
+   "regulatory_ref": "25057RN09E",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "gris",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093013151",
+   "model_id": "redmi-17c-5g",
+   "regulatory_ref": "2607FRNEAG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093013137",
+   "model_id": "redmi-17c-5g",
+   "regulatory_ref": "2607FRNEAG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093023105",
+   "model_id": "redmi-17c-5g",
+   "regulatory_ref": "2607FRNEAG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093008690",
+   "model_id": "redmi-17-5g",
+   "regulatory_ref": "26062RN92G",
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554469658",
+   "model_id": "redmi-note-15-5g",
+   "regulatory_ref": "25098RA98G",
+   "ram_gb": 6,
+   "storage_gb": 128,
+   "color": "violet",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093020425",
+   "model_id": "redmi-note-17-5g",
+   "regulatory_ref": "26081RA18G",
+   "ram_gb": 6,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554402471",
+   "model_id": "redmi-note-14-pro-5g",
+   "regulatory_ref": "24090RA29G",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "vert",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "RAM 8 Go différente de la capacité relevée (12/256 Go)"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554406905",
+   "model_id": "redmi-note-14-pro-5g",
+   "regulatory_ref": "24090RA29G",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "bleu",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "RAM 8 Go différente de la capacité relevée (12/256 Go)",
+    "8/256 Go bleu non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554481605",
+   "model_id": "redmi-note-15-pro-plus-5g",
+   "regulatory_ref": "2510ERA8BG",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "marron",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093005774",
+   "model_id": "redmi-note-17-pro-5g",
+   "regulatory_ref": "2607DRA18G",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "bleu",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "RAM non indiquée",
+    "RAM exacte à confirmer (archive 6/256, recherche 8/256)"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant partiel",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093006221",
+   "model_id": "poco-x8",
+   "regulatory_ref": "2607DPC18G",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "RAM 8 Go différente de la capacité relevée (12/256 Go)",
+    "identifiant non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554488277",
+   "model_id": "poco-x8-pro",
+   "regulatory_ref": "2511FPC34G",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554488345",
+   "model_id": "poco-x8-pro",
+   "regulatory_ref": "2511FPC34G",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554492489",
+   "model_id": "poco-x8-pro",
+   "regulatory_ref": "2511FPC34G",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant candidat"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant candidat",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6941812776049",
+   "model_id": "redmi-13c-5g",
+   "regulatory_ref": null,
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6941812776001",
+   "model_id": "redmi-13c-5g",
+   "regulatory_ref": null,
+   "ram_gb": 4,
+   "storage_gb": 128,
+   "color": "argent",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093004715",
+   "model_id": "redmi-note-17-pro-max-5g",
+   "regulatory_ref": "2609FRA74G",
+   "ram_gb": 8,
+   "storage_gb": 256,
+   "color": "vert",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "identifiant non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093011508",
+   "model_id": "redmi-note-17-pro-max-5g",
+   "regulatory_ref": "2609FRA74G",
+   "ram_gb": 8,
+   "storage_gb": 512,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "identifiant non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093047132",
+   "model_id": "poco-f9-pro",
+   "regulatory_ref": "26077PC53G",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": "vert",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non indiquée",
+    "RAM non indiquée",
+    "identifiant non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093041000",
+   "model_id": "poco-f9-ultra",
+   "regulatory_ref": "2607APCA5G",
+   "ram_gb": 16,
+   "storage_gb": 1024,
+   "color": "rouge",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "correspondance contradictoire (16 Go/1 To rouge)"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant contradictoire",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554448417",
+   "model_id": "xiaomi-17t",
+   "regulatory_ref": "2602DPT53G",
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554448967",
+   "model_id": "xiaomi-17t",
+   "regulatory_ref": "2602DPT53G",
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "color": "blanc",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554447939",
+   "model_id": "xiaomi-17t",
+   "regulatory_ref": "2602DPT53G",
+   "ram_gb": 12,
+   "storage_gb": 512,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093008836",
+   "model_id": "xiaomi-17t",
+   "regulatory_ref": "2602DPT53G",
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "color": "bleu",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "identifiant non confirmé"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant non confirmé",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6932554424053",
+   "model_id": "xiaomi-17t-pro",
+   "regulatory_ref": "2602EPTC0G",
+   "ram_gb": 12,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": null,
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant corroboré",
+    "GTIN connu d'Icecat, contenu réservé à Full Icecat (non consulté)"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6939093008799",
+   "model_id": "xiaomi-17t-pro",
+   "regulatory_ref": "2602EPTC0G",
+   "ram_gb": 12,
+   "storage_gb": 1024,
+   "color": "bleu foncé",
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "source secondaire uniquement"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "dossier de recherche manuelle du 2026-12-03 : identifiant secondaire",
+    "GTIN inconnu d'Open Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "mpn",
+   "value": "MZB0PFUEU",
+   "model_id": "redmi-17c-5g",
+   "regulatory_ref": "2607FRNEAG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "référence fabricant potentielle, associée à l'EAN candidat 6939093013151",
+    "capacité, RAM et coloris non établis"
+   ],
+   "evidence": [
+    "dossier de recherche manuelle du 2026-12-03",
+    "inconnu ou réservé dans Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "mpn",
+   "value": "MZB0MIGEU",
+   "model_id": "redmi-note-15-pro-plus-5g",
+   "regulatory_ref": "2510ERA8BG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "référence fabricant potentielle (8/256 Go marron ?)",
+    "capacité, RAM et coloris non établis"
+   ],
+   "evidence": [
+    "dossier de recherche manuelle du 2026-12-03",
+    "inconnu ou réservé dans Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "mpn",
+   "value": "RN15PRO5G8256N",
+   "model_id": "redmi-note-15-pro-5g",
+   "regulatory_ref": "25080RABDG",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": null,
+   "region": null,
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "code de format marchand, pas une référence Xiaomi établie",
+    "capacité, RAM et coloris non établis"
+   ],
+   "evidence": [
+    "dossier de recherche manuelle du 2026-12-03",
+    "inconnu ou réservé dans Icecat"
+   ],
+   "noted_at": "2026-12-03"
+  }
+ ]
+}

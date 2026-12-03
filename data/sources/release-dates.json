@@ -70,7 +70,9 @@
     "redmi-17-5g": {
       "date": "2026-08",
       "scope": "ue",
-      "level": "corrobore",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2751236 (REDMI, modèle 26062RN92G, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 06-08-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu).",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2751236",
       "sources": [
         {
           "name": "ITdaily",
