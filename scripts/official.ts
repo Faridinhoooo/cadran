@@ -691,7 +691,9 @@ export function importXiaomiSecurity(db: DatabaseSync, stats: Stats, root = proc
 }
 
 // ───────────────────────── Échéances PSTI (Royaume-Uni) : OPPO, OnePlus ─────────────────────────
-export interface PstiFile { checked_at: string; brands: Record<string, { source_name: string; source_url: string; models: { id: string; name: string; eol: string }[] }> }
+export interface PstiEntry { id: string; name: string; eol: string; uk_code?: string; eu_proof?: string; eu_url?: string; motif?: string }
+/** models : entrées appliquées (code britannique retrouvé dans une source européenne) ; non_retenus : conservées, jamais appliquées. */
+export interface PstiFile { checked_at: string; brands: Record<string, { source_name: string; source_url: string; models: PstiEntry[]; non_retenus?: PstiEntry[] }> }
 
 /**
  * data/sources/psti-security-eol.json : date de fin des correctifs publiée par le fabricant (tableau légal PSTI).
@@ -717,6 +719,8 @@ export function importPstiSecurity(db: DatabaseSync, stats: Stats, root = proces
       stats.updated += Number(up.run(x.id, x.eol, `${b.source_name} : correctifs de sécurité jusqu'au ${x.eol} (« ${x.name} »)`, b.source_url, b.source_url, src.checked_at).changes);
     }
   if (unknown.length) stats.notes.push(`fiches inconnues : ${unknown.join(", ")}`);
+  const held = Object.values(src.brands).flatMap((b) => (b.non_retenus ?? []).map((x) => x.id));
+  if (held.length) stats.notes.push(`${held.length} échéance(s) non appliquée(s), code européen non établi : ${held.join(", ")}`);
 }
 
 // ───────────────────────── Dates de commercialisation relevées dans les communiqués officiels ─────────────────────────

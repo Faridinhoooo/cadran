@@ -14,7 +14,8 @@
   "oneplus-uk": "OnePlus — caractéristiques officielles (oneplus.com/uk)",
   "nothing-fr": "Nothing — caractéristiques officielles (boutique France, fr.nothing.tech)",
   "samsung-support-be": "Samsung Belgique — assistance officielle (samsung.com/be_fr)",
-  "samsung-newsroom-id": "Samsung Newsroom Indonesia — communiqué officiel (news.samsung.com/id)"
+  "samsung-newsroom-id": "Samsung Newsroom Indonesia — communiqué officiel (news.samsung.com/id)",
+  "samsung-ie": "Samsung Irlande — fiche produit officielle (samsung.com/ie, référence européenne EUB)"
  },
  "models": {
   "apple-iphone-14-pro-max": {
@@ -1072,18 +1073,18 @@
    "replaceEditorial": [
     "chip"
    ],
-   "note": "communiqué du 21-03-2025 ; concordant avec la fiche Icecat du code européen SM-A366B (famille Snapdragon, 8 cœurs, 2,4 / 1,8 GHz)"
+   "note": "communiqué du 21-03-2025 (« Snapdragon 6 Gen 3 », même code de base SM-A366B) ; la fiche européenne Samsung Irlande SM-A366BLVGEUB indique « AP: SM6475 », et Icecat la famille Snapdragon, 8 cœurs, 2,4 / 1,8 GHz"
   },
   "samsung-galaxy-a26-5g": {
-   "src": "samsung-newsroom-id",
-   "url": "https://news.samsung.com/id/galaxy-a26-5g-resmi-hadir-di-indonesia-jadi-awesome-buat-main-free-fire",
+   "src": "samsung-ie",
+   "url": "https://www.samsung.com/ie/smartphones/galaxy-a/galaxy-a26-5g-black-256gb-sm-a266bzkceub/",
    "values": {
     "chip": "Exynos 1380"
    },
    "replaceEditorial": [
     "chip"
    ],
-   "note": "communiqué du 10-04-2025 ; concordant avec la fiche Icecat du code européen SM-A266B (famille Samsung Exynos, 8 cœurs, 2,4 GHz)"
+   "note": "« AP: Exynos 1380 (Global), Exynos 1280 (LA) » pour la référence européenne SM-A266BZKCEUB (relevé le 2026-12-03)"
   }
  }
 }

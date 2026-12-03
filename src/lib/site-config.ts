@@ -3,6 +3,7 @@
 const v = (k: string) => process.env[k]?.trim() || null;
 
 export function siteConfig() {
+  const affiliate = v("AFFILIATION_ACTIVE") === "1";
   return {
     name: "PickJust",
     url: siteUrl(),
@@ -15,11 +16,21 @@ export function siteConfig() {
       publicationDirector: v("DIRECTEUR_PUBLICATION"),
     },
     /** Sans nom d'éditeur déclaré : particulier non professionnel (LCEN art. 6, III, 2 — anonymat possible). */
-    nonProfessional: !v("EDITEUR_NOM"),
+    // Des commissions d'affiliation sont une activité commerciale : le régime anonyme ne s'applique plus, et les champs
+    // d'identité manquants s'affichent « À compléter » plutôt qu'une mention « sans activité commerciale » devenue fausse.
+    nonProfessional: !v("EDITEUR_NOM") && !affiliate,
     host: hostInfo(),
     /** Liens affiliés actifs : à passer à « 1 » dès qu'un flux d'affiliation est branché. */
-    affiliate: v("AFFILIATION_ACTIVE") === "1",
+    affiliate,
   };
+}
+
+/**
+ * Attribut rel des liens vers une offre marchande : « sponsored » dès que l'affiliation est active
+ * (lien rémunéré signalé aux moteurs de recherche), jamais sur les liens neutres de recherche.
+ */
+export function offerRel(affiliate = siteConfig().affiliate): string {
+  return affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer";
 }
 
 export const MISSING = "À compléter (variable d'environnement manquante)";

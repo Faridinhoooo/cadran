@@ -21,7 +21,7 @@ import { Crumbs } from "@/components/ui";
 import { SpecSheet, type SpecLine } from "@/components/SpecSheet";
 import { CompareToggle, CompareTray } from "@/components/CompareTray";
 import { MARKET_WINDOW_DAYS } from "@/lib/market";
-import { siteConfig } from "@/lib/site-config";
+import { offerRel, siteConfig } from "@/lib/site-config";
 import { buildFaq } from "@/lib/faq";
 import { alternatives, verdict } from "@/lib/insights";
 import { altPool } from "@/lib/alt-pool";
@@ -128,7 +128,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
             <dt className="text-muted">Vérifié le</dt><dd>{dateTimeFr(best.checked_at)}</dd>
             <dt className="text-muted">Source</dt><dd>{sourceLabel(best.source)}</dd>
           </dl>
-          <a href={best.url} target="_blank" rel={siteConfig().affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
+          <a href={best.url} target="_blank" rel={offerRel()} className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
             Voir l&apos;offre<span className="sr-only"> chez {best.seller} (nouvel onglet)</span>
           </a>
           {others.length > 0 && <p className="text-xs text-muted">{others.length} autre{others.length > 1 ? "s" : ""} offre{others.length > 1 ? "s" : ""} vérifiée{others.length > 1 ? "s" : ""} pour cette capacité.</p>}
@@ -145,7 +145,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
             <dt className="text-muted">Relevé le</dt><dd>{dateTimeFr(unknownTotal[0].checked_at)}</dd>
             <dt className="text-muted">Source</dt><dd>{sourceLabel(unknownTotal[0].source)}</dd>
           </dl>
-          <a href={unknownTotal[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
+          <a href={unknownTotal[0].url} target="_blank" rel={offerRel()} className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
             Vérifier chez le vendeur<span className="sr-only"> {unknownTotal[0].seller}, nouvel onglet</span>
           </a>
           {cond === "reconditionne" && <p className="text-xs text-muted">Un même grade peut recouvrir des critères différents selon le vendeur. Vérifie les conditions avant d&apos;acheter. Les photos de cette page sont un visuel du modèle, pas de l&apos;exemplaire vendu.</p>}
@@ -158,7 +158,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
             <div>
               <p className="text-warn font-semibold">En rupture chez {out.seller}</p>
               <p className="text-sm text-muted">Dernier prix affiché {euros(out.price)} pour cette capacité, relevé le {dateTimeFr(out.checked_at)}. Non utilisé pour les recommandations.</p>
-              <a href={out.url} className="text-sm underline" target="_blank" rel="noopener noreferrer">Voir la page du vendeur</a>
+              <a href={out.url} className="text-sm underline" target="_blank" rel={offerRel()}>Voir la page du vendeur</a>
             </div>
           ) : (
             <p className="text-warn font-semibold">Prix à actualiser <span className="block text-sm text-muted font-normal">Le dernier prix relevé date de plus de {OFFER_MAX_AGE_DAYS} jours ou l&apos;offre n&apos;est plus en vente.</span></p>

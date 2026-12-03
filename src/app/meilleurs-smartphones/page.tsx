@@ -27,7 +27,7 @@ export default function Page() {
               <h2 className="display text-3xl">
                 <Link href={`/meilleurs-smartphones/${b}`} className="after:absolute after:inset-0 hover:text-red">{euros(b)}</Link>
               </h2>
-              <p className="text-sm text-muted">{g.offers.length ? `${g.models} modèles · ${g.offers.length} offres` : "Pas encore d'offre relevée"}</p>
+              <p className="text-sm text-muted">{g.offers.length ? `${g.models} modèle${g.models > 1 ? "s" : ""} · ${g.offers.length} offre${g.offers.length > 1 ? "s" : ""}` : "Pas encore d'offre relevée"}</p>
               {cheapest && <p className="text-sm">Dès {euros(cheapest.total ?? cheapest.shown)} : {cheapest.entry.model.name}</p>}
             </li>
           );

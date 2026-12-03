@@ -1,5 +1,5 @@
 {
- "_about": "Échéances officielles des correctifs de sécurité publiées par les fabricants au titre de la loi britannique PSTI (Product Security and Telecommunications Infrastructure Act) : tableau « Product Name / End Date of Period ». Relevé manuel sur les pages publiques. Rattachement explicite par identifiant de fiche, seulement quand le nom de la page désigne sans ambiguïté le modèle du catalogue (variante 5G comprise). Non repris faute de correspondance certaine : OPPO A6, A6k 5G, A5 (4+128/6+128) ; Reno14 et Reno15/Reno15 Pro absents de la page.",
+ "_about": "Échéances officielles des correctifs de sécurité publiées par les fabricants au titre de la loi britannique PSTI (Product Security and Telecommunications Infrastructure Act) : tableau « Product Name / End Date of Period ». Relevé manuel sur les pages publiques. Rattachement explicite par identifiant de fiche, seulement quand le nom de la page désigne sans ambiguïté le modèle du catalogue (variante 5G comprise). Non repris faute de correspondance certaine : OPPO A6, A6k 5G, A5 (4+128/6+128) ; Reno14 et Reno15/Reno15 Pro absents de la page. Chaque entrée appliquée porte le code réglementaire britannique (uk_code, relevé dans les déclarations de conformité PSTI /uk/pstisoc) et la source européenne où ce même code a été retrouvé (eu_proof). Les entrées dont le code n'a été retrouvé dans aucune source européenne sont conservées dans non_retenus et ne sont pas appliquées.",
  "checked_at": "2026-12-03",
  "brands": {
   "oppo": {
@@ -9,167 +9,260 @@
     {
      "id": "oppo-find-x10",
      "name": "OPPO Find X10",
-     "eol": "2032-10-23"
+     "eol": "2032-10-23",
+     "uk_code": "CPH2911",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2911)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/"
     },
     {
      "id": "oppo-find-x10-pro-max",
      "name": "OPPO Find X10 Pro Max",
-     "eol": "2032-10-23"
+     "eol": "2032-10-23",
+     "uk_code": "CPH2913",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2913)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/"
     },
     {
      "id": "oppo-a6x-5g",
      "name": "OPPO A6x 5G",
-     "eol": "2032-08-01"
+     "eol": "2032-08-01",
+     "uk_code": "CPH2783",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2783)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/"
     },
     {
      "id": "oppo-reno16",
      "name": "OPPO Reno16 5G",
-     "eol": "2032-07-03"
+     "eol": "2032-07-03",
+     "uk_code": "CPH2865",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2865)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/"
     },
     {
      "id": "oppo-reno16-f",
      "name": "OPPO Reno16 F 5G",
-     "eol": "2032-07-03"
+     "eol": "2032-07-03",
+     "uk_code": "CPH2859",
+     "eu_proof": "OPPO France — page Caractéristiques officielle (CPH2859) ; EPREL n° 2605647",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/"
     },
     {
      "id": "oppo-reno16-fs",
      "name": "OPPO Reno16 FS 5G",
-     "eol": "2032-07-03"
+     "eol": "2032-07-03",
+     "uk_code": "CPH2859",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2859)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/"
     },
     {
      "id": "oppo-reno16-pro",
      "name": "OPPO Reno16 Pro 5G",
-     "eol": "2032-07-01"
+     "eol": "2032-07-01",
+     "uk_code": "CPH2863",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2863)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/"
     },
     {
      "id": "oppo-reno15-f",
      "name": "OPPO Reno15 F 5G",
-     "eol": "2032-01-01"
+     "eol": "2032-01-01",
+     "uk_code": "CPH2801",
+     "eu_proof": "OPPO France — page Caractéristiques officielle (CPH2801) ; EPREL n° 2544717",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/"
     },
     {
      "id": "oppo-reno15-fs",
      "name": "OPPO Reno15 FS 5G",
-     "eol": "2032-01-01"
+     "eol": "2032-01-01",
+     "uk_code": "CPH2801",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2801)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/"
     },
     {
      "id": "oppo-find-x9-ultra",
      "name": "OPPO Find X9 Ultra",
-     "eol": "2032-05-08"
+     "eol": "2032-05-08",
+     "uk_code": "CPH2841",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2841)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/"
     },
     {
      "id": "oppo-a6-pro-5g",
      "name": "OPPO A6 Pro 5G",
-     "eol": "2032-03-06"
+     "eol": "2032-03-06",
+     "uk_code": "CPH2781",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2781)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/"
     },
     {
      "id": "oppo-a6x",
      "name": "OPPO A6x",
-     "eol": "2032-03-06"
+     "eol": "2032-03-06",
+     "uk_code": "CPH2819",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2819)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a6x/specs/"
     },
     {
      "id": "oppo-a6-5g",
      "name": "OPPO A6 5G",
-     "eol": "2032-03-06"
+     "eol": "2032-03-06",
+     "uk_code": "CPH2831",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2831)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/"
     },
     {
      "id": "oppo-find-x9",
      "name": "OPPO Find X9",
-     "eol": "2031-10-28"
+     "eol": "2031-10-28",
+     "uk_code": "CPH2797",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2797)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/"
     },
     {
      "id": "oppo-find-x9-pro",
      "name": "OPPO Find X9 Pro",
-     "eol": "2031-10-28"
+     "eol": "2031-10-28",
+     "uk_code": "CPH2791",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2791)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/"
     },
     {
      "id": "oppo-find-x8-pro",
      "name": "OPPO Find X8 Pro",
-     "eol": "2030-11-23"
+     "eol": "2030-11-23",
+     "uk_code": "CPH2659",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2659)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/"
     },
     {
      "id": "oppo-a5-5g",
      "name": "A5 5G",
-     "eol": "2031-07-01"
+     "eol": "2031-07-01",
+     "uk_code": "CPH2735",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2735)"
     },
     {
      "id": "oppo-a5-pro-5g",
      "name": "A5 Pro 5G",
-     "eol": "2031-02-28"
+     "eol": "2031-02-28",
+     "uk_code": "CPH2695",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2695)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/"
     },
     {
      "id": "oppo-reno13-f",
      "name": "Reno13 F 5G",
-     "eol": "2031-02-17"
+     "eol": "2031-02-17",
+     "uk_code": "CPH2699",
+     "eu_proof": "OPPO France — page Caractéristiques officielle (CPH2699)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/"
     },
     {
      "id": "oppo-reno13-fs-5g",
      "name": "Reno13 FS 5G",
-     "eol": "2031-02-17"
+     "eol": "2031-02-17",
+     "uk_code": "CPH2699",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2699)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/"
     },
     {
      "id": "oppo-reno13",
      "name": "Reno 13 5G",
-     "eol": "2031-02-17"
+     "eol": "2031-02-17",
+     "uk_code": "CPH2689",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2689)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/"
     },
     {
      "id": "oppo-reno13-pro",
      "name": "Reno 13 Pro 5G",
-     "eol": "2031-02-17"
+     "eol": "2031-02-17",
+     "uk_code": "CPH2697",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2697)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/specs/"
     },
     {
      "id": "oppo-reno12",
      "name": "Reno12",
-     "eol": "2028-06-27"
+     "eol": "2028-06-27",
+     "uk_code": "CPH2625",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2625)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/"
     },
     {
      "id": "oppo-reno12-pro",
      "name": "Reno12 Pro",
-     "eol": "2028-06-18"
+     "eol": "2028-06-18",
+     "uk_code": "CPH2629",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2629)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/"
     },
     {
      "id": "oppo-a40",
      "name": "A40",
-     "eol": "2027-08-28"
+     "eol": "2027-08-28",
+     "uk_code": "CPH2669",
+     "eu_proof": "OPPO France — page Caractéristiques officielle (CPH2669)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-a/a40/specs/"
     },
     {
      "id": "oppo-a60-5g",
      "name": "A60 5G",
-     "eol": "2027-08-24"
+     "eol": "2027-08-24",
+     "uk_code": "CPH2683",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2683)"
     },
     {
      "id": "oppo-a80-5g",
      "name": "A80 5G",
-     "eol": "2027-07-15"
+     "eol": "2027-07-15",
+     "uk_code": "CPH2639",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2639)"
     },
     {
      "id": "oppo-reno12-fs-5g",
      "name": "Reno12 FS 5G",
-     "eol": "2027-07-13"
-    },
-    {
-     "id": "oppo-reno12-f-5g",
-     "name": "Reno12 F 5G",
-     "eol": "2027-07-01"
-    },
-    {
-     "id": "oppo-reno11-f",
-     "name": "Reno11 F 5G",
-     "eol": "2027-02-01"
+     "eol": "2027-07-13",
+     "uk_code": "CPH2637",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site France) (CPH2637)",
+     "eu_url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/"
     },
     {
      "id": "oppo-a38",
      "name": "A38",
-     "eol": "2026-10-01"
+     "eol": "2026-10-01",
+     "uk_code": "CPH2579",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2579)"
     },
     {
      "id": "oppo-reno10",
      "name": "Reno10",
-     "eol": "2026-07-01"
+     "eol": "2026-07-01",
+     "uk_code": "CPH2531",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2531)"
     },
     {
      "id": "oppo-a78-5g",
      "name": "A78 5G",
-     "eol": "2026-02-01"
+     "eol": "2026-02-01",
+     "uk_code": "CPH2483",
+     "eu_proof": "OPPO — page Caractéristiques officielle (site Belgique) (CPH2483)"
+    }
+   ],
+   "non_retenus": [
+    {
+     "id": "oppo-reno12-f-5g",
+     "name": "Reno12 F 5G",
+     "eol": "2027-07-01",
+     "uk_code": "CPH2637",
+     "motif": "Le code britannique CPH2637 est, sur le site OPPO France, celui du Reno12 FS 5G ; aucune page européenne ne rattache ce code à la fiche Reno12 F 5G."
+    },
+    {
+     "id": "oppo-reno11-f",
+     "name": "Reno11 F 5G",
+     "eol": "2027-02-01",
+     "uk_code": "CPH2603",
+     "motif": "Code britannique CPH2603 absent des pages OPPO France/Belgique consultées, d'EPREL et des données ANFR."
     }
    ]
   },
@@ -180,74 +273,111 @@
     {
      "id": "oneplus-15r",
      "name": "OnePlus 15R",
-     "eol": "2031-12-31"
+     "eol": "2031-12-31",
+     "uk_code": "CPH2769",
+     "eu_proof": "EPREL n° 2514208 (OnePlus, CPH2769)",
+     "eu_url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2514208"
     },
     {
      "id": "oneplus-15",
      "name": "OnePlus 15",
-     "eol": "2031-11-13"
-    },
-    {
-     "id": "oneplus-nord-5",
-     "name": "OnePlus Nord 5",
-     "eol": "2031-07-08"
-    },
-    {
-     "id": "oneplus-nord-ce5",
-     "name": "OnePlus Nord CE5",
-     "eol": "2031-07-08"
-    },
-    {
-     "id": "oneplus-13",
-     "name": "OnePlus 13",
-     "eol": "2031-01-07"
-    },
-    {
-     "id": "oneplus-13r",
-     "name": "OnePlus 13R",
-     "eol": "2031-01-07"
+     "eol": "2031-11-13",
+     "uk_code": "CPH2747",
+     "eu_proof": "EPREL n° 2479569 (OnePlus, CPH2747)",
+     "eu_url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2479569"
     },
     {
      "id": "oneplus-nord-4",
      "name": "OnePlus Nord 4",
-     "eol": "2030-08-08"
+     "eol": "2030-08-08",
+     "uk_code": "CPH2663",
+     "eu_proof": "ANFR — données ouvertes des appareils radio (ONE PLUS « NORD 4 (CPH2663) »)",
+     "eu_url": "https://data.anfr.fr/"
+    }
+   ],
+   "non_retenus": [
+    {
+     "id": "oneplus-nord-5",
+     "name": "OnePlus Nord 5",
+     "eol": "2031-07-08",
+     "uk_code": "CPH2709",
+     "motif": "Code britannique CPH2709 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
+    },
+    {
+     "id": "oneplus-nord-ce5",
+     "name": "OnePlus Nord CE5",
+     "eol": "2031-07-08",
+     "uk_code": "CPH2719",
+     "motif": "Code britannique CPH2719 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
+    },
+    {
+     "id": "oneplus-13",
+     "name": "OnePlus 13",
+     "eol": "2031-01-07",
+     "uk_code": "CPH2653",
+     "motif": "Code britannique CPH2653 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
+    },
+    {
+     "id": "oneplus-13r",
+     "name": "OnePlus 13R",
+     "eol": "2031-01-07",
+     "uk_code": "CPH2645",
+     "motif": "Code britannique CPH2645 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-nord-ce4-lite-5g",
      "name": "OnePlus Nord CE 4 Lite",
-     "eol": "2027-07-01"
+     "eol": "2027-07-01",
+     "uk_code": "CPH2621",
+     "motif": "Code britannique CPH2621 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-12",
      "name": "OnePlus 12",
-     "eol": "2029-02-01"
+     "eol": "2029-02-01",
+     "uk_code": "CPH2581",
+     "motif": "Code britannique CPH2581 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-open",
      "name": "OnePlus Open",
-     "eol": "2028-10-01"
+     "eol": "2028-10-01",
+     "uk_code": "CPH2551",
+     "motif": "Code britannique CPH2551 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-12r",
      "name": "OnePlus 12R",
-     "eol": "2028-02-01"
+     "eol": "2028-02-01",
+     "uk_code": "CPH2609",
+     "motif": "Code britannique CPH2609 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-11",
      "name": "OnePlus 11",
-     "eol": "2028-02-01"
+     "eol": "2028-02-01",
+     "uk_code": "CPH2449",
+     "motif": "Code britannique CPH2449 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-nord-3-5g",
      "name": "OnePlus Nord 3",
-     "eol": "2027-07-01"
+     "eol": "2027-07-01",
+     "uk_code": "CPH2493",
+     "motif": "Code britannique CPH2493 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     },
     {
      "id": "oneplus-nord-ce3-lite-5g",
      "name": "OnePlus Nord CE 3 Lite",
-     "eol": "2026-04-01"
+     "eol": "2026-04-01",
+     "uk_code": "CPH2465",
+     "motif": "Code britannique CPH2465 non retrouvé dans une source européenne (pages OnePlus France sans code, EPREL, données ANFR) : la correspondance avec le modèle vendu en France n'est pas établie."
     }
    ]
   }
+ },
+ "soc_urls": {
+  "oppo": "https://www.oppo.com/uk/pstisoc/",
+  "oneplus": "https://www.oneplus.com/uk/pstisoc"
  }
 }

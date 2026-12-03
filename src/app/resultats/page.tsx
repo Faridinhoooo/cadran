@@ -8,6 +8,7 @@ import { dateTimeFr, euros, sourceLabel, storageLabel } from "@/lib/format";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
 import { SecurityLine, Thumb, BudgetGauge } from "@/components/ui";
 import { ShopLinks } from "@/components/ShopLinks";
+import { offerRel } from "@/lib/site-config";
 import { ChoicesSection } from "@/components/Choices";
 import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
@@ -94,7 +95,7 @@ function PickCard({ p, rank, today, answers }: { p: Recommendation; rank: number
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={p.offer.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+        <a href={p.offer.url} target="_blank" rel={offerRel()} className="btn btn-primary">
           Voir l&apos;offre chez {p.offer.seller}<span className="sr-only"> (nouvel onglet)</span>
         </a>
         <Link href={`/telephone/${p.model.id}?go=${p.config.storage_gb}`} className="btn btn-ghost">Fiche complète</Link>
@@ -330,7 +331,7 @@ function VerifyOfferCard({ v }: { v: VerifyCard }) {
           Source : {sourceLabel((v.offer as { source?: string }).source)} · prix relevé le {dateTimeFr(v.offer.checked_at)}
           {v.offer.variant_check === "ok" ? " · prix et capacité retrouvés sur la page du vendeur" : ""}
         </p>
-        <a href={v.offer.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-auto min-h-[48px] text-sm">
+        <a href={v.offer.url} target="_blank" rel={offerRel()} className="btn btn-ghost mt-auto min-h-[48px] text-sm">
           Vérifier chez {v.offer.seller} ↗<span className="sr-only"> {v.offer.seller}, nouvel onglet</span>
         </a>
       </div>
