@@ -691,14 +691,41 @@ export function importXiaomiSecurity(db: DatabaseSync, stats: Stats, root = proc
 }
 
 // ───────────────────────── Dates de commercialisation relevées dans les communiqués officiels ─────────────────────────
+export interface ReleaseEntry {
+  /** AAAA, AAAA-MM ou AAAA-MM-JJ : jamais plus précis que la source. */
+  date: string; scope: "fr" | "ue" | "monde"; level?: "officiel" | "corrobore";
+  quote?: string; url?: string;
+  /** Sources secondaires concordantes (niveau « corrobore ») : au moins deux, aucune source exclue. */
+  sources?: { name: string; url: string; says: string }[];
+}
+const EXCLUDED_SOURCES = /lesnumeriques|01net|frandroid|numerama/i;
+
+/** Contrôle d'une entrée : format de date, nombre et nature des sources. Renvoie la raison du refus, ou null. */
+export function releaseEntryProblem(r: ReleaseEntry): string | null {
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(r.date)) return `date « ${r.date} » mal formée`;
+  if (!["fr", "ue", "monde"].includes(r.scope)) return `portée « ${r.scope} » inconnue`;
+  const urls = [r.url, ...(r.sources ?? []).map((x) => x.url)].filter(Boolean) as string[];
+  if (urls.some((u) => EXCLUDED_SOURCES.test(u))) return "source exclue par la ligne éditoriale";
+  if ((r.level ?? "officiel") === "corrobore") {
+    if (r.scope === "monde") return "une date corroborée doit être française ou européenne";
+    if (new Set((r.sources ?? []).map((x) => new URL(x.url).hostname.replace(/^www\./, ""))).size < 2) return "moins de deux sources indépendantes";
+  } else if (!r.url || !r.quote) return "date officielle sans citation ni adresse";
+  return null;
+}
+
 /** data/sources/release-dates.json : remplace une date communautaire ou éditoriale, jamais une date officielle. */
 export function importOfficialReleaseDates(db: DatabaseSync, stats: Stats, root = process.cwd()) {
   const f = path.join(root, "data", "sources", "release-dates.json");
   if (!fs.existsSync(f)) return;
-  const j = JSON.parse(fs.readFileSync(f, "utf8")) as { models: Record<string, { date: string; scope: string; quote: string; url: string }> };
+  const j = JSON.parse(fs.readFileSync(f, "utf8")) as { models: Record<string, ReleaseEntry> };
   for (const [id, r] of Object.entries(j.models)) {
-    const res = db.prepare("UPDATE models SET release_date=?, release_scope=?, release_source=?, release_level='officiel' WHERE id=? AND release_level <> 'officiel'")
-      .run(r.date, r.scope, `${r.quote} — ${r.url}`, id);
+    const problem = releaseEntryProblem(r);
+    if (problem) { stats.notes.push(`date ignorée pour ${id} : ${problem}`); continue; }
+    const level = r.level ?? "officiel";
+    const text = level === "officiel" ? `${r.quote} — ${r.url}`
+      : `Période de lancement ${r.scope === "fr" ? "en France" : "en Europe"} concordante selon ${r.sources!.map((x) => `${x.name} (${x.says}, ${x.url})`).join(" ; ")}`;
+    const guard = level === "officiel" ? "release_level <> 'officiel'" : "release_level NOT IN ('officiel', 'autorise')";
+    const res = db.prepare(`UPDATE models SET release_date=?, release_scope=?, release_source=?, release_level=? WHERE id=? AND ${guard}`).run(r.date, r.scope, text, level, id);
     stats.updated += Number(res.changes);
   }
 }

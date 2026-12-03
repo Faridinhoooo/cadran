@@ -89,6 +89,8 @@ export interface Evaluation {
 }
 
 export const VERIFIED_LEVELS = new Set(["officiel", "autorise"]);
+/** Niveaux acceptés pour une date de lancement : officiel, ou corroboré par deux sources fiables concordantes. */
+export const DATE_LEVELS = new Set(["officiel", "autorise", "corrobore"]);
 const verified = (f?: SpecFact | null) => !!f && VERIFIED_LEVELS.has(f.level);
 
 /** Caractéristiques exigées pour publier (la RAM et le stockage sont aussi contrôlés par variante). */
@@ -150,10 +152,13 @@ export function evaluate(m: ModelFacts, manual: ManualEntry | undefined, today: 
   const banned = [m.release_source, ...Object.values(m.specs).map((f) => f.source_url), m.support?.source_url].filter((u): u is string => !!u && BANNED_SOURCES.test(u));
   if (banned.length) add("source_exclue", "source", "incorrect", `${banned.length} donnée(s) tirée(s) d'une source exclue (Les Numériques, 01net, Frandroid, Numerama)`, "Remplacer par une source officielle, puis retirer l'ancienne mention");
 
-  // ── Date de commercialisation
-  if (!m.release_date) { check(false); add("date", "source", "manquant", "Date de commercialisation absente", "Relever la date sur la page officielle du constructeur"); }
-  else if (!check(VERIFIED_LEVELS.has(m.release_level)))
-    add("date", "source", "non_verifie", `Date ${m.release_date} issue d'une source ${m.release_level === "communautaire" ? "communautaire" : "éditoriale à revérifier"}`, "Confirmer la date sur une page officielle (communiqué, page support)");
+  // ── Date de commercialisation : date ou période (mois, année) de lancement française ou européenne documentée,
+  // officielle ou corroborée par au moins deux sources fiables concordantes. Le jour exact n'est pas exigé.
+  // Les autres conditions (vente depuis 2023, référence européenne, présence en France, 24 mois de correctifs) sont
+  // contrôlées par l'audit et par la section sécurité.
+  if (!m.release_date) { check(false); add("date", "source", "manquant", "Date ou période de lancement absente", "Relever la période de lancement française ou européenne (communiqué, page officielle, ou deux sources fiables concordantes)"); }
+  else if (!check(DATE_LEVELS.has(m.release_level)))
+    add("date", "source", "non_verifie", `Date ${m.release_date} issue d'une source ${m.release_level === "communautaire" ? "communautaire" : "éditoriale à revérifier"}`, "Confirmer la période sur une page officielle ou par deux sources fiables concordantes");
   else if (m.release_date > today && m.offers.some((o) => o.available))
     add("date_future", "source", "incorrect", `Date de sortie ${m.release_date} postérieure à aujourd'hui alors que des offres existent`, "Vérifier la date de commercialisation");
 

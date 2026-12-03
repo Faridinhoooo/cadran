@@ -1,0 +1,60 @@
+{
+  "_about": "Numéros de modèle européens des Pixel, relevés dans les guides officiels « sécurité et réglementation » de Google (version française : numéro de modèle et déclaration de conformité UE du modèle). Servent à rattacher la fiche EPREL de même référence, sans approximation.",
+  "checked_at": "2026-12-03",
+  "models": {
+    "google-pixel-10": {
+      "codes": [
+        "GK2MP"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/16275254?hl=fr"
+    },
+    "google-pixel-10-pro": {
+      "codes": [
+        "GEHN3"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/16275254?hl=fr"
+    },
+    "google-pixel-10-pro-fold": {
+      "codes": [
+        "GU0NP"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/16443248?hl=fr"
+    },
+    "google-pixel-10-pro-xl": {
+      "codes": [
+        "G45RY"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/16275254?hl=fr"
+    },
+    "google-pixel-10a": {
+      "codes": [
+        "G4H7L"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/16593610?hl=fr"
+    },
+    "google-pixel-11": {
+      "codes": [
+        "GUJ0N"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/17033799?hl=fr"
+    },
+    "google-pixel-11-pro": {
+      "codes": [
+        "GM45K"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/17033799?hl=fr"
+    },
+    "google-pixel-11-pro-fold": {
+      "codes": [
+        "GZDQ6"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/17042342?hl=fr"
+    },
+    "google-pixel-11-pro-xl": {
+      "codes": [
+        "G4HCD"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/17033799?hl=fr"
+    }
+  }
+}

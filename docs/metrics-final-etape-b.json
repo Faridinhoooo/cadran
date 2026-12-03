@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-03T05:36:16.047Z",
+ "visible": {
+  "fiches": 281,
+  "PUBLISHED": 0,
+  "PENDING": 224,
+  "REVIEW": 15,
+  "REJECTED": 42,
+  "pretes_a_valider": 23,
+  "specs_verifiees": 136,
+  "photo_authentique_verifiee": 58,
+  "date_officielle": 74,
+  "maj_os_documentees": 94,
+  "securite_documentee": 141,
+  "securite_24_mois_documentee": 103,
+  "prix_verifie": 40
+ },
+ "budget_200_400": {
+  "fiches": 12,
+  "PUBLISHED": 0,
+  "PENDING": 12,
+  "REVIEW": 0,
+  "REJECTED": 0,
+  "pretes_a_valider": 2,
+  "specs_verifiees": 12,
+  "photo_authentique_verifiee": 3,
+  "date_officielle": 9,
+  "maj_os_documentees": 11,
+  "securite_documentee": 11,
+  "securite_24_mois_documentee": 11,
+  "prix_verifie": 8
+ }
+}

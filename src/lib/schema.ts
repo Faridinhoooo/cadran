@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS models (
   os TEXT,                           -- 'ios' | 'android' | null
   form_factor TEXT,                  -- 'classique' | 'pliable' | 'clapet' | 'durci'
   release_date TEXT,                 -- ISO, éventuellement 'YYYY-MM'
-  release_scope TEXT NOT NULL,       -- 'fr' | 'monde'
+  release_scope TEXT NOT NULL,       -- 'fr' | 'ue' | 'monde'
   release_source TEXT,
   fr_status TEXT NOT NULL,           -- 'confirme' | 'a_verifier'
   fr_source TEXT,

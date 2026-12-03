@@ -21,7 +21,9 @@ export function releaseLabel(m: { release_date: string | null; release_scope: st
   // Année seule (« 2023 ») : affichée telle quelle, sans jour ni mois inventés.
   const d = /^\d{4}$/.test(m.release_date) ? m.release_date
     : /^\d{4}-\d{2}$/.test(m.release_date) ? frenchMonth(m.release_date + "-01") : frenchDate(m.release_date);
-  return m.release_scope === "fr" ? { date: d, note: null } : { date: d, note: "Date de sortie mondiale — date française à vérifier" };
+  if (m.release_scope === "fr") return { date: d, note: null };
+  if (m.release_scope === "ue") return { date: d, note: "Lancement européen" };
+  return { date: d, note: "Date de sortie mondiale — date française à vérifier" };
 }
 
 export const NR = "Information non vérifiée";

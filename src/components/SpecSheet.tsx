@@ -13,6 +13,7 @@ export interface SpecLine {
 const MARKS: Record<string, { icon: string; cls: string; label: string }> = {
   officiel: { icon: "✓", cls: "text-ok", label: "Source officielle" },
   autorise: { icon: "✓", cls: "text-ok", label: "Fiche fabricant (Icecat)" },
+  corrobore: { icon: "✓", cls: "text-ok", label: "Sources concordantes" },
   communautaire: { icon: "◐", cls: "text-warn", label: "Source communautaire" },
   editorial: { icon: "!", cls: "text-muted", label: "À vérifier" },
 };

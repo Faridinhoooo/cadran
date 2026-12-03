@@ -45,3 +45,18 @@ describe("Classement autonomie", () => {
     expect(est).toBeLessThan(5000 * AUTONOMY_H_PER_MAH);
   });
 });
+
+describe("références EPREL versionnées (Xiaomi, Google)", () => {
+  it("chaque référence n'appartient qu'à un modèle, et la marque de l'étiquette Xiaomi est celle du modèle", async () => {
+    const fs = await import("node:fs");
+    const seen = new Map<string, string>();
+    for (const f of ["xiaomi-eprel-codes.json", "google-eprel-codes.json"]) {
+      const j = JSON.parse(fs.readFileSync(`data/sources/${f}`, "utf8"));
+      for (const [id, e] of Object.entries(j.models as Record<string, { codes: string[]; brand?: string }>)) {
+        for (const c of e.codes) { expect(seen.get(c) ?? id).toBe(id); seen.set(c, id); }
+        if (e.brand) expect(e.brand.toUpperCase()).toBe(id.split("-")[0].toUpperCase());
+      }
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(28);
+  });
+});

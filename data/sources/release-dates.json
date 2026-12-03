@@ -1,5 +1,5 @@
 {
-  "_about": "Dates de commercialisation relevées à la main dans un communiqué officiel du fabricant. Précision au mois quand le communiqué ne donne pas le jour de mise en vente. Remplace une date communautaire, jamais une date déjà officielle. Retirer une entrée rend la date précédente à la prochaine reconstruction.",
+  "_about": "Dates ou périodes de lancement françaises ou européennes. « officiel » : communiqué ou page du fabricant (citation + adresse). « corrobore » : au moins deux sources fiables indépendantes et concordantes, portée française ou européenne. Précision au mois ou à l'année quand la source ne donne pas le jour de mise en vente : jamais de jour inventé. Remplace une date communautaire, jamais une date officielle. Retirer une entrée rend la date précédente à la prochaine reconstruction.",
   "checked_at": "2026-12-03",
   "models": {
     "samsung-galaxy-a17-5g": {
@@ -7,9 +7,283 @@
       "scope": "fr",
       "quote": "« Le Samsung Galaxy A17 5G est d'ores et déjà commercialisé en France » (communiqué du 22-08-2025)",
       "url": "https://news.samsung.com/fr/galaxy_a17_5g"
+    },
+    "redmi-note-15-5g": {
+      "date": "2026-01",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « La Promotion 【Lancement de la série REDMI Note 15】 débutera le 15 janvier 2026 », France métropolitaine, mi.com/fr (mois retenu : vente possible ailleurs avant cette date)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-15-series/"
+    },
+    "redmi-note-15-pro-5g": {
+      "date": "2026-01",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « La Promotion 【Lancement de la série REDMI Note 15】 débutera le 15 janvier 2026 », France métropolitaine, mi.com/fr (mois retenu : vente possible ailleurs avant cette date)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-15-series/"
+    },
+    "redmi-note-15-pro-plus-5g": {
+      "date": "2026-01",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « La Promotion 【Lancement de la série REDMI Note 15】 débutera le 15 janvier 2026 », France métropolitaine, mi.com/fr (mois retenu : vente possible ailleurs avant cette date)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-15-series/"
+    },
+    "redmi-note-17-5g": {
+      "date": "2026-09",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « Lancement » de la série REDMI Note 17, promotion qui « débutera le 17 septembre 2026 », France métropolitaine, mi.com/fr (mois retenu)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-17-series-launch/"
+    },
+    "redmi-note-17-pro-5g": {
+      "date": "2026-09",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « Lancement » de la série REDMI Note 17, promotion qui « débutera le 17 septembre 2026 », France métropolitaine, mi.com/fr (mois retenu)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-17-series-launch/"
+    },
+    "poco-x8-pro": {
+      "date": "2026-03",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « La Promotion 【Lancement de la série POCO X8 Pro】 débutera le 17 mars 2026 », France métropolitaine, mi.com/fr (mois retenu)",
+      "url": "https://www.mi.com/fr/support/terms/poco-x8-pro-series-first-sale/"
+    },
+    "poco-x8": {
+      "date": "2026-09",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "XimiTime",
+          "url": "https://ximitime.com/poco-x8-launches-in-europe-with-snapdragon-6s-gen-4-and-8340mah-battery-100117/",
+          "says": "« POCO X8 launches in Europe », 1er septembre 2026, prix en euros"
+        },
+        {
+          "name": "Trendblog",
+          "url": "https://trendblog.net/poco-x8-hits-global-markets-starting-at-e400-with-massive-8340mah-battery/",
+          "says": "« currently on sale », 11 septembre 2026, prix en euros"
+        }
+      ]
+    },
+    "redmi-17-5g": {
+      "date": "2026-08",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "ITdaily",
+          "url": "https://itdaily.com/news/workplace/xiaomi-redmi-17/",
+          "says": "Redmi 17 5G lancé au Benelux, 7 août 2026"
+        },
+        {
+          "name": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Xiaomi-releases-new-affordable-5G-smartphone-internationally-following-global-launch.1365923.0.html",
+          "says": "« officially gone on sale across Europe » (Italie, Xiaomi Italia), 11 août 2026"
+        }
+      ]
+    },
+    "samsung-galaxy-s25": {
+      "date": "2025-02-07",
+      "scope": "fr",
+      "quote": "Samsung France : « La série Galaxy S25 sera commercialisée en France à partir du 7 février » (communiqué du 22-01-2025)",
+      "url": "https://news.samsung.com/fr/https-news-samsung-com-fr-galaxy_s25_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s25-plus": {
+      "date": "2025-02-07",
+      "scope": "fr",
+      "quote": "Samsung France : « La série Galaxy S25 sera commercialisée en France à partir du 7 février » (communiqué du 22-01-2025)",
+      "url": "https://news.samsung.com/fr/https-news-samsung-com-fr-galaxy_s25_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s25-ultra": {
+      "date": "2025-02-07",
+      "scope": "fr",
+      "quote": "Samsung France : « La série Galaxy S25 sera commercialisée en France à partir du 7 février » (communiqué du 22-01-2025)",
+      "url": "https://news.samsung.com/fr/https-news-samsung-com-fr-galaxy_s25_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s26": {
+      "date": "2026-03-11",
+      "scope": "monde",
+      "quote": "Samsung France : « Ils seront commercialisés à partir du 11 mars 2026 » (communiqué série Galaxy S26) ; la France n’est pas nommée dans la phrase",
+      "url": "https://news.samsung.com/fr/galaxy_s26_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s26-plus": {
+      "date": "2026-03-11",
+      "scope": "monde",
+      "quote": "Samsung France : « Ils seront commercialisés à partir du 11 mars 2026 » (communiqué série Galaxy S26) ; la France n’est pas nommée dans la phrase",
+      "url": "https://news.samsung.com/fr/galaxy_s26_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s26-ultra": {
+      "date": "2026-03-11",
+      "scope": "monde",
+      "quote": "Samsung France : « Ils seront commercialisés à partir du 11 mars 2026 » (communiqué série Galaxy S26) ; la France n’est pas nommée dans la phrase",
+      "url": "https://news.samsung.com/fr/galaxy_s26_series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-fold8": {
+      "date": "2026-08-07",
+      "scope": "fr",
+      "quote": "Samsung France : disponibles dans « 106 pays, dont la France, à partir du 7 août » (communiqué du 07-08-2026)",
+      "url": "https://news.samsung.com/fr/disponnibilite-galaxy-z-fold8-ultra-z-fold8-z-flip8-watch-ultra2-watch9",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-fold8-ultra": {
+      "date": "2026-08-07",
+      "scope": "fr",
+      "quote": "Samsung France : disponibles dans « 106 pays, dont la France, à partir du 7 août » (communiqué du 07-08-2026)",
+      "url": "https://news.samsung.com/fr/disponnibilite-galaxy-z-fold8-ultra-z-fold8-z-flip8-watch-ultra2-watch9",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-flip8": {
+      "date": "2026-08-07",
+      "scope": "fr",
+      "quote": "Samsung France : disponibles dans « 106 pays, dont la France, à partir du 7 août » (communiqué du 07-08-2026)",
+      "url": "https://news.samsung.com/fr/disponnibilite-galaxy-z-fold8-ultra-z-fold8-z-flip8-watch-ultra2-watch9",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s26-fe": {
+      "date": "2026-09-04",
+      "scope": "fr",
+      "quote": "Samsung France : « Le Galaxy S26 FE sera disponible à partir du 4 septembre » (communiqué du 27-08-2026)",
+      "url": "https://news.samsung.com/fr/galaxy-s26-fe",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s25-fe": {
+      "date": "2025-09-04",
+      "scope": "fr",
+      "quote": "Samsung France : « Le Galaxy S25 FE est disponible en France dès aujourd’hui » (communiqué du 04-09-2025)",
+      "url": "https://news.samsung.com/fr/galaxy_s25_fe",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a57-5g": {
+      "date": "2026-04-10",
+      "scope": "fr",
+      "quote": "Samsung France : « Les Galaxy A57 5G et A37 5G de Samsung sont disponibles en France » (communiqué du 10-04-2026)",
+      "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a37-5g": {
+      "date": "2026-04-10",
+      "scope": "fr",
+      "quote": "Samsung France : « Les Galaxy A57 5G et A37 5G de Samsung sont disponibles en France » (communiqué du 10-04-2026)",
+      "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a56-5g": {
+      "date": "2025-03-28",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy A56, A36 et A26 5G sont disponibles dès aujourd’hui sur Samsung.com notamment » (communiqué du 28-03-2025, lancement mondial)",
+      "url": "https://news.samsung.com/fr/les-galaxy-a56-a36-et-a26-5g-de-samsung-sont-desormais-disponibles-dans-le-monde-entier",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a36-5g": {
+      "date": "2025-03-28",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy A56, A36 et A26 5G sont disponibles dès aujourd’hui sur Samsung.com notamment » (communiqué du 28-03-2025, lancement mondial)",
+      "url": "https://news.samsung.com/fr/les-galaxy-a56-a36-et-a26-5g-de-samsung-sont-desormais-disponibles-dans-le-monde-entier",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a26-5g": {
+      "date": "2025-03-28",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy A56, A36 et A26 5G sont disponibles dès aujourd’hui sur Samsung.com notamment » (communiqué du 28-03-2025, lancement mondial)",
+      "url": "https://news.samsung.com/fr/les-galaxy-a56-a36-et-a26-5g-de-samsung-sont-desormais-disponibles-dans-le-monde-entier",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-fold7": {
+      "date": "2025-07-25",
+      "scope": "monde",
+      "quote": "Samsung France : disponibles dans « 49 pays à partir du 25 juillet » (communiqué du 25-07-2025 ; la France n’est pas nommée)",
+      "url": "https://news.samsung.com/fr/samsung-annonce-le-lancement-mondial-de-ses-galaxy-z-fold7-galaxy-z-flip7-et-galaxy-watch8-series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-flip7": {
+      "date": "2025-07-25",
+      "scope": "monde",
+      "quote": "Samsung France : disponibles dans « 49 pays à partir du 25 juillet » (communiqué du 25-07-2025 ; la France n’est pas nommée)",
+      "url": "https://news.samsung.com/fr/samsung-annonce-le-lancement-mondial-de-ses-galaxy-z-fold7-galaxy-z-flip7-et-galaxy-watch8-series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s25-edge": {
+      "date": "2025-05-30",
+      "scope": "monde",
+      "quote": "Samsung France : « Samsung Electronics annonce aujourd’hui le début de la commercialisation du Galaxy S25 Edge » (communiqué du 30-05-2025)",
+      "url": "https://news.samsung.com/fr/galaxy-s25-edge-disponible",
+      "level": "officiel"
+    },
+    "redmi-note-17-pro-max-5g": {
+      "date": "2026-09",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Xiaomi France : « Lancement » de la série REDMI Note 17, promotion qui « débutera le 17 septembre 2026 », France métropolitaine, mi.com/fr (mois retenu) ; la page liste le « REDMI Note 17 Pro Max 5G » parmi les produits concernés",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-17-series-launch/"
+    },
+    "samsung-galaxy-s24": {
+      "date": "2024-01-31",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy S24 seront commercialisés à partir du 31 janvier » (communiqué du 17-01-2024 ; la France n’est pas nommée dans la phrase)",
+      "url": "https://news.samsung.com/fr/galaxy-s24-series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s24-plus": {
+      "date": "2024-01-31",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy S24 seront commercialisés à partir du 31 janvier » (communiqué du 17-01-2024 ; la France n’est pas nommée dans la phrase)",
+      "url": "https://news.samsung.com/fr/galaxy-s24-series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s24-ultra": {
+      "date": "2024-01-31",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy S24 seront commercialisés à partir du 31 janvier » (communiqué du 17-01-2024 ; la France n’est pas nommée dans la phrase)",
+      "url": "https://news.samsung.com/fr/galaxy-s24-series",
+      "level": "officiel"
+    },
+    "samsung-galaxy-s24-fe": {
+      "date": "2024-09-26",
+      "scope": "fr",
+      "quote": "Samsung France : « Le Galaxy S24 FE sera disponible en France à partir du 26 septembre 2024 » (communiqué du 26-09-2024)",
+      "url": "https://news.samsung.com/fr/galaxy_s24_fe",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-fold6": {
+      "date": "2024-07-24",
+      "scope": "fr",
+      "quote": "Samsung France : « Les Galaxy Z Fold6 et Galaxy Z Flip6 seront commercialisés en France à partir du 24 juillet prochain » (communiqué du 10-07-2024)",
+      "url": "https://news.samsung.com/fr/galaxy_z_fold6-et_z_flip6",
+      "level": "officiel"
+    },
+    "samsung-galaxy-z-flip6": {
+      "date": "2024-07-24",
+      "scope": "fr",
+      "quote": "Samsung France : « Les Galaxy Z Fold6 et Galaxy Z Flip6 seront commercialisés en France à partir du 24 juillet prochain » (communiqué du 10-07-2024)",
+      "url": "https://news.samsung.com/fr/galaxy_z_fold6-et_z_flip6",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a25-5g": {
+      "date": "2023-12-11",
+      "scope": "fr",
+      "quote": "« Samsung Electronics France annonce la disponibilité de 2 nouveaux smartphones […] dès aujourd’hui : les Galaxy A25 5G et Galaxy A05s » (communiqué du 11-12-2023)",
+      "url": "https://news.samsung.com/fr/galaxy_a25_05s",
+      "level": "officiel"
+    },
+    "samsung-galaxy-a15-5g": {
+      "date": "2024-02",
+      "scope": "monde",
+      "quote": "Samsung France : « Les Galaxy A15 et A15 5G sont désormais disponibles » (communiqué du 01-02-2024 ; mois retenu)",
+      "url": "https://news.samsung.com/fr/galaxy-a15-a15-5g-allies-quotidien",
+      "level": "officiel"
     }
   },
   "sans_date": {
-    "samsung-galaxy-a27-5g": "Communiqué du 25-06-2026 (https://news.samsung.com/fr/galaxy-a27-5g) : « sera disponible en France très prochainement », sans date : date communautaire conservée, non vérifiée."
+    "samsung-galaxy-a27-5g": "Communiqué du 25-06-2026 (https://news.samsung.com/fr/galaxy-a27-5g) : « sera disponible en France très prochainement », sans date : date communautaire conservée, non vérifiée.",
+    "redmi-17c-5g": "Sources discordantes sur la date d'annonce (23 juin ou 25 août 2026) et aucune date européenne établie : en attente.",
+    "redmi-13c-5g": "Aucune source fiable sur un lancement européen du modèle 5G (la couverture concerne le Redmi 13C 4G, appareil différent) : en attente."
   }
 }

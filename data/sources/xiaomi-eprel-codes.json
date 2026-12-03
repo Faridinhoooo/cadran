@@ -1,0 +1,181 @@
+{
+  "_about": "Références réglementaires EPREL des Xiaomi, REDMI et POCO, lues dans l'étiquette énergie et la fiche d'information produit officielles (règlement (UE) 2023/1669) jointes à la page d'achat mi.com/fr de chaque modèle. Retenue seulement si la référence figure sur l'étiquette ET sur la fiche, si la marque de l'étiquette est celle du modèle, et si la référence n'appartient qu'à un seul modèle. L'import EPREL rattache ensuite la fiche EPREL de même référence, sans approximation.",
+  "checked_at": "2026-12-03",
+  "rejets": [
+    "redmi-13c-5g: marque de l'étiquette « XIAOMI » ≠ REDMI (fiche d'un autre produit affichée sur la page)"
+  ],
+  "conflits": [],
+  "models": {
+    "poco-f9-pro": {
+      "codes": [
+        "26077PC53G"
+      ],
+      "brand": "POCO",
+      "page": "https://www.mi.com/fr/product/poco-f9-pro/buy/",
+      "label": "https://i05.appmifile.com/598_operatorx_operatorx_opx/26/08/2026/f69d36708cc1f3a97ba4432468fb2d1c.pdf",
+      "fiche": "https://i05.appmifile.com/82_operatorx_operatorx_opx/26/08/2026/3a000cbf95996a77a7ba6e8af71b0954.pdf"
+    },
+    "poco-f9-ultra": {
+      "codes": [
+        "2607APCA5G"
+      ],
+      "brand": "POCO",
+      "page": "https://www.mi.com/fr/product/poco-f9-ultra/buy/",
+      "label": "https://i05.appmifile.com/107_operatorx_operatorx_opx/26/08/2026/5105ccfc27a591b5b6a3dd43f5d92a18.pdf",
+      "fiche": "https://i05.appmifile.com/175_operatorx_operatorx_opx/26/08/2026/097f7c450a46ef54c8afaef9b77f3511.pdf"
+    },
+    "poco-x8": {
+      "codes": [
+        "2607DPC18G"
+      ],
+      "brand": "POCO",
+      "page": "https://www.mi.com/fr/product/poco-x8/buy/",
+      "label": "https://i05.appmifile.com/991_operatorx_operatorx_opx/20/09/2026/dc8221abf1e44859151cd1ff16f7c318.pdf",
+      "fiche": "https://i05.appmifile.com/382_operatorx_operatorx_opx/20/09/2026/493b2fa3af5198c9156426522b152204.pdf"
+    },
+    "poco-x8-pro": {
+      "codes": [
+        "2511FPC34G"
+      ],
+      "brand": "POCO",
+      "page": "https://www.mi.com/fr/product/poco-x8-pro/buy/",
+      "label": "https://i05.appmifile.com/731_operatorx_operatorx_opx/04/03/2026/3b680d1abf074f246484f4e8dc8a1b9d.pdf",
+      "fiche": "https://i05.appmifile.com/799_operatorx_operatorx_opx/04/03/2026/8f96598ccb7be40e3fe99835ad62da7a.pdf"
+    },
+    "redmi-15-5g": {
+      "codes": [
+        "25057RN09E"
+      ],
+      "brand": "Redmi",
+      "page": "https://www.mi.com/fr/product/redmi-15-5g/buy/",
+      "label": "https://i05.appmifile.com/493_operatorx_operatorx_opx/27/08/2025/3d6bebd4ee5547bc3bc5f162209ca79d.pdf",
+      "fiche": "https://i05.appmifile.com/107_operatorx_operatorx_opx/27/08/2025/968bca2cd8bb07e0e89e05f02a246a90.pdf"
+    },
+    "redmi-15c-5g": {
+      "codes": [
+        "2508CRN2BE"
+      ],
+      "brand": "Redmi",
+      "page": "https://www.mi.com/fr/product/redmi-15c-5g/buy/",
+      "label": "https://i05.appmifile.com/954_operatorx_operatorx_opx/03/09/2025/75cf1c521a4475ea612701d048a89b4a.pdf",
+      "fiche": "https://i05.appmifile.com/346_operatorx_operatorx_opx/03/09/2025/1a63650863146c3ab64829726d96e301.pdf"
+    },
+    "redmi-17-5g": {
+      "codes": [
+        "26062RN92G"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-17-5g/buy/",
+      "label": "https://i02.appmifile.com/465_operatorx_operatorx_xm/14/08/2026/5e61dbf80b68235b3c012d6865f04ec6.pdf",
+      "fiche": "https://i02.appmifile.com/453_operatorx_operatorx_energyLabelFiche/14/08/2026/10e7012e8eb6dc6b4938ea737fbf3305.pdf"
+    },
+    "redmi-17c-5g": {
+      "codes": [
+        "2607FRNEAG"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-17c-5g/buy/",
+      "label": "https://i05.appmifile.com/930_operatorx_operatorx_opx/26/08/2026/bbf0e92d332be3bc202f33c4e0f791c0.pdf",
+      "fiche": "https://i05.appmifile.com/81_operatorx_operatorx_opx/26/08/2026/1234356114e4852c8c45d6e1655e630e.pdf"
+    },
+    "redmi-note-14-pro-5g": {
+      "codes": [
+        "24090RA29G"
+      ],
+      "brand": "Redmi",
+      "page": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/buy/",
+      "label": "https://i05.appmifile.com/731_operatorx_operatorx_opx/13/06/2025/858a374ecca583eff1eab09710faea61.pdf",
+      "fiche": "https://i05.appmifile.com/819_operatorx_operatorx_opx/13/06/2025/199daf9d76456207d0dd532ff8c43b4f.pdf"
+    },
+    "redmi-note-15-5g": {
+      "codes": [
+        "25098RA98G"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-note-15-5g/buy/",
+      "label": "https://i05.appmifile.com/625_operatorx_operatorx_opx/11/12/2025/40f36a62110982305e2c1e9e6e1e195b.pdf",
+      "fiche": "https://i05.appmifile.com/245_operatorx_operatorx_opx/11/12/2025/934914657564a5b6fa630b1473ccd373.pdf"
+    },
+    "redmi-note-15-pro-5g": {
+      "codes": [
+        "25080RABDG"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/buy/",
+      "label": "https://i05.appmifile.com/362_operatorx_operatorx_opx/11/12/2025/ba1339c845e20326a95c91784069989b.pdf",
+      "fiche": "https://i05.appmifile.com/911_operatorx_operatorx_opx/11/12/2025/df7afc47a8e37c4ba2393f82d3d5d940.pdf"
+    },
+    "redmi-note-15-pro-plus-5g": {
+      "codes": [
+        "2510ERA8BG"
+      ],
+      "brand": "Redmi",
+      "page": "https://www.mi.com/fr/product/redmi-note-15-pro-plus-5g/buy/",
+      "label": "https://i05.appmifile.com/457_operatorx_operatorx_opx/11/12/2025/19de08af8e85a68b333b906e02f81811.pdf",
+      "fiche": "https://i05.appmifile.com/641_operatorx_operatorx_opx/11/12/2025/e3187c6ad2d4d5adfa7f7cca352c4eaf.pdf"
+    },
+    "redmi-note-17-5g": {
+      "codes": [
+        "26081RA18G"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-note-17-5g/buy/",
+      "label": "https://i05.appmifile.com/252_operatorx_operatorx_opx/09/09/2026/2c8427e4f6b2427f8fc6c7312a41666b.pdf",
+      "fiche": "https://i05.appmifile.com/367_operatorx_operatorx_opx/09/09/2026/a769ae7ec40b18673cdac6991eea2867.pdf"
+    },
+    "redmi-note-17-pro-5g": {
+      "codes": [
+        "2607DRA18G"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-note-17-pro-5g/buy/",
+      "label": "https://i05.appmifile.com/468_operatorx_operatorx_opx/09/09/2026/34065e50bd62e15eb1942b7a7f8c5b39.pdf",
+      "fiche": "https://i05.appmifile.com/38_operatorx_operatorx_opx/09/09/2026/4caa79c02027ea530eae59e326cebdf9.pdf"
+    },
+    "redmi-note-17-pro-max-5g": {
+      "codes": [
+        "2609FRA74G"
+      ],
+      "brand": "REDMI",
+      "page": "https://www.mi.com/fr/product/redmi-note-17-pro-max-5g/buy/",
+      "label": "https://i05.appmifile.com/618_operatorx_operatorx_opx/09/09/2026/ab0fefab30f99c4c23415c2e3658c275.pdf",
+      "fiche": "https://i05.appmifile.com/669_operatorx_operatorx_opx/09/09/2026/c69517a03987e54a483203c9e339d69f.pdf"
+    },
+    "xiaomi-17t": {
+      "codes": [
+        "2602DPT53G"
+      ],
+      "brand": "Xiaomi",
+      "page": "https://www.mi.com/fr/product/xiaomi-17t/buy/",
+      "label": "https://i05.appmifile.com/832_operatorx_operatorx_opx/14/05/2026/4e3eda6f6247cb87a2f6da7d3a4e81eb.pdf",
+      "fiche": "https://i05.appmifile.com/724_operatorx_operatorx_opx/14/05/2026/b09227818ba2722f72c94ed0d16b3d79.pdf"
+    },
+    "xiaomi-17t-pro": {
+      "codes": [
+        "2602EPTC0G"
+      ],
+      "brand": "Xiaomi",
+      "page": "https://www.mi.com/fr/product/xiaomi-17t-pro/buy/",
+      "label": "https://i05.appmifile.com/841_operatorx_operatorx_opx/14/05/2026/e9307f27a449adb73cbf4a99ff161ac5.pdf",
+      "fiche": "https://i05.appmifile.com/3_operatorx_operatorx_opx/14/05/2026/6cc444ab7fa25d5ef5f13a2613e88f37.pdf"
+    },
+    "xiaomi-18-pro": {
+      "codes": [
+        "2609BPN61G"
+      ],
+      "brand": "XIAOMI",
+      "page": "https://www.mi.com/fr/product/xiaomi-18-pro/buy/",
+      "label": "https://i05.appmifile.com/240_operatorx_operatorx_opx/12/11/2026/6723ac795b4d6811e092334a36d91de2.pdf",
+      "fiche": "https://i05.appmifile.com/697_operatorx_operatorx_opx/12/11/2026/2a346986a3120b7cfaa58661e12b1188.pdf"
+    },
+    "xiaomi-18-pro-max": {
+      "codes": [
+        "2611FPNFAG"
+      ],
+      "brand": "XIAOMI",
+      "page": "https://www.mi.com/fr/product/xiaomi-18-pro-max/buy/",
+      "label": "https://i05.appmifile.com/433_operatorx_operatorx_opx/12/11/2026/b6e497a97404a1a1b6523f4be38172bd.pdf",
+      "fiche": "https://i05.appmifile.com/740_operatorx_operatorx_opx/12/11/2026/2391ae8090a17617c385eec8d2b8bc3f.pdf"
+    }
+  }
+}

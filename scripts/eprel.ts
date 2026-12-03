@@ -9,9 +9,14 @@
  *  1. page Apple « Identifier votre modèle d'iPhone » ;
  *  2. références Samsung déjà relevées (Open Icecat, boutique Samsung) ;
  *  3. jeu de données ouvert « DAS des téléphones mobiles » de l'ANFR (« PIXEL 9a (GTF7P) ») ;
- *  4. code identique au nom commercial (petites marques : « WP36 »).
+ *  4. références lues dans l'étiquette et la fiche d'information officielles jointes aux pages d'achat Xiaomi France
+ *     (data/sources/xiaomi-eprel-codes.json) et numéros de modèle des guides réglementaires Google
+ *     (data/sources/google-eprel-codes.json) ;
+ *  5. code identique au nom commercial (petites marques : « WP36 »).
  * Un code sans correspondance certaine est ignoré : jamais de rapprochement approximatif.
  */
+import fs from "node:fs";
+import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { normalize } from "../src/lib/text";
 
@@ -84,7 +89,7 @@ async function json<T>(url: string, referer: string): Promise<T> {
   return r.json() as Promise<T>;
 }
 
-async function fetchEprel(): Promise<EprelRecord[]> {
+export async function fetchEprel(): Promise<EprelRecord[]> {
   const out: EprelRecord[] = [];
   for (let page = 1; page <= 60; page++) {
     const j = await json<{ size: number; hits: EprelRecord[] }>(`https://eprel.ec.europa.eu/api/products/${GROUP}?_page=${page}&_limit=100`, `https://eprel.ec.europa.eu/screen/product/${GROUP}`);
@@ -138,7 +143,17 @@ export async function importEprel(db: DatabaseSync, stats: Stats) {
     }
   } catch (e) { stats.notes.push(`données ANFR indisponibles (${(e as Error).message})`); }
 
-  // 4. Rattachement, puis code = nom commercial
+  // 4. Xiaomi, REDMI, POCO : références des étiquettes et fiches officielles (fichier versionné)
+  //    et Google : numéros de modèle européens des guides réglementaires officiels.
+  const known = new Set(models.map((m) => m.id));
+  for (const file of ["xiaomi-eprel-codes.json", "google-eprel-codes.json"]) {
+    const xf = path.join(process.cwd(), "data", "sources", file);
+    if (!fs.existsSync(xf)) continue;
+    for (const [id, e] of Object.entries((JSON.parse(fs.readFileSync(xf, "utf8")).models ?? {}) as Record<string, { codes: string[] }>))
+      if (known.has(id)) for (const c of e.codes) add(c, id);
+  }
+
+  // 5. Rattachement, puis code = nom commercial
   const chosen = new Map<string, EprelRecord>();
   let unmatched = 0;
   for (const r of records) {
