@@ -80,3 +80,26 @@ export function loadFacts(db: DatabaseSync, today = new Date().toISOString().sli
     return { ...facts, evaluation: evaluate(facts, manual[m.id], today), publicNow: a?.public === 1, auditDecision: a?.decision ?? null };
   });
 }
+
+/**
+ * Enregistre le statut éditorial de chaque fiche (table publication_status, recalculée entièrement) :
+ * « conditions_ok » = aucune condition manquante hormis la validation manuelle ; « validated » = validation manuelle faite.
+ * N'efface aucune donnée source ; seule cette table dérivée est remplacée.
+ */
+export function writePublicationStatus(db: DatabaseSync, today = new Date().toISOString().slice(0, 10)) {
+  const rows = loadFacts(db, today);
+  const now = new Date().toISOString();
+  db.exec("BEGIN");
+  try {
+    db.exec("DELETE FROM publication_status");
+    const ins = db.prepare("INSERT INTO publication_status (model_id, status, conditions_ok, validated, commercial, updated_at) VALUES (?,?,?,?,?,?)");
+    const manual = readValidations().models;
+    for (const r of rows) {
+      const e = r.evaluation;
+      const ok = e.status === "PUBLISHED" || (e.status === "PENDING" && e.issues.every((i) => i.category === "validation"));
+      ins.run(r.id, e.status, ok ? 1 : 0, manual[r.id]?.validated_at ? 1 : 0, e.commercial, now);
+    }
+    db.exec("COMMIT");
+  } catch (err) { db.exec("ROLLBACK"); throw err; }
+  return rows.length;
+}

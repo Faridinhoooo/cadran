@@ -153,6 +153,12 @@ CREATE TABLE IF NOT EXISTS catalog_audit (
   fr_kind TEXT, fr_url TEXT, fr_date TEXT, model_code TEXT, missing TEXT, updated_at TEXT NOT NULL
 );
 
+-- Statut éditorial calculé (src/lib/validation.ts) à chaque import : utilisé par le filtrage public (étape C).
+CREATE TABLE IF NOT EXISTS publication_status (
+  model_id TEXT PRIMARY KEY, status TEXT NOT NULL, conditions_ok INTEGER NOT NULL, validated INTEGER NOT NULL,
+  commercial TEXT NOT NULL, updated_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_models_brand ON models(brand_id);
 CREATE INDEX IF NOT EXISTS idx_configs_model ON configs(model_id);
 CREATE INDEX IF NOT EXISTS idx_offers_config ON offers(config_id);

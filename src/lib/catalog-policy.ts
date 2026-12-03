@@ -6,6 +6,26 @@ export interface CatalogPolicy {
   publishOnlyPriced: boolean;
   acceptStartingPrices: boolean;
   maxOfferAgeDays: number;
+  /**
+   * Étape C (filtrage public par statut éditorial, table publication_status) :
+   * « aucun » = pas de filtrage (choix actuel) ; « conditions_remplies » = fiches dont toutes les conditions
+   * sont réunies, validation manuelle comprise ou non (aperçu local) ; « valides » = fiches PUBLISHED seulement
+   * (conditions réunies ET validation manuelle). Les autres fiches restent en base, jamais supprimées.
+   */
+  publicationFilter: PublicationFilter;
+}
+
+export type PublicationFilter = "aucun" | "conditions_remplies" | "valides";
+const FILTERS: PublicationFilter[] = ["aucun", "conditions_remplies", "valides"];
+
+/**
+ * Réglage effectif du filtrage : celui du fichier versionné ; en local seulement (jamais sur Vercel),
+ * la variable CATALOG_PUBLICATION_FILTER permet de tester l'étape C sans modifier le fichier ni le site en ligne.
+ */
+export function publicationFilterFrom(fileValue: unknown, env: Record<string, string | undefined> = process.env): PublicationFilter {
+  const local = env.VERCEL !== "1" ? env.CATALOG_PUBLICATION_FILTER : undefined;
+  for (const v of [local, fileValue]) if (FILTERS.includes(v as PublicationFilter)) return v as PublicationFilter;
+  return "aucun";
 }
 
 let cache: CatalogPolicy | null = null;
@@ -18,6 +38,7 @@ export function catalogPolicy(root = process.cwd()): CatalogPolicy {
     publishOnlyPriced: j.publishOnlyPriced !== false,
     acceptStartingPrices: j.acceptStartingPrices === true,
     maxOfferAgeDays: Number(j.maxOfferAgeDays ?? 3),
+    publicationFilter: publicationFilterFrom(j.publicationFilter),
   };
   return cache;
 }
@@ -46,6 +67,9 @@ export function pricedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Dat
  */
 export function publishedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Date()): string {
   const audited = "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
-  if (!p.publishOnlyPriced) return audited;
-  return `${audited} AND ${pricedModelSql(p, now)}`;
+  const parts = [audited];
+  if (p.publicationFilter === "conditions_remplies") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE conditions_ok=1)");
+  if (p.publicationFilter === "valides") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE status='PUBLISHED')");
+  if (p.publishOnlyPriced) parts.push(pricedModelSql(p, now));
+  return parts.join(" AND ");
 }

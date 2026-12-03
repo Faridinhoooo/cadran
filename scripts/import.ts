@@ -15,6 +15,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
+import { writePublicationStatus } from "../src/lib/validation-data";
 import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
@@ -1400,6 +1401,7 @@ async function main() {
     const fixes = fs.existsSync(proofFile) ? (JSON.parse(fs.readFileSync(proofFile, "utf8")).models ?? {}) as Record<string, { officialName?: string }> : {};
     for (const [id, p] of Object.entries(fixes)) if (p.officialName) db.prepare("UPDATE models SET name=? WHERE id=?").run(p.officialName, id);
     auditCatalog(db, run.stats);
+    run.stats.notes.push(`statut éditorial recalculé pour ${writePublicationStatus(db)} fiches`);
     run.finish();
     console.log(`[Audit du catalogue] ${run.stats.notes.join(" ; ")}`);
   }

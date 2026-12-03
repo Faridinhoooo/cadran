@@ -34,7 +34,7 @@ describe("Occasion eBay : seules les annonces comparables comptent", () => {
 });
 
 describe("Publication : seuls les téléphones avec un prix actuel fiable", () => {
-  const strict: CatalogPolicy = { publishOnlyPriced: true, acceptStartingPrices: false, maxOfferAgeDays: 7 };
+  const strict: CatalogPolicy = { publishOnlyPriced: true, acceptStartingPrices: false, maxOfferAgeDays: 7, publicationFilter: "aucun" };
   const now = new Date("2026-11-26T12:00:00Z");
   function db() {
     const d = openDb(":memory:");
@@ -70,7 +70,7 @@ describe("Publication : seuls les téléphones avec un prix actuel fiable", () =
 describe("Comptage des téléphones avec un prix fiable", () => {
   it("pricedModelSql ne dépend pas de la règle d'affichage", async () => {
     const { pricedModelSql } = await import("../src/lib/catalog-policy");
-    const p: CatalogPolicy = { publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 7 };
+    const p: CatalogPolicy = { publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 7, publicationFilter: "aucun" };
     expect(pricedModelSql(p, new Date("2026-11-26T12:00:00Z"))).toContain("o.capacity_status='confirmee'");
     // Sans règle de prix, seule la règle d'audit (5G + France) s'applique.
     expect(publishedModelSql(p)).toBe("m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)");
