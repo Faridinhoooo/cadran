@@ -17,7 +17,9 @@
   "samsung-newsroom-id": "Samsung Newsroom Indonesia — communiqué officiel (news.samsung.com/id)",
   "samsung-ie": "Samsung Irlande — fiche produit officielle (samsung.com/ie, référence européenne EUB)",
   "google-store": "Google Store France — caractéristiques techniques (store.google.com/fr)",
-  "samsung-fr": "Samsung France — fiche technique officielle (samsung.com/fr)"
+  "samsung-fr": "Samsung France — fiche technique officielle (samsung.com/fr)",
+  "samsung-fr-business": "Samsung France Professionnels — fiche produit officielle (samsung.com/fr/business)",
+  "realme-fr": "realme France — page produit officielle (realme.com/fr)"
  },
  "models": {
   "apple-iphone-14-pro-max": {
@@ -1129,6 +1131,24 @@
      "ram": 8
     }
    ]
+  },
+  "samsung-galaxy-xcover7-pro": {
+   "src": "samsung-fr-business",
+   "url": "https://www.samsung.com/fr/business/smartphones/xcover/galaxy-xcover7-pro-sm-g766bzkdeeb/",
+   "note": "Galaxy XCover7 Pro Entreprise Edition, référence SM-G766BZKDEEB : « mémoire de 6 Go », « 128 Go de stockage », extension microSD jusqu'à 2 To ; prix professionnel non repris ; relevé le 03-12-2026",
+   "values": {},
+   "configs": [
+    {
+     "storage": 128,
+     "ram": 6
+    }
+   ]
+  },
+  "realme-14-pro-5g": {
+   "src": "realme-fr",
+   "url": "https://www.realme.com/fr/realme-14-pro-5g",
+   "note": "Deux versions de batterie selon realme France : 6 000 mAh (version standard, valeur affichée) et « *La capacité de la batterie de la version Amazon est de 5260 mAh ». La fiche EPREL n° 2259375 (RMX5051, capacité nominale 5 860 mAh, France listée) correspond à la version 6 000 mAh, pas à la version Amazon ; correspondance exacte du code à confirmer sur l'étiquette énergie de realme France. Relevé le 03-12-2026",
+   "values": {}
   }
  }
 }
