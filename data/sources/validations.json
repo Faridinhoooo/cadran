@@ -1,0 +1,4 @@
+{
+  "_about": "Décisions manuelles de l'éditeur (étape A, sans effet sur le site public). validated_at : fiche relue et validée pour publication. photos : contrôle visuel de chaque photo (« ok » = bon modèle et bonne variante, « incorrecte » = autre modèle ou variante). Modifié uniquement depuis l'administration locale (/admin, inaccessible en ligne) ; réversible par Git.",
+  "models": {}
+}
