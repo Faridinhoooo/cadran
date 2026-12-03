@@ -64,10 +64,10 @@ export function PhotoFrame({ media, alt, form, className = "" }: { media: MediaR
   return <PhoneVisual visual={cardVisual(media, form)} alt={alt} className={className} />;
 }
 
-export function Thumb({ media, alt, size = 96, form }: { media: MediaRow | null; alt: string; size?: number; form?: string | null }) {
+export function Thumb({ media, alt, size = 96, form, refurb = false }: { media: MediaRow | null; alt: string; size?: number; form?: string | null; refurb?: boolean }) {
   return (
     <div style={{ width: size, height: size }} className="shrink-0">
-      <PhoneVisual visual={cardVisual(media, form)} alt={alt} className="w-full h-full" caption={size >= 96} />
+      <PhoneVisual visual={cardVisual(media, form)} alt={alt} className="w-full h-full" caption={size >= 96} refurb={refurb} />
     </div>
   );
 }

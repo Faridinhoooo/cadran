@@ -2,7 +2,7 @@
  * Complète data/sources/price-history.json avec les prix relevés dans la base (data/catalog.db).
  *
  * Pour chaque capacité et chaque état (neuf, reconditionné) : le prix le plus bas parmi les offres fiables du jour
- * (mêmes règles que le catalogue : en vente, relevée il y a moins de 7 jours, variante contrôlée, sans condition),
+ * (mêmes règles que le catalogue : en vente, relevée il y a moins de 3 jours, variante contrôlée, sans condition),
  * présenté comme partout sur le site (coût total si les frais sont connus, sinon prix affiché). La date enregistrée
  * est celle du relevé de l'offre, jamais la date d'exécution du script.
  *

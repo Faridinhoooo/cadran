@@ -53,7 +53,7 @@ function PickCard({ p, rank, today, answers }: { p: Recommendation; rank: number
     <article className={`bg-panel border ${first ? "border-red" : "border-line"} cut p-5 sm:p-7`} aria-labelledby={`pick-${rank}`}>
       <p className="tag mb-4"><span className="text-ok">✓ Frais inclus</span></p>
       <div className="grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-7">
-        <Thumb media={thumbs.get(p.model.id) ?? null} alt={p.model.name} form={p.model.form_factor} size={first ? 168 : 120} />
+        <Thumb media={thumbs.get(p.model.id) ?? null} alt={p.model.name} form={p.model.form_factor} size={first ? 168 : 120} refurb={p.offer.condition === "reconditionne"} />
         <div>
           <h2 id={`pick-${rank}`} className="display text-2xl sm:text-4xl">
             <Link href={`/telephone/${p.model.id}?go=${p.config.storage_gb}`} className="hover:text-red">{p.model.name}</Link>
@@ -306,7 +306,7 @@ function VerifyOfferCard({ v }: { v: VerifyCard }) {
   return (
     <li className="bg-panel rounded-3xl hover:border-text/30 transition-colors flex flex-col">
       <div className="grid grid-cols-[104px_1fr] gap-4 p-4">
-        <Thumb media={thumbs.get(v.model.id) ?? null} alt={v.model.name} form={v.model.form_factor} size={104} />
+        <Thumb media={thumbs.get(v.model.id) ?? null} alt={v.model.name} form={v.model.form_factor} size={104} refurb={v.offer.condition === "reconditionne"} />
         <div className="min-w-0">
           <h3 className="font-extrabold text-xl leading-tight">
             <Link href={`/telephone/${v.model.id}${v.config.storage_gb ? `?go=${v.config.storage_gb}` : ""}`} className="hover:text-red">

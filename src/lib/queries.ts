@@ -72,6 +72,9 @@ export interface SpecRow {
 export interface OfferRow extends OfferLite {
   config_id: string;
   color: string | null;
+  /** Variante exacte relevée chez le vendeur (coloris, RAM + stockage ou code fabricant). */
+  variant_label?: string | null;
+  ram_gb?: number | null;
   source: string;
 }
 
@@ -141,15 +144,30 @@ export function supportFor(id: string): SupportRow | null {
   return row<SupportRow>("SELECT * FROM support WHERE model_id=?", id) ?? null;
 }
 
+/**
+ * Photos signalées « incorrecte » au contrôle visuel (data/sources/validations.json : autre modèle, gamme entière,
+ * présentoir). Gardées en base et dans la source, jamais affichées.
+ */
+let rejected: Set<string> | null = null;
+function rejectedPhotos(): Set<string> {
+  if (rejected) return rejected;
+  const f = path.join(process.cwd(), "data", "sources", "validations.json");
+  const models = fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")).models as Record<string, { photos?: Record<string, string> }>) : {};
+  rejected = new Set(Object.values(models).flatMap((e) => Object.entries(e.photos ?? {}).filter(([, v]) => v === "incorrecte").map(([u]) => u)));
+  return rejected;
+}
+
 export function mediaFor(id: string): MediaRow[] {
-  return rows<MediaRow>(`SELECT * FROM media WHERE model_id=? ORDER BY CASE view WHEN 'face' THEN 0 WHEN 'dos' THEN 1 WHEN 'profil' THEN 2 ELSE 3 END, id`, id);
+  const bad = rejectedPhotos();
+  return rows<MediaRow>(`SELECT * FROM media WHERE model_id=? ORDER BY CASE view WHEN 'face' THEN 0 WHEN 'dos' THEN 1 WHEN 'profil' THEN 2 ELSE 3 END, id`, id)
+    .filter((r) => !bad.has(r.url));
 }
 
 /** Visuel de vignette par modèle : détouré autorisé d'abord, puis une photo libre utilisable en miniature, sinon la première. */
 export function thumbnails(): Map<string, MediaRow> {
   const all = new Map<string, MediaRow[]>();
   for (const r of rows<MediaRow>(`SELECT * FROM media WHERE kind='photo' ORDER BY CASE quality WHEN 'detoure' THEN 0 ELSE 1 END, CASE view WHEN 'face' THEN 0 WHEN 'dos' THEN 1 WHEN 'autre' THEN 2 ELSE 3 END, id`))
-    all.set(r.model_id, [...(all.get(r.model_id) ?? []), r]);
+    if (!rejectedPhotos().has(r.url)) all.set(r.model_id, [...(all.get(r.model_id) ?? []), r]);
   const m = new Map<string, MediaRow>();
   for (const [id, list] of all) {
     const v = cardVisual(list, null);

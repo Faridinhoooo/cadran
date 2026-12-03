@@ -34,6 +34,9 @@ export function openDb(file: string = dbPath()): DatabaseSync {
     // Base du prix : devise, et condition éventuelle (reprise, forfait, coupon, nouveau client). null = prix public.
     "ALTER TABLE offers ADD COLUMN currency TEXT NOT NULL DEFAULT 'EUR'",
     "ALTER TABLE offers ADD COLUMN price_conditions TEXT",
+    // Variante exacte relevée chez le vendeur (« Vert 8 Go + 512 Go », code fabricant) et sa mémoire vive.
+    "ALTER TABLE offers ADD COLUMN variant_label TEXT",
+    "ALTER TABLE offers ADD COLUMN ram_gb REAL",
   ]) {
     try {
       db.exec(sql);

@@ -9,7 +9,8 @@ import { securityDeadline, keepYearsVerdict, type SupportRow, type Deadline } fr
 import { addEuros, withinCents } from "./money";
 import { reviewSign, type PressReviews } from "./reviews";
 
-export const OFFER_MAX_AGE_DAYS = 7;
+/** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
+export const OFFER_MAX_AGE_DAYS = 3;
 /** Rapport médian heures d'autonomie / mAh sur les fiches de l'étiquette énergie UE (39 modèles, novembre 2026). */
 export const AUTONOMY_H_PER_MAH = 0.0103;
 

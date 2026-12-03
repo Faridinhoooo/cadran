@@ -17,7 +17,7 @@ export function catalogPolicy(root = process.cwd()): CatalogPolicy {
   cache = {
     publishOnlyPriced: j.publishOnlyPriced !== false,
     acceptStartingPrices: j.acceptStartingPrices === true,
-    maxOfferAgeDays: Number(j.maxOfferAgeDays ?? 7),
+    maxOfferAgeDays: Number(j.maxOfferAgeDays ?? 3),
   };
   return cache;
 }

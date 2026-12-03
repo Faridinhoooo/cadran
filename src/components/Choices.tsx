@@ -167,7 +167,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                 <span className="text-xs text-muted">Vendu par {c.offer.seller}</span>
               </div>
               <div className={`p-4 grid ${i === 0 ? "grid-cols-[112px_1fr]" : "grid-cols-[88px_1fr]"} gap-4 items-center`}>
-                <Thumb media={thumbs.get(c.model.id) ?? null} alt={c.model.name} form={c.model.form_factor} size={i === 0 ? 112 : 88} />
+                <Thumb media={thumbs.get(c.model.id) ?? null} alt={c.model.name} form={c.model.form_factor} size={i === 0 ? 112 : 88} refurb={c.offer.condition === "reconditionne"} />
                 <div className="min-w-0">
                   <h3 className={`font-extrabold leading-tight ${i === 0 ? "text-2xl" : "text-xl"}`}>
                     <Link href={href} className="hover:text-red">{c.model.name}</Link>

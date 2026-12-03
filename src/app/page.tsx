@@ -1,3 +1,4 @@
+import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import Link from "next/link";
 import { BudgetForm } from "@/components/BudgetForm";
 import { PhoneIllustration, PhotoFrame } from "@/components/ui";
@@ -70,7 +71,7 @@ export default function Home() {
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 text-center">
           {[
             [String(totals.published), "smartphones référencés"],
-            [String(totals.priced), "modèles avec un prix récent (moins de 7 jours)"],
+            [String(totals.priced), `modèles avec un prix récent (moins de ${OFFER_MAX_AGE_DAYS} jours)`],
             [String(totals.recentOffers), "offres récentes relevées chez les vendeurs"],
             ["0 €", "payé par un vendeur pour être classé"],
           ].map(([v, l]) => (

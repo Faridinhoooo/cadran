@@ -19,7 +19,7 @@ export function watermarkLabel(name: string): string {
  * Sans visuel autorisé : illustration générique + nom du modèle en filigrane, légendée « Illustration indicative ».
  * Si l'image distante ne charge pas, l'illustration locale prend le relais.
  */
-export function PhoneVisual({ visual, alt, className = "", caption = true }: { visual: Visual; alt: string; className?: string; caption?: boolean }) {
+export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean }) {
   const [broken, setBroken] = useState(false);
   const showIllustration = visual.type === "illustration" || broken;
   const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
@@ -45,6 +45,10 @@ export function PhoneVisual({ visual, alt, className = "", caption = true }: { v
       />
       {showIllustration && caption && (
         <span className="absolute bottom-1 inset-x-0 text-center text-[9px] leading-none font-semibold text-black/55">Illustration indicative</span>
+      )}
+      {/* Offre reconditionnée : la photo montre le modèle, pas l'exemplaire vendu. */}
+      {!showIllustration && refurb && (
+        <span className="absolute bottom-1 inset-x-0 text-center text-[9px] leading-none font-semibold text-black/55">Visuel du modèle</span>
       )}
     </div>
   );

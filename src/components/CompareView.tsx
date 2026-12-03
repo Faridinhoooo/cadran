@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, supportFor } from "@/lib/queries";
-import { CONDITION_LABELS, PRIORITY_LABELS, isFresh, offerTotal, type Priority } from "@/lib/engine";
+import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, isFresh, offerTotal, type Priority } from "@/lib/engine";
 import { parseAnswers, toParams } from "@/lib/answers";
 import { priceStatus, priceText } from "@/lib/price";
 import { NR, euros, releaseLabel, specText, storageLabel } from "@/lib/format";
@@ -143,7 +143,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         <DiffTable names={items.map((i) => i.m.name)} rows={rows} />
       </div>
       <p className="text-xs text-muted mt-3">
-        Caractéristiques annoncées par les fabricants. Prix pour la capacité choisie, offres relevées il y a moins de 7 jours.
+        Caractéristiques annoncées par les fabricants. Prix pour la capacité choisie, offres relevées il y a moins de {OFFER_MAX_AGE_DAYS} jours.
         Une valeur « Information non vérifiée » n&apos;est jamais comptée comme un avantage.
       </p>
     </div>

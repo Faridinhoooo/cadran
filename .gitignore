@@ -44,3 +44,4 @@ data/catalog.db*
 # journaux et données générées
 data/*.log
 .claude/
+data/flux-a-verifier/

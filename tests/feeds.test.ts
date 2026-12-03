@@ -1,16 +1,21 @@
 // Connecteur de flux marchands — données de test isolées (base en mémoire, CSV fictif au format Awin).
 import { describe, expect, it } from "vitest";
-import { configuredFeeds, feedToOffers, matchModel, parseCsv, storageFromLabel, toFeedRow, type FeedRow } from "../scripts/feeds";
+import { configuredFeeds, feedToOffers, matchModel, parseCsv, saveFeedImages, setAsideCsv, storageFromLabel, toFeedRow, type FeedRow, type SetAside } from "../scripts/feeds";
 import { mapIcecat, samsungMpnFromUrl } from "../scripts/icecat";
 import { parseGoogleStorePage } from "../scripts/import";
 import { openDb } from "../src/lib/db";
 
-const CSV = `aw_deep_link,product_name,aw_product_id,merchant_name,search_price,delivery_cost,ean,in_stock,condition,brand_name
-https://example.test/a17,"Samsung Galaxy A17 5G 4Go 128Go Bleu",1,Boutique A,219.99,,8806097640257,1,new,Samsung
-https://example.test/rn17,"Xiaomi Redmi Note 17 5G 6 Go + 128 Go Noir",2,Boutique B,279.00,0.00,,1,new,Xiaomi
-https://example.test/pro,"Xiaomi Redmi Note 17 Pro 5G 8Go 256Go",3,Boutique B,349.00,4.99,,1,new,Xiaomi
-https://example.test/amb,"Xiaomi Redmi Note 17 5G 128Go/256Go",4,Boutique B,279.00,0,,1,new,Xiaomi
-https://example.test/occ,"Samsung Galaxy A17 5G 128Go",5,Boutique C,150,0,,1,used,Samsung
+// Échantillon fictif au format Awin « Create-a-Feed » (colonnes réelles du format, valeurs inventées pour le test).
+const CSV = `aw_deep_link,product_name,aw_product_id,merchant_name,search_price,delivery_cost,ean,mpn,in_stock,condition,brand_name,merchant_image_url
+https://example.test/a17,"Samsung Galaxy A17 5G 4Go 128Go Bleu",1,Boutique A,219.99,,8806097640257,,1,new,Samsung,https://img.example.test/a17.jpg
+https://example.test/rn17,"Xiaomi Redmi Note 17 5G 6 Go + 128 Go Noir",2,Boutique B,279.00,0.00,,,1,new,Xiaomi,
+https://example.test/a17-256,"Samsung Galaxy A17 5G 256Go Bleu",3,Boutique A,249.00,0,8806097640257,,1,new,Samsung,
+https://example.test/a17-mpn,"Samsung Galaxy A17 5G Noir",4,Boutique C,214.00,4.99,,SM-A176BZKAEUB,1,new,Samsung,http://img.example.test/a17.jpg
+https://example.test/a17-div,"Samsung Galaxy A17 5G",5,Boutique C,214.00,0,8806097640257,SM-A176BZKBEUB,1,new,Samsung,
+https://example.test/a17-cond,"Samsung Galaxy A17 5G 128Go",6,Boutique D,199,0,8806097640257,,1,,Samsung,
+https://example.test/a17-refurb,"Samsung Galaxy A17 5G 128Go Reconditionné",7,Boutique E,159,0,8806097640257,,1,refurbished,Samsung,
+https://example.test/occ,"Samsung Galaxy A17 5G 128Go",8,Boutique C,150,0,,,1,used,Samsung,
+https://example.test/a17-dup,"Samsung Galaxy A17 5G 128Go",1,Boutique A,219.99,,8806097640257,,1,new,Samsung,
 `;
 
 function db() {
@@ -21,28 +26,53 @@ function db() {
       ('redmi-note-17','redmi','Redmi Note 17','monde','confirme','x','x',0),
       ('redmi-note-17-5g','redmi','Redmi Note 17 5G','monde','confirme','x','x',0);
     CREATE TABLE IF NOT EXISTS product_ids (scheme TEXT, value TEXT, model_id TEXT, storage_gb INTEGER, source TEXT, checked_at TEXT, PRIMARY KEY (scheme, value));
-    INSERT INTO product_ids VALUES ('gtin','8806097640257','samsung-galaxy-a17-5g',128,'test','x');`);
+    INSERT INTO product_ids VALUES ('gtin','8806097640257','samsung-galaxy-a17-5g',128,'test','x'),
+      ('mpn','SM-A176BZKAEUB','samsung-galaxy-a17-5g',128,'test','x'), ('mpn','SM-A176BZKBEUB','samsung-galaxy-a17-5g',256,'test','x');`);
   return d;
 }
 
 describe("Flux marchands", () => {
   const rows = parseCsv(CSV).map(toFeedRow).filter((r): r is FeedRow => r !== null);
 
-  it("lit les colonnes Awin ; livraison vide = inconnue, 0,00 = gratuite", () => {
-    expect(rows).toHaveLength(5);
-    expect(rows[0]).toMatchObject({ price: 219.99, shipping: null, ean: "8806097640257", seller: "Boutique A", condition: "neuf", inStock: true });
+  it("lit les colonnes Awin ; livraison vide = inconnue, 0,00 = gratuite ; état absent = inconnu", () => {
+    expect(rows).toHaveLength(9);
+    expect(rows[0]).toMatchObject({ price: 219.99, shipping: null, ean: "8806097640257", seller: "Boutique A", condition: "neuf", inStock: true, image: "https://img.example.test/a17.jpg" });
     expect(rows[1].shipping).toBe(0);
-    expect(rows[4].condition).toBe("occasion");
+    expect(rows[3].mpn).toBe("SM-A176BZKAEUB");
+    expect(rows[5].condition).toBeNull();
+    expect(rows[6].condition).toBe("reconditionne");
+    expect(rows[7].condition).toBe("occasion");
   });
 
-  it("rattache par EAN (capacité certaine) puis par nom + capacité unique ; ignore ambigus, suffixes orphelins et occasion", () => {
-    const notes = { notes: [] as string[] };
+  it("rattache seulement par EAN ou référence fabricant, en contrôlant capacité et état ; le reste est mis de côté", () => {
+    const notes = { notes: [] as string[], setAside: [] as SetAside[] };
     const offers = feedToOffers(db(), "flux-test", rows, notes);
-    expect(offers.map((o) => [o.modelId, o.storageGb, o.price, o.shipping])).toEqual([
-      ["samsung-galaxy-a17-5g", 128, 219.99, null],
-      ["redmi-note-17-5g", 128, 279, 0],
+    expect(offers.map((o) => [o.id, o.modelId, o.storageGb, o.condition, o.price, o.shipping])).toEqual([
+      ["flux-test:1", "samsung-galaxy-a17-5g", 128, "neuf", 219.99, null],
+      ["flux-test:4", "samsung-galaxy-a17-5g", 128, "neuf", 214, 4.99],
+      ["flux-test:7", "samsung-galaxy-a17-5g", 128, "reconditionne", 159, 0],
     ]);
-    expect(notes.notes[0]).toContain("1 modèle inconnu, 1 capacité ambiguë, 1 occasion");
+    const why = Object.fromEntries(notes.setAside.map((x) => [x.id, x.reason]));
+    expect(why["2"]).toBe("ni EAN ni référence fabricant"); // reconnu par son nom seulement : jamais importé
+    expect(why["3"]).toMatch(/256 Go.*128 Go/); // un libellé 256 Go ne prend jamais l'EAN 128 Go
+    expect(why["5"]).toMatch(/divergent/);
+    expect(why["6"]).toMatch(/état/);
+    expect(why["1"]).toMatch(/double/);
+    expect(notes.notes[0]).toContain("3 offres rattachées par identifiant ; 5 mises de côté, 1 occasion");
+    expect(setAsideCsv(notes.setAside).split(String.fromCharCode(10))[0]).toBe("source,id_produit,libelle,ean,reference,motif");
+    // Seules les images https des lignes rattachées sont gardées.
+    expect(offers.images).toEqual([{ modelId: "samsung-galaxy-a17-5g", url: "https://img.example.test/a17.jpg", pageUrl: "https://example.test/a17", seller: "Boutique A" }]);
+  });
+
+  it("un réimport ne crée aucun doublon (offres et images)", () => {
+    const d = db();
+    const offers = feedToOffers(d, "flux-test", rows, { notes: [] });
+    const again = feedToOffers(d, "flux-test", rows, { notes: [] });
+    expect(again.map((o) => o.id)).toEqual(offers.map((o) => o.id));
+    saveFeedImages(d, "flux-test", offers.images, "2026-12-03T00:00:00Z");
+    saveFeedImages(d, "flux-test", again.images, "2026-12-04T00:00:00Z");
+    const media = d.prepare("SELECT url, source_url, provider, license, quality, checked_at FROM media").all();
+    expect(media).toEqual([{ url: "https://img.example.test/a17.jpg", source_url: "https://example.test/a17", provider: "Flux flux-test", license: "Image fournie par le marchand dans le flux d'affiliation flux-test", quality: "marchand", checked_at: "2026-12-04T00:00:00Z" }]);
   });
 
   it("le nom le plus précis gagne, un suffixe non référencé bloque le rattachement", () => {

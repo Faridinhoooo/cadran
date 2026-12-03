@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { recommend, type Answers } from "../src/lib/engine";
 import { cardVisual, illustrationFor } from "../src/lib/visual";
 import { openDb } from "../src/lib/db";
-import { runOfferSource, type OfferInput } from "../scripts/import";
+import { runOfferSource, samsungCode, xiaomiVariant, xiaomiVariantOffers, type OfferInput } from "../scripts/import";
 import { model, offer, TODAY } from "./fixtures";
 
 const ask: Answers = { budget: 400, conditions: ["neuf", "reconditionne", "occasion"], priorities: ["prix"], os: "any" };
@@ -154,5 +154,30 @@ describe("Variantes Xiaomi", () => {
       [512, 449, "rupture", "https://www.mi.com/fr/product/redmi-a7-pro/buy/?gid=4"],
     ]);
     expect(offers.every((o) => o.capacityStatus === "confirmee" && o.shipping === null)).toBe(true);
+  });
+});
+
+
+describe("variante exacte relevée chez le vendeur", () => {
+  it("Xiaomi : coloris, RAM et stockage, même sans espace avant la RAM", () => {
+    expect(xiaomiVariant("POCO X8 Pro Vert 8 GO + 512 GO")).toEqual({ variantLabel: "Vert 8 Go + 512 Go", ramGb: 8 });
+    expect(xiaomiVariant("POCO X8 Pro Blanc12 GO + 512 GO")).toEqual({ variantLabel: "Blanc 12 Go + 512 Go", ramGb: 12 });
+    expect(xiaomiVariant("POCO F9 Ultra Noir 16 GO + 1 TO")).toEqual({ variantLabel: "Noir 16 Go + 1 To", ramGb: 16 });
+  });
+  it("Xiaomi : l'offre 512 Go garde la RAM de la variante retenue, jamais celle d'une autre", () => {
+    const items = [
+      { item_id: 1, item_name: "POCO X8 Pro Vert 8 GO + 512 GO", price: 429, is_sale: true, is_out_of_stock: false, is_not_for_sale: false },
+      { item_id: 2, item_name: "POCO X8 Pro Noir 12 GO + 512 GO", price: 459, is_sale: true, is_out_of_stock: false, is_not_for_sale: false },
+      { item_id: 3, item_name: "POCO X8 Pro Jaune 8 GO + 256 GO", price: 359, is_sale: true, is_out_of_stock: false, is_not_for_sale: false },
+    ];
+    const out = xiaomiVariantOffers(items, { tag: "poco-x8-pro", modelId: "poco-x8-pro", create: undefined });
+    const o512 = out.find((o) => o.storageGb === 512)!;
+    expect([o512.price, o512.ramGb, o512.variantLabel]).toEqual([429, 8, "Vert 8 Go + 512 Go"]);
+    expect(out.find((o) => o.storageGb === 256)!.price).toBe(359); // jamais le prix 256 Go sur la 512 Go
+  });
+  it("Samsung : code fabricant lu dans l'adresse", () => {
+    expect(samsungCode("https://www.samsung.com/fr/smartphones/galaxy-s25/buy/?modelCode=SM-S931BZDDEUB")).toBe("Code SM-S931BZDDEUB");
+    expect(samsungCode("https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a27-5g-light-pink-128gb-sm-a276blibeub/")).toBe("Code SM-A276BLIBEUB");
+    expect(samsungCode("https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvhrfr/")).toBe("Code SM5S942BZVHRFR");
   });
 });

@@ -22,7 +22,7 @@ import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
-import { configuredFeeds, downloadFeed, feedToOffers, parseCsv, toFeedRow, type FeedRow } from "./feeds";
+import { configuredFeeds, downloadFeed, feedToOffers, parseCsv, saveFeedImages, setAsideCsv, toFeedRow, type FeedRow, type SetAside } from "./feeds";
 import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
@@ -537,6 +537,10 @@ export interface OfferInput {
   currency?: string;
   /** Condition attachée au prix (reprise, forfait, coupon, nouveau client) ; absent = prix public. */
   priceConditions?: string | null;
+  /** Variante exacte telle que nommée par le vendeur (coloris, RAM + stockage, code fabricant). */
+  variantLabel?: string | null;
+  /** Mémoire vive de la variante relevée, si le vendeur la donne. */
+  ramGb?: number | null;
   /** Si le modèle n'est pas encore référencé, la boutique française suffit à créer sa fiche. */
   create?: { brand: string; brandName: string; name: string; product: string; os: "ios" | "android" };
 }
@@ -573,17 +577,17 @@ export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[
     const exists = db.prepare("SELECT 1 FROM offers WHERE id=?").get(o.id);
     db.prepare(`INSERT INTO offers (id, config_id, condition, seller, platform, price, mandatory_fees, shipping, color, grade, battery_note,
       warranty, returns_policy, url, available, checked_at, source, is_test, market, stock, shipping_status, shipping_note, capacity_status, first_seen_at, is_demo,
-      currency, price_conditions)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,'FR',?,?,?,?,?,0,?,?)
+      currency, price_conditions, variant_label, ram_gb)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,'FR',?,?,?,?,?,0,?,?,?,?)
       ON CONFLICT(id) DO UPDATE SET config_id=excluded.config_id, price=excluded.price, mandatory_fees=excluded.mandatory_fees, shipping=excluded.shipping,
       color=excluded.color, grade=excluded.grade, battery_note=excluded.battery_note, warranty=excluded.warranty,
       returns_policy=excluded.returns_policy, url=excluded.url, available=excluded.available, checked_at=excluded.checked_at,
       stock=excluded.stock, shipping_status=excluded.shipping_status, shipping_note=excluded.shipping_note, capacity_status=excluded.capacity_status,
-      currency=excluded.currency, price_conditions=excluded.price_conditions`).run(
+      currency=excluded.currency, price_conditions=excluded.price_conditions, variant_label=excluded.variant_label, ram_gb=excluded.ram_gb`).run(
       o.id, configId, o.condition, o.seller, o.platform, o.price, o.mandatoryFees, o.shipping, o.color, o.grade, o.batteryNote,
       o.warranty, o.returnsPolicy, o.url, o.stock === "rupture" ? 0 : 1, now(), source,
       o.stock, o.shippingStatus, o.shippingNote, o.capacityStatus ?? "confirmee", now(),
-      o.currency ?? "EUR", o.priceConditions ?? null,
+      o.currency ?? "EUR", o.priceConditions ?? null, o.variantLabel ?? null, o.ramGb ?? null,
     );
     if (exists) stats.updated++;
     else stats.added++;
@@ -690,6 +694,14 @@ async function importAppleRefurb(db: DatabaseSync) {
   }
 }
 
+/** Code fabricant Samsung de la variante (« SM-S931BZDDEUB »), lu dans l'adresse de l'offre. */
+export function samsungCode(url: string): string | null {
+  const c = url.match(/modelCode=(SM[-0-9A-Z]+)/i)?.[1] ?? url.match(/-(sm[-0-9a-z]+?)\/?$/i)?.[1];
+  if (!c) return null;
+  const up = c.toUpperCase();
+  return `Code ${/^SM-/.test(up) ? up : up.replace(/^SM/, "SM-").replace(/^SM-5/, "SM5")}`;
+}
+
 async function importSamsung(db: DatabaseSync) {
   const run = startRun(db, "Samsung Shop FR");
   const url = "https://www.samsung.com/fr/smartphones/all-smartphones/";
@@ -736,6 +748,7 @@ async function importSamsung(db: DatabaseSync) {
         stock: "en_stock",
         color: null, grade: refurb ? "Reconditionné Premium par Samsung (grade esthétique non publié sur la page)" : null,
         batteryNote: null, warranty: null, returnsPolicy: null, url: pageUrl, source: "samsung-fr",
+        variantLabel: samsungCode(pageUrl),
         create: { brand: "samsung", brandName: "Samsung", name, product: "samsung-mobile", os: "android" },
       });
     }
@@ -993,6 +1006,8 @@ export function xiaomiVariantOffers(
   ctx: { tag: string; modelId: string; create: OfferInput["create"] },
 ): OfferInput[] {
   // Regroupe les coloris d'une même capacité : on garde le prix le plus bas parmi les coloris en stock.
+  // Plusieurs RAM pour un même stockage (8 Go + 512 Go, 12 Go + 512 Go) : la variante retenue et sa RAM sont enregistrées
+  // avec l'offre, pour ne jamais afficher le prix d'une variante 8 Go sous la mention 12 Go.
   const byStorage = new Map<number, { item: XiaomiItem; inStock: boolean }>();
   for (const it of items) {
     if (!it.is_sale || it.is_not_for_sale || !it.price) continue;
@@ -1008,9 +1023,18 @@ export function xiaomiVariantOffers(
     id: `xiaomi-fr:${ctx.tag}:${gb}`, modelId: ctx.modelId, storageGb: gb, capacityStatus: "confirmee", condition: "neuf",
     seller: "Xiaomi", platform: "mi.com/fr", price: item.price, shipping: null, shippingStatus: "inconnue",
     shippingNote: "Frais de livraison non indiqués sur la page produit", mandatoryFees: 0, stock: inStock ? "en_stock" : "rupture",
-    color: item.item_name.replace(/\s*\d+\s*GO\s*\+.*$/i, "").split(/\s+/).pop() ?? null, grade: null, batteryNote: null, warranty: null, returnsPolicy: null,
+    color: item.item_name.replace(/\s*\d+\s*GO\s*\+.*$/i, "").split(/\s+/).pop() ?? null,
+    ...xiaomiVariant(item.item_name), grade: null, batteryNote: null, warranty: null, returnsPolicy: null,
     url: `https://www.mi.com/fr/product/${ctx.tag}/buy/?gid=${item.item_id}`, source: "xiaomi-fr", create: ctx.create,
   }));
+}
+
+/** « POCO X8 Pro Vert 8 GO + 512 GO » → variante « Vert 8 Go + 512 Go », RAM 8. */
+export function xiaomiVariant(name: string): { variantLabel: string | null; ramGb: number | null } {
+  // « Blanc8 GO + 256 GO » (sans espace) existe aussi chez Xiaomi : le coloris s'arrête au premier chiffre.
+  const m = name.match(/(\p{L}+)\s*(\d+)\s*GO\s*\+\s*(\d+)\s*(GO|TO)\s*$/iu);
+  if (!m) return { variantLabel: null, ramGb: null };
+  return { variantLabel: `${m[1]} ${m[2]} Go + ${m[3]} ${m[4].toUpperCase() === "TO" ? "To" : "Go"}`, ramGb: Number(m[2]) };
 }
 
 async function importXiaomi(db: DatabaseSync) {
@@ -1227,9 +1251,13 @@ async function main() {
     for (const f of feeds) {
       await runOfferSource(db, `Flux ${f.name}`, `flux-${f.name}`, async () => {
         const rows = parseCsv(await downloadFeed(f.url)).map(toFeedRow).filter((r): r is FeedRow => r !== null);
-        const notes = { notes: [] as string[] };
+        const notes = { notes: [] as string[], setAside: [] as SetAside[] };
         const offers = feedToOffers(db, `flux-${f.name}`, rows, notes);
-        console.log(`[Flux ${f.name}] ${notes.notes.join(" ")}`);
+        const imgs = saveFeedImages(db, `flux-${f.name}`, offers.images);
+        const review = path.join(ROOT, "data", "flux-a-verifier", `${f.name}.csv`);
+        fs.mkdirSync(path.dirname(review), { recursive: true });
+        fs.writeFileSync(review, setAsideCsv(notes.setAside));
+        console.log(`[Flux ${f.name}] ${notes.notes.join(" ")} ; ${imgs} images marchandes ; lignes mises de côté : ${path.relative(ROOT, review)}`);
         return offers;
       });
     }

@@ -1,3 +1,4 @@
+import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import type { Metadata } from "next";
 import { SegmentBadge } from "@/components/SegmentBadge";
 import Link from "next/link";
@@ -76,7 +77,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 pb-28">
       <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, ...(brand ? [{ href: href({ gamme: undefined }), label: brand.name }] : []), ...(serie ? [{ label: serie.label }] : [])]} />
       <h1 className="display text-4xl sm:text-6xl">Catalogue</h1>
-      <p className="text-muted mt-2 max-w-3xl">Les smartphones 5G proposés en France depuis 2023, rangés par marque puis par gamme. Chaque fiche publiée a une preuve de compatibilité 5G et une preuve de vente en France. Un prix n&apos;est affiché que s&apos;il est fiable : en vente, en stock, relevé il y a moins de 7 jours, pour une capacité précise.</p>
+      <p className="text-muted mt-2 max-w-3xl">Les smartphones 5G proposés en France depuis 2023, rangés par marque puis par gamme. Chaque fiche publiée a une preuve de compatibilité 5G et une preuve de vente en France. Un prix n&apos;est affiché que s&apos;il est fiable : en vente, en stock, relevé il y a moins de {OFFER_MAX_AGE_DAYS} jours, pour une capacité précise.</p>
 
       <form action="/catalogue" method="get" className="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto_auto_auto] items-end bg-panel rounded-3xl p-4" role="search">
         {sp.marque && <input type="hidden" name="marque" value={sp.marque} />}

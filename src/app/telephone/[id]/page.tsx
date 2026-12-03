@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
 import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
-import { isFresh, offerTotal, shownPrice } from "@/lib/engine";
+import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
 import { NR, dateFr, dateTimeFr, euros, releaseLabel, sourceLabel, specText, storageLabel } from "@/lib/format";
@@ -123,7 +123,8 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
               <dt className="text-muted">Garantie</dt><dd>{best.warranty ?? "Non indiquée sur la page relevée (garantie légale de conformité applicable)"}</dd>
               <dt className="text-muted">Retours</dt><dd>{best.returns_policy ?? NR}</dd>
             </>)}
-            {best.color && (<><dt className="text-muted">Coloris</dt><dd>{best.color}</dd></>)}
+            {best.variant_label && best.variant_label !== best.color ? (<><dt className="text-muted">Variante relevée</dt><dd>{best.variant_label}</dd></>)
+              : best.color && (<><dt className="text-muted">Coloris</dt><dd>{best.color}</dd></>)}
             <dt className="text-muted">Vérifié le</dt><dd>{dateTimeFr(best.checked_at)}</dd>
             <dt className="text-muted">Source</dt><dd>{sourceLabel(best.source)}</dd>
           </dl>
@@ -131,7 +132,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
             Voir l&apos;offre<span className="sr-only"> chez {best.seller} (nouvel onglet)</span>
           </a>
           {others.length > 0 && <p className="text-xs text-muted">{others.length} autre{others.length > 1 ? "s" : ""} offre{others.length > 1 ? "s" : ""} vérifiée{others.length > 1 ? "s" : ""} pour cette capacité.</p>}
-          {cond === "reconditionne" && <p className="text-xs text-muted">Un même grade peut recouvrir des critères différents selon le vendeur. Vérifie les conditions avant d&apos;acheter.</p>}
+          {cond === "reconditionne" && <p className="text-xs text-muted">Un même grade peut recouvrir des critères différents selon le vendeur. Vérifie les conditions avant d&apos;acheter. Les photos de cette page sont un visuel du modèle, pas de l&apos;exemplaire vendu.</p>}
         </>
       ) : unknownTotal.length ? (
         <>
@@ -140,6 +141,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
           <p className="text-sm text-muted">{unknownTotal[0].shipping_note ?? `Les frais de livraison de ${unknownTotal[0].seller} ne sont pas publiés.`}</p>
           <dl className="text-sm grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
             <dt className="text-muted">Vendeur</dt><dd>{unknownTotal[0].seller}{unknownTotal[0].platform ? ` · ${unknownTotal[0].platform}` : ""}</dd>
+            {(unknownTotal[0].variant_label ?? unknownTotal[0].color) && (<><dt className="text-muted">Variante relevée</dt><dd>{unknownTotal[0].variant_label ?? unknownTotal[0].color}</dd></>)}
             <dt className="text-muted">Relevé le</dt><dd>{dateTimeFr(unknownTotal[0].checked_at)}</dd>
             <dt className="text-muted">Source</dt><dd>{sourceLabel(unknownTotal[0].source)}</dd>
           </dl>
@@ -158,7 +160,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
               <a href={out.url} className="text-sm underline" target="_blank" rel="noopener noreferrer">Voir la page du vendeur</a>
             </div>
           ) : (
-            <p className="text-warn font-semibold">Prix à actualiser <span className="block text-sm text-muted font-normal">Le dernier prix relevé date de plus de 7 jours ou l&apos;offre n&apos;est plus en vente.</span></p>
+            <p className="text-warn font-semibold">Prix à actualiser <span className="block text-sm text-muted font-normal">Le dernier prix relevé date de plus de {OFFER_MAX_AGE_DAYS} jours ou l&apos;offre n&apos;est plus en vente.</span></p>
           );
         })()
       ) : (
@@ -407,7 +409,7 @@ export default async function Page({ params, searchParams }: Params) {
 
       <section className="mt-12" aria-labelledby="prix">
         <h2 id="prix" className="display text-3xl">Neuf, reconditionné ou d&apos;occasion {sel && <span className="text-red">· {storageLabel(sel.storage_gb)}</span>}</h2>
-        <p className="text-sm text-muted mt-1">Prix pour la capacité sélectionnée uniquement. Une offre est utilisée si elle a été vérifiée il y a moins de 7 jours et que son coût total est connu.</p>
+        <p className="text-sm text-muted mt-1">Prix pour la capacité sélectionnée uniquement. Une offre est utilisée si elle a été vérifiée il y a moins de {OFFER_MAX_AGE_DAYS} jours et que son coût total est connu.</p>
         <div className="grid md:grid-cols-3 gap-4 mt-4">
           <OfferBlock title="Neuf" offers={offers} cond="neuf" today={today} />
           <OfferBlock title="Reconditionné professionnel" offers={offers} cond="reconditionne" today={today} />
