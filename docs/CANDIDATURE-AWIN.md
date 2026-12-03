@@ -224,6 +224,14 @@ Elles dépendent des annonceurs qui accepteront PickJust et de leurs référence
 3. **Fichier des lignes mises de côté non consultable sur Vercel :** le CSV écrit pendant le build ne survit pas au déploiement. Il est consultable seulement en lançant l'import en local.
 4. **Le relevé quotidien GitHub** (`actualisation.yml`) ne reçoit pas `MERCHANT_FEEDS` : l'historique des prix n'intégrera pas les offres Awin tant que le secret n'y est pas ajouté.
 
+### Mise à jour du 3 décembre 2026 (local, non poussé)
+
+- **Flux enrichi Awin (format Google, JSON Lines)** lu en plus du CSV : `gtin`, `mpn`, `brand`, `color`, `condition`, `availability`, `price` avec devise, `shipping` (France), `product_detail` (capacité, RAM), `certification` (numéro EPREL). Téléchargement par l'API Awin avec `AWIN_API_TOKEN`, 5 requêtes par minute au plus.
+- **Propositions de rapprochement** pour les identifiants inconnus : fichier local `data/flux-propositions/propositions.json` (hors Git, hors Vercel), écran `/admin/rapprochements` (local uniquement). Une validation manuelle écrit `data/sources/correspondances-flux.json` ; rien n'est publié sans elle.
+- **État absent :** « neuf » seulement pour un flux au format Google, avec une règle vérifiée de l'annonceur dans `data/sources/annonceurs-flux.json` (vide aujourd'hui) et sans mot contraire dans la ligne. Sinon, la ligne reste en attente.
+- **Pages À propos et Contact** créées ; liens ajoutés au pied de page et au plan du site. Le contact reprend `EDITEUR_EMAIL` (déjà utilisée par les mentions légales).
+- **Toujours manquant :** identité de l'éditeur et statut (votre décision), format du lien de suivi Awin à confirmer dans votre espace éditeur (le champ `link` du flux Google est documenté comme « non trackable »), secret `MERCHANT_FEEDS` dans le relevé GitHub.
+
 ## 8. Défauts visibles susceptibles de gêner la candidature
 
 ### Faits vérifiés en production ou sur la base reconstruite

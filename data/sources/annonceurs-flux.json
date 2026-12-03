@@ -1,0 +1,4 @@
+{
+  "_about": "Règles vérifiées par annonceur, indexées par le nom de flux de MERCHANT_FEEDS. etat_absent_vaut_neuf : un produit sans état n'est compté neuf que si le flux est au format Google enrichi (état facultatif pour le neuf selon la documentation Awin), que cette règle est renseignée avec sa source (page ou document de l'annonceur) et sa date de vérification, et qu'aucune donnée de la ligne ne la contredit. Aucune règle n'est renseignée tant qu'elle n'a pas été vérifiée auprès de l'annonceur.",
+  "annonceurs": {}
+}

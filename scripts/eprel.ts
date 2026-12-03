@@ -14,13 +14,26 @@
  *     (data/sources/google-eprel-codes.json) ;
  *  5. code identique au nom commercial (petites marques : « WP36 »).
  * Un code sans correspondance certaine est ignoré : jamais de rapprochement approximatif.
+ *
+ * Accès (conditions de la Commission, https://eprel.ec.europa.eu/screen/requestpublicapikey) : « Une clé API est
+ * nécessaire pour appeler l'API du site public ». Deux modes, jamais d'appel sans clé ni d'en-tête de navigateur imité :
+ *  - EPREL_API_KEY présente dans .env.local / Vercel → API publique officielle (clé envoyée dans l'en-tête
+ *    EPREL_API_KEY_HEADER, « x-api-key » par défaut : nom À CONFIRMER dans la documentation officielle, réservée aux
+ *    comptes EU Login). Mode non testé tant que la clé n'a pas été obtenue.
+ *  - sans clé → relevé versionné data/sources/eprel-releve.json (valeurs déjà obtenues, datées), appliqué sans appel
+ *    réseau et seulement s'il a moins de EPREL_RELEVE_MAX_JOURS jours (conditions de l'API, art. 4 § 2 f : des données
+ *    stockées localement doivent rester à jour). Au-delà, les valeurs ne sont plus appliquées.
+ * Réutilisation : conditions de l'API EPREL (art. 4 § 1 v : outils de comparaison autorisés ; § 3 : citer la source).
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { normalize } from "../src/lib/text";
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+import { botUserAgent } from "../src/lib/user-agent";
+
+const UA = botUserAgent();
+export const EPREL_RELEVE_MAX_JOURS = 60;
 const GROUP = "smartphonestablets20231669";
 const SOURCE = "Étiquette énergie UE (EPREL) — valeurs déclarées par le fabricant";
 type Stats = { added: number; updated: number; notes: string[] };
@@ -83,16 +96,24 @@ export function parseAnfrModel(modele: string): { name: string; codes: string[] 
   return { name: modele.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim(), codes };
 }
 
-async function json<T>(url: string, referer: string): Promise<T> {
-  const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json", Referer: referer }, signal: AbortSignal.timeout(60_000) });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
+async function json<T>(url: string, headers: Record<string, string> = {}): Promise<T> {
+  const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, signal: AbortSignal.timeout(60_000) });
+  if (!r.ok) throw new Error(`${r.status} ${url.replace(/[?].*$/, "")}`);
   return r.json() as Promise<T>;
 }
 
-export async function fetchEprel(): Promise<EprelRecord[]> {
+/** En-têtes de l'API officielle ; null sans clé (aucun appel n'est alors effectué). */
+export function eprelAuth(env: Record<string, string | undefined> = process.env): Record<string, string> | null {
+  const key = env.EPREL_API_KEY?.trim();
+  if (!key) return null;
+  return { [env.EPREL_API_KEY_HEADER?.trim() || "x-api-key"]: key };
+}
+
+export async function fetchEprel(auth = eprelAuth()): Promise<EprelRecord[]> {
+  if (!auth) throw new Error("EPREL_API_KEY absente : API officielle non interrogée");
   const out: EprelRecord[] = [];
   for (let page = 1; page <= 60; page++) {
-    const j = await json<{ size: number; hits: EprelRecord[] }>(`https://eprel.ec.europa.eu/api/products/${GROUP}?_page=${page}&_limit=100`, `https://eprel.ec.europa.eu/screen/product/${GROUP}`);
+    const j = await json<{ size: number; hits: EprelRecord[] }>(`https://eprel.ec.europa.eu/api/products/${GROUP}?_page=${page}&_limit=100`, auth);
     out.push(...j.hits);
     if (out.length >= j.size || !j.hits.length) break;
     await new Promise((r) => setTimeout(r, 800));
@@ -100,8 +121,15 @@ export async function fetchEprel(): Promise<EprelRecord[]> {
   return out.filter((h) => h.deviceType === "SMARTPHONE");
 }
 
-export async function importEprel(db: DatabaseSync, stats: Stats) {
-  const records = await fetchEprel();
+export async function importEprel(db: DatabaseSync, stats: Stats, root = process.cwd()) {
+  const auth = eprelAuth();
+  if (!auth) {
+    const r = applyEprelReleve(db, stats, root);
+    stats.notes.push(r);
+    return;
+  }
+  stats.notes.push("mode API officielle EPREL (clé configurée)");
+  const records = await fetchEprel(auth);
   const models = db.prepare("SELECT id, brand_id, name FROM models WHERE is_test=0").all() as { id: string; brand_id: string; name: string }[];
   const byName = new Map<string, string[]>(); // brand|nameKey → ids
   for (const m of models) {
@@ -139,7 +167,7 @@ export async function importEprel(db: DatabaseSync, stats: Stats) {
   // 3. ANFR (données ouvertes, Licence Ouverte)
   try {
     const anfr = await json<{ records: { fields: { marque: string; modele: string } }[] }>(
-      "https://data.anfr.fr/d4c/api/records/1.0/search/?dataset=das-telephonie-mobile&rows=5000", "https://data.anfr.fr/");
+      "https://data.anfr.fr/d4c/api/records/1.0/search/?dataset=das-telephonie-mobile&rows=5000");
     for (const { fields } of anfr.records) {
       const { name, codes } = parseAnfrModel(fields.modele ?? "");
       if (!codes.length) continue;
@@ -172,15 +200,8 @@ export async function importEprel(db: DatabaseSync, stats: Stats) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const put = (id: string, key: string, kind: "annonce" | "mesure", value: unknown, url: string, overwriteOfficial: boolean) => {
-    if (value === null || value === undefined) return;
-    const prev = db.prepare("SELECT level FROM specs WHERE model_id=? AND key=? AND kind=?").get(id, key, kind) as { level: string } | undefined;
-    if (prev && !overwriteOfficial) return; // une valeur déjà relevée (fiche constructeur, Icecat) reste prioritaire
-    db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,?,?,?,?,'officiel')
-      ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url,
-      checked_at=excluded.checked_at, level='officiel'`).run(id, key, JSON.stringify(value), kind, SOURCE, url, today);
-    stats.updated++;
-  };
+  const put = (id: string, key: string, kind: "annonce" | "mesure", value: unknown, url: string, overwriteOfficial: boolean) =>
+    putEprel(db, stats, id, key, kind, value, url, overwriteOfficial, today);
   // Garde-fous : (1) capacité « nominale » EPREL cohérente avec la capacité publiée par le fabricant (la nominale est
   // en général 2 à 5 % sous la capacité « typique ») ; (2) valeurs strictement identiques déclarées pour plusieurs
   // modèles différents (copie d'une fiche à l'autre) : écartées, faute de pouvoir savoir laquelle est juste.
@@ -212,6 +233,72 @@ export async function importEprel(db: DatabaseSync, stats: Stats) {
     put(id, "eu_energy_class", "annonce", r.energyClass, url, true);
     put(id, "ip", "annonce", r.ingressProtectionRating, url, false);
   }
+  // Relevé local mis à jour depuis l'API (hors build Vercel, dont le disque n'est pas conservé).
+  if (process.env.VERCEL !== "1") writeEprelReleve(db, root);
   if (process.env.EPREL_DEBUG) for (const [id, r] of chosen) stats.notes.push(`  ${id} ← ${r.supplierOrTrademark} ${r.modelIdentifier} (${r.ratedBatteryCapacity} mAh, ${r.batteryEndurancePerCycleInHours} h)`);
   stats.notes.push(`${records.length} fiches smartphone EPREL ; ${chosen.size} modèles du catalogue rattachés ; ${unmatched} fiches sans correspondance certaine (ignorées) ; ${rejected} écartées par les garde-fous ; ${codeToModel.size} codes connus`);
+}
+
+/** Clés EPREL : [clé, nature, remplace une valeur déjà relevée ?] (capacité et IP : la fiche constructeur prime). */
+const EPREL_KEYS: [string, "annonce" | "mesure", boolean][] = [
+  ["autonomy_h", "mesure", true], ["battery_mah", "annonce", false], ["eu_battery_cycles", "annonce", true], ["eu_repairability", "annonce", true],
+  ["eu_drop_class", "annonce", true], ["eu_update_years", "annonce", true], ["eu_energy_class", "annonce", true], ["ip", "annonce", false],
+];
+
+function putEprel(db: DatabaseSync, stats: Stats, id: string, key: string, kind: "annonce" | "mesure", value: unknown, url: string, overwriteOfficial: boolean, checkedAt: string) {
+  if (value === null || value === undefined) return;
+  const prev = db.prepare("SELECT level FROM specs WHERE model_id=? AND key=? AND kind=?").get(id, key, kind) as { level: string } | undefined;
+  if (prev && !overwriteOfficial) return; // une valeur déjà relevée (fiche constructeur, Icecat) reste prioritaire
+  db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,?,?,?,?,'officiel')
+    ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url,
+    checked_at=excluded.checked_at, level='officiel'`).run(id, key, JSON.stringify(value), kind, SOURCE, url, checkedAt);
+  stats.updated++;
+}
+
+export interface EprelReleve { _about: string; checked_at: string; models: Record<string, { registration: string; checked_at: string; values: Record<string, unknown> }> }
+const relevePath = (root: string) => path.join(root, "data", "sources", "eprel-releve.json");
+
+/** Exporte les valeurs EPREL présentes dans la base locale (dernier relevé) vers le fichier versionné. */
+export function writeEprelReleve(db: DatabaseSync, root = process.cwd()): number {
+  const rows = db.prepare("SELECT model_id, key, value, source_url, checked_at FROM specs WHERE source_name=? ORDER BY model_id, key").all(SOURCE) as { model_id: string; key: string; value: string; source_url: string; checked_at: string }[];
+  const models: EprelReleve["models"] = {};
+  for (const r of rows) {
+    const reg = r.source_url.match(/\/(\d+)$/)?.[1];
+    if (!reg) continue;
+    const e = (models[r.model_id] ??= { registration: reg, checked_at: r.checked_at, values: {} });
+    e.values[r.key] = JSON.parse(r.value);
+    if (r.checked_at < e.checked_at) e.checked_at = r.checked_at;
+  }
+  const dates = Object.values(models).map((m) => m.checked_at).sort();
+  const file: EprelReleve = {
+    _about: "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, et seulement si le relevé a moins de 60 jours. Source : Commission européenne, base EPREL.",
+    checked_at: dates[0] ?? new Date().toISOString().slice(0, 10), models,
+  };
+  fs.writeFileSync(relevePath(root), JSON.stringify(file, null, 2) + "\n");
+  return Object.keys(models).length;
+}
+
+/** Applique le relevé versionné (mode sans clé). Trop ancien : rien n'est appliqué, la raison est journalisée. */
+export function applyEprelReleve(db: DatabaseSync, stats: Stats, root = process.cwd(), today = new Date()): string {
+  const f = relevePath(root);
+  if (!fs.existsSync(f)) return "EPREL : aucune clé API et aucun relevé versionné — étape ignorée";
+  const rel = JSON.parse(fs.readFileSync(f, "utf8")) as EprelReleve;
+  const age = Math.floor((today.getTime() - new Date(`${rel.checked_at}T00:00:00Z`).getTime()) / 864e5);
+  if (age > EPREL_RELEVE_MAX_JOURS) return `EPREL : relevé du ${rel.checked_at} trop ancien (${age} jours > ${EPREL_RELEVE_MAX_JOURS}) — non appliqué ; clé API à configurer (EPREL_API_KEY)`;
+  const known = new Set((db.prepare("SELECT id FROM models").all() as { id: string }[]).map((r) => r.id));
+  let n = 0;
+  for (const [id, m] of Object.entries(rel.models)) {
+    if (!known.has(id)) continue;
+    const url = `https://eprel.ec.europa.eu/screen/product/${GROUP}/${m.registration}`;
+    for (const [key, kind, over] of EPREL_KEYS) putEprel(db, stats, id, key, kind, m.values[key], url, over, m.checked_at);
+    n++;
+  }
+  return `EPREL sans clé API : relevé versionné du ${rel.checked_at} appliqué à ${n} fiches (aucun appel réseau)`;
+}
+
+if (/eprel\.ts$/.test(process.argv[1] ?? "") && process.argv.includes("--releve-local")) {
+  (async () => {
+    const { openDb } = await import("../src/lib/db");
+    console.log(`${writeEprelReleve(openDb())} fiches écrites dans data/sources/eprel-releve.json`);
+  })();
 }

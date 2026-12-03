@@ -1,0 +1,2794 @@
+{
+  "_about": "Variantes Samsung relevées sur Open Icecat (une fiche par référence exacte : coloris, capacité, marché). Chaque entrée a été contrôlée : référence identique, titre du modèle, capacité indiquée. Appliquées à chaque build sans appel réseau. Régénérer : npx tsx scripts/icecat.ts --variantes",
+  "checked_at": "2026-12-03",
+  "variants": [
+    {
+      "mpn": "SM-A057GZKUEUB",
+      "icecat_id": 117393915,
+      "title": "Samsung Galaxy A05s 17 cm (6.7\") Double SIM Android 13 4G USB Type-C 4 Go 64 Go 5000 mAh Noir",
+      "gtins": [
+        "8806095268408"
+      ],
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a05s",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A136BZKUEUB",
+      "icecat_id": 99822154,
+      "title": "Samsung Galaxy A13 SM-A136B 16,5 cm (6.5\") Double SIM 5G USB Type-C 4 Go 64 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094387216"
+      ],
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a13-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A145RZKUEUB",
+      "icecat_id": 108600203,
+      "title": "Samsung Galaxy A14 16,8 cm (6.6\") Double SIM 4G USB Type-C 4 Go 64 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094843484"
+      ],
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a14",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A146PZKDEUB",
+      "icecat_id": 108600076,
+      "title": "Samsung Galaxy A14 5G 16,8 cm (6.6\") Double SIM USB Type-C 4 Go 64 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094825374"
+      ],
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a14-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A146PZKGEUB",
+      "icecat_id": 109146366,
+      "title": "Samsung Galaxy A14 5G 16,8 cm (6.6\") Double SIM USB Type-C 4 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094825367"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a14-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A155FZKDEUB",
+      "icecat_id": 117818511,
+      "title": "Samsung Galaxy A15 16,5 cm (6.5\") Double SIM Android 14 4G USB Type-C 4 Go 128 Go 5000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095368696"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir, Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a15",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A156BZKDEUB",
+      "icecat_id": 117818146,
+      "title": "Samsung Galaxy SM-A156B 16,5 cm (6.5\") Double SIM Android 14 5G USB Type-C 4 Go 128 Go 5000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095372525"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir, Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a15-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A165FZKBEUB",
+      "icecat_id": 122283001,
+      "title": "Samsung Galaxy A16 17 cm (6.7\") Double SIM Android 14 4G USB Type-C 4 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806095822365"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a16",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A166BZADEUB",
+      "icecat_id": 122282999,
+      "title": "Samsung Galaxy A16 5G 17 cm (6.7\") Double SIM Android 14 USB Type-C 4 Go 128 Go 5000 mAh Gris",
+      "gtins": [
+        "8806095795775"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Light Gray",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a16-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A166BZKDEEB",
+      "icecat_id": 125113688,
+      "title": "Samsung Galaxy A16 5G Enterprise Edition 17 cm (6.7\") Double SIM hybride USB Type-C 4 Go 128 Go 5000 mAh Noir, Bleu",
+      "gtins": [
+        "8806097091554"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Blue Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-a16-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A166BZKDEUB",
+      "icecat_id": 122282998,
+      "title": "Samsung Galaxy A16 5G 17 cm (6.7\") Double SIM Android 14 USB Type-C 4 Go 128 Go 5000 mAh Bleu foncé",
+      "gtins": [
+        "8806095781754",
+        "5715328115538"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Blue Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a16-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A175FZAEEUB",
+      "icecat_id": 134319097,
+      "title": "Samsung Galaxy A17 17 cm (6.7\") Double SIM hybride 4G USB Type-C 8 Go 256 Go 5000 mAh Gris",
+      "gtins": [
+        "8806097651215"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Gris",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A175FZKBEUB",
+      "icecat_id": 134661715,
+      "title": "Samsung Galaxy A17 17 cm (6.7\") Double SIM Android 15 4G USB Type-C 4 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097651192"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A175FZKEEUB",
+      "icecat_id": 133566667,
+      "title": "Samsung Galaxy A17 LTE 17 cm (6.7\") Double SIM hybride 4G USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097651178"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A176BZAAEUB",
+      "icecat_id": 133492211,
+      "title": "Samsung Galaxy A17 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 4 Go 128 Go 5000 mAh Gris",
+      "gtins": [
+        "8806097640295",
+        "8806097863939"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Gris",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A176BZADEUB",
+      "icecat_id": 134035695,
+      "title": "Samsung Galaxy SM-A176B/DS 17 cm (6.7\") Double SIM hybride 5G USB Type-C 8 Go 256 Go 5000 mAh Gris",
+      "gtins": [
+        "8806097640271"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Gris",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A176BZBAEUB",
+      "icecat_id": 133492210,
+      "title": "Samsung Galaxy A17 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 4 Go 128 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806097640257",
+        "8806097863960"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A176BZKAEUB",
+      "icecat_id": 133492212,
+      "title": "Samsung Galaxy A17 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 4 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097642671",
+        "5715328189300"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A176BZKDEUB",
+      "icecat_id": 133566669,
+      "title": "Samsung Galaxy SM-A176BZKDEUB smartphone 17 cm (6.7\") Double SIM hybride 5G USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097643135"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a17-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A185FZKDEUB",
+      "icecat_id": 151862244,
+      "title": "Samsung Galaxy A18 17 cm (6.7\") Double SIM Android 17 4G USB Type-C 4 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806099456931",
+        "5413729252363"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a18",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A185FZKHEUB",
+      "icecat_id": 152012375,
+      "title": "Samsung Galaxy A18 SM-A185F 17 cm (6.7\") Double SIM Android 10 4G USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806099456924"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a18",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A236BZKUEUB",
+      "icecat_id": 101287064,
+      "title": "Samsung Galaxy A23 5G SM-A236B 16,8 cm (6.6\") Double SIM Android 12 USB Type-C 4 Go 64 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094534085"
+      ],
+      "storage_gb": 64,
+      "ram_gb": 4,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a23-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A256BZKDEUB",
+      "icecat_id": 117487963,
+      "title": "Samsung Galaxy A25 5G SM-A256B 16,5 cm (6.5\") Double SIM Android 14 USB Type-C 6 Go 128 Go 5000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095152578"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir, Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a25-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A256BZKHEUB",
+      "icecat_id": 117487953,
+      "title": "Samsung Galaxy A25 5G SM-A256B 16,5 cm (6.5\") Double SIM Android 14 USB Type-C 8 Go 256 Go 5000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095152530"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir, Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a25-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A266BZKBEUB",
+      "icecat_id": 128696453,
+      "title": "Samsung Galaxy A26 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 6 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097072829"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a26-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A276BZKBEUB",
+      "icecat_id": 147149989,
+      "title": "Samsung Galaxy A27 5G 17 cm (6.7\") Double SIM Android 16.0 USB Type-C 6 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806099353476",
+        "5413729251816"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a27-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A336BLBGEUB",
+      "icecat_id": 96944438,
+      "title": "Samsung Galaxy A33 5G SM-A336B 16,3 cm (6.4\") Double SIM Android 12 USB Type-C 6 Go 128 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806094065268"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Light Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a33-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A336BZKGEUB",
+      "icecat_id": 96944439,
+      "title": "Samsung Galaxy A33 5G SM-A336B 16,3 cm (6.4\") Double SIM Android 12 USB Type-C 6 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094068177"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a33-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A346BZKAEUB",
+      "icecat_id": 108600046,
+      "title": "Samsung Galaxy A34 5G 16,8 cm (6.6\") Double SIM USB Type-C 6 Go 128 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806094813845"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Awesome Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a34-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A346BZKEEUB",
+      "icecat_id": 108764623,
+      "title": "Samsung Galaxy A34 5G 16,8 cm (6.6\") Double SIM USB Type-C 8 Go 256 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806094888959"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a34-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A346BZSAEUB",
+      "icecat_id": 108600049,
+      "title": "Samsung Galaxy A34 5G 16,8 cm (6.6\") Double SIM USB Type-C 6 Go 128 Go 5000 mAh Argent",
+      "gtins": [
+        "8806094813791"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Awesome Silver",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a34-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A346BZSEEUB",
+      "icecat_id": 108764618,
+      "title": "Samsung Galaxy A34 5G 16,8 cm (6.6\") Double SIM USB Type-C 8 Go 256 Go 5000 mAh Argent",
+      "gtins": [
+        "8806094889048"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Silver",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a34-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A356BLBGEUB",
+      "icecat_id": 118632426,
+      "title": "Samsung Galaxy A35 5G 16,8 cm (6.6\") Double SIM Android 14 USB Type-C 8 Go 256 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806095457567"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Iceblue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a35-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A356BZKBEUB",
+      "icecat_id": 118632423,
+      "title": "Samsung Galaxy A35 5G 16,8 cm (6.6\") Double SIM Android 14 USB Type-C 6 Go 128 Go 5000 mAh Marine",
+      "gtins": [
+        "8806095457888"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Awesome Navy",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a35-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A356BZKGEUB",
+      "icecat_id": 118632427,
+      "title": "Samsung Galaxy A35 5G 16,8 cm (6.6\") Double SIM Android 14 USB Type-C 8 Go 256 Go 5000 mAh Marine",
+      "gtins": [
+        "8806095457840"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Navy",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a35-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A366BZKBEUB",
+      "icecat_id": 128696444,
+      "title": "Samsung Galaxy A36 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 6 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806095984124",
+        "5715328110267"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Awesome Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a36-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A366BZKGEUB",
+      "icecat_id": 128696441,
+      "title": "Samsung Galaxy A36 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806095984070",
+        "5715328155039"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a36-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A536BZKNEUB",
+      "icecat_id": 97249186,
+      "title": "Samsung Galaxy A53 5G SM-A536B 16,5 cm (6.5\") Double SIM Android 12 USB Type-C 6 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094095401",
+        "5413729241251"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Awesome Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a53-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A546BZKDEEB",
+      "icecat_id": 109259343,
+      "title": "Samsung Galaxy A54 5G SM-A546B 16,3 cm (6.4\") Double SIM Android 13 USB Type-C 8 Go 256 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806095012605"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Graphite",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-a54-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A546BZKDEUB",
+      "icecat_id": 108764621,
+      "title": "Samsung Galaxy A54 5G 16,3 cm (6.4\") Double SIM Android 13 USB Type-C 8 Go 256 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806094817911"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a54-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A546BZWDEUB",
+      "icecat_id": 108764624,
+      "title": "Samsung Galaxy A54 5G 16,3 cm (6.4\") Double SIM Android 13 USB Type-C 8 Go 256 Go 5000 mAh Blanc",
+      "gtins": [
+        "8806094817928"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome White",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a54-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A556BLBAEUB",
+      "icecat_id": 118637165,
+      "title": "Samsung Galaxy A55 5G 16,8 cm (6.6\") Double SIM Android 14 USB Type-C 8 Go 128 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806095467399"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Awesome Iceblue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a55-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A556BZKAEUB",
+      "icecat_id": 118637166,
+      "title": "Samsung Galaxy A55 5G 16,8 cm (6.6\") Double SIM USB Type-C 8 Go 128 Go 5000 mAh Marine",
+      "gtins": [
+        "8806095467061"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Awesome Navy",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a55-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A566BZKAEUB",
+      "icecat_id": 128696438,
+      "title": "Samsung Galaxy A56 5G 17 cm (6.7\") Double SIM Android 15 USB Type-C 8 Go 128 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806095982892"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Awesome Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a56-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A576BDBBEUB",
+      "icecat_id": 142313783,
+      "title": "Samsung Galaxy A57 5G 17 cm (6.7\") Double SIM USB Type-C 8 Go 128 Go 5000 mAh Marine",
+      "gtins": [
+        "8806099028305",
+        "5413729251564",
+        "5715328294110"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Awesome Navy",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a57-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A576BZADEUB",
+      "icecat_id": 141822970,
+      "title": "Samsung Galaxy A57 5G 17 cm (6.7\") Double SIM Android 16.0 USB Type-C 8 Go 256 Go 5000 mAh Gris",
+      "gtins": [
+        "8806099028121",
+        "8806099050689",
+        "5715328307384"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Gray",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a57-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A576BZAHEUB",
+      "icecat_id": 142313746,
+      "title": "Samsung Galaxy A57 5G SM-A576B/DS 17 cm (6.7\") Double SIM USB Type-C 12 Go 512 Go 5000 mAh Gris",
+      "gtins": [
+        "8806099028107",
+        "5715328323957"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Awesome Gray",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a57-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-A576BZVDEUB",
+      "icecat_id": 141822972,
+      "title": "Samsung Galaxy A57 5G 17 cm (6.7\") Double SIM Android 16.0 USB Type-C 8 Go 256 Go 5000 mAh Lilas",
+      "gtins": [
+        "8806099028077",
+        "8806099050627"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Awesome Lilac",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-a57-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G991BZADEUB",
+      "icecat_id": 88166693,
+      "title": "Samsung Galaxy SM-G991B 15,8 cm (6.2\") Double SIM Android 11 5G USB Type-C 8 Go 128 Go 4000 mAh Gris",
+      "gtins": [
+        "8806090892776"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Gray",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G991BZVDEUB",
+      "icecat_id": 88166695,
+      "title": "Samsung Galaxy SM-G991B 15,8 cm (6.2\") Double SIM Android 11 5G USB Type-C 8 Go 128 Go 4000 mAh Violet",
+      "gtins": [
+        "8806090891229"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G991BZWDEUB",
+      "icecat_id": 88166694,
+      "title": "Samsung Galaxy SM-G991B 15,8 cm (6.2\") Double SIM Android 11 5G USB Type-C 8 Go 128 Go 4000 mAh Blanc",
+      "gtins": [
+        "8806090886751"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom White",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G990BZADEUB",
+      "icecat_id": 96051373,
+      "title": "Samsung Galaxy S21 FE 5G SM-G990B 16,3 cm (6.4\") Double SIM Android 11 USB Type-C 6 Go 128 Go 4500 mAh Graphite",
+      "gtins": [
+        "8806092585201"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-fe-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G990BZWDEUB",
+      "icecat_id": 96051381,
+      "title": "Samsung Galaxy S21 FE 5G SM-G990B 16,3 cm (6.4\") Double SIM Android 11 USB Type-C 6 Go 128 Go 4500 mAh Blanc",
+      "gtins": [
+        "8806092585188"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-fe-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G996BZKDEUB",
+      "icecat_id": 88166676,
+      "title": "Samsung Galaxy S21+ 5G SM-G996B 17 cm (6.7\") Double SIM Android 11 USB Type-C 8 Go 128 Go 4800 mAh Noir",
+      "gtins": [
+        "8806090883965"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-plus-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G996BZKGEUB",
+      "icecat_id": 88166679,
+      "title": "Samsung Galaxy S21+ 5G SM-G996B 17 cm (6.7\") Double SIM Android 11 USB Type-C 8 Go 256 Go 4800 mAh Noir",
+      "gtins": [
+        "8806090883590"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-plus-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G996BZVDEUB",
+      "icecat_id": 88166678,
+      "title": "Samsung Galaxy S21+ 5G SM-G996B 17 cm (6.7\") Double SIM Android 11 USB Type-C 8 Go 128 Go 4800 mAh Violet",
+      "gtins": [
+        "8806090882630"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-plus-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G998BZKDEEB",
+      "icecat_id": 87982057,
+      "title": "Samsung Galaxy S21 Ultra 5G Enterprise edition 17,3 cm (6.8\") Double SIM Android 11 USB Type-C 12 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806092115309"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s21-ultra-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G998BZKDEUB",
+      "icecat_id": 88166683,
+      "title": "Samsung Galaxy S21 Ultra 5G SM-G998 17,3 cm (6.8\") Double SIM Android 11 USB Type-C 12 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806090887505"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-ultra-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G998BZKGEUB",
+      "icecat_id": 88166685,
+      "title": "Samsung Galaxy S21 Ultra 5G SM-G998 17,3 cm (6.8\") Double SIM Android 11 USB Type-C 12 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806090887321"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-ultra-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G998BZKHEUB",
+      "icecat_id": 88166687,
+      "title": "Samsung Galaxy S21 Ultra 5G SM-G998 17,3 cm (6.8\") Double SIM Android 11 USB Type-C 16 Go 512 Go 5000 mAh Noir",
+      "gtins": [
+        "8806090886911"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 16,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s21-ultra-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BLBGEUB",
+      "icecat_id": 100702115,
+      "title": "Samsung Galaxy S22 SM-S901B/DS 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 256 Go 3700 mAh Bleu clair",
+      "gtins": [
+        "8806094306002"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "sky blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZADEUB",
+      "icecat_id": 100702113,
+      "title": "Samsung Galaxy S22 SM-S901B/DS 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Graphite",
+      "gtins": [
+        "8806094306187"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZGDEUB",
+      "icecat_id": 96571538,
+      "title": "Samsung Galaxy S22 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Vert",
+      "gtins": [
+        "8806092987197",
+        "8806092987203"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZKDEEB",
+      "icecat_id": 96571547,
+      "title": "Samsung Galaxy S22 Enterprise Edition SM-S901B 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Noir",
+      "gtins": [
+        "8806094265293"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZKDEUB",
+      "icecat_id": 96571528,
+      "title": "Samsung Galaxy S22 SM-S901B 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Noir",
+      "gtins": [
+        "8806092878648",
+        "8806092878624"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZKGEUB",
+      "icecat_id": 96571522,
+      "title": "Samsung Galaxy S22 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 256 Go 3700 mAh Noir",
+      "gtins": [
+        "8806092878570",
+        "8806092878563"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZVDEUB",
+      "icecat_id": 118717170,
+      "title": "Samsung Galaxy S22 SM-S901B/DS 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Violet",
+      "gtins": [
+        "8806094306057"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S901BZWDEUB",
+      "icecat_id": 96571544,
+      "title": "Samsung Galaxy S22 SM-S901B 15,5 cm (6.1\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Blanc",
+      "gtins": [
+        "8806092878488",
+        "8806092878518"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BLBGEUB",
+      "icecat_id": 100702121,
+      "title": "Samsung Galaxy S22+ SM-S906B/DS 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 256 Go 4500 mAh Bleu clair",
+      "gtins": [
+        "8806094319514"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "sky blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZADEUB",
+      "icecat_id": 100702120,
+      "title": "Samsung Galaxy S22+ SM-S906B/DS 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 4500 mAh Graphite",
+      "gtins": [
+        "8806094319477"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZGDEUB",
+      "icecat_id": 96571536,
+      "title": "Samsung Galaxy S22+ SM-S906B 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 4500 mAh Vert",
+      "gtins": [
+        "8806092980297",
+        "8806092980280"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZKDEUB",
+      "icecat_id": 96571530,
+      "title": "Samsung Galaxy S22+ SM-S906B 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 4500 mAh Noir",
+      "gtins": [
+        "8806092881273",
+        "8806092881266"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZKGEUB",
+      "icecat_id": 96571535,
+      "title": "Samsung Galaxy S22+ SM-S906B 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 256 Go 4500 mAh Noir",
+      "gtins": [
+        "8806092881037",
+        "8806092881020"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZVDEUB",
+      "icecat_id": 118717133,
+      "title": "Samsung Galaxy S22+ SM-S906B/DS 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 4500 mAh Violet",
+      "gtins": [
+        "8806094319354"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S906BZWDEUB",
+      "icecat_id": 96571537,
+      "title": "Samsung Galaxy S22+ SM-S906B 16,8 cm (6.6\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 4500 mAh Blanc",
+      "gtins": [
+        "8806092880863",
+        "8806092880795"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom White",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BLBGEUB",
+      "icecat_id": 100704300,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 12 Go 256 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806094306903"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZADEUB",
+      "icecat_id": 99177903,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 5000 mAh Gris",
+      "gtins": [
+        "8806094306842"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Gris",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZAHEUB",
+      "icecat_id": 100704359,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B/DS 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 12 Go 512 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806094306750"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZGDEUB",
+      "icecat_id": 96571521,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 5000 mAh Vert",
+      "gtins": [
+        "8806094053517",
+        "8806094053500"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZKDEEB",
+      "icecat_id": 96571519,
+      "title": "Samsung Galaxy S22 Ultra Enterprise Edition SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094261677"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZKDEUB",
+      "icecat_id": 96571542,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 5000 mAh Noir",
+      "gtins": [
+        "8806092879157",
+        "8806092879140"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZKGEUB",
+      "icecat_id": 96571545,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 12 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806092879034",
+        "8806092879027"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZKHEUB",
+      "icecat_id": 96571518,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 12 Go 512 Go 5000 mAh Noir",
+      "gtins": [
+        "8806092883512",
+        "8806092883505"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S908BZWDEUB",
+      "icecat_id": 96571515,
+      "title": "Samsung Galaxy S22 Ultra SM-S908B 17,3 cm (6.8\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 5000 mAh Blanc",
+      "gtins": [
+        "8806092878938",
+        "8806092878921"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s22-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S911BZADEUB",
+      "icecat_id": 118717236,
+      "title": "Samsung Galaxy S23 SM-S911B/DS 15,5 cm (6.1\") Double SIM Android 13 5G USB Type-C 8 Go 128 Go 3900 mAh Graphite",
+      "gtins": [
+        "8806094942392"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S911BZGDEUB",
+      "icecat_id": 107934748,
+      "title": "Samsung Galaxy S23 SM-S911B 15,5 cm (6.1\") Double SIM Android 13 5G USB Type-C 8 Go 128 Go 3900 mAh Vert",
+      "gtins": [
+        "8806094724783"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S911BZKDEEB",
+      "icecat_id": 107713498,
+      "title": "Samsung Galaxy S23 Enterprise Edition SM-S911B 15,5 cm (6.1\") Double SIM Android 13 5G USB Type-C 8 Go 128 Go 3900 mAh Noir",
+      "gtins": [
+        "8806094899368"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s23",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S911BZKDEUB",
+      "icecat_id": 107934938,
+      "title": "Samsung Galaxy S23 SM-S911B 15,5 cm (6.1\") Double SIM Android 13 5G USB Type-C 8 Go 128 Go 3900 mAh Noir",
+      "gtins": [
+        "8806094724677"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S911BZKGEUB",
+      "icecat_id": 107934754,
+      "title": "Samsung Galaxy S23 SM-S911B 15,5 cm (6.1\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 3900 mAh Noir",
+      "gtins": [
+        "8806094724639",
+        "5715328324091"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S711BZADEUB",
+      "icecat_id": 117066474,
+      "title": "Samsung Galaxy S23 FE 16,3 cm (6.4\") Double SIM 5G USB Type-C 8 Go 128 Go 4500 mAh Graphite",
+      "gtins": [
+        "8806095137414",
+        "5413729245747"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S711BZPDEUB",
+      "icecat_id": 117186308,
+      "title": "Samsung Galaxy S23 FE 16,3 cm (6.4\") Double SIM 5G USB Type-C 8 Go 128 Go 4500 mAh Violet",
+      "gtins": [
+        "8806095137117",
+        "5413729245761"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S711BZWDEUB",
+      "icecat_id": 117066469,
+      "title": "Samsung Galaxy S23 FE 16,3 cm (6.4\") Double SIM 5G USB Type-C 8 Go 128 Go 4500 mAh Crème",
+      "gtins": [
+        "8806095137018",
+        "5413729245730"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Crème",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S916BZADEUB",
+      "icecat_id": 118717239,
+      "title": "Samsung Galaxy S23+ SM-S916B/DS 16,8 cm (6.6\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 4700 mAh Graphite",
+      "gtins": [
+        "8806094942460"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S916BZGDEUB",
+      "icecat_id": 107934919,
+      "title": "Samsung Galaxy S23+ SM-S916B 16,8 cm (6.6\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 4700 mAh Vert",
+      "gtins": [
+        "8806094725834"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S916BZKDEUB",
+      "icecat_id": 107934859,
+      "title": "Samsung Galaxy S23+ SM-S916B 16,8 cm (6.6\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 4700 mAh Noir",
+      "gtins": [
+        "8806094725728"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S916BZKGEUB",
+      "icecat_id": 107934950,
+      "title": "Samsung Galaxy S23+ SM-S916B 16,8 cm (6.6\") Double SIM Android 13 5G USB Type-C 8 Go 512 Go 4700 mAh Noir",
+      "gtins": [
+        "8806094725674"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZADEUB",
+      "icecat_id": 118717251,
+      "title": "Samsung Galaxy S23 Ultra 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806094953114"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZAHEUB",
+      "icecat_id": 117464489,
+      "title": "Samsung Galaxy S23 Ultra SM-S918B 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 12 Go 512 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094942279"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZGDEUB",
+      "icecat_id": 107934770,
+      "title": "Samsung Galaxy S23 Ultra SM-S918B 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 5000 mAh Vert",
+      "gtins": [
+        "8806094733310"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZKDEEB",
+      "icecat_id": 108764728,
+      "title": "Samsung Galaxy S23 Ultra Enterprise Edition 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094923308"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZKDEUB",
+      "icecat_id": 107934891,
+      "title": "Samsung Galaxy S23 Ultra SM-S918B 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 8 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094733242"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S918BZKHEUB",
+      "icecat_id": 108164935,
+      "title": "Samsung Galaxy S23 Ultra SM-S918B 17,3 cm (6.8\") Double SIM Android 13 5G USB Type-C 12 Go 512 Go 5000 mAh Noir",
+      "gtins": [
+        "8806094729207"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s23-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BLBGEUB",
+      "icecat_id": 118418559,
+      "title": "Samsung Galaxy S24 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 256 Go 4000 mAh Bleu",
+      "gtins": [
+        "8806095413938"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Sapphire Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BZADEUB",
+      "icecat_id": 118055397,
+      "title": "Samsung Galaxy S24 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4000 mAh Gris, Couleur marbre",
+      "gtins": [
+        "8806095299822"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Gris, Couleur marbre",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BZKDEEB",
+      "icecat_id": 118355529,
+      "title": "Samsung Galaxy S24 Enterprise Edition 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4000 mAh Noir",
+      "gtins": [
+        "8806095525662"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Onyx Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BZKDEUB",
+      "icecat_id": 118055399,
+      "title": "Samsung Galaxy S24 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4000 mAh Noir",
+      "gtins": [
+        "8806095299778",
+        "5715328101159"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Onyx Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BZKGEUB",
+      "icecat_id": 118055400,
+      "title": "Samsung Galaxy S24 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 256 Go 4000 mAh Noir",
+      "gtins": [
+        "8806095299730"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Onyx Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S921BZVDEUB",
+      "icecat_id": 118055401,
+      "title": "Samsung Galaxy S24 15,8 cm (6.2\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4000 mAh Violet",
+      "gtins": [
+        "8806095299693"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Cobalt Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S721BLBGEUB",
+      "icecat_id": 122347394,
+      "title": "Samsung Galaxy S24 FE 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 8 Go 256 Go 4700 mAh Bleu",
+      "gtins": [
+        "8806095726298"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S721BZADEUB",
+      "icecat_id": 131288679,
+      "title": "Samsung Galaxy S24 FE SM-S721B 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4700 mAh Gris",
+      "gtins": [
+        "8806095906294"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Gris",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S721BZKDEEB",
+      "icecat_id": 122694946,
+      "title": "Samsung Galaxy S24 FE Enterprise Edition 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4700 mAh Graphite",
+      "gtins": [
+        "8806095826202"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s24-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S721BZKDEUB",
+      "icecat_id": 122347384,
+      "title": "Samsung Galaxy S24 FE 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 8 Go 128 Go 4700 mAh Graphite",
+      "gtins": [
+        "8806095726144",
+        "5715328100824"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S721BZKGEUB",
+      "icecat_id": 122346951,
+      "title": "Samsung Galaxy S24 FE 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 8 Go 256 Go 4700 mAh Graphite",
+      "gtins": [
+        "8806095726113"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S926BLBGEUB",
+      "icecat_id": 118410002,
+      "title": "Samsung Galaxy S24+ (Couleurs Exclusives)",
+      "gtins": [
+        "8806095414201"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Sapphire Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S926BZADEUB",
+      "icecat_id": 118051707,
+      "title": "Samsung Galaxy S24+ 17 cm (6.7\") Double SIM 5G USB Type-C 12 Go 256 Go 4900 mAh Gris, Couleur marbre",
+      "gtins": [
+        "8806095306810"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Gris, Couleur marbre",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S926BZKDEUB",
+      "icecat_id": 118051709,
+      "title": "Samsung Galaxy S24+ 17 cm (6.7\") Double SIM 5G USB Type-C 12 Go 256 Go 4900 mAh Noir",
+      "gtins": [
+        "8806095307497"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Onyx Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S926BZKGEUB",
+      "icecat_id": 118051710,
+      "title": "Samsung Galaxy S24+ 17 cm (6.7\") Double SIM 5G USB Type-C 12 Go 512 Go 4900 mAh Noir",
+      "gtins": [
+        "8806095307428"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Onyx Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S926BZVDEUB",
+      "icecat_id": 118051711,
+      "title": "Samsung Galaxy S24+ 17 cm (6.7\") Double SIM 5G USB Type-C 12 Go 256 Go 4900 mAh Violet",
+      "gtins": [
+        "8806095307282"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Cobalt Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S928BLBGEUB",
+      "icecat_id": 118418216,
+      "title": "Samsung Galaxy S24 Ultra (Couleurs Exclusives)",
+      "gtins": [
+        "8806095414300"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Titanium Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S928BZKGEUB",
+      "icecat_id": 118051715,
+      "title": "Samsung Galaxy S24 Ultra 17,3 cm (6.8\") Double SIM 5G USB Type-C 12 Go 256 Go 5000 mAh Noir, Titane",
+      "gtins": [
+        "8806095308234",
+        "8806095308319"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir, Titane",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S928BZKHEUB",
+      "icecat_id": 118051716,
+      "title": "Samsung Galaxy S24 Ultra 17,3 cm (6.8\") Double SIM 5G USB Type-C 12 Go 512 Go 5000 mAh Noir, Titane",
+      "gtins": [
+        "8806095414577"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir, Titane",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s24-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S931BLBGEUB",
+      "icecat_id": 125004578,
+      "title": "Samsung Galaxy S25 15,8 cm (6.2\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 4000 mAh Bleu",
+      "gtins": [
+        "8806095850955",
+        "5413729249189"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Icyblue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S931BZKDEUB",
+      "icecat_id": 125227637,
+      "title": "Samsung Galaxy S25 SM-S931B/DS 15,8 cm (6.2\") Double SIM Android 15 5G USB Type-C 12 Go 128 Go 4000 mAh Noir, Bleu",
+      "gtins": [
+        "8806097041108"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 12,
+      "color": "Blueblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S931BZKGEUB",
+      "icecat_id": 125227634,
+      "title": "Samsung Galaxy S25 SM-S931B/DS 15,8 cm (6.2\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 4000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095815565"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Blueblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S931BZKHEUB",
+      "icecat_id": 125227639,
+      "title": "Samsung Galaxy S25 SM-S931B/DS 15,8 cm (6.2\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 4000 mAh Noir, Bleu",
+      "gtins": [
+        "8806095815466",
+        "5715328200272",
+        "8806095815527"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Blueblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S937BLBGEUB",
+      "icecat_id": 130374937,
+      "title": "Samsung Galaxy S25 Edge 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 3900 mAh Bleu",
+      "gtins": [
+        "8806097350989"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Titanium Icy Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-edge",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S937BZKDEUB",
+      "icecat_id": 130374936,
+      "title": "Samsung Galaxy S25 Edge 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 3900 mAh Noir",
+      "gtins": [
+        "8806097326021"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Titanium Jet Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-edge",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S937BZKGEUB",
+      "icecat_id": 130374935,
+      "title": "Samsung Galaxy S25 Edge 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 3900 mAh Noir",
+      "gtins": [
+        "8806097325970"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Titanium Jet Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-edge",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S731BLBGEUB",
+      "icecat_id": 134315230,
+      "title": "Samsung Galaxy S25 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 256 Go 4900 mAh Bleu",
+      "gtins": [
+        "8806097644828"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "IcyBlue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S731BZKDEEB",
+      "icecat_id": 134315237,
+      "title": "Samsung Galaxy S25 FE Enterprise Edition 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 128 Go 4900 mAh Noir",
+      "gtins": [
+        "8806097803386"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Jetblack",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s25-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S731BZKDEUB",
+      "icecat_id": 134315231,
+      "title": "Samsung Galaxy S25 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 128 Go 4900 mAh Noir",
+      "gtins": [
+        "8806097644729",
+        "5413729250239"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "JetBlack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S731BZKGEUB",
+      "icecat_id": 134315232,
+      "title": "Samsung Galaxy S25 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 256 Go 4900 mAh Noir",
+      "gtins": [
+        "8806097644675",
+        "0000021626364",
+        "000021626364",
+        "21626364",
+        "5715328202115"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "JetBlack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S731BZWDEUB",
+      "icecat_id": 134315234,
+      "title": "Samsung Galaxy S25 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 128 Go 4900 mAh Blanc",
+      "gtins": [
+        "8806097644569"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S936BLBGEUB",
+      "icecat_id": 125004572,
+      "title": "Samsung Galaxy S25+ 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 4900 mAh Bleu",
+      "gtins": [
+        "8806095857060"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Icyblue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S936BZKDEUB",
+      "icecat_id": 125227630,
+      "title": "Samsung Galaxy S25+ SM-S936B/DS 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 4900 mAh Noir, Bleu",
+      "gtins": [
+        "8806095815336"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Blueblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S936BZKGEUB",
+      "icecat_id": 125227622,
+      "title": "Samsung Galaxy S25+ SM-S936B/DS 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 4900 mAh Noir, Bleu",
+      "gtins": [
+        "8806095815282"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Blueblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BLBGEUB",
+      "icecat_id": 128533254,
+      "title": "Samsung Galaxy S25 Ultra SM-S938U 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 5000 mAh Noir",
+      "gtins": [],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Titanium Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BZGDEUB",
+      "icecat_id": 125227626,
+      "title": "Samsung Galaxy S25 Ultra SM-S938B/DS 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 5000 mAh Vert, Titane",
+      "gtins": [
+        "8806097038689",
+        "5715328324213"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Titanium Jadegreen",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BZKDEEB",
+      "icecat_id": 124858846,
+      "title": "Samsung Galaxy S25 Ultra 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097117278"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Titanium Black",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BZKDEUB",
+      "icecat_id": 125004576,
+      "title": "Samsung Galaxy S25 Ultra 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 256 Go 5000 mAh Noir, Titane",
+      "gtins": [
+        "8806095815770",
+        "5413729249271",
+        "5715063739822"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Titanium Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BZKGEUB",
+      "icecat_id": 125004588,
+      "title": "Samsung Galaxy S25 Ultra 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 512 Go 5000 mAh Noir, Titane",
+      "gtins": [
+        "8806095815718",
+        "5413729249318"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir, Titane",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S938BZKHEUB",
+      "icecat_id": 125004577,
+      "title": "Samsung Galaxy S25 Ultra 17,5 cm (6.9\") Double SIM Android 15 5G USB Type-C 12 Go 1 To 5000 mAh Noir, Titane",
+      "gtins": [
+        "8806095815664"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 12,
+      "color": "Noir, Titane",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s25-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S942BLBGEUB",
+      "icecat_id": 140241778,
+      "title": "Samsung Galaxy S26 16 cm (6.3\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 4300 mAh Bleu",
+      "gtins": [
+        "8806097827634"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Sky Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S942BZKDEEB",
+      "icecat_id": 141908187,
+      "title": "Samsung Galaxy S26 Enterprise Edition 16 cm (6.3\") Double SIM Android 16.0 5G USB Type-C 128 Go 4300 mAh Noir",
+      "gtins": [
+        "8806099108793"
+      ],
+      "storage_gb": 128,
+      "ram_gb": null,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s26",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S942BZKGEUB",
+      "icecat_id": 140241777,
+      "title": "Samsung Galaxy S26 16 cm (6.3\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 4300 mAh Noir",
+      "gtins": [
+        "8806097827481"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S942BZKHEUB",
+      "icecat_id": 140234697,
+      "title": "Samsung Galaxy S26 16 cm (6.3\") Double SIM Android 16.0 5G USB Type-C 12 Go 512 Go 4300 mAh Noir",
+      "gtins": [
+        "8806097827436",
+        "5715328314672"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S741BZKDEEB",
+      "icecat_id": 151658253,
+      "title": "Samsung Galaxy S26 FE Entreprise Edition",
+      "gtins": [
+        "8806099461317"
+      ],
+      "storage_gb": 128,
+      "ram_gb": null,
+      "color": "Graphite",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s26-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S741BZKDEUB",
+      "icecat_id": 149997420,
+      "title": "Samsung Galaxy S26 FE 17 cm (6.7\") Double SIM Android 17 5G USB Type-C 8 Go 128 Go 4900 mAh Graphite",
+      "gtins": [
+        "8806099395414",
+        "5413729252233"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S741BZKGEUB",
+      "icecat_id": 149997423,
+      "title": "Samsung Galaxy S26 FE 17 cm (6.7\") Double SIM Android 17 5G USB Type-C 8 Go 256 Go 4900 mAh Graphite",
+      "gtins": [
+        "8806099395384"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S741BZVDEUB",
+      "icecat_id": 149997422,
+      "title": "Samsung Galaxy S26 FE 17 cm (6.7\") Double SIM Android 17 5G USB Type-C 8 Go 128 Go 4900 mAh Myrtille",
+      "gtins": [
+        "8806099395292",
+        "5413729252226"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Myrtille",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S947BLBGEUB",
+      "icecat_id": 140241802,
+      "title": "Samsung Galaxy S26+ 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 12 Go 512 Go 4900 mAh Bleu",
+      "gtins": [
+        "8806097828433"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Sky Blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S947BZKDEUB",
+      "icecat_id": 140241776,
+      "title": "Samsung Galaxy S26+ 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 4900 mAh Noir",
+      "gtins": [
+        "8806097828372"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S947BZKGEUB",
+      "icecat_id": 140241780,
+      "title": "Samsung Galaxy S26+ 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 12 Go 512 Go 4900 mAh Noir",
+      "gtins": [
+        "8806097828327",
+        "5715328296220"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S947BZVDEUB",
+      "icecat_id": 140234709,
+      "title": "Samsung Galaxy S26+ 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 4900 mAh Violet",
+      "gtins": [
+        "8806097828266",
+        "5715328301498"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Cobalt Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S947BZWDEUB",
+      "icecat_id": 140234705,
+      "title": "Samsung Galaxy S26+ 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 4900 mAh Blanc",
+      "gtins": [
+        "8806097828198"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BLBGEUB",
+      "icecat_id": 140241797,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 512 Go 5000 mAh Bleu",
+      "gtins": [
+        "8806097826736"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Sky blue",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZKDEEB",
+      "icecat_id": 140234691,
+      "title": "Samsung Galaxy S26 Ultra Enterprise Edition 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806099108748"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZKDEUB",
+      "icecat_id": 140241771,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097821250",
+        "8806099421311"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZKGEUB",
+      "icecat_id": 140241800,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 512 Go 5000 mAh Noir",
+      "gtins": [
+        "8806097827191",
+        "5715328304833"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZKHEUB",
+      "icecat_id": 140723501,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 16 Go 1 To 5000 mAh Noir",
+      "gtins": [
+        "8806097827146"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 16,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZVDEUB",
+      "icecat_id": 140234685,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 5000 mAh Violet",
+      "gtins": [
+        "8806097827092"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Cobalt Violet",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-S948BZWDEUB",
+      "icecat_id": 140241792,
+      "title": "Samsung Galaxy S26 Ultra 17,5 cm (6.9\") Double SIM Android 16.0 5G USB Type-C 12 Go 256 Go 5000 mAh Blanc",
+      "gtins": [
+        "8806097826958"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Blanc",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-s26-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G556BZKDEEB",
+      "icecat_id": 117639030,
+      "title": "Samsung Galaxy XCover7 Enterprise Edition 16,8 cm (6.6\") Double SIM Android 14 5G USB Type-C 6 Go 128 Go 4050 mAh Noir",
+      "gtins": [
+        "8806095382616"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-xcover7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-G766BZKDEEB",
+      "icecat_id": 130374939,
+      "title": "Samsung Galaxy XCover7 Pro Enterprise Edition XCover7 Pro 16,8 cm (6.6\") Double SIM Android 15 5G USB Type-C 6 Go 128 Go 4350 mAh Noir",
+      "gtins": [
+        "8806097068310"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 6,
+      "color": "Noir",
+      "region": "EEB",
+      "model_id": "samsung-galaxy-xcover7-pro",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F711BZGAEUB",
+      "icecat_id": 92868187,
+      "title": "Samsung Galaxy Z Flip3 5G SM-F711B 17 cm (6.7\") Double SIM Android 11 USB Type-C 8 Go 128 Go 3300 mAh Vert",
+      "gtins": [
+        "8806092565050"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Vert",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F711BZGEEUB",
+      "icecat_id": 92868175,
+      "title": "Samsung Galaxy Z Flip3 5G SM-F711B 17 cm (6.7\") Android 11 USB Type-C 8 Go 256 Go 3300 mAh Vert",
+      "gtins": [
+        "8806092564312"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Green",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F711BZKAEUB",
+      "icecat_id": 92868182,
+      "title": "Samsung Galaxy Z Flip3 5G SM-F711B 17 cm (6.7\") Android 11 USB Type-C 8 Go 128 Go 3300 mAh Noir",
+      "gtins": [
+        "8806092564077"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F711BZKBEUB",
+      "icecat_id": 93897235,
+      "title": "Samsung Galaxy Z Flip3 5G SM-F711B 17 cm (6.7\") Android 11 USB Type-C 8 Go 128 Go 3300 mAh Noir",
+      "gtins": [
+        "8806092811034"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F711BZKEEUB",
+      "icecat_id": 92868206,
+      "title": "Samsung Galaxy Z Flip3 5G SM-F711B 17 cm (6.7\") Android 11 USB Type-C 8 Go 256 Go 3300 mAh Noir",
+      "gtins": [
+        "8806092563636"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F721BLBGEUB",
+      "icecat_id": 101287062,
+      "title": "Samsung Galaxy Z Flip4 SM-F721B 17 cm (6.7\") Double SIM Android 12 5G USB Type-C 8 Go 128 Go 3700 mAh Bleu",
+      "gtins": [
+        "8806094507249"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip4",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F721BZAHEUB",
+      "icecat_id": 101287073,
+      "title": "Samsung Galaxy Z Flip4 SM-F721B 17 cm (6.7\") Double SIM Android 12 5G USB Type-C 8 Go 256 Go 3700 mAh Graphite",
+      "gtins": [
+        "8806094507270"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip4",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F731BZAHEUB",
+      "icecat_id": 113009088,
+      "title": "Samsung Galaxy Z Flip5 SM-F731B 17 cm (6.7\") Double SIM Android 13 5G USB Type-C 8 Go 512 Go 3700 mAh Graphite",
+      "gtins": [
+        "8806095019833"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 8,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip5",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F741BLBGEUB",
+      "icecat_id": 121013348,
+      "title": "Samsung Galaxy Z Flip6 17 cm (6.7\") Double SIM Android 14 5G USB Type-C 12 Go 256 Go 4000 mAh Bleu",
+      "gtins": [
+        "8806095614724",
+        "5413729247055"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Bleu",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip6",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F766BZKGEUB",
+      "icecat_id": 132622686,
+      "title": "Samsung Galaxy Z Flip 7 Z Flip7",
+      "gtins": [
+        "8806097492153"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Jetblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F766BZKHEUB",
+      "icecat_id": 132622687,
+      "title": "Samsung Galaxy Z Flip 7 Z Flip7",
+      "gtins": [
+        "8806097492160"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Jetblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F761BZKGEUB",
+      "icecat_id": 132622690,
+      "title": "Samsung Galaxy Z Flip 7 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 128 Go 4000 mAh Noir",
+      "gtins": [
+        "8806097430629"
+      ],
+      "storage_gb": 128,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip7-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F761BZKHEUB",
+      "icecat_id": 132622685,
+      "title": "Samsung Galaxy Z Flip 7 FE 17 cm (6.7\") Double SIM Android 16.0 5G USB Type-C 8 Go 256 Go 4000 mAh Noir",
+      "gtins": [
+        "8806097428381"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 8,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip7-fe",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F776BZKGEUB",
+      "icecat_id": 148400072,
+      "title": "Samsung Galaxy Z Flip8 17,5 cm (6.9\") Double SIM 5G USB Type-C 12 Go 256 Go 4300 mAh Graphite",
+      "gtins": [
+        "8806099191832",
+        "5413729251885"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip8",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F776BZKHEUB",
+      "icecat_id": 148400069,
+      "title": "Samsung Galaxy Z Flip8 17,5 cm (6.9\") Double SIM 5G USB Type-C 12 Go 512 Go 4300 mAh Graphite",
+      "gtins": [
+        "8806099191801",
+        "5413729251915"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-flip8",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F926BZGDEUB",
+      "icecat_id": 92868211,
+      "title": "Samsung Galaxy Z Fold3 5G SM-F926B 19,3 cm (7.6\") Double SIM Android 11 USB Type-C 12 Go 256 Go 4400 mAh Vert",
+      "gtins": [
+        "8806092561304"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Phantom Green",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F926BZKDEUB",
+      "icecat_id": 92868174,
+      "title": "Samsung Galaxy Z Fold3 5G SM-F926B 19,3 cm (7.6\") Android 11 USB Type-C 12 Go 256 Go 4400 mAh Noir",
+      "gtins": [
+        "8806092560895"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F926BZKGEUB",
+      "icecat_id": 92868191,
+      "title": "Samsung Galaxy Z Fold3 5G SM-F926B 19,3 cm (7.6\") Double SIM Android 11 USB Type-C 12 Go 512 Go 4400 mAh Noir",
+      "gtins": [
+        "8806092561403"
+      ],
+      "storage_gb": 512,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold3-5g",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F936BZKBEUB",
+      "icecat_id": 101287071,
+      "title": "Samsung Galaxy Z Fold4 SM-F936B 19,3 cm (7.6\") Double SIM Android 12 5G USB Type-C 12 Go 256 Go 4400 mAh Noir",
+      "gtins": [
+        "8806094504682",
+        "8806094703351"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold4",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F936BZKNEUB",
+      "icecat_id": 101613509,
+      "title": "Samsung Galaxy Z Fold4 SM-F936B 19,3 cm (7.6\") Double SIM Android 12 5G USB Type-C 12 Go 1 To 4400 mAh Noir",
+      "gtins": [
+        "8806094578737"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 12,
+      "color": "Phantomblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold4",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F946BZKBEUB",
+      "icecat_id": 113009086,
+      "title": "Samsung Galaxy Z Fold5 SM-F946B 19,3 cm (7.6\") Double SIM Android 13 5G USB Type-C 12 Go 256 Go 4400 mAh Noir",
+      "gtins": [
+        "8806095019086"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Phantom Black",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold5",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F946BZKNEUB",
+      "icecat_id": 113009105,
+      "title": "Samsung Galaxy Z Fold5 SM-F946B 19,3 cm (7.6\") Double SIM Android 13 5G USB Type-C 12 Go 1 To 4400 mAh Noir",
+      "gtins": [
+        "8806095019062"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 12,
+      "color": "Noir",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold5",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F956BDBBEUB",
+      "icecat_id": 121013352,
+      "title": "Samsung Galaxy Z Fold6 19,3 cm (7.6\") Double SIM Android 14 5G USB Type-C 12 Go 256 Go 4400 mAh Marine",
+      "gtins": [
+        "8806095616544",
+        "5413729247116"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Marine",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold6",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F966BDBBEUB",
+      "icecat_id": 132622684,
+      "title": "Samsung Galaxy Z Fold 7 Z Fold7",
+      "gtins": [
+        "8806097424543",
+        "5715328112247"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Blue Shadow",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F966BZKBEUB",
+      "icecat_id": 132622688,
+      "title": "Samsung Galaxy Z Fold 7 Z Fold7",
+      "gtins": [
+        "8806097425120"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Jetblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F966BZKNEUB",
+      "icecat_id": 133006170,
+      "title": "Samsung Galaxy Z Fold 7 Z Fold7",
+      "gtins": [
+        "8806097424024"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 16,
+      "color": "Jetblack",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold7",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F971BZKBEUB",
+      "icecat_id": 148400057,
+      "title": "Samsung Galaxy Z Fold8 19,3 cm (7.6\") Double SIM 5G USB Type-C 12 Go 256 Go 4800 mAh Graphite",
+      "gtins": [
+        "8806099348847",
+        "5413729251922"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold8",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F971BZKNEUB",
+      "icecat_id": 148400061,
+      "title": "Samsung Galaxy Z Fold8 19,3 cm (7.6\") Double SIM 5G USB Type-C 16 Go 1 To 4800 mAh Graphite",
+      "gtins": [
+        "8806099347161"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 16,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold8",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F976BZKBEUB",
+      "icecat_id": 148400078,
+      "title": "Samsung Galaxy Z Fold8 Ultra 20,3 cm (8\") Double SIM 5G USB Type-C 12 Go 256 Go 5000 mAh Graphite",
+      "gtins": [
+        "8806099186630",
+        "5413729251960"
+      ],
+      "storage_gb": 256,
+      "ram_gb": 12,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold8-ultra",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "mpn": "SM-F976BZKNEUB",
+      "icecat_id": 148400067,
+      "title": "Samsung Galaxy Z Fold8 Ultra 20,3 cm (8\") Double SIM 5G USB Type-C 16 Go 1 To 5000 mAh Graphite",
+      "gtins": [
+        "8806099186500"
+      ],
+      "storage_gb": 1024,
+      "ram_gb": 16,
+      "color": "Graphite",
+      "region": "EUB",
+      "model_id": "samsung-galaxy-z-fold8-ultra",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "ignored": [
+    {
+      "mpn": "SM-A566BZAAEUB",
+      "model_id": "samsung-galaxy-a56-5g",
+      "reason": "titre « Samsung Galaxy A56 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 8 Go 128 Go 5000 mAh Gris clair » sans rapport avec Galaxy A56 5G"
+    },
+    {
+      "mpn": "SM-A566BZGAEUB",
+      "model_id": "samsung-galaxy-a56-5g",
+      "reason": "titre « Samsung Galaxy A56 17 cm (6.7\") Double SIM Android 15 5G USB Type-C 8 Go 128 Go 5000 mAh Olive » sans rapport avec Galaxy A56 5G"
+    }
+  ]
+}

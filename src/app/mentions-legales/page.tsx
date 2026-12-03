@@ -64,7 +64,7 @@ export default function Page() {
       </section>
       <section>
         <h2>Signaler une erreur</h2>
-        <p>Un prix, une caractéristique ou une date inexacte ? Écris-nous à l&apos;adresse de contact ci-dessus en indiquant la fiche concernée.</p>
+        <p>Un prix, une caractéristique ou une date inexacte ? Écris-nous à l&apos;adresse de contact ci-dessus (voir aussi la page <a href="/contact">Contact</a>) en indiquant la fiche concernée.</p>
       </section>
     </LegalPage>
   );

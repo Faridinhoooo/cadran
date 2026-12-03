@@ -45,3 +45,5 @@ data/catalog.db*
 data/*.log
 .claude/
 data/flux-a-verifier/
+data/flux-propositions/
+data/icecat-index/

@@ -1,0 +1,797 @@
+{
+  "_about": "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, et seulement si le relevé a moins de 60 jours. Source : Commission européenne, base EPREL.",
+  "checked_at": "2026-11-30",
+  "models": {
+    "apple-iphone-16": {
+      "registration": "2251146",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 37,
+        "battery_mah": 3561,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-16-plus": {
+      "registration": "2251147",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 48,
+        "battery_mah": 4674,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-16-pro": {
+      "registration": "2251148",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 37,
+        "battery_mah": 3582,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-16-pro-max": {
+      "registration": "2251149",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 48,
+        "battery_mah": 4685,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-16e": {
+      "registration": "2261239",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 41,
+        "battery_mah": 4005,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-17": {
+      "registration": "2402623",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 41,
+        "battery_mah": 3692,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-17-air": {
+      "registration": "2402612",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 40,
+        "battery_mah": 3149,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-17-pro": {
+      "registration": "2402615",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 47,
+        "battery_mah": 3988,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-17-pro-max": {
+      "registration": "2402618",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 53,
+        "battery_mah": 4823,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-17e": {
+      "registration": "2556297",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 45,
+        "battery_mah": 4005,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-18-pro": {
+      "registration": "2774822",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 52,
+        "battery_mah": 4056,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-18-pro-max": {
+      "registration": "2774823",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 62,
+        "battery_mah": 5391,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "apple-iphone-duo": {
+      "registration": "2774825",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 51.5,
+        "battery_mah": 4883,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "google-pixel-10": {
+      "registration": "2347994",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 49.38,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 7
+      }
+    },
+    "google-pixel-10-pro": {
+      "registration": "2347995",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 51.15,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "B",
+        "eu_update_years": 7
+      }
+    },
+    "google-pixel-10-pro-fold": {
+      "registration": "2347997",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 47.92,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 7,
+        "ip": "IP68"
+      }
+    },
+    "google-pixel-10-pro-xl": {
+      "registration": "2347996",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 48.65,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 7
+      }
+    },
+    "google-pixel-10a": {
+      "registration": "2347998",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 53.23,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "B",
+        "eu_update_years": 7
+      }
+    },
+    "google-pixel-11": {
+      "registration": "2647668",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 48.83,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "google-pixel-11-pro": {
+      "registration": "2647669",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 47.6,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "google-pixel-11-pro-fold": {
+      "registration": "2647671",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 45.08,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "google-pixel-11-pro-xl": {
+      "registration": "2647670",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 50.17,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "google-pixel-9a": {
+      "registration": "2191510",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 52.32,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 7
+      }
+    },
+    "poco-x8": {
+      "registration": "2765968",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 72.02,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "poco-x8-pro": {
+      "registration": "2542846",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 66.42,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "realme-14-pro-5g": {
+      "registration": "2259375",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 77.98,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "realme-note-50": {
+      "registration": "2398210",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 55.72,
+        "eu_battery_cycles": 800,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP44"
+      }
+    },
+    "redmi-17-5g": {
+      "registration": "2751236",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 78.33,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-17c-5g": {
+      "registration": "2756248",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 69.63,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-15-5g": {
+      "registration": "2476088",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 51.37,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-15-pro-5g": {
+      "registration": "2470759",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 60.83,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-15-pro-plus-5g": {
+      "registration": "2470751",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 60.78,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-17-5g": {
+      "registration": "2759229",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 68.52,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-17-pro-5g": {
+      "registration": "2753032",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 72.02,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "redmi-note-17-pro-max-5g": {
+      "registration": "2753015",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 79.27,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a17-5g": {
+      "registration": "2364744",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 43.87,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "B",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a18": {
+      "registration": "2759851",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 51.08,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5,
+        "ip": "IP64"
+      }
+    },
+    "samsung-galaxy-a26-5g": {
+      "registration": "2298014",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 37.08,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "B",
+        "eu_energy_class": "C",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a27-5g": {
+      "registration": "2680724",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 51.17,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a36-5g": {
+      "registration": "2301641",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 41.47,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "C",
+        "eu_energy_class": "C",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a37-5g": {
+      "registration": "2533371",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 53,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a56-5g": {
+      "registration": "2339787",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 44.57,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-a57-5g": {
+      "registration": "2526633",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 52,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s25": {
+      "registration": "2339790",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 37.27,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s25-edge": {
+      "registration": "2284553",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 40.08,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s25-fe": {
+      "registration": "2409885",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 42.62,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s25-plus": {
+      "registration": "2339793",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 43.63,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s25-ultra": {
+      "registration": "2339789",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 44.9,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s26": {
+      "registration": "2523577",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 51,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s26-fe": {
+      "registration": "2707876",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 50,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s26-plus": {
+      "registration": "2532406",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 55,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-s26-ultra": {
+      "registration": "2488593",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 55,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-xcover7": {
+      "registration": "2301639",
+      "checked_at": "2026-11-30",
+      "values": {
+        "autonomy_h": 41.37,
+        "battery_mah": 3950,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "B",
+        "eu_update_years": 5,
+        "ip": "IP68"
+      }
+    },
+    "samsung-galaxy-xcover7-pro": {
+      "registration": "2301635",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 38.25,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "B",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-flip7": {
+      "registration": "2284558",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 42.07,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-flip7-fe": {
+      "registration": "2284542",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 37.05,
+        "eu_battery_cycles": 1700,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-flip8": {
+      "registration": "2610204",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 44.17,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-fold7": {
+      "registration": "2284559",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 40.47,
+        "eu_battery_cycles": 2000,
+        "eu_drop_class": "A",
+        "eu_energy_class": "B",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-fold8": {
+      "registration": "2600778",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 49.17,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "samsung-galaxy-z-fold8-ultra": {
+      "registration": "2600776",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 51.17,
+        "eu_battery_cycles": 1200,
+        "eu_drop_class": "A",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "xiaomi-17t": {
+      "registration": "2648677",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 65.67,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "xiaomi-17t-pro": {
+      "registration": "2615556",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 70.92,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "xiaomi-18-pro": {
+      "registration": "2849951",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 66.5,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    },
+    "xiaomi-18-pro-max": {
+      "registration": "2844203",
+      "checked_at": "2026-12-03",
+      "values": {
+        "autonomy_h": 70.67,
+        "eu_battery_cycles": 1000,
+        "eu_drop_class": "B",
+        "eu_energy_class": "A",
+        "eu_repairability": "C",
+        "eu_update_years": 5
+      }
+    }
+  }
+}

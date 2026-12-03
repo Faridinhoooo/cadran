@@ -20,11 +20,13 @@ import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src/lib/chips";
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
+import { botUserAgent } from "../src/lib/user-agent";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
 import { importFreePhotos } from "./free-photos";
-import { configuredFeeds, downloadFeed, feedToOffers, parseCsv, saveFeedImages, setAsideCsv, toFeedRow, type FeedRow, type SetAside } from "./feeds";
+import { configuredFeeds, downloadFeed, feedToOffers, loadAdvertiserRules, parseFeed, saveFeedImages, setAsideCsv, type SetAside } from "./feeds";
+import { importValidatedMatches, recordProposals } from "./feed-matching";
 import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
@@ -43,7 +45,8 @@ for (const f of [".env.local", ".env"]) {
   }
 }
 const SRC = path.join(ROOT, "data", "sources");
-const UA = "Mozilla/5.0 (compatible; catalogue-smartphones-import/1.0)";
+// Client identifié avec un moyen de contact (politique Wikimedia) : utilisé pour Wikimedia Commons et les sources ouvertes.
+const UA = botUserAgent();
 const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
 const now = () => new Date().toISOString();
 const today = () => now().slice(0, 10);
@@ -1267,11 +1270,21 @@ async function main() {
     // Flux d'affiliation : actifs seulement si MERCHANT_FEEDS est renseigné dans .env.local.
     const feeds = configuredFeeds();
     if (!feeds.length) console.log("[Flux marchands] aucun flux configuré (MERCHANT_FEEDS) — étape ignorée");
+    // Correspondances validées manuellement (data/sources/correspondances-flux.json) : identifiants en plus d'Icecat.
+    const matchNotes = { notes: [] as string[] };
+    const validated = importValidatedMatches(db, matchNotes);
+    if (validated || matchNotes.notes.length) console.log(`[Flux marchands] ${validated} correspondances validées chargées ${matchNotes.notes.join(" ; ")}`);
+    const rules = loadAdvertiserRules();
     for (const f of feeds) {
       await runOfferSource(db, `Flux ${f.name}`, `flux-${f.name}`, async () => {
-        const rows = parseCsv(await downloadFeed(f.url)).map(toFeedRow).filter((r): r is FeedRow => r !== null);
+        const rows = parseFeed(await downloadFeed(f.url));
         const notes = { notes: [] as string[], setAside: [] as SetAside[] };
-        const offers = feedToOffers(db, `flux-${f.name}`, rows, notes);
+        const offers = feedToOffers(db, `flux-${f.name}`, rows, notes, rules[f.name]);
+        // Propositions de rapprochement : conservées seulement hors Vercel (disque effacé à chaque build).
+        if (process.env.VERCEL !== "1") {
+          const p = recordProposals(db, f.name, notes.setAside);
+          console.log(`[Flux ${f.name}] propositions de rapprochement : ${p.added} nouvelles, ${p.updated} mises à jour, ${p.total} au total (à examiner dans /admin/rapprochements)`);
+        }
         const imgs = saveFeedImages(db, `flux-${f.name}`, offers.images);
         const review = path.join(ROOT, "data", "flux-a-verifier", `${f.name}.csv`);
         fs.mkdirSync(path.dirname(review), { recursive: true });

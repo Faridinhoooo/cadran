@@ -18,7 +18,7 @@ const PROMISES: [icon: string, title: string, text: string, href: string][] = [
 
 const COLUMNS: [title: string, links: [href: string, label: string][]][] = [
   ["Choisir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"], ["/suivis", "Mes suivis de prix"]]],
-  ["Transparence", [["/couverture", "Sources et méthode"], ["/classement", "Comment nous classons"], ["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]]],
+  ["Transparence", [["/a-propos", "À propos"], ["/couverture", "Sources et méthode"], ["/classement", "Comment nous classons"], ["/contact", "Contact"], ["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]]],
 ];
 
 const heading = "text-[11px] font-bold uppercase tracking-[0.12em] text-muted";
