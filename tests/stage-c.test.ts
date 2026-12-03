@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { publicationFilterFrom, publishedModelSql, type CatalogPolicy } from "../src/lib/catalog-policy";
 import { openDb } from "../src/lib/db";
+import { evaluate } from "../src/lib/validation";
 
 const policy = (f: CatalogPolicy["publicationFilter"]): CatalogPolicy => ({ publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 3, publicationFilter: f });
 
@@ -35,4 +36,21 @@ describe("étape C : filtrage", () => {
   it("conditions remplies : validation manuelle faite ou non", () => expect(visible("conditions_remplies")).toEqual(["pret", "valide"]));
   it("valides : seulement les fiches validées à la main", () => expect(visible("valides")).toEqual(["valide"]));
   it("les fiches filtrées restent en base", () => expect(db.prepare("SELECT COUNT(*) n FROM models").get()).toEqual({ n: 3 }));
+});
+
+describe("photo signalée « incorrecte » : écartée, jamais comptée comme une erreur", () => {
+  const base = (media: { url: string; source_url: string; provider: string; quality: string | null }[]) => ({
+    id: "x", name: "X", brand_id: "x", brand_name: "X", release_date: "2026-09", release_level: "officiel", release_source: "s",
+    audit: { decision: "publiée", reason: null, net5g: "oui", fr_kind: "boutique", fr_url: "https://x" }, officialName: null,
+    specs: {}, configs: [], storageTraced: true, support: null, media, offers: [],
+  });
+  const bad = { url: "https://commons/x-serie.jpg", source_url: "https://commons/File:x-serie.jpg", provider: "Wikimedia Commons", quality: null };
+  const icecat = { url: "https://icecat/x.jpg", source_url: "https://icecat/x", provider: "Icecat", quality: "photo" };
+  const manual = { photos: { [bad.url]: "incorrecte" as const } };
+  it("avec une autre photo exacte : aucun point photo", () => {
+    expect(evaluate(base([bad, icecat]) as never, manual as never, "2026-12-03").issues.filter((i) => i.category === "photo")).toEqual([]);
+  });
+  it("seule photo écartée : photo manquante, comme sans photo", () => {
+    expect(evaluate(base([bad]) as never, manual as never, "2026-12-03").issues.find((i) => i.category === "photo")?.code).toBe("photo");
+  });
 });

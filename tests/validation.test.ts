@@ -68,14 +68,15 @@ describe("statut éditorial", () => {
     expect(e.securityPolicy).toMatch(/2032-03-01/);
   });
 
-  it("photo : illustration = manquante, photo libre non contrôlée = non vérifiée, photo signalée = incorrecte", () => {
+  it("photo : illustration = manquante, photo libre non contrôlée = non vérifiée, photo signalée incorrecte = écartée (manquante)", () => {
     const none = complete(); none.media = [];
     expect(evaluate(none, undefined, TODAY).issues.find((i) => i.category === "photo")?.nature).toBe("manquant");
     const free = complete();
     free.media = [{ url: "u", source_url: "https://commons.wikimedia.org/wiki/File:Phone_X1_dos.jpg", provider: "Wikimedia Commons", quality: "photo" }];
     expect(evaluate(free, undefined, TODAY).issues.find((i) => i.category === "photo")?.nature).toBe("non_verifie");
     expect(evaluate(free, { photos: { u: "ok" } }, TODAY).issues.some((i) => i.category === "photo")).toBe(false);
-    expect(evaluate(free, { photos: { u: "incorrecte" } }, TODAY).status).toBe("REVIEW");
+    const rejected = evaluate(free, { photos: { u: "incorrecte" } }, TODAY);
+    expect([rejected.status, rejected.issues.find((i) => i.category === "photo")?.nature]).toEqual(["PENDING", "manquant"]);
   });
 
   it("le nom de fichier d'une photo d'un modèle voisin est suspect", () => {

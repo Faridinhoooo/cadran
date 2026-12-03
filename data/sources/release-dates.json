@@ -286,6 +286,76 @@
       "level": "officiel",
       "quote": "Base EPREL de la Commission européenne, fiche n° 2680724 (Samsung, modèle SM-A276B/DS, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 11-06-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
       "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2680724"
+    },
+    "redmi-17c-5g": {
+      "date": "2026-08",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2756248 (REDMI, modèle 2607FRNEAG, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 31-08-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2756248"
+    },
+    "xiaomi-17t": {
+      "date": "2026-05",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2648677 (Xiaomi, modèle 2602DPT53G, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 29-05-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2648677"
+    },
+    "apple-iphone-17e": {
+      "date": "2026-03",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2556297 (Apple, modèle A3634, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 02-03-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2556297"
+    },
+    "xiaomi-18-pro": {
+      "date": "2026-11",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2849951 (Xiaomi, modèle 2609BPN61G, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 17-11-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2849951"
+    },
+    "xiaomi-18-pro-max": {
+      "date": "2026-11",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2844203 (Xiaomi, modèle 2611FPNFAG, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 17-11-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2844203"
+    },
+    "apple-iphone-18-pro": {
+      "date": "2026-09",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2774822 (Apple, modèle A3714, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 09-09-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2774822"
+    },
+    "apple-iphone-18-pro-max": {
+      "date": "2026-09",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2774823 (Apple, modèle A3717, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 09-09-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2774823"
+    },
+    "apple-iphone-duo": {
+      "date": "2026-10",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2774825 (Apple, modèle A3720, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 16-10-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2774825"
+    },
+    "samsung-galaxy-xcover7-pro": {
+      "date": "2025-04",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2301635 (Samsung, modèle SM-G766B, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 16-04-2025, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2301635"
+    },
+    "samsung-galaxy-z-flip7-fe": {
+      "date": "2025-07",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2284542 (Samsung, modèle SM-F761B, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 11-07-2025, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2284542"
     }
   },
   "sans_date": {

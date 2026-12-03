@@ -191,8 +191,8 @@ export function evaluate(m: ModelFacts, manual: ManualEntry | undefined, today: 
   // ── Photographie
   const decided = manual?.photos ?? {};
   const photos = m.media.filter((p) => decided[p.url] !== "incorrecte");
-  const wrong = m.media.filter((p) => decided[p.url] === "incorrecte");
-  if (wrong.length) add("photo_incorrecte", "photo", "incorrect", `${wrong.length} photo(s) signalée(s) comme d'un autre modèle ou variante`, "Retirer l'association de ces photos dans la source");
+  // Une photo signalée « incorrecte » est déjà écartée : jamais affichée (queries.ts), absente de photos-libres.json.
+  // Elle n'est donc plus un point bloquant ; la fiche est jugée sur les seules photos restantes.
   const exact = photos.filter((p) => p.provider === "Icecat" || decided[p.url] === "ok");
   if (!photos.length) { check(false); add("photo", "photo", "manquant", "Aucune photo : une illustration générique est affichée", "Trouver une photo autorisée du modèle exact (Icecat, Wikimedia)"); }
   else if (!check(exact.length > 0)) {
