@@ -64,31 +64,24 @@ describe("Surveillance des imports", () => {
 });
 
 describe("Adresse publique du site", () => {
-  it("SITE_URL d'abord, puis l'adresse de production Vercel, puis localhost", async () => {
+  it("toujours pickjust.fr sur Vercel ; ailleurs SITE_URL, puis localhost", async () => {
     const { siteUrl } = await import("../src/lib/site-config");
-    const keep = { s: process.env.SITE_URL, v: process.env.VERCEL_PROJECT_PRODUCTION_URL };
-    delete process.env.SITE_URL;
-    process.env.VERCEL_PROJECT_PRODUCTION_URL = "cadran-three.vercel.app";
-    expect(siteUrl()).toBe("https://cadran-three.vercel.app");
-    process.env.SITE_URL = "https://exemple.fr/";
-    expect(siteUrl()).toBe("https://exemple.fr");
-    delete process.env.SITE_URL;
-    delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
-    expect(siteUrl()).toBe("http://localhost:3000");
-    if (keep.s) process.env.SITE_URL = keep.s;
-    if (keep.v) process.env.VERCEL_PROJECT_PRODUCTION_URL = keep.v;
+    expect(siteUrl({ VERCEL: "1", SITE_URL: "https://pickjust.vercel.app", VERCEL_PROJECT_PRODUCTION_URL: "pickjust.vercel.app" })).toBe("https://pickjust.fr");
+    expect(siteUrl({ SITE_URL: "https://exemple.fr/" })).toBe("https://exemple.fr");
+    expect(siteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "pickjust.vercel.app" })).toBe("http://localhost:3000");
   });
 });
 
 describe("Mentions légales", () => {
-  it("particulier non professionnel par défaut ; hébergeur Vercel renseigné sur Vercel ; contact via EDITEUR_CONTACT", async () => {
+  it("particulier non professionnel par défaut ; hébergeur Vercel renseigné sur Vercel ; contact public contact@pickjust.fr, jamais EDITEUR_EMAIL", async () => {
     const { siteConfig } = await import("../src/lib/site-config");
     const keep = { ...process.env };
     delete process.env.EDITEUR_NOM; delete process.env.EDITEUR_EMAIL; delete process.env.HEBERGEUR_NOM;
-    process.env.VERCEL = "1"; process.env.EDITEUR_CONTACT = "contact@exemple.fr";
+    process.env.VERCEL = "1"; process.env.EDITEUR_EMAIL = "ancienne@exemple.fr";
     const c = siteConfig();
     expect(c.nonProfessional).toBe(true);
-    expect(c.editor.email).toBe("contact@exemple.fr");
+    expect(c.editor.email).toBe("contact@pickjust.fr");
+    expect(c.url).toBe("https://pickjust.fr");
     expect(c.host.name).toBe("Vercel Inc.");
     expect(c.host.contact).toBe("https://vercel.com/help");
     process.env = keep;

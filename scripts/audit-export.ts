@@ -10,7 +10,7 @@ import { placeModel } from "../src/lib/families";
 import { excludedBrands } from "../src/lib/brand-policy";
 import { normalize } from "../src/lib/text";
 
-const SITE = "https://pickjust.vercel.app/telephone/";
+const SITE = "https://pickjust.fr/telephone/";
 const db = new DatabaseSync("data/catalog.db", { readOnly: true });
 const proofs = JSON.parse(fs.readFileSync("data/sources/catalog-proofs.json", "utf8")) as {
   additions: { id: string }[]; rejected: { id: string; name: string; decision: string; reason: string; url: string; checked: string }[];

@@ -23,8 +23,8 @@ Les fonctions tournent à Paris (`cdg1`, voir `vercel.json`). Les photos Wikimed
 
    | Variable | Valeur | Obligatoire |
    |---|---|---|
-   | `SITE_URL` | l'adresse du site, ex. `https://cadran.vercel.app` | oui (sitemap, adresses canoniques) |
-   | `EDITEUR_NOM`, `EDITEUR_STATUT`, `EDITEUR_ADRESSE`, `EDITEUR_EMAIL`, `EDITEUR_SIREN`, `DIRECTEUR_PUBLICATION` | ton identité d'éditeur | oui avant ouverture au public |
+   | `SITE_URL` | adresse du site **hors Vercel** seulement (sur Vercel, toujours `https://pickjust.fr`) | non |
+   | `EDITEUR_NOM`, `EDITEUR_STATUT`, `EDITEUR_ADRESSE`, `EDITEUR_SIREN`, `DIRECTEUR_PUBLICATION` | ton identité d'éditeur (le contact public est fixé à `contact@pickjust.fr` dans le code) | oui avant ouverture au public |
    | `HEBERGEUR_NOM` | `Vercel Inc.` | oui |
    | `HEBERGEUR_ADRESSE` | adresse indiquée dans les mentions légales de Vercel | oui |
    | `HEBERGEUR_TELEPHONE` | idem | oui |

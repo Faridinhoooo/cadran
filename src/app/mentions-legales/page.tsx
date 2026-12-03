@@ -8,9 +8,10 @@ export const metadata: Metadata = { title: "Mentions légales", description: "É
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Mentions légales" updated="26 novembre 2026">
+    <LegalPage title="Mentions légales" updated="3 décembre 2026">
       <section>
         <h2>Éditeur du site</h2>
+        <p>Site publié à l&apos;adresse <a href={c.url}>{c.url.replace(/^https?:\/\//, "")}</a>.</p>
         {c.nonProfessional ? (
           <>
             <p>

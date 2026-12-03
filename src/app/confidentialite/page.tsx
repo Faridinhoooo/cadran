@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Confidentialité et cookies", descri
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Confidentialité et cookies" updated="2 décembre 2026">
+    <LegalPage title="Confidentialité et cookies" updated="3 décembre 2026">
       <section>
         <h2>En bref</h2>
         <ul>

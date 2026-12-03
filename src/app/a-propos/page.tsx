@@ -46,7 +46,8 @@ export default function Page() {
         <h2>Éditeur et contact</h2>
         <p>
           Les informations sur l&apos;éditeur et l&apos;hébergeur figurent dans les <Link href="/mentions-legales">mentions légales</Link>.
-          Pour signaler une erreur ou poser une question, consulte la page <Link href="/contact">Contact</Link>.
+          Pour signaler une erreur ou poser une question, écris à <a href={`mailto:${c.editor.email}`}>{c.editor.email}</a> (voir la
+          page <Link href="/contact">Contact</Link>).
         </p>
       </section>
     </LegalPage>

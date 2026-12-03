@@ -2,6 +2,11 @@
 // d'environnement serveur dans .env.local ou chez l'hébergeur — jamais inventées ici.
 const v = (k: string) => process.env[k]?.trim() || null;
 
+/** Adresse officielle du site (domaine pickjust.fr ; www.pickjust.fr et pickjust.vercel.app y redirigent). */
+export const OFFICIAL_URL = "https://pickjust.fr";
+/** Adresse publique de contact du site (boîte créée et testée par l'éditeur). */
+export const CONTACT_EMAIL = "contact@pickjust.fr";
+
 export function siteConfig() {
   const affiliate = v("AFFILIATION_ACTIVE") === "1";
   return {
@@ -11,7 +16,7 @@ export function siteConfig() {
       name: v("EDITEUR_NOM"), // personne physique ou raison sociale
       status: v("EDITEUR_STATUT"), // ex. « Entrepreneur individuel », « SAS au capital de … »
       address: v("EDITEUR_ADRESSE"),
-      email: v("EDITEUR_EMAIL") ?? v("EDITEUR_CONTACT"),
+      email: CONTACT_EMAIL, // adresse publique unique ; EDITEUR_EMAIL n'est plus affichée
       siren: v("EDITEUR_SIREN"),
       publicationDirector: v("DIRECTEUR_PUBLICATION"),
     },
@@ -36,14 +41,14 @@ export function offerRel(affiliate = siteConfig().affiliate): string {
 export const MISSING = "À compléter (variable d'environnement manquante)";
 
 /**
- * Adresse publique du site : SITE_URL si elle est fournie, sinon l'adresse de production que Vercel
- * expose automatiquement (VERCEL_PROJECT_PRODUCTION_URL), sinon le serveur local.
+ * Adresse publique du site (canoniques, sitemap, robots.txt, Open Graph, données structurées) : sur Vercel, toujours
+ * l'adresse officielle, quel que soit le domaine qui sert la page ; ailleurs SITE_URL si elle est fournie, sinon le
+ * serveur local.
  */
-export function siteUrl(): string {
-  const explicit = process.env.SITE_URL?.trim();
+export function siteUrl(env: Record<string, string | undefined> = process.env): string {
+  if (env.VERCEL === "1") return OFFICIAL_URL;
+  const explicit = env.SITE_URL?.trim();
   if (explicit) return explicit.replace(/\/$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel}`;
   return "http://localhost:3000";
 }
 
