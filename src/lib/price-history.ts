@@ -101,3 +101,13 @@ export function stats(s: Series): HistoryStats {
 
 /** Durée minimale d'historique avant d'afficher une courbe et un conseil. */
 export const MIN_HISTORY_DAYS = 14;
+
+/**
+ * Au-delà de ce délai sans relevé (même durée que l'ancienneté maximale d'une offre, catalog-policy.json), le dernier
+ * point n'est plus un prix actuel : il est présenté comme « dernier prix relevé », daté, jamais comme le prix du jour.
+ */
+export const HISTORY_STALE_DAYS = 3;
+
+export function isStale(last: string, today: Date = new Date()): boolean {
+  return dayDiff(last, today.toISOString().slice(0, 10)) > HISTORY_STALE_DAYS;
+}

@@ -12,8 +12,9 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { flatText } from "./official";
 import { normalize } from "../src/lib/text";
+import { botUserAgent } from "../src/lib/user-agent";
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const UA = botUserAgent(); // identité du robot, jamais celle d'un navigateur
 const FILE = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");
 const today = new Date().toISOString().slice(0, 10);
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -197,17 +198,8 @@ async function anfr() {
  * Plus fort qu'une simple page technique : c'est une offre du constructeur en France.
  */
 async function xiaomiStore() {
-  const todo = models().filter((m) => ["xiaomi", "redmi", "poco"].includes(m.brand_id) && !audit().get(m.id)?.fr_kind && !data.models[m.id]?.france);
-  for (const m of todo) {
-    const tag = m.id.replace(/^(xiaomi|redmi|poco)-/, (x) => (x === "xiaomi-" ? "xiaomi-" : x)).replace(/^xiaomi-xiaomi-/, "xiaomi-");
-    const r = await fetch(`https://ams-go.buy.mi.com/fr/v2/item/productdetail?from=pc&tag=${tag}`, { headers: { "User-Agent": UA, Referer: "https://www.mi.com/fr/" } });
-    const j = (await r.json().catch(() => null)) as { data?: { item_detail?: { spu_list?: { item_list?: { item_name: string; price: number; is_sale: boolean }[] }[] } } } | null;
-    const items = (j?.data?.item_detail?.spu_list ?? []).flatMap((s) => s.item_list ?? []).filter((i) => i.price > 0);
-    const named = items.filter((i) => key(i.item_name).startsWith(key(m.name)));
-    if (named.length) data.models[m.id] = { ...data.models[m.id], france: { kind: "boutique officielle (Xiaomi France)", url: `https://www.mi.com/fr/product/${tag}/buy/`, checked: today, date: today } };
-    console.log(m.id, tag, named.length ? `France ✓ (${named.length} variantes)` : `— ${items.length} articles`);
-    await pause(400);
-  }
+  // mi.com refuse les robots identifiés : aucune requête (preuves à saisir à la main, docs/XIAOMI-SAISIE-MANUELLE.md).
+  console.log("Boutique Xiaomi France : accès automatisé refusé par mi.com, étape désactivée.");
 }
 
 // Outil local : ne s'exécute que lancé directement (les tests importent seulement cellular5G).

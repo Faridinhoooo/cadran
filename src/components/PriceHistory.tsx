@@ -1,6 +1,6 @@
 // Historique des prix relevés pour une capacité : courbe en escalier (le prix reste identique entre deux relevés)
 // et repères « plus bas relevé ». Rien n'est extrapolé : sans relevé, pas de courbe.
-import { MIN_HISTORY_DAYS, stats, type Series } from "@/lib/price-history";
+import { isStale, MIN_HISTORY_DAYS, stats, type Series } from "@/lib/price-history";
 import { dateFr, euros } from "@/lib/format";
 
 const COND = { neuf: "Neuf", reconditionne: "Reconditionné" } as const;
@@ -41,10 +41,14 @@ export function PriceHistory({ series, storage }: { series: Partial<Record<"neuf
           const s = series[c]!;
           const st = stats(s);
           const enough = st.days >= MIN_HISTORY_DAYS;
+          const stale = isStale(st.last);
           return (
             <div key={c} className="bg-panel rounded-3xl p-5">
               <p className="text-[11px] uppercase tracking-wider text-muted font-bold">{COND[c]}</p>
               <p className="text-2xl font-extrabold tabular-nums mt-1">{euros(st.current)}</p>
+              {stale && (
+                <p className="text-sm text-warn mt-1">Dernier prix relevé le {dateFr(st.last)} : ce n&apos;est pas un prix actuel.</p>
+              )}
               {s.points.length > 1 || st.days > 0 ? <Chart s={s} label={`Prix ${COND[c].toLowerCase()}`} /> : null}
               {enough ? (
                 st.atLowest ? (
@@ -52,7 +56,7 @@ export function PriceHistory({ series, storage }: { series: Partial<Record<"neuf
                 ) : (
                   <p className="text-sm mt-2">
                     Plus bas relevé : <strong className="tabular-nums">{euros(st.lowest)}</strong> le {dateFr(st.lowestDate)}, soit{" "}
-                    {euros(Math.round((st.current - st.lowest) * 100) / 100)} de moins qu&apos;aujourd&apos;hui.
+                    {euros(Math.round((st.current - st.lowest) * 100) / 100)} de moins {stale ? "que ce dernier relevé" : "qu'aujourd'hui"}.
                   </p>
                 )
               ) : (

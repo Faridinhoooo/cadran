@@ -7,8 +7,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { flatText } from "./official";
+import { botUserAgent } from "../src/lib/user-agent";
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const UA = botUserAgent(); // identité du robot, jamais celle d'un navigateur
 export const OPPO_LOCALES = [
   { code: "fr", label: "France" },
   { code: "befr", label: "Belgique" },

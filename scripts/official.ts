@@ -9,15 +9,17 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { modelSlug } from "../src/lib/text";
+import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
 
-const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const UA = botUserAgent();
 const now = () => new Date().toISOString();
 const today = () => now().slice(0, 10);
 
 type Stats = { added: number; updated: number; notes: string[] };
 
 async function get(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA, "Accept-Language": "fr-FR,fr;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(45_000) });
+  assertAllowed(url);
+  const res = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(45_000) });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.text();
 }
@@ -581,75 +583,6 @@ export function parseXiaomiSecurityYears(text: string): number | null {
   const m = text.replace(/\u00a0/g, " ").match(/(\d{1,2})\s*ans de mises? à jour de sécurité/i);
   const y = m ? Number(m[1]) : NaN;
   return y >= 1 && y <= 10 ? y : null;
-}
-
-/** Enregistre (ou retire) la durée annoncée sur la page produit, sans jamais inventer d'échéance. */
-async function importXiaomiSecurityClaim(db: DatabaseSync, modelId: string, specsUrl: string): Promise<boolean | null> {
-  const page = specsUrl.replace(/specs\/?$/, "");
-  let text: string;
-  try {
-    const res = await fetch(page, { headers: { "User-Agent": BROWSER_UA, "Accept-Language": "fr-FR,fr;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(45_000) });
-    if (!res.ok || res.url.includes("/errors/")) return null;
-    text = flatText(await res.text()).replace(/’/g, "'");
-  } catch {
-    return null;
-  }
-  const years = parseXiaomiSecurityYears(text);
-  const today = new Date().toISOString().slice(0, 10);
-  const SOURCE = "Xiaomi France — page produit (durée annoncée, date de départ non publiée)";
-  if (years) {
-    // Une échéance déjà connue (autre source datée) n'est jamais écrasée par une simple durée.
-    db.prepare(`INSERT INTO support (model_id, security_years, source_name, source_url, checked_at, level)
-        VALUES (?, ?, ?, ?, ?, 'officiel')
-      ON CONFLICT(model_id) DO UPDATE SET security_years=excluded.security_years, source_name=excluded.source_name,
-        source_url=excluded.source_url, checked_at=excluded.checked_at, level='officiel'
-      WHERE support.security_end IS NULL`).run(modelId, years, SOURCE, page, today);
-    return true;
-  }
-  // La page ne l'annonce plus : on retire la durée relevée précédemment sur cette même source.
-  db.prepare(`UPDATE support SET security_years=NULL, level='consulte', source_name='Xiaomi France — aucune durée de suivi publiée sur la page consultée', checked_at=?
-    WHERE model_id=? AND source_name=?`).run(today, modelId, SOURCE);
-  return false;
-}
-
-export async function importXiaomiSpecs(db: DatabaseSync, stats: Stats) {
-  // Tous les modèles Xiaomi, REDMI et POCO : d'abord la page liée à une offre de la boutique, sinon l'adresse déduite
-  // de l'identifiant du modèle (les pages des modèles retirés de la vente restent souvent en ligne).
-  const models = db.prepare(`SELECT m.id, m.name FROM models m WHERE m.brand_id IN ('xiaomi','redmi','poco') AND m.is_test=0`).all() as { id: string; name: string }[];
-  const shop = new Map<string, string>();
-  for (const o of db.prepare(`SELECT DISTINCT c.model_id, o.url FROM offers o JOIN configs c ON c.id=o.config_id WHERE o.source='xiaomi-fr' AND o.is_test=0`).all() as { model_id: string; url: string }[])
-    if (!shop.has(o.model_id)) shop.set(o.model_id, xiaomiSpecsUrl(o.url));
-  let found = 0;
-  let claims = 0;
-  const missing: string[] = [];
-  for (const m of models) {
-    const urls = [...new Set([shop.get(m.id), ...xiaomiSlugCandidates(m.id)].filter((u): u is string => !!u))];
-    let done = false;
-    for (const url of urls) {
-      let text: string;
-      try {
-        const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA, "Accept-Language": "fr-FR,fr;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(45_000) });
-        if (!res.ok || res.url.includes("/errors/")) continue;
-        text = flatText(await res.text()).replace(/’/g, "'");
-      } catch {
-        continue;
-      }
-      const { specs, configs } = parseXiaomiSpecs(text, m.name);
-      if (Object.keys(specs).length < 4) continue;
-      for (const [k, v] of Object.entries(specs)) upsertSpec(db, m.id, k, v, "Xiaomi France — caractéristiques (mi.com/fr)", url, stats);
-      // Configurations annoncées (sans prix : un prix n'est jamais déduit d'une configuration).
-      for (const c of configs)
-        db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=excluded.ram_gb").run(`${m.id}-${c.storage}`, m.id, c.storage, c.ram);
-      if (configs.length) upsertSpec(db, m.id, "ram_gb", Math.min(...configs.map((c) => c.ram)), "Xiaomi France — caractéristiques (mi.com/fr)", url, stats);
-      done = true;
-      found++;
-      if (await importXiaomiSecurityClaim(db, m.id, url)) claims++;
-      break;
-    }
-    if (!done) missing.push(m.id);
-    await new Promise((r) => setTimeout(r, 300));
-  }
-  stats.notes.push(`${found}/${models.length} modèles lus sur mi.com/fr, ${claims} avec une durée de mises à jour de sécurité annoncée` + (missing.length ? ` ; page officielle introuvable : ${missing.join(", ")}` : ""));
 }
 
 // ───────────────────────── Xiaomi, REDMI, POCO : échéances officielles des correctifs de sécurité ─────────────────────────

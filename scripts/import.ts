@@ -21,7 +21,8 @@ import { isExcludedBrand } from "../src/lib/brand-policy";
 import { modelSlug, normalize, slugify } from "../src/lib/text";
 import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src/lib/chips";
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
-import { botUserAgent } from "../src/lib/user-agent";
+import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
+import { importXiaomiArchive } from "./xiaomi-archive";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
@@ -32,7 +33,7 @@ import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parse
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
 import { ASUS_MODELS, fetchAsusSpecs, parseAsusSpecs } from "./asus";
-import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSecurity, importPstiSecurity, importXiaomiSpecs, importOfficialReleaseDates, verifyAppleNoDeadline, flatText, parseXiaomiSpecs, upsertSpec } from "./official";
+import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSecurity, importPstiSecurity, importOfficialReleaseDates, verifyAppleNoDeadline, upsertSpec } from "./official";
 
 const ROOT = process.cwd();
 
@@ -48,7 +49,6 @@ for (const f of [".env.local", ".env"]) {
 const SRC = path.join(ROOT, "data", "sources");
 // Client identifié avec un moyen de contact (politique Wikimedia) : utilisé pour Wikimedia Commons et les sources ouvertes.
 const UA = botUserAgent();
-const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
 const now = () => new Date().toISOString();
 const today = () => now().slice(0, 10);
 
@@ -59,9 +59,10 @@ const refreshMedia = args.includes("--refresh-media");
 
 const readJson = (f: string) => JSON.parse(fs.readFileSync(path.join(SRC, f), "utf8"));
 
-async function get(url: string, browser = false): Promise<string> {
+async function get(url: string): Promise<string> {
+  assertAllowed(url); // jamais de requête vers un domaine qui refuse les robots, jamais d'identité de navigateur
   const res = await fetch(url, {
-    headers: { "User-Agent": browser ? BROWSER_UA : UA, "Accept-Language": "fr-FR,fr;q=0.9" },
+    headers: { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9" },
     redirect: "follow",
     signal: AbortSignal.timeout(45_000),
   });
@@ -615,12 +616,12 @@ function appleModelId(label: string): string {
 async function importAppleStore(db: DatabaseSync) {
   const run = startRun(db, "Apple Store FR (neuf)");
   try {
-    const buy = await get("https://www.apple.com/fr/shop/buy-iphone", true);
+    const buy = await get("https://www.apple.com/fr/shop/buy-iphone");
     const families = [...new Set(buy.match(/\/fr\/shop\/buy-iphone\/iphone-[a-z0-9-]+/g) ?? [])];
     const offers = new Map<string, OfferInput>();
     for (const fam of families) {
       const url = `https://www.apple.com${fam}`;
-      const html = await get(url, true);
+      const html = await get(url);
       const freeShipping = /Livraison gratuite/i.test(html);
       const metrics = html.match(/<script type="application\/json" id="metrics">([\s\S]*?)<\/script>/)?.[1];
       if (!metrics) {
@@ -657,7 +658,7 @@ async function importAppleRefurb(db: DatabaseSync) {
   const run = startRun(db, "Apple reconditionné FR");
   const url = "https://www.apple.com/fr/shop/refurbished/iphone";
   try {
-    const html = await get(url, true);
+    const html = await get(url);
     const text = plainText(html);
     const freeShipping = /Livraison gratuite/i.test(text);
     const json = html.match(/window\.REFURB_GRID_BOOTSTRAP\s*=\s*(\{[\s\S]*?\});\s*<\/script>/)?.[1];
@@ -718,7 +719,7 @@ async function importSamsung(db: DatabaseSync) {
   const shippingEnv = process.env.SAMSUNG_FR_SHIPPING_EUR;
   const shipping = shippingEnv !== undefined && shippingEnv !== "" ? Number(shippingEnv) : null;
   try {
-    const html = await get(url, true);
+    const html = await get(url);
     const block = html.match(/<script type="application\/ld\+json" date-type="seo">([\s\S]*?)<\/script>/)?.[1];
     if (!block) throw new Error("JSON-LD introuvable");
     const list = JSON.parse(block).itemListElement as { item: { name: string; "@id": string; offers?: { price: string; availability: string } } }[];
@@ -802,58 +803,6 @@ export async function runOfferSource(db: DatabaseSync, name: string, source: str
 }
 
 // ───────────────────────── Inventaire REDMI France ─────────────────────────
-interface RedmiEntry { tag: string; name: string; family: string; year: number | null }
-
-/**
- * Chaque REDMI de data/sources/redmi-fr.json est confirmé sur sa page produit française (HTTP 200, titre du modèle),
- * créé ou renommé sous son nom officiel, rangé dans sa famille, puis complété par sa page « Caractéristiques ».
- * Une page disparue n'efface rien : la référence est signalée « à vérifier ».
- */
-async function importRedmiInventory(db: DatabaseSync, stats: { added: number; updated: number; notes: string[] }) {
-  const inv = readJson("redmi-fr.json") as { models: RedmiEntry[] };
-  for (const e of inv.models) {
-    const page = `https://www.mi.com/fr/product/${e.tag}/`;
-    const specsUrl = `${page}specs/`;
-    let html: string;
-    try {
-      html = await get(page, true);
-    } catch (err) {
-      stats.notes.push(`page inaccessible, à vérifier : ${e.name} (${page} — ${(err as Error).message})`);
-      continue;
-    }
-    const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
-    if (/404/.test(title)) {
-      stats.notes.push(`page retirée, à vérifier : ${e.name} (${page})`);
-      continue;
-    }
-    const before = db.prepare("SELECT 1 FROM models WHERE id=?").get(modelSlug("REDMI", e.name));
-    const id = upsertModel(db, {
-      brand: "redmi", brandName: "REDMI", name: e.name, series: e.family, form: "classique", os: "android",
-      release: null, releaseSource: `Date de lancement en France non publiée sur la page consultée : ${page}`,
-      frStatus: "confirme", frSource: `Page produit Xiaomi France : ${page}`,
-    }, stats);
-    if (!before) stats.notes.push(`ajouté : ${e.name}`);
-    db.prepare("UPDATE models SET release_source=? WHERE id=? AND release_date IS NULL").run(`Date de lancement en France non publiée sur la page consultée : ${page}`, id);
-
-    try {
-      const text = flatText(await get(specsUrl, true));
-      const { specs, configs } = parseXiaomiSpecs(text, e.name);
-      if (!Object.keys(specs).length) stats.notes.push(`caractéristiques illisibles, à vérifier : ${specsUrl}`);
-      for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, "Xiaomi France — caractéristiques (mi.com/fr)", specsUrl, stats);
-      for (const c of configs)
-        db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=excluded.ram_gb").run(`${id}-${c.storage}`, id, c.storage, c.ram);
-      if (configs.length) upsertSpec(db, id, "ram_gb", Math.min(...configs.map((c) => c.ram)), "Xiaomi France — caractéristiques (mi.com/fr)", specsUrl, stats);
-    } catch (err) {
-      stats.notes.push(`page caractéristiques inaccessible : ${specsUrl} (${(err as Error).message})`);
-    }
-    // Suivi logiciel : Xiaomi ne publie pas de durée sur ces pages ; on conserve le lien consulté.
-    db.prepare(`INSERT INTO support (model_id, source_name, source_url, checked_at, level)
-        VALUES (?, 'Xiaomi France — aucune durée de suivi publiée sur la page consultée', ?, ?, 'consulte')
-      ON CONFLICT(model_id) DO UPDATE SET source_url=COALESCE(support.source_url, excluded.source_url), checked_at=excluded.checked_at
-      WHERE support.level IN ('consulte')`).run(id, specsUrl, new Date().toISOString().slice(0, 10));
-    await new Promise((r) => setTimeout(r, 250));
-  }
-}
 
 // ───────────────────────── OPPO : inventaire et fiches officielles ─────────────────────────
 /** Code réglementaire d'un modèle (rattachement EPREL uniquement). */
@@ -1007,13 +956,9 @@ async function importAsus(db: DatabaseSync, stats: { added: number; updated: num
 
 // ───────────────────────── Xiaomi Store France ─────────────────────────
 /**
- * Source : Xiaomi Store France.
- *  1. Liste des smartphones : données structurées schema.org de la page publique « Smartphones ».
- *  2. Prix PAR VARIANTE : point d'accès du magasin qui alimente la page d'achat
- *     (ams-go.buy.mi.com/fr/v2/item/productdetail), utilisé avec l'autorisation explicite du propriétaire du projet.
- *     Chaque variante donne son nom exact (« 4 GO + 128 GO »), son prix et son stock.
- *  3. Si le détail d'un produit échoue, repli sur le prix de départ de la liste, jamais attribué à une capacité.
- * La livraison n'est pas indiquée : coût total inconnu → « frais à vérifier ».
+ * Xiaomi Store France : import automatique ARRÊTÉ le 03-12-2026 (mi.com refuse les robots identifiés ; voir
+ * scripts/xiaomi-archive.ts). Seul le lecteur de variantes ci-dessous est conservé (testé), pour des données
+ * obtenues par une voie autorisée : il ne fait aucune requête.
  */
 interface XiaomiItem {
   item_id: number;
@@ -1060,67 +1005,6 @@ export function xiaomiVariant(name: string): { variantLabel: string | null; ramG
   return { variantLabel: `${m[1]} ${m[2]} Go + ${m[3]} ${m[4].toUpperCase() === "TO" ? "To" : "Go"}`, ramGb: Number(m[2]) };
 }
 
-async function importXiaomi(db: DatabaseSync) {
-  const url = "https://www.mi.com/fr/product-list/phone/";
-  const ok = await runOfferSource(db, "Xiaomi Store FR", "xiaomi-fr", async () => {
-    const html = await get(url, true);
-    const blocks = [...html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => {
-      try { return JSON.parse(m[1]); } catch { return null; }
-    });
-    const list = [...(blocks.find((b) => b?.["@type"] === "ItemList")?.itemListElement ?? [])];
-    const listed = new Set(list.map((x: { item: { url: string } }) => x.item.url.match(/\/product\/([^/]+)/)?.[1]));
-    for (const e of (readJson("redmi-fr.json") as { models: { tag: string; name: string }[] }).models)
-      if (!listed.has(e.tag)) list.push({ item: { name: e.name, url: `https://www.mi.com/fr/product/${e.tag}/` } });
-    const offers: OfferInput[] = [];
-    for (const { item } of list as { item: { name: string; url: string; offers?: { price: string; availability: string } } }[]) {
-      const raw = String(item.name ?? "").trim();
-      if (!/^(Xiaomi|REDMI|POCO)\s/i.test(raw) || /coque|case|charg|combo|watch|buds|band|tab|pad|cable|câble/i.test(raw)) continue;
-      const brand = /^REDMI/i.test(raw) ? "redmi" : /^POCO/i.test(raw) ? "poco" : "xiaomi";
-      const brandName = brand === "redmi" ? "REDMI" : brand === "poco" ? "POCO" : "Xiaomi";
-      const name = raw.replace(/^Redmi/i, "REDMI");
-      const modelId = modelSlug(brandName, name);
-      const tag = item.url.match(/\/product\/([^/]+)/)?.[1];
-      const create = { brand, brandName, name, product: "xiaomi", os: "android" as const };
-      let variants: OfferInput[] = [];
-      if (tag) {
-        try {
-          const res = await fetch(`https://ams-go.buy.mi.com/fr/v2/item/productdetail?from=pc&tag=${encodeURIComponent(tag)}`, {
-            headers: { "User-Agent": BROWSER_UA, Referer: "https://www.mi.com/fr/", "Accept-Language": "fr-FR" },
-            signal: AbortSignal.timeout(30_000),
-          });
-          if (res.ok) {
-            const json = (await res.json()) as { data?: { item_detail?: { spu_list?: { item_list?: XiaomiItem[] }[] } } };
-            const items = (json.data?.item_detail?.spu_list ?? []).flatMap((s) => s.item_list ?? []);
-            variants = xiaomiVariantOffers(items, { tag, modelId, create });
-          }
-        } catch {
-          /* repli ci-dessous */
-        }
-        await new Promise((r) => setTimeout(r, 300));
-      }
-      if (variants.length) {
-        offers.push(...variants);
-        continue;
-      }
-      if (!item.offers?.price) continue;
-      offers.push({
-        id: `xiaomi-fr:${slugify(item.url)}`, modelId, storageGb: 0, capacityStatus: "prix_de_depart", condition: "neuf",
-        seller: "Xiaomi", platform: "mi.com/fr", price: Number(item.offers.price), shipping: null, shippingStatus: "inconnue",
-        shippingNote: "Frais de livraison non indiqués sur la page produit", mandatoryFees: 0,
-        stock: /InStock/i.test(item.offers.availability) ? "en_stock" : /OutOfStock/i.test(item.offers.availability) ? "rupture" : "inconnu",
-        color: null, grade: null, batteryNote: null, warranty: null, returnsPolicy: null, url: item.url.replace(/\/?$/, "/buy/"), source: "xiaomi-fr",
-        create,
-      });
-    }
-    return offers;
-  });
-  if (ok) {
-    // Les anciens « prix de départ » remplacés par des prix par capacité sont supprimés (pas seulement masqués),
-    // pour ne pas laisser une configuration « Prix de départ » sans offre sur la fiche.
-    db.prepare("DELETE FROM offers WHERE source='xiaomi-fr' AND available=0 AND capacity_status='prix_de_depart' AND is_test=0").run();
-    db.prepare("DELETE FROM configs WHERE storage_gb=0 AND id NOT IN (SELECT config_id FROM offers)").run();
-  }
-}
 
 // ───────────────────────── Google Store France ─────────────────────────
 /**
@@ -1149,7 +1033,7 @@ async function importGoogleStore(db: DatabaseSync) {
       const url = `https://store.google.com/fr/product/${slug}?hl=fr`;
       let html: string;
       try {
-        html = await get(url, true);
+        html = await get(url);
       } catch {
         continue; // modèle plus vendu sur le Google Store
       }
@@ -1186,7 +1070,7 @@ async function verifyOffers(db: DatabaseSync) {
   const cache = new Map<string, string | null>();
   for (const r of rows) {
     if (!cache.has(r.url)) {
-      try { cache.set(r.url, (await get(r.url, true)).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ")); } catch { cache.set(r.url, null); }
+      try { cache.set(r.url, (await get(r.url)).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ")); } catch { cache.set(r.url, null); }
     }
     const text = cache.get(r.url);
     if (text === null || text === undefined) { run.stats.notes.push(`page inaccessible : ${r.url}`); continue; }
@@ -1261,12 +1145,17 @@ async function main() {
   if (want("editorial")) importFrInventory(db);
   if (want("editorial")) importVerifiedAdditions(db);
   if (want("specs")) importSpecs(db);
-  // Offres d'abord : les fiches officielles Samsung/Xiaomi et Open Icecat partent des pages et codes des offres.
+  // Xiaomi, REDMI, POCO : relevés archivés (mi.com refuse les robots), avant les offres pour que les autres sources s'y rattachent.
+  if (want("offers") || want("official")) {
+    const run = startRun(db, "Xiaomi — archive des relevés mi.com");
+    importXiaomiArchive(db, run.stats);
+    run.finish();
+  }
+  // Offres d'abord : les fiches officielles Samsung et Open Icecat partent des pages et codes des offres.
   if (want("offers")) {
     await importAppleStore(db);
     await importAppleRefurb(db);
     await importSamsung(db);
-    await importXiaomi(db);
     await importGoogleStore(db);
     // Flux d'affiliation : actifs seulement si MERCHANT_FEEDS est renseigné dans .env.local.
     const feeds = configuredFeeds();
@@ -1320,8 +1209,6 @@ async function main() {
       ["Google Store — caractéristiques officielles", importGoogleSpecs],
       ["Apple — absence d'échéance vérifiée", verifyAppleNoDeadline],
       ["Samsung France — fiches officielles", importSamsungSpecs],
-      ["Inventaire REDMI France", importRedmiInventory],
-      ["Xiaomi France — fiches officielles", importXiaomiSpecs],
       ["Xiaomi Security Center — échéances de sécurité", importXiaomiSecurity],
       ["Communiqués officiels — dates de commercialisation", importOfficialReleaseDates],
       ["OPPO — inventaire et fiches officielles", importOppo],

@@ -4,8 +4,9 @@
  * robots.txt d'ASUS n'interdit que les pages de recherche.
  */
 import { flatText } from "./official";
+import { botUserAgent } from "../src/lib/user-agent";
 
-const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
+const UA = botUserAgent(); // identité du robot, jamais celle d'un navigateur
 export const ASUS_MODELS = [
   { url: "https://rog.asus.com/fr/phones/rog-phone-7/spec/", name: "ASUS ROG Phone 7", series: "ROG Phone" },
   { url: "https://rog.asus.com/fr/phones/rog-phone-8/spec/", name: "ASUS ROG Phone 8", series: "ROG Phone" },

@@ -1,0 +1,63 @@
+// mi.com refuse les robots : aucune requête, aucune identité de navigateur ; les fiches gardent les relevés archivés, sans prix.
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { openDb } from "../src/lib/db";
+import { accessRefused, assertAllowed } from "../src/lib/user-agent";
+import { importXiaomiArchive, readXiaomiArchive, type XiaomiArchive } from "../scripts/xiaomi-archive";
+import { isStale } from "../src/lib/price-history";
+
+describe("accès automatisés", () => {
+  it("aucune requête vers mi.com, les autres domaines restent permis", () => {
+    expect(accessRefused("https://www.mi.com/fr/product/redmi-15-5g/")).toBe(true);
+    expect(accessRefused("https://ams-go.buy.mi.com/fr/v2/item/productdetail?tag=x")).toBe(true);
+    expect(accessRefused("https://trust.mi.com/misrc/updates")).toBe(false);
+    expect(accessRefused("https://www.samsung.com/fr/")).toBe(false);
+    expect(() => assertAllowed("https://www.mi.com/fr/")).toThrow(/refusé/);
+  });
+  it("aucun script n'imite un navigateur", () => {
+    for (const dir of ["scripts", path.join("src", "lib")])
+      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".ts")))
+        expect(fs.readFileSync(path.join(dir, f), "utf8"), f).not.toMatch(/Mozilla\/5\.0/);
+  });
+});
+
+describe("archive Xiaomi", () => {
+  it("le fichier versionné ne contient aucun prix", () => {
+    const a = readXiaomiArchive()!;
+    expect(a.models.length).toBeGreaterThan(50);
+    expect(JSON.stringify(a)).not.toMatch(/"price"|€/);
+  });
+  const archive: XiaomiArchive = { archived_at: "2026-12-03", models: [{
+    id: "redmi-t", brand_id: "redmi", series: { id: "redmi-t-serie", name: "T" }, name: "T", family: "T", os: "android", form_factor: "classique",
+    france: "Page produit Xiaomi France : https://www.mi.com/fr/product/t/", release: null, discontinued: false,
+    specs: [{ key: "battery_mah", value: "5000", kind: "annonce", source_name: "Xiaomi France — caractéristiques (mi.com/fr)", source_url: "https://www.mi.com/fr/product/t/specs/", checked_at: "2026-11-24", level: "officiel" },
+      { key: "weight_g", value: "190", kind: "annonce", source_name: "Xiaomi France — caractéristiques (mi.com/fr)", source_url: "https://www.mi.com/fr/product/t/specs/", checked_at: "2026-11-24", level: "officiel" }],
+    configs: [{ storage: 128, ram: 4 }],
+  }] };
+  it("recrée la fiche, ses capacités et ses valeurs datées, sans écraser une valeur vérifiée", () => {
+    const db = openDb(":memory:");
+    db.exec(`INSERT INTO brands (id, name) VALUES ('redmi','REDMI')`);
+    const stats = { added: 0, updated: 0, notes: [] as string[] };
+    importXiaomiArchive(db, stats, archive);
+    db.prepare("UPDATE specs SET value='200', level='verifie' WHERE key='weight_g'").run();
+    importXiaomiArchive(db, stats, archive);
+    expect(db.prepare("SELECT fr_status FROM models WHERE id='redmi-t'").get()).toEqual({ fr_status: "confirme" });
+    expect(db.prepare("SELECT key, value, checked_at FROM specs ORDER BY key").all()).toEqual([
+      { key: "battery_mah", value: "5000", checked_at: "2026-11-24" }, { key: "weight_g", value: "200", checked_at: "2026-11-24" }]);
+    expect(db.prepare("SELECT id, ram_gb FROM configs").all()).toEqual([{ id: "redmi-t-128", ram_gb: 4 }]);
+    expect(db.prepare("SELECT COUNT(*) n FROM offers").get()).toEqual({ n: 0 });
+  });
+  it("marque absente ou exclue : rien n'est recréé", () => {
+    const db = openDb(":memory:");
+    importXiaomiArchive(db, { added: 0, updated: 0, notes: [] }, archive);
+    expect(db.prepare("SELECT COUNT(*) n FROM models").get()).toEqual({ n: 0 });
+  });
+});
+
+describe("historique des prix", () => {
+  it("un relevé de plus de 3 jours n'est plus un prix actuel", () => {
+    expect(isStale("2026-12-01", new Date("2026-12-03T12:00:00Z"))).toBe(false);
+    expect(isStale("2026-11-25", new Date("2026-12-03T12:00:00Z"))).toBe(true);
+  });
+});
