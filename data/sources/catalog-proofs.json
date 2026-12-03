@@ -1035,6 +1035,13 @@
         "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
         "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro Fold » (rubrique réseau)",
         "checked": "2026-11-30"
+      },
+      "france": {
+        "kind": "boutique officielle (Google Store France)",
+        "url": "https://store.google.com/fr/product/pixel_10_pro_fold?hl=fr",
+        "source": "Google Store France, page produit « À partir de 1 899 € » ; offre relevée par l'import depuis le 24-11-2026, page revérifiée le 03-12-2026",
+        "checked": "2026-12-03",
+        "date": "2026-11-24"
       }
     },
     "google-pixel-9a": {
