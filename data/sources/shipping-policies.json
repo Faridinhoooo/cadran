@@ -1,0 +1,18 @@
+{
+  "_about": "Conditions de livraison publiées par les boutiques officielles (France métropolitaine, livraison standard). Une offre n'est déclarée « livraison gratuite » que si son prix atteint le seuil indiqué ici et si le vendeur est la boutique elle-même. Relues le 2026-12-03. Retirer une entrée remet les offres concernées en « livraison à vérifier ».",
+  "samsung-fr": {
+    "seller": "Samsung",
+    "freeFrom": 0,
+    "quote": "« Livraison offerte pour les produits Mobiles » ; « Ce service de livraison est offert sans montant minimum d'achat » ; les avantages ne s'appliquent pas aux vendeurs tiers",
+    "url": "https://www.samsung.com/fr/shop/avantages/mobile/",
+    "checked_at": "2026-12-03"
+  },
+  "xiaomi-fr": {
+    "seller": "Xiaomi",
+    "freeFrom": 69,
+    "quote": "Livraison gratuite à partir de 69 € (seuil le plus strict des deux pages officielles ; la page « Livraison » indique 20 €)",
+    "url": "https://www.mi.com/fr/support/faq/details/KA-07864/",
+    "otherUrls": ["https://www.mi.com/fr/support/terms/shipping/"],
+    "checked_at": "2026-12-03"
+  }
+}

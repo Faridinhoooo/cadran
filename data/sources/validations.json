@@ -30,6 +30,16 @@
         "https://upload.wikimedia.org/wikipedia/commons/9/9e/Xiaomi_17T_series.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original": "incorrecte",
         "https://upload.wikimedia.org/wikipedia/commons/b/b3/Xiaomi_17T.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original": "ok"
       }
+    },
+    "samsung-galaxy-a23-5g": {
+      "photos": {
+        "https://images.icecat.biz/img/gallery_mediums/eadfd088cd0447a29acda79c6f56789717e1028a.jpg": "incorrecte"
+      }
+    },
+    "redmi-note-15-5g": {
+      "photos": {
+        "https://upload.wikimedia.org/wikipedia/commons/5/5c/REDMI_Note_15_5G_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original": "ok"
+      }
     }
   }
 }

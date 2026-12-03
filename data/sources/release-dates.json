@@ -1,0 +1,15 @@
+{
+  "_about": "Dates de commercialisation relevées à la main dans un communiqué officiel du fabricant. Précision au mois quand le communiqué ne donne pas le jour de mise en vente. Remplace une date communautaire, jamais une date déjà officielle. Retirer une entrée rend la date précédente à la prochaine reconstruction.",
+  "checked_at": "2026-12-03",
+  "models": {
+    "samsung-galaxy-a17-5g": {
+      "date": "2025-08",
+      "scope": "fr",
+      "quote": "« Le Samsung Galaxy A17 5G est d'ores et déjà commercialisé en France » (communiqué du 22-08-2025)",
+      "url": "https://news.samsung.com/fr/galaxy_a17_5g"
+    }
+  },
+  "sans_date": {
+    "samsung-galaxy-a27-5g": "Communiqué du 25-06-2026 (https://news.samsung.com/fr/galaxy-a27-5g) : « sera disponible en France très prochainement », sans date : date communautaire conservée, non vérifiée."
+  }
+}

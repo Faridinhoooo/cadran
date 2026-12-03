@@ -59,7 +59,9 @@
     "samsung-galaxy-a53-5g": "SM-A536B",
     "samsung-galaxy-a33-5g": "SM-A336B",
     "samsung-galaxy-a23-5g": "SM-A236B",
-    "samsung-galaxy-a13-5g": "SM-A136B"
+    "samsung-galaxy-a13-5g": "SM-A136B",
+    "samsung-galaxy-s26": "SM-S942B",
+    "samsung-galaxy-a17-5g": "SM-A176B"
   },
   "suffixes": [
     "ZKAEUB",

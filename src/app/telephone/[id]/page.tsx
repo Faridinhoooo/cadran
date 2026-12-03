@@ -148,6 +148,7 @@ function OfferBlock({ title, offers, cond, today }: { title: string; offers: Off
           <a href={unknownTotal[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-[44px] text-sm mt-2 self-start">
             Vérifier chez le vendeur<span className="sr-only"> {unknownTotal[0].seller}, nouvel onglet</span>
           </a>
+          {cond === "reconditionne" && <p className="text-xs text-muted">Un même grade peut recouvrir des critères différents selon le vendeur. Vérifie les conditions avant d&apos;acheter. Les photos de cette page sont un visuel du modèle, pas de l&apos;exemplaire vendu.</p>}
         </>
       ) : (
         stale.length ? (

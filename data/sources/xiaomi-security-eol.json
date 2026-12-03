@@ -1,0 +1,397 @@
+{
+ "_about": "Échéances officielles des correctifs de sécurité publiées par Xiaomi (Xiaomi Security Center, page « Product Software Support Information », onglet Smartphones). Relevé manuel sur la page publique, toutes les pages parcourues. Seuls les smartphones sortis depuis 2022 sont repris ; tablettes et objets connectés exclus. Rattachement aux fiches par nom exact uniquement.",
+ "source_name": "Xiaomi Security Center — Product Software Support Information",
+ "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+ "policy_url": "https://trust.mi.com/misrc/updates/phone",
+ "checked_at": "2026-12-03",
+ "models": [
+  {
+   "name": "POCO X8s",
+   "eol": "2032-10-25"
+  },
+  {
+   "name": "Xiaomi 18 Pro",
+   "eol": "2032-11-17"
+  },
+  {
+   "name": "Xiaomi 18 Pro Max",
+   "eol": "2032-11-17"
+  },
+  {
+   "name": "REDMI Note 17 Pro Max 5G",
+   "eol": "2032-09-17"
+  },
+  {
+   "name": "POCO C95 Pro",
+   "eol": "2032-10-01"
+  },
+  {
+   "name": "POCO X8",
+   "eol": "2032-09-01"
+  },
+  {
+   "name": "REDMI Note 17 Pro 5G",
+   "eol": "2032-08-27"
+  },
+  {
+   "name": "POCO F9 Ultra",
+   "eol": "2032-09-01"
+  },
+  {
+   "name": "POCO F9 Pro",
+   "eol": "2032-09-01"
+  },
+  {
+   "name": "REDMI Note 17 5G",
+   "eol": "2032-08-27"
+  },
+  {
+   "name": "REDMI Note 17",
+   "eol": "2032-08-31"
+  },
+  {
+   "name": "REDMI 17",
+   "eol": "2032-08-07"
+  },
+  {
+   "name": "REDMI 17 5G",
+   "eol": "2032-08-06"
+  },
+  {
+   "name": "POCO C81 Pro",
+   "eol": "2032-06-23"
+  },
+  {
+   "name": "Xiaomi 17T Pro",
+   "eol": "2032-05-28"
+  },
+  {
+   "name": "Xiaomi 17T",
+   "eol": "2032-05-28"
+  },
+  {
+   "name": "REDMI A7 Pro",
+   "eol": "2032-04-01"
+  },
+  {
+   "name": "POCO X8 Pro",
+   "eol": "2032-03-17"
+  },
+  {
+   "name": "POCO X8 Pro Max",
+   "eol": "2032-03-17"
+  },
+  {
+   "name": "Xiaomi 17",
+   "eol": "2032-02-28"
+  },
+  {
+   "name": "Xiaomi 17 Ultra",
+   "eol": "2032-02-28"
+  },
+  {
+   "name": "REDMI Note 15 Pro",
+   "eol": "2032-01-15"
+  },
+  {
+   "name": "REDMI Note 15 Pro 5G",
+   "eol": "2032-01-15"
+  },
+  {
+   "name": "REDMI Note 15 5G",
+   "eol": "2032-01-15"
+  },
+  {
+   "name": "REDMI Note 15 Pro+ 5G",
+   "eol": "2032-01-15"
+  },
+  {
+   "name": "REDMI Note 15",
+   "eol": "2032-01-15"
+  },
+  {
+   "name": "POCO M8 5G",
+   "eol": "2032-01-08"
+  },
+  {
+   "name": "POCO M8 Pro 5G",
+   "eol": "2032-01-08"
+  },
+  {
+   "name": "POCO F8 Ultra",
+   "eol": "2031-11-26"
+  },
+  {
+   "name": "POCO F8 Pro",
+   "eol": "2031-11-26"
+  },
+  {
+   "name": "Redmi 15C 5G",
+   "eol": "2031-09-30"
+  },
+  {
+   "name": "Redmi 15",
+   "eol": "2029-09-22"
+  },
+  {
+   "name": "POCO M7",
+   "eol": "2031-08-19"
+  },
+  {
+   "name": "Xiaomi 15T",
+   "eol": "2031-09-24"
+  },
+  {
+   "name": "Xiaomi 15T Pro",
+   "eol": "2031-09-24"
+  },
+  {
+   "name": "POCO C85",
+   "eol": "2031-08-28"
+  },
+  {
+   "name": "Redmi 15C",
+   "eol": "2031-08-28"
+  },
+  {
+   "name": "Redmi 15 5G",
+   "eol": "2029-08-01"
+  },
+  {
+   "name": "POCO F7",
+   "eol": "2031-06-24"
+  },
+  {
+   "name": "REDMI A5",
+   "eol": "2029-04-30"
+  },
+  {
+   "name": "POCO M7 Pro 5G",
+   "eol": "2029-01-09"
+  },
+  {
+   "name": "POCO F7 Pro",
+   "eol": "2031-03-27"
+  },
+  {
+   "name": "POCO F7 Ultra",
+   "eol": "2031-03-27"
+  },
+  {
+   "name": "Xiaomi 15 Ultra",
+   "eol": "2031-03-01"
+  },
+  {
+   "name": "Xiaomi 15",
+   "eol": "2031-03-01"
+  },
+  {
+   "name": "Redmi Note 14 5G",
+   "eol": "2029-01-09"
+  },
+  {
+   "name": "Redmi Note 14 Pro 5G",
+   "eol": "2029-01-30"
+  },
+  {
+   "name": "POCO X7",
+   "eol": "2029-01-30"
+  },
+  {
+   "name": "POCO X7 Pro",
+   "eol": "2029-01-07"
+  },
+  {
+   "name": "Redmi Note 14",
+   "eol": "2031-03-01"
+  },
+  {
+   "name": "Redmi Note 14 Pro+ 5G",
+   "eol": "2029-01-01"
+  },
+  {
+   "name": "Redmi Note 14 Pro",
+   "eol": "2029-01-15"
+  },
+  {
+   "name": "POCO C75",
+   "eol": "2028-09-26"
+  },
+  {
+   "name": "Redmi 14C",
+   "eol": "2028-09-26"
+  },
+  {
+   "name": "Xiaomi 14T",
+   "eol": "2029-09-26"
+  },
+  {
+   "name": "Xiaomi 14T Pro",
+   "eol": "2029-09-26"
+  },
+  {
+   "name": "Xiaomi MIX Flip",
+   "eol": "2029-07-18"
+  },
+  {
+   "name": "POCO F6",
+   "eol": "2028-05-23"
+  },
+  {
+   "name": "POCO M6",
+   "eol": "2028-06-05"
+  },
+  {
+   "name": "Redmi A3",
+   "eol": "2027-02-21"
+  },
+  {
+   "name": "Xiaomi 14",
+   "eol": "2029-02-25"
+  },
+  {
+   "name": "Xiaomi 14 Ultra",
+   "eol": "2029-03-15"
+  },
+  {
+   "name": "Redmi Note 13",
+   "eol": "2028-01-15"
+  },
+  {
+   "name": "Redmi Note 13 Pro",
+   "eol": "2028-01-15"
+  },
+  {
+   "name": "Redmi Note 13 5G",
+   "eol": "2028-01-15"
+  },
+  {
+   "name": "Redmi Note 13 Pro 5G",
+   "eol": "2028-01-15"
+  },
+  {
+   "name": "Redmi Note 13 Pro+ 5G",
+   "eol": "2028-01-15"
+  },
+  {
+   "name": "Redmi 13C",
+   "eol": "2026-11-10"
+  },
+  {
+   "name": "Xiaomi 13T Pro",
+   "eol": "2028-10-04"
+  },
+  {
+   "name": "Xiaomi 13T",
+   "eol": "2028-10-04"
+  },
+  {
+   "name": "Xiaomi 13 Ultra",
+   "eol": "2028-06-12"
+  },
+  {
+   "name": "Redmi Note 12S",
+   "eol": "2027-05-10"
+  },
+  {
+   "name": "Redmi 12",
+   "eol": "2027-06-16"
+  },
+  {
+   "name": "Redmi Note 12 Pro",
+   "eol": "2026-04-20"
+  },
+  {
+   "name": "Xiaomi 13 Pro",
+   "eol": "2028-03-08"
+  },
+  {
+   "name": "Xiaomi 13",
+   "eol": "2028-03-08"
+  },
+  {
+   "name": "Xiaomi 13 Lite",
+   "eol": "2027-03-02"
+  },
+  {
+   "name": "Xiaomi 12T",
+   "eol": "2026-10-13"
+  },
+  {
+   "name": "Xiaomi 12T Pro",
+   "eol": "2026-10-13"
+  },
+  {
+   "name": "Redmi 12C",
+   "eol": "2026-03-10"
+  },
+  {
+   "name": "Redmi A2",
+   "eol": "2026-03-24"
+  },
+  {
+   "name": "Redmi A2+",
+   "eol": "2026-03-24"
+  },
+  {
+   "name": "Redmi Note 12",
+   "eol": "2027-03-23"
+  },
+  {
+   "name": "Redmi Note 12 5G",
+   "eol": "2026-03-23"
+  },
+  {
+   "name": "Redmi Note 12 Pro 5G",
+   "eol": "2027-03-23"
+  },
+  {
+   "name": "Redmi Note 12 Pro+ 5G",
+   "eol": "2027-03-23"
+  },
+  {
+   "name": "Redmi 12 5G",
+   "eol": "2027-09-01"
+  },
+  {
+   "name": "Xiaomi 12 Lite",
+   "eol": "2026-07-01"
+  },
+  {
+   "name": "POCO X6 Pro",
+   "eol": "2028-01-11"
+  },
+  {
+   "name": "POCO X6 5G",
+   "eol": "2028-01-11"
+  },
+  {
+   "name": "POCO M6 Pro",
+   "eol": "2028-01-11"
+  },
+  {
+   "name": "POCO C65",
+   "eol": "2026-11-06"
+  },
+  {
+   "name": "POCO F5 Pro",
+   "eol": "2026-05-09"
+  },
+  {
+   "name": "POCO F5",
+   "eol": "2026-05-09"
+  },
+  {
+   "name": "POCO X5 Pro 5G",
+   "eol": "2026-02-06"
+  },
+  {
+   "name": "POCO X5 5G",
+   "eol": "2027-02-06"
+  },
+  {
+   "name": "POCO F6 Pro",
+   "eol": "2028-05-22"
+  }
+ ]
+}

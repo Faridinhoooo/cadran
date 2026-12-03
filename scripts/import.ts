@@ -22,12 +22,14 @@ import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
+import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
+import { importFreePhotos } from "./free-photos";
 import { configuredFeeds, downloadFeed, feedToOffers, parseCsv, saveFeedImages, setAsideCsv, toFeedRow, type FeedRow, type SetAside } from "./feeds";
 import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
 import { ASUS_MODELS, fetchAsusSpecs, parseAsusSpecs } from "./asus";
-import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSpecs, verifyAppleNoDeadline, flatText, parseXiaomiSpecs, upsertSpec } from "./official";
+import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSecurity, importXiaomiSpecs, importOfficialReleaseDates, verifyAppleNoDeadline, flatText, parseXiaomiSpecs, upsertSpec } from "./official";
 
 const ROOT = process.cwd();
 
@@ -553,7 +555,9 @@ export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[
   if (!offers.length) throw new Error("aucune offre lue : relevé considéré en échec, données précédentes conservées");
   // Les offres de la source non revues dans ce relevé réussi passent indisponibles.
   db.prepare("UPDATE offers SET available=0 WHERE source=? AND is_test=0").run(source);
-  for (const o of offers) {
+  const shippingPolicy = loadShippingPolicies()[source];
+  for (const raw of offers) {
+    const o = applyShippingPolicy(raw, shippingPolicy);
     if (o.create && isExcludedBrand(o.create.brand)) continue;
     const model = db.prepare("SELECT id, brand_id FROM models WHERE id=?").get(o.modelId) as { id: string; brand_id: string } | undefined;
     if (model && isExcludedBrand(model.brand_id)) continue;
@@ -705,8 +709,8 @@ export function samsungCode(url: string): string | null {
 async function importSamsung(db: DatabaseSync) {
   const run = startRun(db, "Samsung Shop FR");
   const url = "https://www.samsung.com/fr/smartphones/all-smartphones/";
-  // Les frais de livraison ne figurent pas sur les pages lues : coût total inconnu tant que
-  // SAMSUNG_FR_SHIPPING_EUR n'est pas renseigné après vérification des conditions de vente.
+  // Livraison : conditions officielles de data/sources/shipping-policies.json (appliquées dans saveOffers) ;
+  // SAMSUNG_FR_SHIPPING_EUR, s'il est renseigné, les remplace.
   const shippingEnv = process.env.SAMSUNG_FR_SHIPPING_EUR;
   const shipping = shippingEnv !== undefined && shippingEnv !== "" ? Number(shippingEnv) : null;
   try {
@@ -744,7 +748,7 @@ async function importSamsung(db: DatabaseSync) {
         modelId: modelSlug("Samsung", name), storageGb: gb, condition: refurb ? "reconditionne" : "neuf",
         seller: "Samsung", platform: "samsung.com/fr", price: Number(item.offers.price), shipping, mandatoryFees: 0,
         shippingStatus: shipping === null ? "inconnue" : shipping === 0 ? "gratuite_annoncee" : "payante",
-        shippingNote: (shipping === null ? "Frais de port calculés au panier selon les CGV Samsung (« hors participation aux frais de port »)" : "Montant renseigné après vérification (SAMSUNG_FR_SHIPPING_EUR)") + (capacityNote ? ` ; ${capacityNote}` : ""),
+        shippingNote: [shipping === null ? null : "Montant renseigné après vérification (SAMSUNG_FR_SHIPPING_EUR)", capacityNote].filter(Boolean).join(" ; ") || null,
         stock: "en_stock",
         color: null, grade: refurb ? "Reconditionné Premium par Samsung (grade esthétique non publié sur la page)" : null,
         batteryNote: null, warranty: null, returnsPolicy: null, url: pageUrl, source: "samsung-fr",
@@ -753,7 +757,6 @@ async function importSamsung(db: DatabaseSync) {
       });
     }
     saveOffers(db, "samsung-fr", offers, run.stats);
-    if (shipping === null) run.stats.notes.push("frais de livraison non vérifiés : coût total inconnu (SAMSUNG_FR_SHIPPING_EUR)");
     run.finish();
   } catch (e) {
     run.stats.notes.push((e as Error).message);
@@ -1289,6 +1292,8 @@ async function main() {
       ["Samsung France — fiches officielles", importSamsungSpecs],
       ["Inventaire REDMI France", importRedmiInventory],
       ["Xiaomi France — fiches officielles", importXiaomiSpecs],
+      ["Xiaomi Security Center — échéances de sécurité", importXiaomiSecurity],
+      ["Communiqués officiels — dates de commercialisation", importOfficialReleaseDates],
       ["OPPO — inventaire et fiches officielles", importOppo],
       ["HONOR — inventaire et fiches officielles", importHonor],
       ["realme — inventaire et fiches officielles", importRealme],
@@ -1349,6 +1354,12 @@ async function main() {
     console.log(`[Tableau 2023–2026] ${run.stats.notes.join(" ; ")}`);
   }
   if (want("media")) await importMedia(db);
+  // Photos libres validées (liste versionnée) : importées à chaque build, y compris sans l'étape « media ».
+  {
+    const run = startRun(db, "Photos libres validées (data/sources/photos-libres.json)");
+    importFreePhotos(db, run.stats);
+    run.finish();
+  }
   // Règle « 5G proposé en France » : recalculée à chaque import (preuves relevées + data/sources/catalog-proofs.json).
   {
     importPressReviews(db);

@@ -417,7 +417,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
             </label>
             <fieldset>
               <legend className="font-semibold mb-2">Marques</legend>
-              <p className="text-sm text-muted mb-3">Un clic : à inclure. Deux clics : à exclure. Trois : sans préférence.</p>
+              <p className="text-sm text-muted mb-3">Un clic : à inclure. Deux clics : à exclure. Trois : sans préférence. Xiaomi, REDMI et POCO sont des marques distinctes : exclure Xiaomi n&apos;exclut pas REDMI ni POCO.</p>
               <div className="flex flex-wrap gap-2">
                 {brands.map((b) => {
                   const inc = s.includeBrands?.includes(b.id);

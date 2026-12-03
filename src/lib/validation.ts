@@ -44,7 +44,7 @@ export interface SupportFact {
   source_name: string | null; source_url: string | null; policy_url: string | null; checked_at: string | null;
 }
 export interface MediaFact { url: string; source_url: string; provider: string; quality: string | null }
-export interface OfferFact { condition: string; total: number; reliable: boolean; available: boolean; stock: string; checked_at: string; variant_check: string | null; seller: string }
+export interface OfferFact { condition: string; total: number; reliable: boolean; available: boolean; stock: string; checked_at: string; variant_check: string | null; seller: string; ram_gb?: number | null }
 
 export interface ModelFacts {
   id: string; name: string; brand_id: string; brand_name: string;
@@ -105,6 +105,13 @@ export const BANNED_SOURCES = /lesnumeriques\.com|01net\.com|frandroid\.com|nume
 
 const REJECTED_DECISIONS = new Set(["4G uniquement", "doublon", "hors périmètre"]);
 
+/** Date d'application de l'écoconception des smartphones (règlement (UE) 2023/1670). */
+export const ECODESIGN_START = "2025-06-20";
+/** Borne basse de fin des correctifs pour un modèle déclaré dans EPREL avec N ans de mises à jour. */
+export function eprelSecurityLowerBound(years: number): string {
+  return `${Number(ECODESIGN_START.slice(0, 4)) + Math.floor(years)}${ECODESIGN_START.slice(4)}`;
+}
+
 function monthsBetween(from: string, to: string): number {
   const [y1, m1, d1] = from.split("-").map(Number);
   const [y2, m2, d2] = to.split("-").map(Number);
@@ -155,6 +162,8 @@ export function evaluate(m: ModelFacts, manual: ManualEntry | undefined, today: 
     const f = m.specs[key];
     // La 5G de la variante exacte est établie par l'audit (fiche réseau officielle ou preuve vérifiée à la main).
     if (key === "five_g" && m.audit?.net5g === "oui") { check(true); continue; }
+    // Apple ne publie pas la mémoire vive de ses iPhone : la RAM n'est pas exigée pour cette marque (vérifiée si renseignée).
+    if (key === "ram_gb" && m.brand_id === "apple" && !f && !m.configs.some((c) => c.ram_gb)) continue;
     const ramFromConfigs = key === "ram_gb" && m.configs.some((c) => c.storage_gb > 0 && c.ram_gb);
     if (!f && !ramFromConfigs) { check(false); add(`spec_${key}`, "specs", "manquant", `${label} : non renseigné`, "Relever la valeur sur la fiche technique officielle"); continue; }
     if (!check(verified(f))) add(`spec_${key}`, "specs", "non_verifie", `${label} : source ${f ? (f.level === "editorial" ? "éditoriale à revérifier" : f.level) : "non tracée (capacités seulement)"}`, "Confirmer sur la fiche officielle ou Open Icecat du code exact");
@@ -169,7 +178,8 @@ export function evaluate(m: ModelFacts, manual: ManualEntry | undefined, today: 
   else if (!check(m.storageTraced)) add("stockage", "specs", "non_verifie", `Capacités ${storages.map((c) => c.storage_gb).join(", ")} Go sans source traçable`, "Confirmer les capacités vendues en France");
   if (storages.some((c) => !c.ram_gb) && storages.some((c) => c.ram_gb)) add("ram_variante", "specs", "manquant", "RAM inconnue pour certaines capacités", "Renseigner la RAM de chaque capacité");
   const ramSpec = typeof m.specs.ram_gb?.value === "number" ? (m.specs.ram_gb.value as number) : null;
-  const ramCfg = [...new Set(storages.map((c) => c.ram_gb).filter((x): x is number => !!x))];
+  // RAM par capacité et RAM relevée sur chaque offre (une même capacité peut exister en plusieurs RAM : 8 + 256 et 12 + 256).
+  const ramCfg = [...new Set([...storages.map((c) => c.ram_gb), ...m.offers.map((o) => o.ram_gb ?? null)].filter((x): x is number => !!x))];
   if (ramSpec !== null && ramCfg.length && !ramCfg.includes(ramSpec))
     add("ram_contradiction", "specs", "incorrect", `RAM ${ramSpec} Go sur la fiche, ${ramCfg.join(" / ")} Go selon les capacités`, "Trancher avec la fiche officielle de chaque variante");
 
@@ -206,10 +216,19 @@ export function evaluate(m: ModelFacts, manual: ManualEntry | undefined, today: 
       add("securite_contradiction", "securite", "incorrect", `Fin des correctifs (${s!.security_end}) antérieure à la sortie (${m.release_date})`, "Vérifier les deux dates à la source");
     if (!check(monthsLeft >= 24))
       add("support24", "support24", "non_conforme", monthsLeft < 0 ? `Correctifs de sécurité terminés depuis ${s!.security_end}` : `Seulement ${monthsLeft} mois de correctifs restants (fin ${s!.security_end})`, "Non publiable selon la règle des 24 mois");
+  } else if (verified(eu) && typeof eu!.value === "number" && eu!.value > 0) {
+    // Règlement (UE) 2023/1670 : mises à jour (dont sécurité) pendant au moins N ans après la fin de mise sur le marché,
+    // obligation applicable depuis le 20 juin 2025. Un modèle déclaré dans EPREL n'a pas cessé d'être mis sur le marché
+    // avant cette date : les correctifs sont dus au moins jusqu'au 20 juin 2025 + N ans (borne basse, jamais une échéance).
+    const bound = eprelSecurityLowerBound(eu!.value as number);
+    monthsLeft = monthsBetween(today, bound);
+    securityPolicy = `Au moins jusqu'au ${bound} (borne légale : ${eu!.value} ans déclarés dans EPREL après la fin de mise sur le marché, postérieure au 20 juin 2025)`;
+    check(true);
+    if (!check(monthsLeft >= 24))
+      add("support24", "support24", "non_conforme", `Seulement ${monthsLeft} mois de correctifs garantis par la borne légale (${bound})`, "Non publiable selon la règle des 24 mois");
   } else {
     check(false); check(false);
-    if (verified(eu)) add("securite", "securite", "manquant", `${eu!.value} ans minimum de mises à jour déclarés dans EPREL (comptés après la fin de mise sur le marché), sans échéance datée`, "Décision éditoriale : accepter ou non la déclaration EPREL comme preuve des 24 mois");
-    else if (s?.level === "absence_verifiee") add("securite", "securite", "non_conforme", "Aucune durée de correctifs publiée par le fabricant (vérifié)", "Aucune : à réexaminer si le fabricant publie un engagement");
+    if (s?.level === "absence_verifiee") add("securite", "securite", "non_conforme", "Aucune durée de correctifs publiée par le fabricant (vérifié)", "Aucune : à réexaminer si le fabricant publie un engagement");
     else if (sOk && s!.security_years) add("securite", "securite", "manquant", `${s!.security_years} ans annoncés, sans date de départ ni échéance`, "Relever l'échéance datée ou la date de départ officielle");
     else if (s?.security_end) add("securite", "securite", "non_verifie", `Échéance ${s.security_end} issue d'une source communautaire`, "Confirmer l'échéance sur la page officielle du constructeur");
     else add("securite", "securite", "manquant", s?.level === "consulte" ? "Page officielle consultée : aucune durée de correctifs publiée" : "Aucune politique de correctifs documentée", "Relever l'engagement de correctifs sur la page officielle");

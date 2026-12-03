@@ -5,6 +5,8 @@
  *  - Google Store : pages « Caractéristiques techniques » des Pixel.
  * Chaque valeur officielle remplace la saisie éditoriale ; les écarts sont journalisés.
  */
+import fs from "node:fs";
+import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { modelSlug } from "../src/lib/text";
 
@@ -648,4 +650,55 @@ export async function importXiaomiSpecs(db: DatabaseSync, stats: Stats) {
     await new Promise((r) => setTimeout(r, 300));
   }
   stats.notes.push(`${found}/${models.length} modèles lus sur mi.com/fr, ${claims} avec une durée de mises à jour de sécurité annoncée` + (missing.length ? ` ; page officielle introuvable : ${missing.join(", ")}` : ""));
+}
+
+// ───────────────────────── Xiaomi, REDMI, POCO : échéances officielles des correctifs de sécurité ─────────────────────────
+
+/** Nom de fiche ⇄ nom publié par Xiaomi : égalité exacte (casse et espaces ignorés). */
+const xiaomiKey = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+
+/**
+ * Rattache une liste officielle Xiaomi à nos fiches, par nom exact uniquement.
+ * Seule tolérance : la liste écrit parfois « 5G » après un nom que nos fiches (toutes 5G) n'écrivent pas
+ * (« POCO M8 5G » ⇄ « POCO M8 »). Elle ne s'applique que si la liste n'a aucun modèle du même nom sans « 5G ».
+ */
+export function matchXiaomiNames<T extends { name: string }>(list: T[], models: { id: string; name: string }[]): Map<string, T> {
+  const byName = new Map(list.map((x) => [xiaomiKey(x.name), x]));
+  const out = new Map<string, T>();
+  for (const m of models) {
+    const k = xiaomiKey(m.name);
+    const hit = byName.get(k) ?? (!/ 5g$/.test(k) && !byName.has(k) ? byName.get(`${k} 5g`) : undefined);
+    if (hit) out.set(m.id, hit);
+  }
+  return out;
+}
+
+/** Source : data/sources/xiaomi-security-eol.json, relevé daté de la page publique du Xiaomi Security Center. */
+export function importXiaomiSecurity(db: DatabaseSync, stats: Stats, root = process.cwd()) {
+  const file = path.join(root, "data", "sources", "xiaomi-security-eol.json");
+  if (!fs.existsSync(file)) return;
+  const src = JSON.parse(fs.readFileSync(file, "utf8")) as { source_name: string; source_url: string; policy_url: string; checked_at: string; models: { name: string; eol: string }[] };
+  const models = db.prepare("SELECT id, name FROM models WHERE brand_id IN ('xiaomi','redmi','poco') AND is_test=0").all() as { id: string; name: string }[];
+  const up = db.prepare(`INSERT INTO support (model_id, security_end, security_end_precision, source_name, source_url, policy_url, checked_at, level)
+      VALUES (?,?,'jour',?,?,?,?,'officiel')
+    ON CONFLICT(model_id) DO UPDATE SET security_end=excluded.security_end, security_end_precision='jour', source_name=excluded.source_name,
+      source_url=excluded.source_url, policy_url=excluded.policy_url, checked_at=excluded.checked_at, level='officiel'
+    WHERE support.upgrade_commitment IS NULL AND support.upgrade_count IS NULL`);
+  for (const [id, x] of matchXiaomiNames(src.models, models)) {
+    up.run(id, x.eol, `${src.source_name} : correctifs de sécurité jusqu'au ${x.eol} (« ${x.name} »)`, src.source_url, src.policy_url, src.checked_at);
+    stats.updated++;
+  }
+}
+
+// ───────────────────────── Dates de commercialisation relevées dans les communiqués officiels ─────────────────────────
+/** data/sources/release-dates.json : remplace une date communautaire ou éditoriale, jamais une date officielle. */
+export function importOfficialReleaseDates(db: DatabaseSync, stats: Stats, root = process.cwd()) {
+  const f = path.join(root, "data", "sources", "release-dates.json");
+  if (!fs.existsSync(f)) return;
+  const j = JSON.parse(fs.readFileSync(f, "utf8")) as { models: Record<string, { date: string; scope: string; quote: string; url: string }> };
+  for (const [id, r] of Object.entries(j.models)) {
+    const res = db.prepare("UPDATE models SET release_date=?, release_scope=?, release_source=?, release_level='officiel' WHERE id=? AND release_level <> 'officiel'")
+      .run(r.date, r.scope, `${r.quote} — ${r.url}`, id);
+    stats.updated += Number(res.changes);
+  }
 }

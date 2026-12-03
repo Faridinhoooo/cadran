@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { budgetOf, evaluate, photoMatchesName, type ModelFacts, type SpecFact } from "../src/lib/validation";
+import { budgetOf, eprelSecurityLowerBound, evaluate, photoMatchesName, type ModelFacts, type SpecFact } from "../src/lib/validation";
 
 const off = (value: unknown): SpecFact => ({ value, level: "officiel", source_name: "Fiche constructeur", source_url: "https://exemple.fr" });
 const edi = (value: unknown): SpecFact => ({ ...off(value), level: "editorial" });
@@ -103,14 +103,41 @@ describe("statut éditorial", () => {
 });
 
 describe("déclaration EPREL", () => {
-  it("une durée EPREL sans échéance laisse la fiche en attente, jamais rejetée ni publiée", () => {
+  it("une durée EPREL donne une borne légale datée (20 juin 2025 + N ans) qui compte pour les 24 mois", () => {
     const m = complete();
     m.support = { ...m.support!, level: "absence_verifiee", security_end: null, upgrade_count: null, upgrade_commitment: null };
     m.specs.eu_update_years = off(5);
     const e = evaluate(m, { validated_at: "x" }, TODAY);
-    expect(e.status).toBe("PENDING");
-    expect(e.issues.find((i) => i.category === "securite")?.label).toMatch(/EPREL/);
+    expect(e.issues.some((i) => i.category === "securite" || i.category === "support24")).toBe(false);
     expect(e.issues.some((i) => i.category === "maj_os")).toBe(false);
+    expect(e.securityPolicy).toMatch(/Au moins jusqu'au 2030-06-20/);
+    expect(e.monthsLeft).toBeGreaterThanOrEqual(24);
+  });
+  it("une échéance officielle datée reste prioritaire sur la borne EPREL", () => {
+    const m = complete();
+    m.specs.eu_update_years = off(5);
+    const e = evaluate(m, { validated_at: "x" }, TODAY);
+    expect(e.securityPolicy).not.toMatch(/borne légale/);
+  });
+  it("calcule la borne à partir du 20 juin 2025", () => {
+    expect(eprelSecurityLowerBound(5)).toBe("2030-06-20");
+    expect(eprelSecurityLowerBound(7)).toBe("2032-06-20");
+  });
+});
+
+describe("RAM des iPhone", () => {
+  it("la mémoire vive n'est pas exigée pour Apple, qui ne la publie pas", () => {
+    const m = complete();
+    m.brand_id = "apple";
+    delete m.specs.ram_gb;
+    m.configs = m.configs.map((c) => ({ ...c, ram_gb: null }));
+    expect(evaluate(m, { validated_at: "x" }, TODAY).issues.some((i) => i.code === "spec_ram_gb")).toBe(false);
+  });
+  it("elle reste exigée pour les autres marques", () => {
+    const m = complete();
+    delete m.specs.ram_gb;
+    m.configs = m.configs.map((c) => ({ ...c, ram_gb: null }));
+    expect(evaluate(m, { validated_at: "x" }, TODAY).issues.some((i) => i.code === "spec_ram_gb")).toBe(true);
   });
 });
 
@@ -121,5 +148,16 @@ describe("sources exclues", () => {
     const e = evaluate(m, { validated_at: "x" }, TODAY);
     expect(e.status).toBe("REVIEW");
     expect(e.issues.some((i) => i.code === "source_exclue")).toBe(true);
+  });
+});
+
+describe("RAM par variante", () => {
+  it("une RAM relevée sur une offre de la même capacité n'est pas une contradiction (8 + 256 et 12 + 256)", () => {
+    const m = complete();
+    m.configs = [{ storage_gb: 256, ram_gb: 12 }];
+    m.offers = [{ condition: "neuf", total: 299, reliable: true, available: true, stock: "en_stock", checked_at: TODAY, variant_check: null, seller: "Xiaomi", ram_gb: 8 }];
+    expect(evaluate(m, { validated_at: "x" }, TODAY).issues.some((i) => i.code === "ram_contradiction")).toBe(false);
+    m.offers = [];
+    expect(evaluate(m, { validated_at: "x" }, TODAY).issues.some((i) => i.code === "ram_contradiction")).toBe(true);
   });
 });

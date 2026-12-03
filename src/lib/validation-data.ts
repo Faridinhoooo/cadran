@@ -49,9 +49,9 @@ export function loadFacts(db: DatabaseSync, today = new Date().toISOString().sli
   const audit = new Map(all<{ model_id: string; decision: string; reason: string | null; net5g: string | null; fr_kind: string | null; fr_url: string | null; public: number }>(
     "SELECT model_id, decision, reason, net5g, fr_kind, fr_url, public FROM catalog_audit").map((r) => [r.model_id, r]));
   const support = new Map(all<{ model_id: string } & Record<string, unknown>>("SELECT * FROM support").map((r) => [r.model_id, r]));
-  const offers = group(all<{ model_id: string; condition: string; price: number; mandatory_fees: number | null; shipping: number | null; reliable: number; available: number; stock: string; checked_at: string; variant_check: string | null; seller: string }>(
+  const offers = group(all<{ model_id: string; condition: string; price: number; mandatory_fees: number | null; shipping: number | null; reliable: number; available: number; stock: string; checked_at: string; variant_check: string | null; seller: string; ram_gb: number | null }>(
     `SELECT c.model_id, o.condition, o.price, o.mandatory_fees, o.shipping, (CASE WHEN ${reliableOfferSql(catalogPolicy())} THEN 1 ELSE 0 END) reliable,
-       o.available, o.stock, o.checked_at, o.variant_check, o.seller
+       o.available, o.stock, o.checked_at, o.variant_check, o.seller, o.ram_gb
      FROM offers o JOIN configs c ON c.id=o.config_id WHERE o.is_test=0 AND o.is_demo=0`));
   // Capacités traçables : offre d'une boutique officielle, code produit avec capacité, ou fiche constructeur relevée.
   const traced = new Set([
@@ -74,7 +74,7 @@ export function loadFacts(db: DatabaseSync, today = new Date().toISOString().sli
       media: (media.get(m.id) ?? []).map(({ url, source_url, provider, quality }) => ({ url, source_url, provider, quality })),
       offers: (offers.get(m.id) ?? []).map((o) => ({
         condition: o.condition, total: Math.round((o.price + (o.mandatory_fees ?? 0) + (o.shipping ?? 0)) * 100) / 100, reliable: o.reliable === 1,
-        available: o.available === 1, stock: o.stock, checked_at: o.checked_at, variant_check: o.variant_check, seller: o.seller,
+        available: o.available === 1, stock: o.stock, checked_at: o.checked_at, variant_check: o.variant_check, seller: o.seller, ram_gb: o.ram_gb,
       })),
     };
     return { ...facts, evaluation: evaluate(facts, manual[m.id], today), publicNow: a?.public === 1, auditDecision: a?.decision ?? null };

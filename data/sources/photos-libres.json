@@ -1,0 +1,71 @@
+{
+  "_about": "Photos Wikimedia Commons sous licence libre, contrôlées visuellement (validations.json : « ok »). Importées à chaque build sans interroger Wikimedia. Régénérer avec : npx tsx scripts/free-photos.ts",
+  "photos": [
+    {
+      "model_id": "apple-iphone-17e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/IPhone_17e_Soft_Pink_Model_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "autre",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/IPhone_17e_Soft_Pink_Model_-_4.jpg/960px-IPhone_17e_Soft_Pink_Model_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "Kyu3a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:IPhone_17e_Soft_Pink_Model_-_4.jpg",
+      "uploaded_at": "2026-03-14T14:16:57Z",
+      "quality": "photo"
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/IPhone_17e_Soft_Pink_Model_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "autre",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/IPhone_17e_Soft_Pink_Model_-_1.jpg/960px-IPhone_17e_Soft_Pink_Model_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "Kyu3a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:IPhone_17e_Soft_Pink_Model_-_1.jpg",
+      "uploaded_at": "2026-03-14T14:16:57Z",
+      "quality": "photo"
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/IPhone_17e_Soft_Pink_Model_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "autre",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/IPhone_17e_Soft_Pink_Model_-_3.jpg/960px-IPhone_17e_Soft_Pink_Model_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "Kyu3a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:IPhone_17e_Soft_Pink_Model_-_3.jpg",
+      "uploaded_at": "2026-03-14T14:16:57Z",
+      "quality": "photo"
+    },
+    {
+      "model_id": "redmi-note-15-5g",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/REDMI_Note_15_5G_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "dos",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/REDMI_Note_15_5G_back.jpg/960px-REDMI_Note_15_5G_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "Maksdroider",
+      "source_url": "https://commons.wikimedia.org/wiki/File:REDMI_Note_15_5G_back.jpg",
+      "uploaded_at": "2026-03-08T13:07:09Z",
+      "quality": "photo"
+    },
+    {
+      "model_id": "samsung-galaxy-s26",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Galaxy_S26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "autre",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Galaxy_S26.jpg/960px-Galaxy_S26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "Kyu3a",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg",
+      "uploaded_at": "2026-03-06T23:22:34Z",
+      "quality": "photo"
+    },
+    {
+      "model_id": "xiaomi-17t",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Xiaomi_17T.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "view": "autre",
+      "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Xiaomi_17T.jpg/960px-Xiaomi_17T.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "license": "CC BY-SA 4.0",
+      "author": "茅野ふたば",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Xiaomi_17T.jpg",
+      "uploaded_at": "2026-06-12T14:23:45Z",
+      "quality": "photo"
+    }
+  ]
+}
