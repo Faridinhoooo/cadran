@@ -131,6 +131,11 @@ export async function importEprel(db: DatabaseSync, stats: Stats) {
   ];
   for (const r of refs) for (const m of r.value.toUpperCase().matchAll(/SM-?([A-Z]\d{3}[A-Z])/g)) add(`SM${m[1]}`, r.model_id);
 
+  // 2 bis. Codes réglementaires lus sur les pages officielles (OPPO : CPHxxxx)
+  try {
+    for (const r of db.prepare("SELECT value, model_id FROM product_ids WHERE scheme='regulatory'").all() as { value: string; model_id: string }[]) add(r.value, r.model_id);
+  } catch { /* table absente */ }
+
   // 3. ANFR (données ouvertes, Licence Ouverte)
   try {
     const anfr = await json<{ records: { fields: { marque: string; modele: string } }[] }>(

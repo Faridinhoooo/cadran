@@ -2361,6 +2361,30 @@
         "checked": "2026-12-02",
         "source": "Back Market France — offre en ligne relevée le 2026-12-02 (à partir de 898 €)"
       }
+    },
+    "samsung-galaxy-a17-5g": {
+      "france": {
+        "kind": "site officiel France (Samsung Newsroom France)",
+        "url": "https://news.samsung.com/fr/galaxy_a17_5g",
+        "checked": "2026-12-03",
+        "date": "2025-08-22"
+      }
+    },
+    "samsung-galaxy-a57-5g": {
+      "france": {
+        "kind": "site officiel France (Samsung Newsroom France)",
+        "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+        "checked": "2026-12-03",
+        "date": "2026-04-10"
+      }
+    },
+    "samsung-galaxy-a37-5g": {
+      "france": {
+        "kind": "site officiel France (Samsung Newsroom France)",
+        "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+        "checked": "2026-12-03",
+        "date": "2026-04-10"
+      }
     }
   },
   "additions": [

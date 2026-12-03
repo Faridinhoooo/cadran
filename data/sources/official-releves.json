@@ -12,7 +12,9 @@
   "vivo-global": "vivo — caractéristiques techniques (vivo.com, site mondial)",
   "vivo-europe": "vivo España — caractéristiques officielles (version européenne)",
   "oneplus-uk": "OnePlus — caractéristiques officielles (oneplus.com/uk)",
-  "nothing-fr": "Nothing — caractéristiques officielles (boutique France, fr.nothing.tech)"
+  "nothing-fr": "Nothing — caractéristiques officielles (boutique France, fr.nothing.tech)",
+  "samsung-support-be": "Samsung Belgique — assistance officielle (samsung.com/be_fr)",
+  "samsung-newsroom-id": "Samsung Newsroom Indonesia — communiqué officiel (news.samsung.com/id)"
  },
  "models": {
   "apple-iphone-14-pro-max": {
@@ -1038,6 +1040,50 @@
     "ip": "IP68",
     "five_g": true
    }
+  },
+  "samsung-galaxy-a57-5g": {
+   "src": "samsung-support-be",
+   "url": "https://www.samsung.com/be_fr/support/mobile-devices/what-are-the-differences-between-the-galaxy-a57-5g-and-a37-5g/",
+   "values": {
+    "chip": "Exynos 1680"
+   },
+   "replaceEditorial": [
+    "chip"
+   ],
+   "note": "« Performance : Exynos 1680 (4nm) » (relevé le 2026-12-03)"
+  },
+  "samsung-galaxy-a37-5g": {
+   "src": "samsung-support-be",
+   "url": "https://www.samsung.com/be_fr/support/mobile-devices/what-are-the-differences-between-the-galaxy-a57-5g-and-a37-5g/",
+   "values": {
+    "chip": "Exynos 1480"
+   },
+   "replaceEditorial": [
+    "chip"
+   ],
+   "note": "« Exynos 1480 (4nm) » (relevé le 2026-12-03)"
+  },
+  "samsung-galaxy-a36-5g": {
+   "src": "samsung-newsroom-id",
+   "url": "https://news.samsung.com/id/upgrade-ke-galaxy-a36-5g-performa-maksimal-dengan-snapdragon-6-gen-3",
+   "values": {
+    "chip": "Snapdragon 6 Gen 3"
+   },
+   "replaceEditorial": [
+    "chip"
+   ],
+   "note": "communiqué du 21-03-2025 ; concordant avec la fiche Icecat du code européen SM-A366B (famille Snapdragon, 8 cœurs, 2,4 / 1,8 GHz)"
+  },
+  "samsung-galaxy-a26-5g": {
+   "src": "samsung-newsroom-id",
+   "url": "https://news.samsung.com/id/galaxy-a26-5g-resmi-hadir-di-indonesia-jadi-awesome-buat-main-free-fire",
+   "values": {
+    "chip": "Exynos 1380"
+   },
+   "replaceEditorial": [
+    "chip"
+   ],
+   "note": "communiqué du 10-04-2025 ; concordant avec la fiche Icecat du code européen SM-A266B (famille Samsung Exynos, 8 cœurs, 2,4 GHz)"
   }
  }
 }

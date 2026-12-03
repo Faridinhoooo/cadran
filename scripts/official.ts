@@ -690,6 +690,35 @@ export function importXiaomiSecurity(db: DatabaseSync, stats: Stats, root = proc
   }
 }
 
+// ───────────────────────── Échéances PSTI (Royaume-Uni) : OPPO, OnePlus ─────────────────────────
+export interface PstiFile { checked_at: string; brands: Record<string, { source_name: string; source_url: string; models: { id: string; name: string; eol: string }[] }> }
+
+/**
+ * data/sources/psti-security-eol.json : date de fin des correctifs publiée par le fabricant (tableau légal PSTI).
+ * Ne remplace jamais une politique déjà officielle. Un engagement de versions issu d'une source communautaire n'est pas
+ * conservé sur la ligne devenue officielle (il paraîtrait vérifié) ; il revient si l'entrée PSTI est retirée.
+ */
+export function importPstiSecurity(db: DatabaseSync, stats: Stats, root = process.cwd()) {
+  const file = path.join(root, "data", "sources", "psti-security-eol.json");
+  if (!fs.existsSync(file)) return;
+  const src = JSON.parse(fs.readFileSync(file, "utf8")) as PstiFile;
+  const exists = db.prepare("SELECT 1 FROM models WHERE id=? AND brand_id=?");
+  const up = db.prepare(`INSERT INTO support (model_id, security_end, security_end_precision, source_name, source_url, policy_url, checked_at, level)
+      VALUES (?,?,'jour',?,?,?,?,'officiel')
+    ON CONFLICT(model_id) DO UPDATE SET security_end=excluded.security_end, security_end_precision='jour', source_name=excluded.source_name,
+      source_url=excluded.source_url, policy_url=excluded.policy_url, checked_at=excluded.checked_at, level='officiel',
+      upgrade_commitment=NULL, upgrade_count=NULL, upgrade_end=NULL, security_years=NULL
+    WHERE support.level IS NULL OR support.level NOT IN ('officiel','autorise','absence_verifiee')`);
+  const unknown: string[] = [];
+  for (const [brand, b] of Object.entries(src.brands))
+    for (const x of b.models) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.eol)) { stats.notes.push(`date mal formée pour ${x.id}`); continue; }
+      if (!exists.get(x.id, brand)) { unknown.push(x.id); continue; }
+      stats.updated += Number(up.run(x.id, x.eol, `${b.source_name} : correctifs de sécurité jusqu'au ${x.eol} (« ${x.name} »)`, b.source_url, b.source_url, src.checked_at).changes);
+    }
+  if (unknown.length) stats.notes.push(`fiches inconnues : ${unknown.join(", ")}`);
+}
+
 // ───────────────────────── Dates de commercialisation relevées dans les communiqués officiels ─────────────────────────
 export interface ReleaseEntry {
   /** AAAA, AAAA-MM ou AAAA-MM-JJ : jamais plus précis que la source. */

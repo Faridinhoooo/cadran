@@ -1,0 +1,253 @@
+{
+ "_about": "Échéances officielles des correctifs de sécurité publiées par les fabricants au titre de la loi britannique PSTI (Product Security and Telecommunications Infrastructure Act) : tableau « Product Name / End Date of Period ». Relevé manuel sur les pages publiques. Rattachement explicite par identifiant de fiche, seulement quand le nom de la page désigne sans ambiguïté le modèle du catalogue (variante 5G comprise). Non repris faute de correspondance certaine : OPPO A6, A6k 5G, A5 (4+128/6+128) ; Reno14 et Reno15/Reno15 Pro absents de la page.",
+ "checked_at": "2026-12-03",
+ "brands": {
+  "oppo": {
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "models": [
+    {
+     "id": "oppo-find-x10",
+     "name": "OPPO Find X10",
+     "eol": "2032-10-23"
+    },
+    {
+     "id": "oppo-find-x10-pro-max",
+     "name": "OPPO Find X10 Pro Max",
+     "eol": "2032-10-23"
+    },
+    {
+     "id": "oppo-a6x-5g",
+     "name": "OPPO A6x 5G",
+     "eol": "2032-08-01"
+    },
+    {
+     "id": "oppo-reno16",
+     "name": "OPPO Reno16 5G",
+     "eol": "2032-07-03"
+    },
+    {
+     "id": "oppo-reno16-f",
+     "name": "OPPO Reno16 F 5G",
+     "eol": "2032-07-03"
+    },
+    {
+     "id": "oppo-reno16-fs",
+     "name": "OPPO Reno16 FS 5G",
+     "eol": "2032-07-03"
+    },
+    {
+     "id": "oppo-reno16-pro",
+     "name": "OPPO Reno16 Pro 5G",
+     "eol": "2032-07-01"
+    },
+    {
+     "id": "oppo-reno15-f",
+     "name": "OPPO Reno15 F 5G",
+     "eol": "2032-01-01"
+    },
+    {
+     "id": "oppo-reno15-fs",
+     "name": "OPPO Reno15 FS 5G",
+     "eol": "2032-01-01"
+    },
+    {
+     "id": "oppo-find-x9-ultra",
+     "name": "OPPO Find X9 Ultra",
+     "eol": "2032-05-08"
+    },
+    {
+     "id": "oppo-a6-pro-5g",
+     "name": "OPPO A6 Pro 5G",
+     "eol": "2032-03-06"
+    },
+    {
+     "id": "oppo-a6x",
+     "name": "OPPO A6x",
+     "eol": "2032-03-06"
+    },
+    {
+     "id": "oppo-a6-5g",
+     "name": "OPPO A6 5G",
+     "eol": "2032-03-06"
+    },
+    {
+     "id": "oppo-find-x9",
+     "name": "OPPO Find X9",
+     "eol": "2031-10-28"
+    },
+    {
+     "id": "oppo-find-x9-pro",
+     "name": "OPPO Find X9 Pro",
+     "eol": "2031-10-28"
+    },
+    {
+     "id": "oppo-find-x8-pro",
+     "name": "OPPO Find X8 Pro",
+     "eol": "2030-11-23"
+    },
+    {
+     "id": "oppo-a5-5g",
+     "name": "A5 5G",
+     "eol": "2031-07-01"
+    },
+    {
+     "id": "oppo-a5-pro-5g",
+     "name": "A5 Pro 5G",
+     "eol": "2031-02-28"
+    },
+    {
+     "id": "oppo-reno13-f",
+     "name": "Reno13 F 5G",
+     "eol": "2031-02-17"
+    },
+    {
+     "id": "oppo-reno13-fs-5g",
+     "name": "Reno13 FS 5G",
+     "eol": "2031-02-17"
+    },
+    {
+     "id": "oppo-reno13",
+     "name": "Reno 13 5G",
+     "eol": "2031-02-17"
+    },
+    {
+     "id": "oppo-reno13-pro",
+     "name": "Reno 13 Pro 5G",
+     "eol": "2031-02-17"
+    },
+    {
+     "id": "oppo-reno12",
+     "name": "Reno12",
+     "eol": "2028-06-27"
+    },
+    {
+     "id": "oppo-reno12-pro",
+     "name": "Reno12 Pro",
+     "eol": "2028-06-18"
+    },
+    {
+     "id": "oppo-a40",
+     "name": "A40",
+     "eol": "2027-08-28"
+    },
+    {
+     "id": "oppo-a60-5g",
+     "name": "A60 5G",
+     "eol": "2027-08-24"
+    },
+    {
+     "id": "oppo-a80-5g",
+     "name": "A80 5G",
+     "eol": "2027-07-15"
+    },
+    {
+     "id": "oppo-reno12-fs-5g",
+     "name": "Reno12 FS 5G",
+     "eol": "2027-07-13"
+    },
+    {
+     "id": "oppo-reno12-f-5g",
+     "name": "Reno12 F 5G",
+     "eol": "2027-07-01"
+    },
+    {
+     "id": "oppo-reno11-f",
+     "name": "Reno11 F 5G",
+     "eol": "2027-02-01"
+    },
+    {
+     "id": "oppo-a38",
+     "name": "A38",
+     "eol": "2026-10-01"
+    },
+    {
+     "id": "oppo-reno10",
+     "name": "Reno10",
+     "eol": "2026-07-01"
+    },
+    {
+     "id": "oppo-a78-5g",
+     "name": "A78 5G",
+     "eol": "2026-02-01"
+    }
+   ]
+  },
+  "oneplus": {
+   "source_name": "OnePlus Royaume-Uni — Product Security Update Period (PSTI)",
+   "source_url": "https://www.oneplus.com/uk/psti",
+   "models": [
+    {
+     "id": "oneplus-15r",
+     "name": "OnePlus 15R",
+     "eol": "2031-12-31"
+    },
+    {
+     "id": "oneplus-15",
+     "name": "OnePlus 15",
+     "eol": "2031-11-13"
+    },
+    {
+     "id": "oneplus-nord-5",
+     "name": "OnePlus Nord 5",
+     "eol": "2031-07-08"
+    },
+    {
+     "id": "oneplus-nord-ce5",
+     "name": "OnePlus Nord CE5",
+     "eol": "2031-07-08"
+    },
+    {
+     "id": "oneplus-13",
+     "name": "OnePlus 13",
+     "eol": "2031-01-07"
+    },
+    {
+     "id": "oneplus-13r",
+     "name": "OnePlus 13R",
+     "eol": "2031-01-07"
+    },
+    {
+     "id": "oneplus-nord-4",
+     "name": "OnePlus Nord 4",
+     "eol": "2030-08-08"
+    },
+    {
+     "id": "oneplus-nord-ce4-lite-5g",
+     "name": "OnePlus Nord CE 4 Lite",
+     "eol": "2027-07-01"
+    },
+    {
+     "id": "oneplus-12",
+     "name": "OnePlus 12",
+     "eol": "2029-02-01"
+    },
+    {
+     "id": "oneplus-open",
+     "name": "OnePlus Open",
+     "eol": "2028-10-01"
+    },
+    {
+     "id": "oneplus-12r",
+     "name": "OnePlus 12R",
+     "eol": "2028-02-01"
+    },
+    {
+     "id": "oneplus-11",
+     "name": "OnePlus 11",
+     "eol": "2028-02-01"
+    },
+    {
+     "id": "oneplus-nord-3-5g",
+     "name": "OnePlus Nord 3",
+     "eol": "2027-07-01"
+    },
+    {
+     "id": "oneplus-nord-ce3-lite-5g",
+     "name": "OnePlus Nord CE 3 Lite",
+     "eol": "2026-04-01"
+    }
+   ]
+  }
+ }
+}

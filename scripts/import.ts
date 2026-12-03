@@ -29,7 +29,7 @@ import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parse
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
 import { ASUS_MODELS, fetchAsusSpecs, parseAsusSpecs } from "./asus";
-import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSecurity, importXiaomiSpecs, importOfficialReleaseDates, verifyAppleNoDeadline, flatText, parseXiaomiSpecs, upsertSpec } from "./official";
+import { importAppleSpecs, importGoogleSpecs, importGoogleSupport, importSamsungSpecs, importXiaomiSecurity, importPstiSecurity, importXiaomiSpecs, importOfficialReleaseDates, verifyAppleNoDeadline, flatText, parseXiaomiSpecs, upsertSpec } from "./official";
 
 const ROOT = process.cwd();
 
@@ -852,6 +852,16 @@ async function importRedmiInventory(db: DatabaseSync, stats: { added: number; up
 }
 
 // ───────────────────────── OPPO : inventaire et fiches officielles ─────────────────────────
+/** Code réglementaire d'un modèle (rattachement EPREL uniquement). */
+function saveRegulatoryCode(db: DatabaseSync, code: string, modelId: string, source: string) {
+  db.exec(`CREATE TABLE IF NOT EXISTS product_ids (
+    scheme TEXT NOT NULL, value TEXT NOT NULL, model_id TEXT NOT NULL, storage_gb INTEGER, source TEXT NOT NULL, checked_at TEXT NOT NULL,
+    PRIMARY KEY (scheme, value))`);
+  db.prepare(`INSERT INTO product_ids (scheme, value, model_id, storage_gb, source, checked_at) VALUES ('regulatory', ?, ?, NULL, ?, ?)
+    ON CONFLICT(scheme, value) DO UPDATE SET model_id=excluded.model_id, source=excluded.source, checked_at=excluded.checked_at`)
+    .run(code, modelId, source, new Date().toISOString().slice(0, 10));
+}
+
 async function importOppo(db: DatabaseSync, stats: { added: number; updated: number; notes: string[] }) {
   const inv = oppoInventory();
   let ok = 0;
@@ -885,6 +895,12 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
     else if (overview) db.prepare("DELETE FROM specs WHERE model_id=? AND key='charge_w' AND kind='annonce' AND source_name LIKE 'OPPO — page produit officielle%'").run(id);
     for (const c of configs)
       db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=excluded.ram_gb").run(`${id}-${c.storage}`, id, c.storage, c.ram);
+    // Code réglementaire (CPHxxxx) affiché sur la page officielle : sert seulement au rattachement EPREL (schéma « regulatory »,
+    // jamais utilisé pour rapprocher une offre marchande). Page européenne seulement, et un seul code pour éviter toute ambiguïté.
+    const cph = [...new Set(page.text.match(/\bCPH\d{4}\b/g) ?? [])];
+    if (cph.length === 1 && ["France", "Belgique", "Luxembourg"].includes(page.locale))
+      saveRegulatoryCode(db, cph[0], id, `OPPO — page Caractéristiques officielle (site ${page.locale})`);
+    else if (cph.length > 1) stats.notes.push(`${e.name} : plusieurs codes réglementaires (${cph.join(", ")}), aucun retenu`);
     db.prepare(`INSERT INTO support (model_id, source_name, source_url, checked_at, level)
         VALUES (?, 'OPPO — aucune échéance datée publiée sur la page consultée', ?, ?, 'consulte')
       ON CONFLICT(model_id) DO NOTHING`).run(id, page.url, new Date().toISOString().slice(0, 10));
@@ -1298,6 +1314,8 @@ async function main() {
       ["HONOR — inventaire et fiches officielles", importHonor],
       ["realme — inventaire et fiches officielles", importRealme],
       ["ASUS — fiches officielles", importAsus],
+      // Après les inventaires : les fiches OPPO créées ci-dessus reçoivent aussi leur échéance.
+      ["OPPO et OnePlus — échéances de sécurité (PSTI)", importPstiSecurity],
       ["Open Icecat", importIcecat],
       ["Étiquette énergie UE (EPREL)", importEprel],
     ] as const) {
@@ -1314,8 +1332,8 @@ async function main() {
     {
       const run = startRun(db, "Relevés sur pages officielles (champs vides)");
       const r = importReleves(db);
-      run.stats.updated = r.filled;
-      run.stats.notes.push(`${r.filled} champs complétés`);
+      run.stats.updated = r.filled + r.replaced;
+      run.stats.notes.push(`${r.filled} champs complétés, ${r.replaced} saisies éditoriales remplacées`);
       if (r.unknown.length) run.stats.notes.push(`fiches inconnues : ${r.unknown.join(", ")}`);
       run.finish();
       console.log(`[Relevés officiels] ${run.stats.notes.join(" ; ")}`);

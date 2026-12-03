@@ -60,4 +60,15 @@ describe("tableau 2023–2026", () => {
     expect(db.prepare("SELECT value, level, source_url FROM specs WHERE model_id='google-pixel-7' AND key='battery_mah'").get()).toEqual({ value: "4355", level: "officiel", source_url: "https://support.google.com/pixelphone/answer/7158570?hl=fr" });
     expect(importReleves(db).filled).toBe(0);
   });
+  it("relevés officiels : remplacent une saisie éditoriale désignée, jamais une valeur officielle", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`CREATE TABLE models (id TEXT, brand_id TEXT, name TEXT, is_test INTEGER DEFAULT 0);
+      CREATE TABLE specs (model_id TEXT, key TEXT, value TEXT, kind TEXT, source_name TEXT, source_url TEXT, checked_at TEXT, level TEXT, PRIMARY KEY (model_id, key, kind));
+      INSERT INTO models (id, brand_id, name) VALUES ('samsung-galaxy-a26-5g','samsung','Galaxy A26 5G'), ('samsung-galaxy-a57-5g','samsung','Galaxy A57 5G');
+      INSERT INTO specs VALUES ('samsung-galaxy-a26-5g','chip','"Exynos 1280"','annonce','Saisie',NULL,NULL,'editorial');
+      INSERT INTO specs VALUES ('samsung-galaxy-a57-5g','chip','"Autre"','annonce','Samsung',NULL,NULL,'officiel');`);
+    expect(importReleves(db).replaced).toBe(1);
+    expect(db.prepare("SELECT value, level FROM specs WHERE model_id='samsung-galaxy-a26-5g' AND key='chip'").get()).toEqual({ value: '"Exynos 1380"', level: "officiel" });
+    expect(db.prepare("SELECT value FROM specs WHERE model_id='samsung-galaxy-a57-5g' AND key='chip'").get()).toEqual({ value: '"Autre"' });
+  });
 });

@@ -142,6 +142,15 @@ export async function importIcecat(db: DatabaseSync, stats: Stats) {
     if ("mpn" in t.lookup)
       db.prepare(`INSERT INTO product_ids (scheme, value, model_id, storage_gb, source, checked_at) VALUES ('mpn', ?, ?, ?, 'Open Icecat', ?)
         ON CONFLICT(scheme, value) DO UPDATE SET checked_at=excluded.checked_at`).run(t.lookup.mpn, t.modelId, m.storageGb ?? t.storageGb, now());
+    // Capacité de la fiche du code exact : elle reste connue même quand aucune offre n'est relevée ce jour-là
+    // (sans offre, la validation technique ne doit pas perdre la variante). Ajout seulement, jamais de remplacement.
+    // Seulement si le modèle n'a encore aucune variante : on ne mélange jamais ces capacités avec celles relevées ailleurs.
+    const ram = typeof m.specs.ram_gb === "number" && m.specs.ram_gb > 0 ? m.specs.ram_gb : null;
+    const hasConfigs = !!db.prepare("SELECT 1 FROM configs WHERE model_id=? AND storage_gb>0").get(t.modelId);
+    if (m.storageGb !== null && m.storageGb > 0 && !hasConfigs) {
+      db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=COALESCE(configs.ram_gb, excluded.ram_gb)")
+        .run(`${t.modelId}-${m.storageGb}`, t.modelId, m.storageGb, ram);
+    }
     if (filled.has(t.modelId)) return;
     filled.add(t.modelId);
     // Complète uniquement : une valeur relevée sur la page du constructeur n'est jamais remplacée.
