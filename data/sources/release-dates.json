@@ -279,10 +279,17 @@
       "quote": "Samsung France : « Les Galaxy A15 et A15 5G sont désormais disponibles » (communiqué du 01-02-2024 ; mois retenu)",
       "url": "https://news.samsung.com/fr/galaxy-a15-a15-5g-allies-quotidien",
       "level": "officiel"
+    },
+    "samsung-galaxy-a27-5g": {
+      "date": "2026-06",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2680724 (Samsung, modèle SM-A276B/DS, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 11-06-2026, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2680724"
     }
   },
   "sans_date": {
-    "samsung-galaxy-a27-5g": "Communiqué du 25-06-2026 (https://news.samsung.com/fr/galaxy-a27-5g) : « sera disponible en France très prochainement », sans date : date communautaire conservée, non vérifiée.",
+    "samsung-galaxy-a27-5g": "Communiqué Samsung France du 25-06-2026 (https://news.samsung.com/fr/galaxy-a27-5g) : « sera disponible en France très prochainement », sans date française. Période européenne officielle retenue depuis EPREL (voir models).",
     "redmi-17c-5g": "Sources discordantes sur la date d'annonce (23 juin ou 25 août 2026) et aucune date européenne établie : en attente.",
     "redmi-13c-5g": "Aucune source fiable sur un lancement européen du modèle 5G (la couverture concerne le Redmi 13C 4G, appareil différent) : en attente."
   }
