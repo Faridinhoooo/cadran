@@ -280,6 +280,64 @@ export default async function Page({ params, searchParams }: Params) {
     { label: "Origine de la marque", value: brand.origin_country ?? NR, level: null, url: brand.source_url ?? null },
   ];
 
+  /** Capacité, prix par état et actions : sous la présentation sur ordinateur, après les caractéristiques sur mobile. */
+  const priceBlock = (k: string) => (
+    <>
+    {configs.length > 0 && (
+      <div className="mt-5">
+        <p className="text-sm font-semibold mb-2" id={`cap-${k}`}>Capacité</p>
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby={`cap-${k}`}>
+          {configs.map((c) => (
+            <Link key={c.id} href={`/telephone/${id}?go=${c.storage_gb}`} scroll={false} aria-current={c.id === sel?.id ? "true" : undefined}
+              className={`px-5 py-2.5 min-h-[44px] border-2 rounded-full font-semibold ${c.id === sel?.id ? "border-red bg-red-soft" : "border-line hover:border-text/30"}`}>
+              {c.id === sel?.id && <span aria-hidden>✓ </span>}{storageLabel(c.storage_gb)}
+            </Link>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* Prix par état : l'information qui aide à décider, avant les caractéristiques */}
+    <div className="mt-6 grid grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden" role="group" aria-label={`Prix ${sel ? `en ${storageLabel(sel.storage_gb)}` : ""}`}>
+      {([
+        ["Neuf", ...tile("neuf")],
+        ["Reconditionné", ...tile("reconditionne")],
+        ["Occasion (cote)", market?.ok ? euros(market.median) : null, market?.ok ? "médiane des annonces" : null],
+      ] as const).map(([label, price, sub]) => (
+        <div key={label} className="bg-panel p-3 sm:p-4">
+          <p className="text-[11px] uppercase tracking-wider text-muted font-bold">{label}</p>
+          <p className={`mt-1 tabular-nums ${price ? "text-xl sm:text-2xl font-extrabold" : "text-sm text-muted"}`}>{price ?? "Pas d'offre vérifiée"}</p>
+          {sub && <p className="text-xs text-muted mt-0.5">{sub}</p>}
+        </div>
+      ))}
+    </div>
+    {priceNew !== null && priceRefurb !== null && priceRefurb < priceNew && (
+      <p className="text-sm mt-2">
+        <span className="font-semibold text-ok">{euros(Math.round(priceNew - priceRefurb))} d&apos;économie en reconditionné</span>{" "}
+        <span className="text-muted">(−{Math.round((1 - priceRefurb / priceNew) * 100)} % par rapport au neuf, même capacité)</span>
+      </p>
+    )}
+    <p className="text-xs text-muted mt-1.5">Prix {sel ? `en ${storageLabel(sel.storage_gb)}` : ""} : « frais inclus » quand le vendeur publie tous ses frais, sinon « hors frais ». <a href="#prix" className="underline">Détail des offres</a> · <a href="#occasion-liens" className="underline">En occasion</a> · <a href="#ailleurs" className="underline">Comparer ailleurs</a></p>
+
+    <div className="mt-5 flex flex-wrap items-center gap-3">
+      <MoreSpecsButton target="tout">Toutes les caractéristiques ↓</MoreSpecsButton>
+      <CompareToggle id={id} name={m.name} />
+      <ShareButton title={`${m.name} sur PickJust`} text={v?.headline} />
+    </div>
+    {sel && (
+      <div className="mt-3">
+        <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} />
+      </div>
+    )}
+    <p className="text-xs text-muted mt-3">
+      {affiliate
+        ? "Certains liens vers les vendeurs sont affiliés : PickJust peut toucher une commission, sans effet sur le classement ni sur le prix payé."
+        : "Classement et prix indépendants : PickJust ne touche aucune commission sur les ventes."}{" "}
+      <Link href="/classement" className="underline">Comment nous classons</Link>
+    </p>
+    </>
+  );
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 pb-28">
       <script
@@ -298,7 +356,9 @@ export default async function Page({ params, searchParams }: Params) {
       <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, { href: `/catalogue?marque=${m.brand_id}`, label: m.brand_name }, ...(m.series_id ? [{ href: `/catalogue?marque=${m.brand_id}&gamme=${m.series_id}`, label: m.series_name ?? "" }] : []), { label: m.name }]} />
 
       <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-8 items-start">
-        <Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} />
+        <div className="lg:sticky lg:top-24">
+          <Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} />
+        </div>
         <div>
           <p className="text-sm text-muted uppercase tracking-wider">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
           <h1 className="display text-4xl sm:text-6xl mt-1">{m.name}</h1>
@@ -318,7 +378,7 @@ export default async function Page({ params, searchParams }: Params) {
           </p>
 
           {/^import/.test(audit?.fr_kind ?? "") && (
-            <aside className="mt-4 rounded-2xl border border-warn/40 bg-warn-soft p-4 text-sm max-w-2xl" aria-label="Modèle d'importation">
+            <aside className="mt-4 rounded-2xl border border-warn/40 bg-warn-soft p-4 text-sm" aria-label="Modèle d'importation">
               <p className="font-semibold text-warn">Modèle d&apos;importation</p>
               <p className="mt-1">
                 Pas vendu officiellement par la marque en France, mais disponible sur un site marchand français en version
@@ -329,63 +389,17 @@ export default async function Page({ params, searchParams }: Params) {
             </aside>
           )}
 
+          {/* Ordinateur : le prix dès le premier écran, juste après la présentation. */}
+          <section aria-label={`Prix du ${m.name}`} className="hidden lg:block mt-5 rounded-3xl border border-line bg-panel p-5 [&>*:first-child]:mt-0">
+            {priceBlock("d")}
+          </section>
+
           {v && <VerdictBox v={v} />}
 
           <KeySpecs specs={specs} ram={sel?.ram_gb ?? (typeof specs.ram_gb === "number" ? specs.ram_gb : null)}
             storages={configs.map((c) => c.storage_gb)} selected={sel?.storage_gb || null} scales={scales()} />
 
-          {configs.length > 0 && (
-            <div className="mt-5">
-              <p className="text-sm font-semibold mb-2" id="cap">Capacité</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="cap">
-                {configs.map((c) => (
-                  <Link key={c.id} href={`/telephone/${id}?go=${c.storage_gb}`} scroll={false} aria-current={c.id === sel?.id ? "true" : undefined}
-                    className={`px-5 py-2.5 min-h-[44px] border-2 rounded-full font-semibold ${c.id === sel?.id ? "border-red bg-red-soft" : "border-line hover:border-text/30"}`}>
-                    {c.id === sel?.id && <span aria-hidden>✓ </span>}{storageLabel(c.storage_gb)}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Prix par état : l'information qui aide à décider, avant les caractéristiques */}
-          <div className="mt-6 grid grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden" role="group" aria-label={`Prix ${sel ? `en ${storageLabel(sel.storage_gb)}` : ""}`}>
-            {([
-              ["Neuf", ...tile("neuf")],
-              ["Reconditionné", ...tile("reconditionne")],
-              ["Occasion (cote)", market?.ok ? euros(market.median) : null, market?.ok ? "médiane des annonces" : null],
-            ] as const).map(([label, price, sub]) => (
-              <div key={label} className="bg-panel p-3 sm:p-4">
-                <p className="text-[11px] uppercase tracking-wider text-muted font-bold">{label}</p>
-                <p className={`mt-1 tabular-nums ${price ? "text-xl sm:text-2xl font-extrabold" : "text-sm text-muted"}`}>{price ?? "Pas d'offre vérifiée"}</p>
-                {sub && <p className="text-xs text-muted mt-0.5">{sub}</p>}
-              </div>
-            ))}
-          </div>
-          {priceNew !== null && priceRefurb !== null && priceRefurb < priceNew && (
-            <p className="text-sm mt-2">
-              <span className="font-semibold text-ok">{euros(Math.round(priceNew - priceRefurb))} d&apos;économie en reconditionné</span>{" "}
-              <span className="text-muted">(−{Math.round((1 - priceRefurb / priceNew) * 100)} % par rapport au neuf, même capacité)</span>
-            </p>
-          )}
-          <p className="text-xs text-muted mt-1.5">Prix {sel ? `en ${storageLabel(sel.storage_gb)}` : ""} : « frais inclus » quand le vendeur publie tous ses frais, sinon « hors frais ». <a href="#prix" className="underline">Détail des offres</a> · <a href="#occasion-liens" className="underline">En occasion</a> · <a href="#ailleurs" className="underline">Comparer ailleurs</a></p>
-
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <MoreSpecsButton target="tout">Toutes les caractéristiques ↓</MoreSpecsButton>
-            <CompareToggle id={id} name={m.name} />
-            <ShareButton title={`${m.name} sur PickJust`} text={v?.headline} />
-          </div>
-          {sel && (
-            <div className="mt-3">
-              <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} />
-            </div>
-          )}
-          <p className="text-xs text-muted mt-3">
-            {affiliate
-              ? "Certains liens vers les vendeurs sont affiliés : PickJust peut toucher une commission, sans effet sur le classement ni sur le prix payé."
-              : "Classement et prix indépendants : PickJust ne touche aucune commission sur les ventes."}{" "}
-            <Link href="/classement" className="underline">Comment nous classons</Link>
-          </p>
+          <div className="lg:hidden">{priceBlock("m")}</div>
 
           <SupportTimeline release={m.release_date} sec={sec} today={today} />
         </div>

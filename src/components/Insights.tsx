@@ -9,7 +9,7 @@ import { Thumb } from "@/components/ui";
 
 export function VerdictBox({ v }: { v: Verdict }) {
   return (
-    <section aria-labelledby="verdict" className="mt-5 rounded-3xl border border-line bg-panel p-5 max-w-2xl">
+    <section aria-labelledby="verdict" className="mt-5 rounded-3xl border border-line bg-panel p-5">
       <h2 id="verdict" className="text-[11px] uppercase tracking-wider text-muted font-bold">L&apos;avis PickJust en une phrase</h2>
       <p className="mt-1.5 text-lg font-bold leading-snug">{v.headline}</p>
       <div className="grid sm:grid-cols-2 gap-4 mt-4 text-sm">
@@ -68,7 +68,7 @@ export function SupportTimeline({ release, sec, today }: { release: string | nul
     body = <p className="mt-1 font-semibold">Aucune durée de mises à jour publiée par le fabricant</p>;
   }
   return (
-    <div className="mt-5 rounded-2xl bg-panel p-4 max-w-2xl">
+    <div className="mt-5 rounded-3xl bg-panel p-4 sm:p-5">
       <p className="text-[11px] uppercase tracking-wider text-muted font-bold">Mises à jour de sécurité garanties</p>
       {body}
     </div>

@@ -5,6 +5,7 @@ import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
 import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+import { HeaderSearch } from "@/components/HeaderSearch";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
 import { siteUrl } from "@/lib/site-config";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="sm:hidden"><Logo size={22} /></span>
               <span className="hidden sm:block"><Logo size={28} /></span>
             </Link>
+            <HeaderSearch />
             <NavLinks />
             <ThemeToggle />
           </div>
