@@ -5,6 +5,7 @@
     "apple-iphone-16": {
       "registration": "2251146",
       "checked_at": "2026-12-04",
+      "code": "A3287",
       "values": {
         "autonomy_h": 37,
         "battery_mah": 3561,
@@ -19,6 +20,7 @@
     "apple-iphone-16-plus": {
       "registration": "2251147",
       "checked_at": "2026-12-04",
+      "code": "A3290",
       "values": {
         "autonomy_h": 48,
         "battery_mah": 4674,
@@ -33,6 +35,7 @@
     "apple-iphone-16-pro": {
       "registration": "2251148",
       "checked_at": "2026-12-04",
+      "code": "A3293",
       "values": {
         "autonomy_h": 37,
         "battery_mah": 3582,
@@ -47,6 +50,7 @@
     "apple-iphone-16-pro-max": {
       "registration": "2251149",
       "checked_at": "2026-12-04",
+      "code": "A3296",
       "values": {
         "autonomy_h": 48,
         "battery_mah": 4685,
@@ -61,6 +65,7 @@
     "apple-iphone-16e": {
       "registration": "2261239",
       "checked_at": "2026-12-04",
+      "code": "A3409",
       "values": {
         "autonomy_h": 41,
         "battery_mah": 4005,
@@ -75,6 +80,7 @@
     "apple-iphone-17": {
       "registration": "2402623",
       "checked_at": "2026-12-04",
+      "code": "A3520",
       "values": {
         "autonomy_h": 41,
         "battery_mah": 3692,
@@ -89,6 +95,7 @@
     "apple-iphone-17-air": {
       "registration": "2402612",
       "checked_at": "2026-12-04",
+      "code": "A3517",
       "values": {
         "autonomy_h": 40,
         "battery_mah": 3149,
@@ -103,6 +110,7 @@
     "apple-iphone-17-pro": {
       "registration": "2402615",
       "checked_at": "2026-12-04",
+      "code": "A3523",
       "values": {
         "autonomy_h": 47,
         "battery_mah": 3988,
@@ -117,6 +125,7 @@
     "apple-iphone-17-pro-max": {
       "registration": "2402618",
       "checked_at": "2026-12-04",
+      "code": "A3526",
       "values": {
         "autonomy_h": 53,
         "battery_mah": 4823,
@@ -131,6 +140,7 @@
     "apple-iphone-17e": {
       "registration": "2556297",
       "checked_at": "2026-12-04",
+      "code": "A3634",
       "values": {
         "autonomy_h": 45,
         "battery_mah": 4005,
@@ -145,6 +155,7 @@
     "apple-iphone-18-pro": {
       "registration": "2774822",
       "checked_at": "2026-12-04",
+      "code": "A3714",
       "values": {
         "autonomy_h": 52,
         "battery_mah": 4056,
@@ -159,6 +170,7 @@
     "apple-iphone-18-pro-max": {
       "registration": "2774823",
       "checked_at": "2026-12-04",
+      "code": "A3717",
       "values": {
         "autonomy_h": 62,
         "battery_mah": 5391,
@@ -173,6 +185,7 @@
     "apple-iphone-duo": {
       "registration": "2774825",
       "checked_at": "2026-12-04",
+      "code": "A3720",
       "values": {
         "autonomy_h": 51.5,
         "battery_mah": 4883,
@@ -187,6 +200,7 @@
     "google-pixel-10": {
       "registration": "2347994",
       "checked_at": "2026-12-04",
+      "code": "GK2MP",
       "values": {
         "autonomy_h": 49.38,
         "battery_mah": 4835,
@@ -201,6 +215,7 @@
     "google-pixel-10-pro": {
       "registration": "2347995",
       "checked_at": "2026-12-04",
+      "code": "GEHN3",
       "values": {
         "autonomy_h": 51.15,
         "battery_mah": 4707,
@@ -215,6 +230,7 @@
     "google-pixel-10-pro-fold": {
       "registration": "2347997",
       "checked_at": "2026-12-04",
+      "code": "GU0NP",
       "values": {
         "autonomy_h": 47.92,
         "battery_mah": 4919,
@@ -229,6 +245,7 @@
     "google-pixel-10-pro-xl": {
       "registration": "2347996",
       "checked_at": "2026-12-04",
+      "code": "G45RY",
       "values": {
         "autonomy_h": 48.65,
         "battery_mah": 5078,
@@ -243,6 +260,7 @@
     "google-pixel-10a": {
       "registration": "2347998",
       "checked_at": "2026-12-04",
+      "code": "G4H7L",
       "values": {
         "autonomy_h": 53.23,
         "battery_mah": 5000,
@@ -257,6 +275,7 @@
     "google-pixel-11": {
       "registration": "2647668",
       "checked_at": "2026-12-04",
+      "code": "GUJ0N",
       "values": {
         "autonomy_h": 48.83,
         "battery_mah": 4840,
@@ -271,6 +290,7 @@
     "google-pixel-11-pro": {
       "registration": "2647669",
       "checked_at": "2026-12-04",
+      "code": "GM45K",
       "values": {
         "autonomy_h": 47.6,
         "battery_mah": 4707,
@@ -285,6 +305,7 @@
     "google-pixel-11-pro-fold": {
       "registration": "2647671",
       "checked_at": "2026-12-04",
+      "code": "GZDQ6",
       "values": {
         "autonomy_h": 45.08,
         "battery_mah": 4658,
@@ -299,6 +320,7 @@
     "google-pixel-11-pro-xl": {
       "registration": "2647670",
       "checked_at": "2026-12-04",
+      "code": "G4HCD",
       "values": {
         "autonomy_h": 50.17,
         "battery_mah": 5000,
@@ -313,6 +335,7 @@
     "google-pixel-9a": {
       "registration": "2191510",
       "checked_at": "2026-12-04",
+      "code": "GTF7P",
       "values": {
         "autonomy_h": 52.32,
         "battery_mah": 5000,
@@ -327,6 +350,7 @@
     "motorola-edge-60-fusion": {
       "registration": "2264664",
       "checked_at": "2026-12-04",
+      "code": "edge 60 fusion (XT2503-4)",
       "values": {
         "autonomy_h": 58.9,
         "battery_mah": 5100,
@@ -341,6 +365,7 @@
     "motorola-edge-60-pro": {
       "registration": "2266111",
       "checked_at": "2026-12-04",
+      "code": "edge 60 pro (XT2507-1)",
       "values": {
         "autonomy_h": 67.78,
         "battery_mah": 5820,
@@ -355,6 +380,7 @@
     "motorola-edge-70": {
       "registration": "2464250",
       "checked_at": "2026-12-04",
+      "code": "edge 70 (XT2601-2)",
       "values": {
         "autonomy_h": 50.23,
         "battery_mah": 4655,
@@ -369,6 +395,7 @@
     "motorola-edge-70-fusion": {
       "registration": "2582967",
       "checked_at": "2026-12-04",
+      "code": "edge 70 fusion (XT2605-2)",
       "values": {
         "autonomy_h": 70.88,
         "battery_mah": 6790,
@@ -383,6 +410,7 @@
     "motorola-edge-70-pro": {
       "registration": "2648502",
       "checked_at": "2026-12-04",
+      "code": "edge 70 pro (XT2607-1)",
       "values": {
         "autonomy_h": 67.88,
         "battery_mah": 6300,
@@ -397,6 +425,7 @@
     "motorola-moto-g56-5g": {
       "registration": "2266109",
       "checked_at": "2026-12-04",
+      "code": "g56 5G (XT2529-2)",
       "values": {
         "autonomy_h": 49,
         "battery_mah": 5100,
@@ -411,6 +440,7 @@
     "motorola-moto-g57-power": {
       "registration": "2499219",
       "checked_at": "2026-12-04",
+      "code": "g57 power  (XT2537-5)",
       "values": {
         "autonomy_h": 63.93,
         "battery_mah": 5100,
@@ -425,6 +455,7 @@
     "motorola-moto-g77": {
       "registration": "2558400",
       "checked_at": "2026-12-04",
+      "code": "g77 (XT2621-4)",
       "values": {
         "autonomy_h": 60.9,
         "battery_mah": 5100,
@@ -439,6 +470,7 @@
     "oppo-a6-5g": {
       "registration": "2552365",
       "checked_at": "2026-12-04",
+      "code": "CPH2831",
       "values": {
         "autonomy_h": 68,
         "battery_mah": 6395,
@@ -453,6 +485,7 @@
     "oppo-a6-pro-5g": {
       "registration": "2424043",
       "checked_at": "2026-12-04",
+      "code": "CPH2781",
       "values": {
         "autonomy_h": 69.25,
         "battery_mah": 6310,
@@ -467,6 +500,7 @@
     "oppo-a6x-5g": {
       "registration": "2522993",
       "checked_at": "2026-12-04",
+      "code": "CPH2783",
       "values": {
         "autonomy_h": 63.3,
         "battery_mah": 5950,
@@ -481,6 +515,7 @@
     "oppo-a7-pro-5g": {
       "registration": "2733918",
       "checked_at": "2026-12-04",
+      "code": "CPH2931",
       "values": {
         "autonomy_h": 79.1,
         "battery_mah": 7190,
@@ -495,6 +530,7 @@
     "oppo-find-x10": {
       "registration": "2752326",
       "checked_at": "2026-12-04",
+      "code": "CPH2911",
       "values": {
         "autonomy_h": 70.9,
         "battery_mah": 6960,
@@ -509,6 +545,7 @@
     "oppo-find-x10-pro-max": {
       "registration": "2748152",
       "checked_at": "2026-12-04",
+      "code": "CPH2913",
       "values": {
         "autonomy_h": 73.2,
         "battery_mah": 6960,
@@ -523,6 +560,7 @@
     "oppo-find-x9-ultra": {
       "registration": "2595467",
       "checked_at": "2026-12-04",
+      "code": "CPH2841",
       "values": {
         "autonomy_h": 72.12,
         "battery_mah": 6890,
@@ -537,6 +575,7 @@
     "oppo-reno15": {
       "registration": "2544729",
       "checked_at": "2026-12-04",
+      "code": "CPH2825",
       "values": {
         "autonomy_h": 71.28,
         "battery_mah": 6335,
@@ -551,6 +590,7 @@
     "oppo-reno15-fs": {
       "registration": "2544717",
       "checked_at": "2026-12-04",
+      "code": "CPH2801",
       "values": {
         "autonomy_h": 67.7,
         "battery_mah": 6310,
@@ -565,6 +605,7 @@
     "oppo-reno15-pro": {
       "registration": "2544722",
       "checked_at": "2026-12-04",
+      "code": "CPH2813",
       "values": {
         "autonomy_h": 66.25,
         "battery_mah": 6035,
@@ -579,6 +620,7 @@
     "oppo-reno16": {
       "registration": "2649586",
       "checked_at": "2026-12-04",
+      "code": "CPH2865",
       "values": {
         "autonomy_h": 63.15,
         "battery_mah": 5820,
@@ -593,6 +635,7 @@
     "oppo-reno16-fs": {
       "registration": "2605647",
       "checked_at": "2026-12-04",
+      "code": "CPH2859",
       "values": {
         "autonomy_h": 75,
         "battery_mah": 6325,
@@ -607,6 +650,7 @@
     "oppo-reno16-pro": {
       "registration": "2588501",
       "checked_at": "2026-12-04",
+      "code": "CPH2863",
       "values": {
         "autonomy_h": 62,
         "battery_mah": 5820,
@@ -621,6 +665,7 @@
     "poco-x8": {
       "registration": "2765968",
       "checked_at": "2026-12-04",
+      "code": "2607DPC18G",
       "values": {
         "autonomy_h": 72.02,
         "battery_mah": 8190,
@@ -635,6 +680,7 @@
     "poco-x8-pro": {
       "registration": "2542846",
       "checked_at": "2026-12-04",
+      "code": "2511FPC34G",
       "values": {
         "autonomy_h": 66.42,
         "battery_mah": 6330,
@@ -649,6 +695,7 @@
     "realme-14-pro-5g": {
       "registration": "2259375",
       "checked_at": "2026-12-04",
+      "code": "RMX5051",
       "values": {
         "autonomy_h": 77.98,
         "battery_mah": 5860,
@@ -663,6 +710,7 @@
     "realme-note-50": {
       "registration": "2398210",
       "checked_at": "2026-12-04",
+      "code": "RMX3834",
       "values": {
         "autonomy_h": 55.72,
         "battery_mah": 5000,
@@ -677,6 +725,7 @@
     "redmi-17-5g": {
       "registration": "2751236",
       "checked_at": "2026-12-04",
+      "code": "26062RN92G",
       "values": {
         "autonomy_h": 78.33,
         "battery_mah": 7350,
@@ -691,6 +740,7 @@
     "redmi-17c-5g": {
       "registration": "2756248",
       "checked_at": "2026-12-04",
+      "code": "2607FRNEAG",
       "values": {
         "autonomy_h": 69.63,
         "battery_mah": 5850,
@@ -705,6 +755,7 @@
     "redmi-note-15-5g": {
       "registration": "2476088",
       "checked_at": "2026-12-04",
+      "code": "25098RA98G",
       "values": {
         "autonomy_h": 51.37,
         "battery_mah": 5370,
@@ -719,6 +770,7 @@
     "redmi-note-15-pro-5g": {
       "registration": "2470759",
       "checked_at": "2026-12-04",
+      "code": "25080RABDG",
       "values": {
         "autonomy_h": 60.83,
         "battery_mah": 6430,
@@ -733,6 +785,7 @@
     "redmi-note-15-pro-plus-5g": {
       "registration": "2470751",
       "checked_at": "2026-12-04",
+      "code": "2510ERA8BG",
       "values": {
         "autonomy_h": 60.78,
         "battery_mah": 6330,
@@ -747,6 +800,7 @@
     "redmi-note-17-5g": {
       "registration": "2759229",
       "checked_at": "2026-12-04",
+      "code": "26081RA18G",
       "values": {
         "autonomy_h": 68.52,
         "battery_mah": 7550,
@@ -761,6 +815,7 @@
     "redmi-note-17-pro-5g": {
       "registration": "2753032",
       "checked_at": "2026-12-04",
+      "code": "2607DRA18G",
       "values": {
         "autonomy_h": 72.02,
         "battery_mah": 8190,
@@ -775,6 +830,7 @@
     "redmi-note-17-pro-max-5g": {
       "registration": "2753015",
       "checked_at": "2026-12-04",
+      "code": "2609FRA74G",
       "values": {
         "autonomy_h": 79.27,
         "battery_mah": 9010,
@@ -789,6 +845,7 @@
     "samsung-galaxy-a17-5g": {
       "registration": "2364744",
       "checked_at": "2026-12-04",
+      "code": "SM-A176B/DS",
       "values": {
         "autonomy_h": 43.87,
         "battery_mah": 4860,
@@ -803,6 +860,7 @@
     "samsung-galaxy-a18": {
       "registration": "2759851",
       "checked_at": "2026-12-04",
+      "code": "SM-A185F/DS",
       "values": {
         "autonomy_h": 51.08,
         "battery_mah": 4860,
@@ -817,6 +875,7 @@
     "samsung-galaxy-a26-5g": {
       "registration": "2298014",
       "checked_at": "2026-12-04",
+      "code": "SM-A266B/DS",
       "values": {
         "autonomy_h": 37.08,
         "battery_mah": 4860,
@@ -831,6 +890,7 @@
     "samsung-galaxy-a27-5g": {
       "registration": "2680724",
       "checked_at": "2026-12-04",
+      "code": "SM-A276B/DS",
       "values": {
         "autonomy_h": 51.17,
         "battery_mah": 4860,
@@ -845,6 +905,7 @@
     "samsung-galaxy-a36-5g": {
       "registration": "2301641",
       "checked_at": "2026-12-04",
+      "code": "SM-A366B/DS",
       "values": {
         "autonomy_h": 41.47,
         "battery_mah": 4905,
@@ -859,6 +920,7 @@
     "samsung-galaxy-a37-5g": {
       "registration": "2533371",
       "checked_at": "2026-12-04",
+      "code": "SM-A376B/DS",
       "values": {
         "autonomy_h": 53,
         "battery_mah": 4905,
@@ -873,6 +935,7 @@
     "samsung-galaxy-a56-5g": {
       "registration": "2339787",
       "checked_at": "2026-12-04",
+      "code": "SM-A566B/DS",
       "values": {
         "autonomy_h": 44.57,
         "battery_mah": 4905,
@@ -887,6 +950,7 @@
     "samsung-galaxy-a57-5g": {
       "registration": "2526633",
       "checked_at": "2026-12-04",
+      "code": "SM-A576B/DS",
       "values": {
         "autonomy_h": 52,
         "battery_mah": 4905,
@@ -901,6 +965,7 @@
     "samsung-galaxy-s25": {
       "registration": "2339790",
       "checked_at": "2026-12-04",
+      "code": "SM-S931B/DS",
       "values": {
         "autonomy_h": 37.27,
         "battery_mah": 3885,
@@ -915,6 +980,7 @@
     "samsung-galaxy-s25-edge": {
       "registration": "2284553",
       "checked_at": "2026-12-04",
+      "code": "SM-S937B/DS",
       "values": {
         "autonomy_h": 40.08,
         "battery_mah": 3786,
@@ -929,6 +995,7 @@
     "samsung-galaxy-s25-fe": {
       "registration": "2409885",
       "checked_at": "2026-12-04",
+      "code": "SM-S731B/DS",
       "values": {
         "autonomy_h": 42.62,
         "battery_mah": 4755,
@@ -943,6 +1010,7 @@
     "samsung-galaxy-s25-plus": {
       "registration": "2339793",
       "checked_at": "2026-12-04",
+      "code": "SM-S936B/DS",
       "values": {
         "autonomy_h": 43.63,
         "battery_mah": 4755,
@@ -957,6 +1025,7 @@
     "samsung-galaxy-s25-ultra": {
       "registration": "2339789",
       "checked_at": "2026-12-04",
+      "code": "SM-S938B/DS",
       "values": {
         "autonomy_h": 44.9,
         "battery_mah": 4855,
@@ -971,6 +1040,7 @@
     "samsung-galaxy-s26": {
       "registration": "2523577",
       "checked_at": "2026-12-04",
+      "code": "SM-S942B/DS",
       "values": {
         "autonomy_h": 51,
         "battery_mah": 4175,
@@ -985,6 +1055,7 @@
     "samsung-galaxy-s26-fe": {
       "registration": "2707876",
       "checked_at": "2026-12-04",
+      "code": "SM-S741B/DS",
       "values": {
         "autonomy_h": 50,
         "battery_mah": 4755,
@@ -999,6 +1070,7 @@
     "samsung-galaxy-s26-plus": {
       "registration": "2532406",
       "checked_at": "2026-12-04",
+      "code": "SM-S947B/DS",
       "values": {
         "autonomy_h": 55,
         "battery_mah": 4755,
@@ -1013,6 +1085,7 @@
     "samsung-galaxy-s26-ultra": {
       "registration": "2488593",
       "checked_at": "2026-12-04",
+      "code": "SM-S948B/DS",
       "values": {
         "autonomy_h": 55,
         "battery_mah": 4855,
@@ -1027,6 +1100,7 @@
     "samsung-galaxy-xcover7": {
       "registration": "2301639",
       "checked_at": "2026-12-04",
+      "code": "SM-G556B",
       "values": {
         "autonomy_h": 41.37,
         "battery_mah": 3950,
@@ -1041,6 +1115,7 @@
     "samsung-galaxy-xcover7-pro": {
       "registration": "2301635",
       "checked_at": "2026-12-04",
+      "code": "SM-G766B",
       "values": {
         "autonomy_h": 38.25,
         "battery_mah": 4265,
@@ -1055,6 +1130,7 @@
     "samsung-galaxy-z-flip7": {
       "registration": "2284558",
       "checked_at": "2026-12-04",
+      "code": "SM-F766B",
       "values": {
         "autonomy_h": 42.07,
         "battery_mah": 4174,
@@ -1069,6 +1145,7 @@
     "samsung-galaxy-z-flip7-fe": {
       "registration": "2284542",
       "checked_at": "2026-12-04",
+      "code": "SM-F761B",
       "values": {
         "autonomy_h": 37.05,
         "battery_mah": 3887,
@@ -1083,6 +1160,7 @@
     "samsung-galaxy-z-flip8": {
       "registration": "2610204",
       "checked_at": "2026-12-04",
+      "code": "SM-F776B",
       "values": {
         "autonomy_h": 44.17,
         "battery_mah": 4174,
@@ -1097,6 +1175,7 @@
     "samsung-galaxy-z-fold7": {
       "registration": "2284559",
       "checked_at": "2026-12-04",
+      "code": "SM-F966B/DS",
       "values": {
         "autonomy_h": 40.47,
         "battery_mah": 4272,
@@ -1111,6 +1190,7 @@
     "samsung-galaxy-z-fold8": {
       "registration": "2600778",
       "checked_at": "2026-12-04",
+      "code": "SM-F971B",
       "values": {
         "autonomy_h": 49.17,
         "battery_mah": 4660,
@@ -1125,6 +1205,7 @@
     "samsung-galaxy-z-fold8-ultra": {
       "registration": "2600776",
       "checked_at": "2026-12-04",
+      "code": "SM-F976B",
       "values": {
         "autonomy_h": 51.17,
         "battery_mah": 4854,
@@ -1139,6 +1220,7 @@
     "xiaomi-17t": {
       "registration": "2648677",
       "checked_at": "2026-12-04",
+      "code": "2602DPT53G",
       "values": {
         "autonomy_h": 65.67,
         "battery_mah": 6360,
@@ -1153,6 +1235,7 @@
     "xiaomi-17t-pro": {
       "registration": "2615556",
       "checked_at": "2026-12-04",
+      "code": "2602EPTC0G",
       "values": {
         "autonomy_h": 70.92,
         "battery_mah": 6830,
@@ -1167,6 +1250,7 @@
     "xiaomi-18-pro": {
       "registration": "2849951",
       "checked_at": "2026-12-04",
+      "code": "2609BPN61G",
       "values": {
         "autonomy_h": 66.5,
         "battery_mah": 5880,
@@ -1181,6 +1265,7 @@
     "xiaomi-18-pro-max": {
       "registration": "2844203",
       "checked_at": "2026-12-04",
+      "code": "2611FPNFAG",
       "values": {
         "autonomy_h": 70.67,
         "battery_mah": 6915,

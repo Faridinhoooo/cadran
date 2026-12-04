@@ -240,7 +240,7 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
     const values = eprelValues(r);
     // Autonomie selon le protocole commun de l'étiquette : la seule mesure comparable entre toutes les marques.
     for (const [key, kind, over] of EPREL_KEYS) put(id, key, kind, values[key], url, over);
-    fresh[id] = { registration: String(r.eprelRegistrationNumber), checked_at: today, values };
+    fresh[id] = { registration: String(r.eprelRegistrationNumber), checked_at: today, code: r.modelIdentifier, values };
   }
   // Réponse du jour fusionnée avec le relevé précédent : une valeur officielle absente aujourd'hui (réponse incomplète,
   // fiche non rattachée) est conservée avec sa date et réappliquée ; une nouvelle valeur officielle la remplace.
@@ -292,7 +292,8 @@ function putEprel(db: DatabaseSync, stats: Stats, id: string, key: string, kind:
 
 /** Valeur conservée d'un relevé précédent (absente de la réponse du jour), avec la date où elle a été relevée. */
 export interface EprelKept { value: unknown; releve_le: string }
-export interface EprelEntry { registration: string; checked_at: string; values: Record<string, unknown>; conserves?: Record<string, EprelKept> }
+/** code : identifiant de modèle déclaré à EPREL (variante européenne : A3288, SM-S931B/DS…), sert au rattachement des offres. */
+export interface EprelEntry { registration: string; checked_at: string; code?: string; values: Record<string, unknown>; conserves?: Record<string, EprelKept> }
 export interface EprelReleve { _about: string; checked_at: string; models: Record<string, EprelEntry> }
 const relevePath = (root: string) => path.join(root, "data", "sources", "eprel-releve.json");
 const ABOUT = "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, chaque valeur seulement si elle a été relevée il y a moins de 60 jours. « conserves » : valeurs absentes d'une réponse ultérieure (réponse incomplète), gardées avec leur date ; une nouvelle valeur officielle les remplace. Source : Commission européenne, base EPREL.";
@@ -333,7 +334,8 @@ export function mergeEprelReleve(prev: EprelReleve | null, fresh: EprelReleve["m
       if (old !== undefined && JSON.stringify(old) !== JSON.stringify(v)) corrected++;
       delete conserves[k];
     }
-    models[id] = Object.keys(conserves).length ? { ...f, conserves } : f;
+    const code = f.code ?? p.code;
+    models[id] = { registration: f.registration, checked_at: f.checked_at, ...(code ? { code } : {}), values: f.values, ...(Object.keys(conserves).length ? { conserves } : {}) };
   }
   const dates = Object.values(models).map((m) => m.checked_at).sort();
   return { file: { _about: ABOUT, checked_at: dates.at(-1) ?? new Date().toISOString().slice(0, 10), models }, corrected };

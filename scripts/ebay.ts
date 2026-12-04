@@ -25,7 +25,7 @@ export interface EbayItem {
   itemLocation?: { country?: string };
 }
 
-const EXCLUDE: [RegExp, string][] = [
+export const EXCLUDE_TITLE: [RegExp, string][] = [
   [/pour pi[eè]ces|\bhs\b|hors service|ne s'allume|d[ée]fectueux|en panne/i, "pour pièces ou en panne"],
   [/cass[ée]|fissur|[ée]cran (?:cass|f[eê]l)/i, "endommagé"],
   [/bloqu[ée]|icloud|blacklist|compte google|verrouill/i, "bloqué ou verrouillé"],
@@ -53,7 +53,7 @@ export function titleMatchesModel(title: string, modelName: string): boolean {
 export function exclusionReason(item: EbayItem, modelName: string, storageGb: number): string | null {
   if (item.price?.currency && item.price.currency !== "EUR") return "devise";
   if (item.itemLocation?.country && item.itemLocation.country !== "FR") return "hors de France";
-  for (const [re, why] of EXCLUDE) if (re.test(item.title)) return why;
+  for (const [re, why] of EXCLUDE_TITLE) if (re.test(item.title)) return why;
   if (!titleMatchesModel(item.title, modelName)) return "autre modèle";
   if (storageFromLabel(item.title) !== storageGb) return "capacité absente ou différente";
   const pct = Number(item.seller?.feedbackPercentage ?? 0);
@@ -61,7 +61,7 @@ export function exclusionReason(item: EbayItem, modelName: string, storageGb: nu
   return null;
 }
 
-async function token(): Promise<string> {
+export async function token(): Promise<string> {
   const id = process.env.EBAY_CLIENT_ID!;
   const secret = process.env.EBAY_CLIENT_SECRET!;
   const res = await fetch("https://api.ebay.com/identity/v1/oauth2/token", {
@@ -74,8 +74,12 @@ async function token(): Promise<string> {
   return ((await res.json()) as { access_token: string }).access_token;
 }
 
-export function ebayConfigured(): boolean {
-  return !!(process.env.EBAY_CLIENT_ID && process.env.EBAY_CLIENT_SECRET);
+/**
+ * Import eBay (offres et cote d'occasion) : clés présentes ET interrupteur explicite EBAY_IMPORT_ACTIVE=1. Les clés seules
+ * servent aussi à vérifier la signature des notifications : leur présence ne doit pas lancer l'import.
+ */
+export function ebayConfigured(env: Record<string, string | undefined> = process.env): boolean {
+  return !!(env.EBAY_CLIENT_ID && env.EBAY_CLIENT_SECRET) && env.EBAY_IMPORT_ACTIVE === "1";
 }
 
 /** Interroge eBay pour chaque configuration publiée et enregistre les observations d'occasion. */
