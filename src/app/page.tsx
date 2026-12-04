@@ -219,16 +219,20 @@ export default function Home() {
       <section aria-labelledby="marques" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
         <p className="eyebrow">Catalogue</p>
         <h2 id="marques" className="display text-4xl sm:text-6xl mt-2">Par marque.</h2>
-        <ul className="flex flex-wrap gap-2.5 mt-8">
-          {brandTiles.map((b) => (
-            <li key={b.id}>
-              <Link href={`/catalogue?marque=${b.id}`} className="pj-card !rounded-full inline-flex items-baseline gap-2.5 px-5 py-2.5">
-                <span className="font-semibold">{b.name}</span>
-                <span className="text-xs text-muted tabular-nums">{b.n}{Number.isFinite(b.from) && <> · dès {euros(b.from)}</>}</span>
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+          {[...brandTiles].sort((x, y) => x.name.localeCompare(y.name, "fr")).map((b) => (
+            <li key={b.id} className="min-w-0">
+              <Link href={`/catalogue?marque=${b.id}`} className="pj-card h-full flex items-start justify-between gap-3 px-4 sm:px-5 py-4">
+                <span className="min-w-0">
+                  <span className="block font-semibold truncate">{b.name}</span>
+                  <span className="block text-xs text-muted tabular-nums mt-1.5">{b.n} modèle{b.n > 1 ? "s" : ""}</span>
+                </span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 mt-1 text-muted"><path d="M7 17 17 7M9 7h8v8" /></svg>
               </Link>
             </li>
           ))}
         </ul>
+        <Link href="/catalogue" className="btn btn-primary w-full sm:w-auto mt-6 sm:mt-8">Voir tout le catalogue <span aria-hidden>→</span></Link>
       </section>
 
       {/* ——— Appel final ——— */}
