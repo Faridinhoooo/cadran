@@ -1,0 +1,1375 @@
+{
+ "_about": "Relevés consolidés du 04-12-2026 (audit des 23 fichiers d'enrichissement, catégorie 1 « ajout vérifié et compatible » uniquement), importés par scripts/import.ts avec importReleves : champs vides seulement, aucune valeur existante remplacée, aucune correction. Contrôles : sondage de 158 valeurs relues sur les pages officielles (0 erreur sur 157 concluantes), adresses sources vérifiées le 04-12-2026 (pages Apple relues dans le navigateur, mi.com non interrogé automatiquement), garde-fou spec-guard sans alerte, aucun recouvrement avec les corrections vérifiées. Exclus : 5G à impact de publication, RAM de configurations existantes, corrections, Galaxy A33 5G (page source 404 le 04-12-2026). Détail : export/consolidation-2026-12-04/RAPPORT-AUDIT-CONSOLIDATION.md (non versionné).",
+ "checked_at": "2026-12-04",
+ "sources": {
+  "lot01-asus": "ASUS France — caractéristiques officielles (relevé assisté, lot 01)",
+  "lot01-nothing": "Nothing Europe — caractéristiques officielles (relevé assisté, lot 01)",
+  "lot01-google": "Google Store France — caractéristiques officielles (relevé assisté, lot 01)",
+  "lot02-oneplus": "OnePlus France — caractéristiques officielles (relevé assisté, lot 02)",
+  "lot03-vivo": "vivo Europe — fiches techniques officielles (relevé assisté, lot 03)",
+  "lot04-xiaomi": "Xiaomi France — fiche technique ou FAQ officielle (relevé assisté, lot 04)",
+  "lot05-apple": "Assistance Apple — fiche technique officielle (France ou autre édition francophone; voir URL) (relevé assisté, lot 05)",
+  "lot06-poco": "Xiaomi France — fiche technique, page produit ou FAQ officielle (relevé assisté, lot 06)",
+  "lot07-realme": "realme France — documentation officielle (relevé assisté, lot 07)",
+  "lot08-honor": "HONOR France — documentation officielle (relevé assisté, lot 08)",
+  "lot09-redmi": "Xiaomi France — REDMI — documentation officielle (relevé assisté, lot 09)",
+  "lot10-oppo": "OPPO France — documentation officielle (relevé assisté, lot 10)",
+  "lot11-samsung": "Samsung France — documentation officielle (relevé assisté, lot 11)",
+  "cfg-nothing": "Configurations : https://fr.nothing.tech/products/phone-4a",
+  "cfg-xiaomi": "Configurations : https://www.mi.com/fr/product/xiaomi-14t/specs/",
+  "cfg-poco": "Configurations : https://www.mi.com/fr/product/poco-c85/specs/"
+ },
+ "models": {
+  "asus-rog-phone-7": {
+   "src": "lot01-asus",
+   "url": "https://rog.asus.com/fr/phones/rog-phone-7/spec/",
+   "values": {
+    "ip": "IP54",
+    "resolution": "2448 × 1080"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    },
+    {
+     "storage": 512,
+     "ram": 16
+    }
+   ]
+  },
+  "asus-zenfone-11-ultra": {
+   "src": "lot01-asus",
+   "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/",
+   "values": {
+    "five_g": true
+   }
+  },
+  "nothing-phone-2": {
+   "src": "lot01-nothing",
+   "url": "https://checkout-eu.nothing.tech/fr/pages/phone-2",
+   "values": {
+    "battery_mah": 4700,
+    "charge_w": 45,
+    "chip": "Snapdragon 8+ Gen 1",
+    "screen_in": 6.7,
+    "screen_tech": "AMOLED LTPO",
+    "refresh_hz": 120,
+    "resolution": "2412 × 1080",
+    "height_mm": 162.1,
+    "width_mm": 76.4,
+    "thickness_mm": 8.6,
+    "weight_g": 201.2,
+    "ip": "IP54",
+    "nfc": true,
+    "ois": true,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle",
+    "video": "4K à 60 i/s"
+   },
+   "configs": [
+    {
+     "storage": 128,
+     "ram": 8
+    },
+    {
+     "storage": 256,
+     "ram": 12
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "nothing-phone-2a-plus": {
+   "src": "lot01-nothing",
+   "url": "https://checkout-eu.nothing.tech/pages/phone-2a-plus",
+   "values": {
+    "chip": "Dimensity 7350 Pro",
+    "screen_in": 6.7,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "height_mm": 161.7,
+    "width_mm": 76.3,
+    "thickness_mm": 8.5,
+    "weight_g": 190,
+    "ip": "IP54",
+    "ois": true,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle",
+    "video": "4K à 30 i/s",
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    }
+   ]
+  },
+  "nothing-phone-3a-pro": {
+   "src": "lot01-nothing",
+   "url": "https://checkout-eu.nothing.tech/fr/pages/phone-3a-pro",
+   "values": {
+    "battery_mah": 5000,
+    "charge_w": 50,
+    "chip": "Snapdragon 7s Gen 3",
+    "screen_in": 6.77,
+    "screen_tech": "AMOLED",
+    "refresh_hz": 120,
+    "resolution": "2392 × 1080",
+    "height_mm": 163.52,
+    "width_mm": 77.5,
+    "thickness_mm": 8.39,
+    "weight_g": 211,
+    "ip": "IP64",
+    "nfc": true,
+    "ois": true,
+    "esim": true,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "video": "4K à 30 i/s",
+    "ram_gb": 12,
+    "optical_zoom": 3
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    }
+   ]
+  },
+  "google-pixel-10a": {
+   "src": "lot01-google",
+   "url": "https://store.google.com/fr/product/pixel_10a_specs?hl=fr",
+   "values": {
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "google-pixel-10-pro-fold": {
+   "src": "lot01-google",
+   "url": "https://store.google.com/fr/product/pixel_10_pro_fold_specs?hl=fr",
+   "values": {
+    "five_g": true,
+    "nfc": true,
+    "esim": true,
+    "screen_tech": "OLED"
+   }
+  },
+  "google-pixel-11-pro": {
+   "src": "lot01-google",
+   "url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+   "values": {
+    "five_g": true,
+    "nfc": true,
+    "esim": true,
+    "ois": true,
+    "video": "4K à 60 i/s",
+    "height_mm": 152.7,
+    "width_mm": 71.9,
+    "thickness_mm": 8.4,
+    "resolution": "2856 × 1280"
+   }
+  },
+  "google-pixel-11-pro-xl": {
+   "src": "lot01-google",
+   "url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+   "values": {
+    "five_g": true,
+    "nfc": true,
+    "esim": true,
+    "ois": true,
+    "video": "4K à 60 i/s",
+    "height_mm": 162.7,
+    "width_mm": 76.5,
+    "thickness_mm": 8.5,
+    "resolution": "2992 × 1344"
+   }
+  },
+  "google-pixel-11-pro-fold": {
+   "src": "lot01-google",
+   "url": "https://store.google.com/fr/product/pixel_11_pro_fold_specs?hl=fr",
+   "values": {
+    "five_g": true,
+    "nfc": true,
+    "esim": true,
+    "screen_tech": "OLED"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 16
+    },
+    {
+     "storage": 512,
+     "ram": 16
+    },
+    {
+     "storage": 1024,
+     "ram": 16
+    }
+   ]
+  },
+  "oneplus-11": {
+   "src": "lot02-oneplus",
+   "url": "https://www.oneplus.com/fr/11/specs",
+   "values": {
+    "esim": true
+   }
+  },
+  "oneplus-12": {
+   "src": "lot02-oneplus",
+   "url": "https://www.oneplus.com/fr/12/specs",
+   "values": {
+    "esim": true
+   }
+  },
+  "oneplus-nord-3-5g": {
+   "src": "lot02-oneplus",
+   "url": "https://www.oneplus.com/fr/nord-3-5g/specs",
+   "values": {
+    "ois": true,
+    "video": "4K à 60 i/s"
+   },
+   "configs": [
+    {
+     "storage": 128,
+     "ram": 8
+    },
+    {
+     "storage": 256,
+     "ram": 16
+    }
+   ]
+  },
+  "oneplus-nord-ce4-lite-5g": {
+   "src": "lot02-oneplus",
+   "url": "https://www.oneplus.com/fr/nord-ce4-lite-5g/specs",
+   "values": {
+    "battery_mah": 5110,
+    "charge_w": 80,
+    "chip": "Snapdragon 695 5G",
+    "cameras": "50 Mpx principal, 2 Mpx profondeur",
+    "height_mm": 162.9,
+    "width_mm": 75.6,
+    "thickness_mm": 8.1,
+    "weight_g": 191,
+    "screen_in": 6.67,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED",
+    "ram_gb": 8,
+    "nfc": true,
+    "ois": true,
+    "video": "1080p à 30 i/s",
+    "expandable": true
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "vivo-v70": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/v70",
+   "values": {
+    "height_mm": 157.52,
+    "width_mm": 74.33,
+    "ip": "IP68/IP69",
+    "ois": true,
+    "ram_gb": 8,
+    "video": "4K"
+   }
+  },
+  "vivo-v70-fe": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/v70-fe",
+   "values": {
+    "ip": "IP68/IP69",
+    "ois": true,
+    "video": "4K"
+   }
+  },
+  "vivo-x300-fe": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x300-fe",
+   "values": {
+    "ip": "IP68/IP69",
+    "video": "8K"
+   }
+  },
+  "vivo-x300-pro": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x300-pro",
+   "values": {
+    "ip": "IP68/IP69"
+   }
+  },
+  "vivo-x300-ultra": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x300-ultra",
+   "values": {
+    "height_mm": 162.98,
+    "width_mm": 76.81,
+    "ip": "IP68/IP69"
+   }
+  },
+  "vivo-x500-pro": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x500-pro",
+   "values": {
+    "height_mm": 151.78,
+    "width_mm": 71.92,
+    "ip": "IP68/IP69",
+    "video": "8K"
+   }
+  },
+  "vivo-x500-pro-max": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x500-pro-max",
+   "values": {
+    "height_mm": 163.32,
+    "width_mm": 76.82,
+    "ip": "IP68/IP69",
+    "video": "8K"
+   }
+  },
+  "vivo-y21-5g": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/y21-5g",
+   "values": {
+    "ip": "IP65"
+   }
+  },
+  "vivo-y31-5g": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/y31-5g",
+   "values": {
+    "height_mm": 166.14,
+    "width_mm": 77.01,
+    "ip": "IP68/IP69"
+   }
+  },
+  "vivo-x100-pro": {
+   "src": "lot03-vivo",
+   "url": "https://www.vivo.com/eu/products/param/x100pro",
+   "values": {
+    "chip": "Dimensity 9300",
+    "height_mm": 164.05,
+    "width_mm": 75.28,
+    "thickness_mm": 8.91,
+    "weight_g": 225,
+    "screen_in": 6.78,
+    "resolution": "2800 × 1260",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED",
+    "ip": "IP68"
+   }
+  },
+  "xiaomi-13": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13/specs/",
+   "values": {
+    "resolution": "2400 × 1080"
+   }
+  },
+  "xiaomi-13-lite": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13-lite/specs/",
+   "values": {
+    "height_mm": 159.2,
+    "width_mm": 72.7,
+    "thickness_mm": 7.23,
+    "resolution": "2400 × 1080",
+    "video": "4K à 30 i/s"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "xiaomi-13-pro": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-654381/",
+   "values": {
+    "resolution": "3200 × 1440"
+   }
+  },
+  "xiaomi-13-ultra": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/specs/",
+   "values": {
+    "resolution": "3200 × 1440"
+   }
+  },
+  "xiaomi-13t": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13t-leica/specs/",
+   "values": {
+    "esim": true,
+    "height_mm": 162.2,
+    "width_mm": 75.7,
+    "ip": "IP68",
+    "nfc": true,
+    "ois": true,
+    "resolution": "2712 × 1220",
+    "video": "4K à 30 i/s"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "xiaomi-13t-pro": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-13t-pro-leica/specs/",
+   "values": {
+    "esim": true,
+    "height_mm": 162.2,
+    "width_mm": 75.7,
+    "ip": "IP68",
+    "nfc": true,
+    "ois": true,
+    "resolution": "2712 × 1220",
+    "video": "8K à 24 i/s ; 4K à 60 i/s"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    },
+    {
+     "storage": 1024,
+     "ram": 16
+    }
+   ]
+  },
+  "xiaomi-14": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-14/specs/",
+   "values": {
+    "resolution": "2670 × 1200"
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "xiaomi-14-ultra": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/specs/",
+   "values": {
+    "resolution": "3200 × 1440"
+   }
+  },
+  "xiaomi-15": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-15/specs/",
+   "values": {
+    "height_mm": 152.3,
+    "width_mm": 71.2
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "xiaomi-17t": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-17t/specs/",
+   "values": {
+    "video": "4K HDR10+ à 30 ou 60 i/s"
+   }
+  },
+  "xiaomi-18-pro": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-18-pro/specs/",
+   "values": {
+    "resolution": "2436 × 1120"
+   }
+  },
+  "xiaomi-18-pro-max": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/specs/",
+   "values": {
+    "height_mm": 163.39,
+    "width_mm": 77.6,
+    "resolution": "2624 × 1208",
+    "video": "8K à 30 i/s ; 4K à 120 i/s"
+   }
+  },
+  "xiaomi-mix-flip": {
+   "src": "lot04-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-mix-flip/specs/",
+   "values": {
+    "width_mm": 74.02,
+    "resolution": "2912 × 1224"
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "apple-iphone-12": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-mg/111876",
+   "values": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "thickness_mm": 7.4,
+    "resolution": "2532 × 1170",
+    "ip": "IP68",
+    "ois": true,
+    "video": "4K à 60 i/s"
+   }
+  },
+  "apple-iphone-12-pro": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111875",
+   "values": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "thickness_mm": 7.4,
+    "resolution": "2532 × 1170"
+   }
+  },
+  "apple-iphone-12-pro-max": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-afri/111874",
+   "values": {
+    "height_mm": 160.8,
+    "width_mm": 78.1,
+    "thickness_mm": 7.4,
+    "resolution": "2778 × 1284"
+   }
+  },
+  "apple-iphone-12-mini": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-cf/111877",
+   "values": {
+    "height_mm": 131.5,
+    "width_mm": 64.2,
+    "thickness_mm": 7.4,
+    "resolution": "2340 × 1080",
+    "ip": "IP68",
+    "ois": true
+   }
+  },
+  "apple-iphone-13": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111872",
+   "values": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "thickness_mm": 7.65,
+    "resolution": "2532 × 1170",
+    "ip": "IP68",
+    "five_g": true,
+    "nfc": true,
+    "esim": true
+   }
+  },
+  "apple-iphone-13-pro": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111871",
+   "values": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "thickness_mm": 7.65,
+    "resolution": "2532 × 1170",
+    "ip": "IP68",
+    "five_g": true,
+    "ois": true,
+    "video": "4K à 60 i/s"
+   }
+  },
+  "apple-iphone-13-pro-max": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111870",
+   "values": {
+    "height_mm": 160.8,
+    "width_mm": 78.1,
+    "thickness_mm": 7.65,
+    "resolution": "2778 × 1284",
+    "ip": "IP68",
+    "five_g": true,
+    "nfc": true,
+    "esim": true
+   }
+  },
+  "apple-iphone-13-mini": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-cm/111873",
+   "values": {
+    "height_mm": 131.5,
+    "width_mm": 64.2,
+    "thickness_mm": 7.65,
+    "resolution": "2340 × 1080"
+   }
+  },
+  "apple-iphone-14": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-ca/111850",
+   "values": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "thickness_mm": 7.8,
+    "resolution": "2532 × 1170"
+   }
+  },
+  "apple-iphone-14-plus": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111854",
+   "values": {
+    "height_mm": 160.8,
+    "width_mm": 78.1,
+    "thickness_mm": 7.8,
+    "resolution": "2778 × 1284",
+    "ip": "IP68",
+    "five_g": true,
+    "nfc": true,
+    "ois": true,
+    "video": "4K à 60 i/s"
+   }
+  },
+  "apple-iphone-14-pro": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111849",
+   "values": {
+    "height_mm": 147.5,
+    "width_mm": 71.5,
+    "thickness_mm": 7.85,
+    "resolution": "2556 × 1179",
+    "ip": "IP68",
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "apple-iphone-14-pro-max": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-fr/111846",
+   "values": {
+    "height_mm": 160.7,
+    "width_mm": 77.6,
+    "thickness_mm": 7.85,
+    "resolution": "2796 × 1290",
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "apple-iphone-17e": {
+   "src": "lot05-apple",
+   "url": "https://www.apple.com/fr/iphone-17e/specs/",
+   "values": {
+    "esim": true,
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "apple-iphone-18-pro": {
+   "src": "lot05-apple",
+   "url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+   "values": {
+    "esim": true,
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "apple-iphone-18-pro-max": {
+   "src": "lot05-apple",
+   "url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+   "values": {
+    "esim": true,
+    "five_g": true,
+    "nfc": true
+   }
+  },
+  "apple-iphone-duo": {
+   "src": "lot05-apple",
+   "url": "https://www.apple.com/fr/iphone-duo/specs/",
+   "values": {
+    "esim": true,
+    "five_g": true,
+    "nfc": true,
+    "screen_tech": "OLED"
+   }
+  },
+  "apple-iphone-se-2022": {
+   "src": "lot05-apple",
+   "url": "https://support.apple.com/fr-cf/111866",
+   "values": {
+    "height_mm": 138.4,
+    "width_mm": 67.3,
+    "thickness_mm": 7.3,
+    "resolution": "1334 × 750",
+    "ip": "IP67",
+    "ois": true,
+    "video": "4K à 60 i/s"
+   }
+  },
+  "poco-c65": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-c65/specs/",
+   "values": {
+    "resolution": "1600 × 720",
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "poco-c75": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-c75/specs/",
+   "values": {
+    "resolution": "1640 × 720"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "poco-c81-pro": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-c81-pro/specs/",
+   "values": {
+    "height_mm": 171.56,
+    "width_mm": 79.47,
+    "thickness_mm": 8.15
+   }
+  },
+  "poco-c95-pro": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-c95-pro/specs/",
+   "values": {
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "poco-f5": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-604164/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "poco-f5-pro": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-604153/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "poco-f7": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-909688/",
+   "values": {
+    "ip": "IP68",
+    "ois": true
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-f7-pro": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-f7-pro/",
+   "values": {
+    "ip": "IP68"
+   }
+  },
+  "poco-f7-ultra": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-f7-ultra/",
+   "values": {
+    "ip": "IP68"
+   }
+  },
+  "poco-f8-ultra": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-f8-ultra/specs/",
+   "values": {
+    "height_mm": 163.33,
+    "width_mm": 77.82
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 16
+    }
+   ]
+  },
+  "poco-m6-pro": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-m6-pro/specs/",
+   "values": {
+    "ip": "IP54",
+    "resolution": "2400 × 1080"
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-x5-5g": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-10172/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "poco-x5-pro-5g": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-654404/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "poco-x6-5g": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-x6/specs/",
+   "values": {
+    "ip": "IP54",
+    "resolution": "2712 × 1220"
+   },
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-x6-pro-5g": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-x6-pro/specs/",
+   "values": {
+    "ip": "IP54",
+    "resolution": "2712 × 1220"
+   }
+  },
+  "poco-x8": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-x8/specs/",
+   "values": {
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "poco-x8s": {
+   "src": "lot06-poco",
+   "url": "https://www.mi.com/fr/product/poco-x8s/specs/",
+   "values": {
+    "esim": true,
+    "refresh_hz": 120,
+    "resolution": "2656 × 1220"
+   }
+  },
+  "realme-11-pro-plus-5g": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-11-pro-plus/specs",
+   "values": {
+    "height_mm": 161.6,
+    "width_mm": 73.9,
+    "nfc": true,
+    "video": "4K à 30 i/s"
+   }
+  },
+  "realme-12-pro": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-12-pro/specs",
+   "values": {
+    "height_mm": 161.47,
+    "width_mm": 74.02,
+    "thickness_mm": 8.75,
+    "ois": true,
+    "resolution": "2412 × 1080",
+    "video": "4K à 30 i/s"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "realme-12-plus-5g": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-12-plus/specs",
+   "values": {
+    "video": "4K à 30 i/s"
+   },
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "realme-14x-5g": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-14x-5g/specs",
+   "values": {
+    "height_mm": 165.7,
+    "width_mm": 76.22,
+    "thickness_mm": 7.94
+   }
+  },
+  "realme-14t-5g": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-14t-5g/specs",
+   "values": {
+    "height_mm": 163.15,
+    "width_mm": 75.65,
+    "thickness_mm": 7.97
+   }
+  },
+  "realme-gt-6": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-gt-6",
+   "values": {
+    "ip": "IP65"
+   }
+  },
+  "realme-gt-7": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-gt-7-5g",
+   "values": {
+    "ip": "IP69"
+   }
+  },
+  "realme-gt-7-pro": {
+   "src": "lot07-realme",
+   "url": "https://www.realme.com/fr/realme-gt-7-pro",
+   "values": {
+    "ip": "IP69"
+   }
+  },
+  "honor-magic-v5": {
+   "src": "lot08-honor",
+   "url": "https://www.honor.com/fr/phones/honor-magic-v5/",
+   "values": {
+    "ip": "IP58/IP59"
+   }
+  },
+  "honor-400-smart": {
+   "src": "lot08-honor",
+   "url": "https://www.honor.com/fr/phones/honor-400-smart/",
+   "values": {
+    "ip": "IP54"
+   }
+  },
+  "honor-400-smart-5g": {
+   "src": "lot08-honor",
+   "url": "https://www.honor.com/fr/phones/honor-400-smart-5g/",
+   "values": {
+    "ip": "IP54"
+   }
+  },
+  "redmi-12": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-12/specs/",
+   "values": {
+    "resolution": "2460 × 1080",
+    "ip": "IP53"
+   }
+  },
+  "redmi-12-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-12-5g/specs/",
+   "values": {
+    "resolution": "2460 × 1080",
+    "ip": "IP53"
+   }
+  },
+  "redmi-13": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-13/specs/",
+   "values": {
+    "resolution": "2460 × 1080",
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "redmi-13c": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-13c/specs/",
+   "values": {
+    "resolution": "1600 × 720",
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "redmi-14c": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-14-c/specs/",
+   "values": {
+    "resolution": "1640 × 720"
+   }
+  },
+  "redmi-a5": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-a5/specs/",
+   "values": {
+    "resolution": "1640 × 720"
+   }
+  },
+  "redmi-note-14-pro": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-note-14-pro/specs/",
+   "values": {
+    "height_mm": 162.16,
+    "width_mm": 74.92,
+    "thickness_mm": 8.24
+   }
+  },
+  "redmi-note-14-pro-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/specs/",
+   "values": {
+    "height_mm": 162.33,
+    "width_mm": 74.42
+   }
+  },
+  "redmi-note-14-pro-plus-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-note-14-pro-plus-5g/specs/",
+   "values": {
+    "height_mm": 162.53,
+    "width_mm": 74.67
+   }
+  },
+  "redmi-note-13-pro-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/product/redmi-note-13-pro-5g/",
+   "values": {
+    "ip": "IP54"
+   }
+  },
+  "redmi-note-12-pro": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-285001/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "redmi-note-12-pro-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-562085/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "redmi-note-12-pro-plus-5g": {
+   "src": "lot09-redmi",
+   "url": "https://www.mi.com/fr/support/faq/details/KA-562075/",
+   "values": {
+    "ip": "IP53"
+   }
+  },
+  "oppo-find-x8-pro": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/",
+   "values": {
+    "ip": "IP68/IP69"
+   }
+  },
+  "oppo-a40": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a40/",
+   "values": {
+    "ip": "IP54"
+   }
+  },
+  "oppo-reno12": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/",
+   "values": {
+    "resolution": "2412 × 1080"
+   }
+  },
+  "oppo-reno12-pro": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
+   "values": {
+    "resolution": "2412 × 1080"
+   }
+  },
+  "oppo-reno12-fs-5g": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
+   "values": {
+    "resolution": "2400 × 1080"
+   }
+  },
+  "oppo-reno15": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
+   "values": {
+    "resolution": "2760 × 1256"
+   }
+  },
+  "oppo-reno15-f": {
+   "src": "lot10-oppo",
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
+   "values": {
+    "resolution": "2372 × 1080"
+   }
+  },
+  "samsung-galaxy-a53-5g": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/galaxy-a/galaxy-a53-5g-awesome-white-128gb-sm-a536bzwneub/",
+   "values": {
+    "nfc": true,
+    "video": "4K à 30 i/s"
+   }
+  },
+  "samsung-galaxy-s22": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/galaxy-s/galaxy-s22-sm-s901blbdeuh/",
+   "values": {
+    "nfc": true,
+    "video": "8K à 24 i/s"
+   }
+  },
+  "samsung-galaxy-s22-ultra": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/galaxy-s/galaxy-s22-ultra-sm-s908bzkheuh/",
+   "values": {
+    "nfc": true,
+    "video": "8K à 24 i/s"
+   }
+  },
+  "samsung-galaxy-s22-plus": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/galaxy-s/galaxy-s22-plus-sm-s906bzggeuh/",
+   "values": {
+    "nfc": true,
+    "video": "8K à 24 i/s"
+   }
+  },
+  "samsung-galaxy-a17": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/galaxy-a/galaxy-a17-gray-128gb-sm-a175fzabeub/",
+   "values": {
+    "nfc": true,
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "samsung-galaxy-xcover7": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/xcover/galaxy-xcover7-enterprise-edition-sm-g556bzkdeeb/",
+   "values": {
+    "nfc": true,
+    "video": "1080p à 30 i/s"
+   }
+  },
+  "samsung-galaxy-xcover7-pro": {
+   "src": "lot11-samsung",
+   "url": "https://www.samsung.com/fr/business/smartphones/xcover/galaxy-xcover7-pro-sm-g766bzkdeeb/?msockid=36caaf2b2b33640a3ab4b9a92a1b65f8",
+   "values": {
+    "video": "4K à 30 i/s"
+   }
+  },
+  "nothing-phone-4a": {
+   "src": "cfg-nothing",
+   "url": "https://fr.nothing.tech/products/phone-4a",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "nothing-phone-4a-pro": {
+   "src": "cfg-nothing",
+   "url": "https://fr.nothing.tech/products/phone-4a-pro",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    }
+   ]
+  },
+  "nothing-phone-4b": {
+   "src": "cfg-nothing",
+   "url": "https://fr.nothing.tech/products/phone-4b",
+   "values": {},
+   "configs": [
+    {
+     "storage": 128,
+     "ram": 8
+    }
+   ]
+  },
+  "xiaomi-14t": {
+   "src": "cfg-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-14t/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "xiaomi-14t-pro": {
+   "src": "cfg-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-14t-pro/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 12
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    },
+    {
+     "storage": 1024,
+     "ram": 12
+    }
+   ]
+  },
+  "xiaomi-15t": {
+   "src": "cfg-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-15t/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "xiaomi-15t-pro": {
+   "src": "cfg-xiaomi",
+   "url": "https://www.mi.com/fr/product/xiaomi-15t-pro/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    },
+    {
+     "storage": 1024,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-c85": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-c85/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    }
+   ]
+  },
+  "poco-f6": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-f6/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-f6-pro": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-f6-pro/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    },
+    {
+     "storage": 1024,
+     "ram": 16
+    }
+   ]
+  },
+  "poco-f8-pro": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-f8-pro/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-m8": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-m8-5g/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    },
+    {
+     "storage": 512,
+     "ram": 8
+    }
+   ]
+  },
+  "poco-m8-pro": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-m8-pro-5g/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 256,
+     "ram": 8
+    },
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  },
+  "poco-x7-pro": {
+   "src": "cfg-poco",
+   "url": "https://www.mi.com/fr/product/poco-x7-pro/specs/",
+   "values": {},
+   "configs": [
+    {
+     "storage": 512,
+     "ram": 12
+    }
+   ]
+  }
+ }
+}

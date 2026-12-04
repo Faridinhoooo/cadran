@@ -1241,6 +1241,16 @@ async function main() {
       run.finish();
       console.log(`[Relevés officiels] ${run.stats.notes.join(" ; ")}`);
     }
+    // Relevés consolidés de l'audit du 04-12-2026 (ajouts vérifiés seulement) : même règle, champs vides uniquement.
+    {
+      const run = startRun(db, "Relevés consolidés du 04-12-2026 (champs vides)");
+      const r = importReleves(db, path.join(process.cwd(), "data", "sources", "releves-consolides-2026-12-04.json"));
+      run.stats.updated = r.filled + r.replaced;
+      run.stats.notes.push(`${r.filled} champs complétés, ${r.replaced} saisies éditoriales remplacées, ${r.configs} capacité(s) ajoutée(s)`);
+      if (r.unknown.length) run.stats.notes.push(`fiches inconnues : ${r.unknown.join(", ")}`);
+      run.finish();
+      console.log(`[Relevés consolidés] ${run.stats.notes.join(" ; ")}`);
+    }
     // Classe de puce recalculée pour toute puce connue (y compris relevée sur une page officielle).
     // Indice PickJust de puissance (0–100) et niveau 1–5 qui en découle, d'après le nom de puce normalisé.
     const { general: scores, gaming } = chipIndexes(readJson("chip-scores.json") as { mesures: ChipMeasures });
