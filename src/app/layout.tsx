@@ -3,7 +3,8 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
-import { Logo } from "@/components/Logo";
+import { FrenchFlag, Logo } from "@/components/Logo";
+import { Wordmark } from "@/components/Wordmark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeaderSearch } from "@/components/HeaderSearch";
 import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
@@ -40,8 +41,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PickJust, accueil" className="shrink-0">
-              <span className="sm:hidden"><Logo size={22} /></span>
-              <span className="hidden sm:block"><Logo size={28} /></span>
+              <span className="pj-logo-old">
+                <span className="sm:hidden"><Logo size={22} /></span>
+                <span className="hidden sm:block"><Logo size={28} /></span>
+              </span>
+              {/* Nouvelle identité : visible seulement sur l'aperçu local (.premium), voir globals.css. */}
+              <span className="pj-logo-new items-center gap-2">
+                <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
+                <FrenchFlag height={10} />
+              </span>
             </Link>
             <HeaderSearch />
             <NavLinks />

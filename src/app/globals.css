@@ -404,8 +404,9 @@ html.theme-switching * {
   --ink: #0a0a0a;
   --on-ink: #fafafa;
   --ink-hover: #27272a;
-  --accent: #60a5fa;
-  --accent-text: #2563eb; /* lisible sur fond clair */
+  --accent: #2455ad; /* bleu du liseré PICKJUST */
+  --accent-text: #2455ad;
+  --logo-a: #525861; --logo-b: #272b30; --logo-c: #090909; --logo-tag: #525252; --logo-white-edge: #dddddd;
   --red: var(--accent-text); /* « Just » du logo, sur l'aperçu seulement */
   --band: #f4f4f5;
   --shadow: rgba(10, 10, 10, 0.15);
@@ -414,7 +415,7 @@ html.theme-switching * {
   --fade-from: #0a0a0a;
   --fade-to: #71717a;
   --dots: rgba(10, 10, 10, 0.06);
-  --glow: rgba(96, 165, 250, 0.18);
+  --glow: rgba(36, 85, 173, 0.16);
   --header-bg: rgba(250, 250, 250, 0.82);
   color-scheme: light;
 }
@@ -430,7 +431,10 @@ html.theme-switching * {
   --ink: #fafafa;
   --on-ink: #090909;
   --ink-hover: #e5e5e5;
-  --accent-text: #60a5fa;
+  --accent: #7c9fe0; /* même teinte, éclaircie pour le fond sombre */
+  --accent-text: #7c9fe0;
+  --glow: rgba(124,159,224,.16);
+  --logo-a: #ffffff; --logo-b: #e2e5e9; --logo-c: #707780; --logo-tag: #b5b5b5; --logo-white-edge: none;
   --band: #111111;
   --shadow: rgba(0, 0, 0, 0.85);
   --stage: #f2f2f2;
@@ -438,7 +442,6 @@ html.theme-switching * {
   --fade-from: #fafafa;
   --fade-to: #8f8f8f;
   --dots: rgba(255, 255, 255, 0.06);
-  --glow: rgba(96, 165, 250, 0.16);
   --header-bg: rgba(9, 9, 9, 0.82);
   color-scheme: dark;
 }
@@ -455,7 +458,10 @@ html.theme-switching * {
     --ink: #fafafa;
     --on-ink: #090909;
     --ink-hover: #e5e5e5;
-    --accent-text: #60a5fa;
+    --accent: #7c9fe0; /* même teinte, éclaircie pour le fond sombre */
+  --accent-text: #7c9fe0;
+  --glow: rgba(124,159,224,.16);
+  --logo-a: #ffffff; --logo-b: #e2e5e9; --logo-c: #707780; --logo-tag: #b5b5b5; --logo-white-edge: none;
     --band: #111111;
     --shadow: rgba(0, 0, 0, 0.85);
     --stage: #f2f2f2;
@@ -463,7 +469,6 @@ html.theme-switching * {
     --fade-from: #fafafa;
     --fade-to: #8f8f8f;
     --dots: rgba(255, 255, 255, 0.06);
-    --glow: rgba(96, 165, 250, 0.16);
     --header-bg: rgba(9, 9, 9, 0.82);
     color-scheme: dark;
   }
@@ -479,8 +484,6 @@ html.theme-switching * {
 .premium .btn-primary:hover, .premium .btn-red:hover { background: var(--ink-hover); box-shadow: 0 0 0 4px var(--glow), 0 8px 30px var(--glow); }
 .premium .link-arrow { color: var(--accent-text); }
 .premium input:focus-visible { outline-color: var(--accent); }
-/* Logo : la tuile rouge passe à l'accent bleu sur l'aperçu (forme identique, drapeau d'origine intact). */
-:root:has(.premium) svg path[fill="#e0222c"] { fill: var(--accent); }
 /* En-tête et pied de page harmonisés. */
 :root:has(.premium) body > header { background: var(--header-bg); border-color: var(--line); }
 :root:has(.premium) body > footer { background: var(--page); border-color: var(--line); }
@@ -504,3 +507,7 @@ html.theme-switching * {
   .pj-card, .pj-card:hover { transition: none; transform: none; }
 }
 :root:has(.premium) body > footer { margin-top: 4rem; }
+/* Logo : ancien hors aperçu, nouvelle identité PICKJUST sur l'aperçu. */
+.pj-logo-new { display: none; }
+:root:has(.premium) .pj-logo-old { display: none; }
+:root:has(.premium) .pj-logo-new { display: inline-flex; }

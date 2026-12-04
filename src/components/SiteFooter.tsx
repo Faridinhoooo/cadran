@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { Wordmark } from "@/components/Wordmark";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
 import { euros } from "@/lib/format";
 
@@ -50,7 +51,8 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1.3fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" aria-label="PickJust, accueil" className="inline-flex">
-            <Logo size={30} />
+            <span className="pj-logo-old"><Logo size={30} /></span>
+            <span className="pj-logo-new"><Wordmark id="footer" className="h-14" /></span>
           </Link>
           <p className="text-sm text-muted mt-4 max-w-xs leading-relaxed">
             Le bon smartphone pour ton budget, au juste prix. Marché français, prix en euros, sans inscription et sans donnée personnelle collectée.
