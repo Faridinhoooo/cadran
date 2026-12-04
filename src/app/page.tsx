@@ -219,17 +219,31 @@ export default function Home() {
       <section aria-labelledby="marques" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
         <p className="eyebrow">Catalogue</p>
         <h2 id="marques" className="display text-4xl sm:text-6xl mt-2">Par marque.</h2>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+        {/* Smartphone : grille de rangées uniformes. */}
+        <ul className="grid grid-cols-2 gap-3 mt-8 sm:hidden">
           {brandTiles.map((b, i) => (
-            <li key={b.id} className={`min-w-0 ${i === brandTiles.length - 1 && brandTiles.length % 2 ? "col-span-2 sm:col-span-1" : ""}`}>
-              <Link href={`/catalogue?marque=${b.id}`} className="pj-card !rounded-full h-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+            <li key={b.id} className={`min-w-0 ${i === brandTiles.length - 1 && brandTiles.length % 2 ? "col-span-2" : ""}`}>
+              <Link href={`/catalogue?marque=${b.id}`} className="pj-card !rounded-full h-full flex items-center justify-between gap-3 px-4 py-3.5">
                 <span className="font-semibold truncate">{b.name}</span>
                 <span className="text-sm text-muted tabular-nums shrink-0">{b.n}<span className="sr-only"> modèle{b.n > 1 ? "s" : ""}</span></span>
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/catalogue" className="btn btn-primary w-full sm:w-auto mt-6 sm:mt-8">Voir tout le catalogue <span aria-hidden>→</span></Link>
+        <div className="mt-6 sm:hidden">
+          <Link href="/catalogue" className="btn btn-primary w-full">Voir tout le catalogue <span aria-hidden>→</span></Link>
+        </div>
+        {/* Ordinateur : présentation d'origine. */}
+        <ul className="hidden sm:flex flex-wrap gap-2.5 mt-8">
+          {brandTiles.map((b) => (
+            <li key={b.id}>
+              <Link href={`/catalogue?marque=${b.id}`} className="pj-card !rounded-full inline-flex items-baseline gap-2.5 px-5 py-2.5">
+                <span className="font-semibold">{b.name}</span>
+                <span className="text-xs text-muted tabular-nums">{b.n}{Number.isFinite(b.from) && <> · dès {euros(b.from)}</>}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ——— Appel final ——— */}
