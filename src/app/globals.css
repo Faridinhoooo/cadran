@@ -386,3 +386,65 @@ html.theme-switching * {
   :root:not([data-theme="light"]) .theme-icon-sun { display: block; }
   :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
 }
+
+/*
+ * Proposition de refonte « premium » (aperçu local /apercu/accueil) : palette monochrome limitée à la page
+ * d'aperçu, sans effet sur le reste du site. Le rouge et le bleu ne servent qu'au liseré tricolore et au logo.
+ */
+.premium {
+  --page: #090909;
+  --panel: #171717;
+  --panel-2: #1f1f1f;
+  --panel-hover: #262626;
+  --line: #303030;
+  --line-strong: #525252;
+  --text: #fafafa;
+  --muted: #a3a3a3;
+  --ink: #fafafa;
+  --on-ink: #090909;
+  --ink-hover: #e5e5e5;
+  --band: #111111;
+  --shadow: rgba(0, 0, 0, 0.85);
+  background: var(--page);
+  color: var(--text);
+  color-scheme: dark;
+}
+.premium .display { letter-spacing: -0.045em; }
+.premium .eyebrow { color: var(--muted); letter-spacing: 0.18em; }
+.premium .chip { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.premium .chip:hover { border-color: var(--line-strong); background: var(--panel); }
+.premium .btn-ghost { border: 1px solid var(--line); background: transparent; color: var(--text); }
+.premium .btn-ghost:hover { border-color: var(--line-strong); background: var(--panel); }
+/* Cartes : fond #171717, liseré fin, légère élévation au survol. */
+.pj-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease;
+}
+.pj-card:hover { border-color: var(--line-strong); transform: translateY(-3px); background: var(--panel-2); }
+/* Liseré tricolore : bleu, blanc, rouge du drapeau, discret. */
+.pj-tricolore {
+  height: 3px;
+  background: linear-gradient(90deg, #002395 0 33.33%, #ffffff 33.33% 66.66%, #ed2939 66.66% 100%);
+}
+/* Trame de points, très atténuée, propre à PickJust (fond de section). */
+.pj-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.pj-fade-text {
+  background: linear-gradient(180deg, #fafafa 20%, #737373 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pj-glow {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-card, .pj-card:hover { transition: none; transform: none; }
+}
+/* Boutons principaux blancs, texte noir (y compris le formulaire de budget réutilisé). */
+.premium .btn-red { background: var(--ink); color: var(--on-ink); }
+.premium .btn-red:hover { background: var(--ink-hover); }
