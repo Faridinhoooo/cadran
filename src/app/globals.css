@@ -388,10 +388,37 @@ html.theme-switching * {
 }
 
 /*
- * Proposition de refonte « premium » (aperçu local /apercu/accueil) : palette monochrome limitée à la page
- * d'aperçu, sans effet sur le reste du site. Le rouge et le bleu ne servent qu'au liseré tricolore et au logo.
+ * Proposition de refonte « premium » (aperçu local /apercu/accueil). Tout est limité aux pages contenant .premium
+ * (:root:has(.premium)) : le reste du site est inchangé. Noir, anthracite, blanc, accent bleu électrique doux
+ * #60A5FA ; modes clair et sombre conservés. Le drapeau garde ses couleurs d'origine.
  */
-.premium {
+:root:has(.premium) {
+  --page: #fafafa;
+  --panel: #ffffff;
+  --panel-2: #f4f4f5;
+  --panel-hover: #ececee;
+  --line: #e4e4e7;
+  --line-strong: #a1a1aa;
+  --text: #0a0a0a;
+  --muted: #52525b;
+  --ink: #0a0a0a;
+  --on-ink: #fafafa;
+  --ink-hover: #27272a;
+  --accent: #60a5fa;
+  --accent-text: #2563eb; /* lisible sur fond clair */
+  --red: var(--accent-text); /* « Just » du logo, sur l'aperçu seulement */
+  --band: #f4f4f5;
+  --shadow: rgba(10, 10, 10, 0.15);
+  --stage: #ffffff;
+  --stage-edge: #ffffff;
+  --fade-from: #0a0a0a;
+  --fade-to: #71717a;
+  --dots: rgba(10, 10, 10, 0.06);
+  --glow: rgba(96, 165, 250, 0.18);
+  --header-bg: rgba(250, 250, 250, 0.82);
+  color-scheme: light;
+}
+:root[data-theme="dark"]:has(.premium) {
   --page: #090909;
   --panel: #171717;
   --panel-2: #1f1f1f;
@@ -403,48 +430,77 @@ html.theme-switching * {
   --ink: #fafafa;
   --on-ink: #090909;
   --ink-hover: #e5e5e5;
+  --accent-text: #60a5fa;
   --band: #111111;
   --shadow: rgba(0, 0, 0, 0.85);
-  background: var(--page);
-  color: var(--text);
+  --stage: #f2f2f2;
+  --stage-edge: #171717;
+  --fade-from: #fafafa;
+  --fade-to: #8f8f8f;
+  --dots: rgba(255, 255, 255, 0.06);
+  --glow: rgba(96, 165, 250, 0.16);
+  --header-bg: rgba(9, 9, 9, 0.82);
   color-scheme: dark;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.premium) {
+    --page: #090909;
+    --panel: #171717;
+    --panel-2: #1f1f1f;
+    --panel-hover: #262626;
+    --line: #303030;
+    --line-strong: #525252;
+    --text: #fafafa;
+    --muted: #a3a3a3;
+    --ink: #fafafa;
+    --on-ink: #090909;
+    --ink-hover: #e5e5e5;
+    --accent-text: #60a5fa;
+    --band: #111111;
+    --shadow: rgba(0, 0, 0, 0.85);
+    --stage: #f2f2f2;
+    --stage-edge: #171717;
+    --fade-from: #fafafa;
+    --fade-to: #8f8f8f;
+    --dots: rgba(255, 255, 255, 0.06);
+    --glow: rgba(96, 165, 250, 0.16);
+    --header-bg: rgba(9, 9, 9, 0.82);
+    color-scheme: dark;
+  }
+}
+.premium { background: var(--page); color: var(--text); }
 .premium .display { letter-spacing: -0.045em; }
-.premium .eyebrow { color: var(--muted); letter-spacing: 0.18em; }
+.premium .eyebrow { color: var(--accent-text); letter-spacing: 0.18em; }
 .premium .chip { background: transparent; border: 1px solid var(--line); color: var(--text); }
-.premium .chip:hover { border-color: var(--line-strong); background: var(--panel); }
+.premium .chip:hover { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
 .premium .btn-ghost { border: 1px solid var(--line); background: transparent; color: var(--text); }
 .premium .btn-ghost:hover { border-color: var(--line-strong); background: var(--panel); }
-/* Cartes : fond #171717, liseré fin, légère élévation au survol. */
+.premium .btn-primary, .premium .btn-red { background: var(--ink); color: var(--on-ink); transition: box-shadow 0.3s ease, background-color 0.2s ease; }
+.premium .btn-primary:hover, .premium .btn-red:hover { background: var(--ink-hover); box-shadow: 0 0 0 4px var(--glow), 0 8px 30px var(--glow); }
+.premium .link-arrow { color: var(--accent-text); }
+.premium input:focus-visible { outline-color: var(--accent); }
+/* Logo : la tuile rouge passe à l'accent bleu sur l'aperçu (forme identique, drapeau d'origine intact). */
+:root:has(.premium) svg path[fill="#e0222c"] { fill: var(--accent); }
+/* En-tête et pied de page harmonisés. */
+:root:has(.premium) body > header { background: var(--header-bg); border-color: var(--line); }
+:root:has(.premium) body > footer { background: var(--page); border-color: var(--line); }
+/* Cartes : liseré fin, légère élévation et halo bleu au survol. */
 .pj-card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 28px;
-  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease;
+  border-radius: 24px;
+  transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease;
 }
-.pj-card:hover { border-color: var(--line-strong); transform: translateY(-3px); background: var(--panel-2); }
-/* Liseré tricolore : bleu, blanc, rouge du drapeau, discret. */
-.pj-tricolore {
-  height: 3px;
-  background: linear-gradient(90deg, #002395 0 33.33%, #ffffff 33.33% 66.66%, #ed2939 66.66% 100%);
-}
-/* Trame de points, très atténuée, propre à PickJust (fond de section). */
-.pj-dots {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-}
-.pj-fade-text {
-  background: linear-gradient(180deg, #fafafa 20%, #737373 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.pj-glow {
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), transparent);
-}
+.pj-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateY(-2px); box-shadow: 0 10px 40px -12px var(--glow); }
+/* Scène photo : les visuels fabricant (fond blanc, fondu par multiplication) reposent sur une lumière douce qui se
+ * fond dans la carte, sans rectangle visible ; le produit n'est ni recadré ni recoloré. */
+.premium .pj-stage.bg-visual { background: radial-gradient(ellipse 62% 58% at 50% 48%, var(--stage) 0%, var(--stage) 55%, var(--stage-edge) 100%); }
+.pj-tricolore { height: 2px; background: linear-gradient(90deg, #002395 0 33.33%, #ffffff 33.33% 66.66%, #ed2939 66.66% 100%); }
+.pj-dots { background-image: radial-gradient(circle, var(--dots) 1px, transparent 1.2px); background-size: 22px 22px; }
+.pj-fade-text { background: linear-gradient(180deg, var(--fade-from) 15%, var(--fade-to) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pj-glow { background: radial-gradient(closest-side, var(--glow), transparent); }
+.pj-accent { color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) {
   .pj-card, .pj-card:hover { transition: none; transform: none; }
 }
-/* Boutons principaux blancs, texte noir (y compris le formulaire de budget réutilisé). */
-.premium .btn-red { background: var(--ink); color: var(--on-ink); }
-.premium .btn-red:hover { background: var(--ink-hover); }
+:root:has(.premium) body > footer { margin-top: 4rem; }
