@@ -39,14 +39,14 @@ describe("Recherche tolérante REDMI", () => {
 });
 
 describe("Marques exclues", () => {
-  it("exactement les marques demandées, HONOR et POCO conservées", () => {
+  it("exactement les marques demandées, HONOR, POCO et Motorola conservées", () => {
     expect([...excludedBrands()].sort()).toEqual([
       "agm", "blackview", "cmf", "crosscall", "cubot", "doogee", "doro", "fairphone", "fossibot", "hmd", "htc", "huawei",
-      "iiif150", "infinix", "leica", "motorola", "nubia", "oukitel", "spc", "tcl", "ulefone", "umidigi", "unihertz",
+      "iiif150", "infinix", "leica", "nubia", "oukitel", "spc", "tcl", "ulefone", "umidigi", "unihertz",
     ]);
     expect(isExcludedBrand("honor")).toBe(false);
     expect(isExcludedBrand("poco")).toBe(false);
-    expect(isExcludedBrand("Motorola")).toBe(true);
+    expect(isExcludedBrand("Motorola")).toBe(false); // réintégrée le 04-12-2026 à la demande de l'éditeur
   });
 });
 
