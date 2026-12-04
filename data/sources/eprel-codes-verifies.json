@@ -1,0 +1,132 @@
+{
+ "_about": "Correspondances référence réglementaire → fiche du catalogue, pour les marques sans fichier de codes dédié. Chaque code est retenu seulement si (1) la fiche EPREL correspondante a été lue par l'API officielle (référence identique, marque identique) et (2) le rattachement du code au modèle commercial est établi par une source officielle distincte : tableau PSTI du fabricant (data/sources/psti-security-eol.json), jeu de données ouvert ANFR « DAS des téléphones mobiles », ou nom commercial déclaré par le fabricant dans la fiche EPREL elle-même. Un code attribué à plusieurs modèles par une source n'est pas retenu ici (OPPO CPH2801 et CPH2859 : chacun associé au F et au FS dans le tableau PSTI britannique) ; leur rattachement provient seulement de la page officielle OPPO France lue par l'import (Reno15 FS, Reno16 FS). Une fiche EPREL dont la mise sur le marché UE est terminée n'apparaît plus dans la liste de l'API et n'est donc pas rattachée (HONOR 400, Xiaomi 15, Nothing Phone (3a)…). Les pistes du dossier de recherche (réponses d'IA) ne suffisent jamais seules.",
+ "checked_at": "2026-12-04",
+ "models": {
+  "oppo-a6-pro-5g": {
+   "codes": [
+    "CPH2781"
+   ],
+   "eprel": "2424043",
+   "proof": "OPPO UK PSTI (CPH2781 = OPPO A6 Pro 5G)"
+  },
+  "oppo-find-x10": {
+   "codes": [
+    "CPH2911"
+   ],
+   "eprel": "2752326",
+   "proof": "OPPO UK PSTI (CPH2911 = OPPO Find X10)"
+  },
+  "oppo-find-x10-pro-max": {
+   "codes": [
+    "CPH2913"
+   ],
+   "eprel": "2748152",
+   "proof": "OPPO UK PSTI (CPH2913 = OPPO Find X10 Pro Max)"
+  },
+  "oppo-find-x9-ultra": {
+   "codes": [
+    "CPH2841"
+   ],
+   "eprel": "2595467",
+   "proof": "OPPO UK PSTI (CPH2841 = OPPO Find X9 Ultra)"
+  },
+  "oppo-reno16": {
+   "codes": [
+    "CPH2865"
+   ],
+   "eprel": "2649586",
+   "proof": "OPPO UK PSTI (CPH2865 = OPPO Reno16 5G)"
+  },
+  "oppo-reno16-pro": {
+   "codes": [
+    "CPH2863"
+   ],
+   "eprel": "2588501",
+   "proof": "OPPO UK PSTI (CPH2863 = OPPO Reno16 Pro 5G)"
+  },
+  "honor-400": {
+   "codes": [
+    "DNY-NX9"
+   ],
+   "eprel": "2327958",
+   "proof": "ANFR, données ouvertes DAS : « HONOR 400 (DNY-NX9) »"
+  },
+  "honor-400-lite": {
+   "codes": [
+    "ABR-NX1"
+   ],
+   "eprel": "2335727",
+   "proof": "ANFR, données ouvertes DAS : « HONOR 400 LITE (ABR-NX1) »"
+  },
+  "xiaomi-15": {
+   "codes": [
+    "24129PN74G"
+   ],
+   "eprel": "2277265",
+   "proof": "ANFR, données ouvertes DAS : « XIAOMI 15 (24129PN74G) »"
+  },
+  "nothing-phone-3a": {
+   "codes": [
+    "A059"
+   ],
+   "eprel": "2179652",
+   "proof": "ANFR, données ouvertes DAS : « NOTHING PHONE 3A (A059) »"
+  },
+  "motorola-moto-g56-5g": {
+   "codes": [
+    "XT2529-2"
+   ],
+   "eprel": "2266109",
+   "proof": "fiche EPREL 2266109 : nom commercial « g56 5G (XT2529-2) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-edge-60-fusion": {
+   "codes": [
+    "XT2503-4"
+   ],
+   "eprel": "2264664",
+   "proof": "fiche EPREL 2264664 : nom commercial « edge 60 fusion (XT2503-4) » déclaré par Motorola dans la fiche elle-même ; ANFR, données ouvertes DAS : « MOTOROLA EDGE 60 Fusion (XT2503-4) »"
+  },
+  "motorola-edge-60-pro": {
+   "codes": [
+    "XT2507-1"
+   ],
+   "eprel": "2266111",
+   "proof": "fiche EPREL 2266111 : nom commercial « edge 60 pro (XT2507-1) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-edge-70": {
+   "codes": [
+    "XT2601-2"
+   ],
+   "eprel": "2464250",
+   "proof": "fiche EPREL 2464250 : nom commercial « edge 70 (XT2601-2) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-edge-70-fusion": {
+   "codes": [
+    "XT2605-2"
+   ],
+   "eprel": "2582967",
+   "proof": "fiche EPREL 2582967 : nom commercial « edge 70 fusion (XT2605-2) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-edge-70-pro": {
+   "codes": [
+    "XT2607-1"
+   ],
+   "eprel": "2648502",
+   "proof": "fiche EPREL 2648502 : nom commercial « edge 70 pro (XT2607-1) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-moto-g57-power": {
+   "codes": [
+    "XT2537-5"
+   ],
+   "eprel": "2499219",
+   "proof": "fiche EPREL 2499219 : nom commercial « g57 power (XT2537-5) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "motorola-moto-g77": {
+   "codes": [
+    "XT2621-4"
+   ],
+   "eprel": "2558400",
+   "proof": "fiche EPREL 2558400 : nom commercial « g77 (XT2621-4) » déclaré par Motorola dans la fiche elle-même"
+  }
+ }
+}

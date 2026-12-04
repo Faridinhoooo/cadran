@@ -58,6 +58,9 @@ export interface EprelRecord {
 /** Code réglementaire comparable : « SM-S947B/DS » → « SMS947B », « 2409BRN2CL » inchangé. */
 export const codeKey = (c: string) => c.toUpperCase().replace(/\/DS$|\/DSN$/, "").replace(/[^A-Z0-9]/g, "");
 
+/** Code entre parenthèses quand le fabricant déclare « nom (code) » : « edge 70 (XT2601-2) » → « XT2601-2 ». */
+export const innerCode = (id: string) => id.match(/\(([A-Za-z0-9-]{4,})\)\s*$/)?.[1] ?? null;
+
 /** Nom comparable, sans marque ni réseau : « Galaxy A57 5G » → « galaxya57 ». */
 export const nameKey = (s: string) =>
   normalize(s).replace(/\b(apple|samsung|google|xiaomi|honor|oppo|oneplus|realme|vivo|sony|nothing|asus|zte)\b/g, " ")
@@ -179,9 +182,10 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
   } catch (e) { stats.notes.push(`données ANFR indisponibles (${(e as Error).message})`); }
 
   // 4. Xiaomi, REDMI, POCO : références des étiquettes et fiches officielles (fichier versionné)
-  //    et Google : numéros de modèle européens des guides réglementaires officiels.
+  //    et Google : numéros de modèle européens des guides réglementaires officiels ;
+  //    autres marques : correspondances code → modèle confirmées par deux sources officielles (eprel-codes-verifies.json).
   const known = new Set(models.map((m) => m.id));
-  for (const file of ["xiaomi-eprel-codes.json", "google-eprel-codes.json"]) {
+  for (const file of ["xiaomi-eprel-codes.json", "google-eprel-codes.json", "eprel-codes-verifies.json"]) {
     const xf = path.join(process.cwd(), "data", "sources", file);
     if (!fs.existsSync(xf)) continue;
     for (const [id, e] of Object.entries((JSON.parse(fs.readFileSync(xf, "utf8")).models ?? {}) as Record<string, { codes: string[] }>))
@@ -193,7 +197,8 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
   let unmatched = 0;
   for (const r of records) {
     const brands = brandsFor(r.supplierOrTrademark);
-    const id = codeToModel.get(codeKey(r.modelIdentifier)) ?? (brands.length ? findByName(brands, r.modelIdentifier) : null);
+    const id = codeToModel.get(codeKey(r.modelIdentifier)) ?? codeToModel.get(codeKey(innerCode(r.modelIdentifier) ?? "")) ??
+      (brands.length ? findByName(brands, r.modelIdentifier) : null);
     if (!id) { unmatched++; continue; }
     // Plusieurs fiches pour un modèle (variantes régionales) : celle vendue dans toute l'UE, sinon la plus récente.
     const prev = chosen.get(id);

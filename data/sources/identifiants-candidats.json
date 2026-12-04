@@ -1,6 +1,6 @@
 {
- "_about": "Identifiants commerciaux (EAN/GTIN, référence fabricant) relevés à la main pour les fiches Xiaomi, REDMI et POCO, distincts des références réglementaires (regulatory_ref : numéro de modèle de l'étiquette énergie). AUCUN n'est validé : chaque identifiant reste une proposition de rapprochement (fichier local data/flux-propositions, écran /admin/rapprochements) jusqu'à une validation manuelle, seule à écrire correspondances-flux.json. Clé EAN-13 contrôlée ; Open Icecat interrogé (contenu Xiaomi réservé à l'offre payante, non consultée). Aucune donnée marchande.",
- "checked_at": "2026-12-03",
+ "_about": "Identifiants commerciaux (EAN/GTIN, référence fabricant) relevés à la main (Xiaomi, REDMI, POCO) ou lus dans des documents de fabricants (Samsung, Motorola, OPPO), distincts des références réglementaires (regulatory_ref : numéro de modèle de l'étiquette énergie). AUCUN n'est validé : chaque identifiant reste une proposition de rapprochement (fichier local data/flux-propositions, écran /admin/rapprochements) jusqu'à une validation manuelle, seule à écrire correspondances-flux.json. Clé EAN-13 contrôlée ; Open Icecat interrogé (contenu Xiaomi réservé à l'offre payante, non consultée). Aucune donnée marchande.",
+ "checked_at": "2026-12-04",
  "identifiers": [
   {
    "scheme": "gtin",
@@ -705,6 +705,753 @@
     "inconnu ou réservé dans Icecat"
    ],
    "noted_at": "2026-12-03"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806095851792",
+   "model_id": "samsung-galaxy-s25",
+   "regulatory_ref": "SM-S931B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095851792 ↔ référence SM-S931BZSDEUB lue sur la même ligne du document",
+    "dossier : 128 Go ; le document Samsung donne 256 Go (suffixe D)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S931BZSDEUB",
+   "model_id": "samsung-galaxy-s25",
+   "regulatory_ref": "SM-S931B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095851792 ↔ référence SM-S931BZSDEUB lue sur la même ligne du document",
+    "dossier : 128 Go ; le document Samsung donne 256 Go (suffixe D)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097644569",
+   "model_id": "samsung-galaxy-s25-fe",
+   "regulatory_ref": "SM-S731B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "blanc",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806097644569 ↔ référence SM-S731BZWDEUB lue sur la même ligne du document",
+    "dossier : 128 Go ; le document Samsung donne 256 Go (suffixe D)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S731BZWDEUB",
+   "model_id": "samsung-galaxy-s25-fe",
+   "regulatory_ref": "SM-S731B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "blanc",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806097644569 ↔ référence SM-S731BZWDEUB lue sur la même ligne du document",
+    "dossier : 128 Go ; le document Samsung donne 256 Go (suffixe D)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806095857725",
+   "model_id": "samsung-galaxy-s25-plus",
+   "regulatory_ref": "SM-S936B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095857725 ↔ référence SM-S936BZSDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S936BZSDEUB",
+   "model_id": "samsung-galaxy-s25-plus",
+   "regulatory_ref": "SM-S936B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095857725 ↔ référence SM-S936BZSDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806095857602",
+   "model_id": "samsung-galaxy-s25-plus",
+   "regulatory_ref": "SM-S936B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095857602 ↔ référence SM-S936BZSGEUB lue sur la même ligne du document",
+    "colonne capacité décalée dans le PDF ; suffixe G = 512 Go comme dans les autres lignes du même document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S936BZSGEUB",
+   "model_id": "samsung-galaxy-s25-plus",
+   "regulatory_ref": "SM-S936B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "argent (Silver Shadow)",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "paire EAN 8806095857602 ↔ référence SM-S936BZSGEUB lue sur la même ligne du document",
+    "colonne capacité décalée dans le PDF ; suffixe G = 512 Go comme dans les autres lignes du même document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097325932",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097325932 ↔ référence SM-S937BZSDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S937BZSDEUB",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "argent titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097325932 ↔ référence SM-S937BZSDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097326175",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "argent titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097326175 ↔ référence SM-S937BZSGEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S937BZSGEUB",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "argent titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097326175 ↔ référence SM-S937BZSGEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097326021",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "noir titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097326021 ↔ référence SM-S937BZKDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S937BZKDEUB",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "noir titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097326021 ↔ référence SM-S937BZKDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097325970",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "noir titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097325970 ↔ référence SM-S937BZKGEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S937BZKGEUB",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "noir titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097325970 ↔ référence SM-S937BZKGEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806097351030",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "bleu clair titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097351030 ↔ référence SM-S937BLBDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S937BLBDEUB",
+   "model_id": "samsung-galaxy-s25-edge",
+   "regulatory_ref": "SM-S937B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "bleu clair titane",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung Electronics France — modalités de l'offre de remboursement S24/S25/Z (PDF) — https://api.my-samsung.com/UploadImages/terms/TermsConditionsLegal_89324.pdf (consulté le 2026-12-04)",
+    "document fabricant : Fiche logistique Samsung Galaxy S25 Edge (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806097350989_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806097351030 ↔ référence SM-S937BLBDEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806099353476",
+   "model_id": "samsung-galaxy-a27-5g",
+   "regulatory_ref": "SM-A276B",
+   "ram_gb": null,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Fiche logistique Samsung Galaxy A27 5G (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806099353537_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806099353476 ↔ référence SM-A276BZKBEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-A276BZKBEUB",
+   "model_id": "samsung-galaxy-a27-5g",
+   "regulatory_ref": "SM-A276B",
+   "ram_gb": null,
+   "storage_gb": 128,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Fiche logistique Samsung Galaxy A27 5G (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806099353537_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806099353476 ↔ référence SM-A276BZKBEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "8806099353537",
+   "model_id": "samsung-galaxy-a27-5g",
+   "regulatory_ref": "SM-A276B",
+   "ram_gb": null,
+   "storage_gb": 128,
+   "color": "bleu",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Fiche logistique Samsung Galaxy A27 5G (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806099353537_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806099353537 ↔ référence SM-A276BZBBEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-A276BZBBEUB",
+   "model_id": "samsung-galaxy-a27-5g",
+   "regulatory_ref": "SM-A276B",
+   "ram_gb": null,
+   "storage_gb": 128,
+   "color": "bleu",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Fiche logistique Samsung Galaxy A27 5G (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/8806099353537_f_0 (consulté le 2026-12-04)",
+    "paire EAN 8806099353537 ↔ référence SM-A276BZBBEUB lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "0840493617206",
+   "model_id": "motorola-moto-g77",
+   "regulatory_ref": "XT2621-4",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "Pantone Black Olive",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Fiche produit Motorola moto g77 XT2621-4 (PDF constructeur hébergé par bueromarkt-ag) — https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/pbaw0036es.pdf (consulté le 2026-12-04)",
+    "paire EAN 0840493617206 ↔ référence PBAW0036ES lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "PBAW0036ES",
+   "model_id": "motorola-moto-g77",
+   "regulatory_ref": "XT2621-4",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "Pantone Black Olive",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Fiche produit Motorola moto g77 XT2621-4 (PDF constructeur hébergé par bueromarkt-ag) — https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/pbaw0036es.pdf (consulté le 2026-12-04)",
+    "paire EAN 0840493617206 ↔ référence PBAW0036ES lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "0840493617213",
+   "model_id": "motorola-moto-g77",
+   "regulatory_ref": "XT2621-4",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "Pantone Shaded Spruce",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Fiche produit Motorola moto g77 XT2621-4 (PDF constructeur hébergé par bueromarkt-ag) — https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/pbaw0036es.pdf (consulté le 2026-12-04)",
+    "paire EAN 0840493617213 ↔ référence PBAW0037ES lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "PBAW0037ES",
+   "model_id": "motorola-moto-g77",
+   "regulatory_ref": "XT2621-4",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "Pantone Shaded Spruce",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Fiche produit Motorola moto g77 XT2621-4 (PDF constructeur hébergé par bueromarkt-ag) — https://cdn.bueromarkt-ag.de/downloads/produktdatenblaetter/pbaw0036es.pdf (consulté le 2026-12-04)",
+    "paire EAN 0840493617213 ↔ référence PBAW0037ES lue sur la même ligne du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6942675417919",
+   "model_id": "oppo-find-x10-pro-max",
+   "regulatory_ref": "CPH2913",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": "Luna White",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non établie par le document"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Modalités ODR OPPO Find X10 / X10 Pro Max (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/2.B.com/Commerce/EMS/odr126micu.pdf (consulté le 2026-12-04)",
+    "capacité absente du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "gtin",
+   "value": "6942675417803",
+   "model_id": "oppo-find-x10-pro-max",
+   "regulatory_ref": "CPH2913",
+   "ram_gb": null,
+   "storage_gb": null,
+   "color": "Titanium Grey",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "incomplet",
+   "blockers": [
+    "capacité non établie par le document"
+   ],
+   "evidence": [
+    "clé de contrôle EAN-13 valide",
+    "document fabricant : Modalités ODR OPPO Find X10 / X10 Pro Max (PDF hébergé par Boulanger) — https://boulanger.scene7.com/is/content/Boulanger/2.B.com/Commerce/EMS/odr126micu.pdf (consulté le 2026-12-04)",
+    "capacité absente du document",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S947BZKDEUB",
+   "model_id": "samsung-galaxy-s26-plus",
+   "regulatory_ref": "SM-S947B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S947BZKGEUB",
+   "model_id": "samsung-galaxy-s26-plus",
+   "regulatory_ref": "SM-S947B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S947BZWDEUB",
+   "model_id": "samsung-galaxy-s26-plus",
+   "regulatory_ref": "SM-S947B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "blanc",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S947BZWGEUB",
+   "model_id": "samsung-galaxy-s26-plus",
+   "regulatory_ref": "SM-S947B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "blanc",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S948BZKDEUB",
+   "model_id": "samsung-galaxy-s26-ultra",
+   "regulatory_ref": "SM-S948B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S948BZKGEUB",
+   "model_id": "samsung-galaxy-s26-ultra",
+   "regulatory_ref": "SM-S948B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S948BZKHEUB",
+   "model_id": "samsung-galaxy-s26-ultra",
+   "regulatory_ref": "SM-S948B",
+   "ram_gb": null,
+   "storage_gb": 1024,
+   "color": "noir",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S741BZKDEUB",
+   "model_id": "samsung-galaxy-s26-fe",
+   "regulatory_ref": "SM-S741B",
+   "ram_gb": null,
+   "storage_gb": 128,
+   "color": "graphite",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S741BZKGEUB",
+   "model_id": "samsung-galaxy-s26-fe",
+   "regulatory_ref": "SM-S741B",
+   "ram_gb": null,
+   "storage_gb": 256,
+   "color": "graphite",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
+  },
+  {
+   "scheme": "mpn",
+   "value": "SM-S741BZKIEUB",
+   "model_id": "samsung-galaxy-s26-fe",
+   "regulatory_ref": "SM-S741B",
+   "ram_gb": null,
+   "storage_gb": 512,
+   "color": "graphite",
+   "region": "FR",
+   "condition": "neuf",
+   "status": "a_valider",
+   "blockers": [],
+   "evidence": [
+    "document fabricant : Samsung France — page de l'offre de remboursement Galaxy S26 (tableau des références) — https://www.samsung.com/fr/offer/cashback/galaxy-s26-series-14526/ (consulté le 2026-12-04)",
+    "piste initiale : dossier de recherche du 2026-12-04 (réponses d'IA), confirmée uniquement par le document cité"
+   ],
+   "noted_at": "2026-12-04"
   }
  ]
 }
