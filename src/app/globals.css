@@ -388,8 +388,7 @@ html.theme-switching * {
 }
 
 /*
- * Proposition de refonte « premium » (aperçu local /apercu/accueil). Tout est limité aux pages contenant .premium
- * (:root:has(.premium)) : le reste du site est inchangé. Interface monochrome (noir, blanc, anthracite, gris perle,
+ * Charte PICKJUST : appliquée à tout le site via la classe .premium posée sur <body> (:root:has(.premium)). Interface monochrome (noir, blanc, anthracite, gris perle,
  * argent) ; seuls le tricolore et les couleurs fonctionnelles (état des prix) restent en couleur.
  * Mode clair par défaut ; le mode sombre s'applique seulement sur choix de l'utilisateur (data-theme mémorisé).
  */
@@ -409,6 +408,7 @@ html.theme-switching * {
   --accent-text: #0a0a0a;
   --red: #0a0a0a;
   --red-soft: #f1f2f4;
+  --red-deep: #272b30;
   --soft: #f1f2f4; /* gris perle */
   --glow: rgba(10, 10, 10, 0.06);
   --logo-a: #525861; --logo-b: #272b30; --logo-c: #090909; --logo-tag: #525252; --logo-white-edge: #dddddd;
@@ -438,6 +438,7 @@ html.theme-switching * {
   --accent-text: #fafafa;
   --red: #fafafa;
   --red-soft: #1e1e1e;
+  --red-deep: #e2e5e9;
   --soft: #1e1e1e;
   --glow: rgba(255, 255, 255, 0.07);
   --logo-a: #ffffff; --logo-b: #e2e5e9; --logo-c: #707780; --logo-tag: #b5b5b5; --logo-white-edge: none;
@@ -483,8 +484,6 @@ html.theme-switching * {
 @media (prefers-reduced-motion: reduce) {
   .pj-card, .pj-card:hover { transition: none; transform: none; }
 }
-/* Logo et pied de page : version actuelle hors aperçu, nouvelle version sur l'aperçu. */
-.pj-logo-new, .pj-footer-new { display: none; }
-:root:has(.premium) .pj-logo-old, :root:has(.premium) .pj-footer-old { display: none; }
-:root:has(.premium) .pj-logo-new { display: inline-flex; }
-:root:has(.premium) .pj-footer-new { display: block; }
+/* Aplats « rouges » historiques (bandeau meilleur choix, barre de progression) : encre monochrome. */
+:root:has(.premium) .bg-red { background-color: var(--ink); }
+:root:has(.premium) .bg-red.text-white { color: var(--on-ink); }

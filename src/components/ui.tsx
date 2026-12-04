@@ -11,15 +11,15 @@ export function PhoneIllustration({ className = "" }: { className?: string }) {
   const body = { fontFamily: "var(--font-body), system-ui, sans-serif" };
   const row = (y: number, first: boolean, w1: number, w2: number) => (
     <g key={y}>
-      <rect x="34" y={y} width="252" height="104" rx="18" fill={first ? "#ffffff" : "#f4f4f6"} stroke={first ? "#e0222c" : "none"} strokeWidth="2.5" />
+      <rect x="34" y={y} width="252" height="104" rx="18" fill={first ? "#ffffff" : "#f4f4f6"} stroke={first ? "#272b30" : "none"} strokeWidth="2.5" />
       <rect x="48" y={y + 14} width="48" height="76" rx="10" fill={first ? "#f4f4f6" : "#e9e9ee"} />
       <rect x="62" y={y + 20} width="20" height="5" rx="2.5" fill="#cfcfd6" />
-      <text x="110" y={y + 30} fontSize="12" fontWeight="600" fill={first ? "#e0222c" : "#8b8b94"} style={body}>{first ? "N°1 · Meilleur choix" : `N°${y > 300 ? 3 : 2}`}</text>
+      <text x="110" y={y + 30} fontSize="12" fontWeight="600" fill={first ? "#272b30" : "#8b8b94"} style={body}>{first ? "N°1 · Meilleur choix" : `N°${y > 300 ? 3 : 2}`}</text>
       <rect x="110" y={y + 40} width={w1} height="11" rx="5.5" fill="#111114" />
       <rect x="110" y={y + 62} width="160" height="7" rx="3.5" fill="#e3e3e8" />
-      <rect x="110" y={y + 62} width={w2} height="7" rx="3.5" fill={first ? "#e0222c" : "#9a9aa3"} />
+      <rect x="110" y={y + 62} width={w2} height="7" rx="3.5" fill={first ? "#272b30" : "#9a9aa3"} />
       <rect x="110" y={y + 78} width="160" height="7" rx="3.5" fill="#e3e3e8" />
-      <rect x="110" y={y + 78} width={w2 - 24} height="7" rx="3.5" fill={first ? "#22c55e" : "#b7b7bf"} />
+      <rect x="110" y={y + 78} width={w2 - 24} height="7" rx="3.5" fill={first ? "#6b7079" : "#b7b7bf"} />
     </g>
   );
   return (

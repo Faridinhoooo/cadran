@@ -39,6 +39,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   if (sp.offre === "1") list = list.filter((m) => m.minNew !== null || m.minRefurb !== null);
   const max = Number(sp.max);
   if (max > 0) list = list.filter((m) => [m.minNew, m.minRefurb].some((p) => p !== null && p <= max));
+  // Prix min : le prix le plus bas affiché dépasse ce montant (même règle que les catégories de l'accueil).
+  const min = Number(sp.min);
+  if (min > 0) list = list.filter((m) => Math.min(m.minNew ?? Infinity, m.minRefurb ?? Infinity) > min && (m.minNew !== null || m.minRefurb !== null));
   for (const m of list) { const f = placeModel(m).family?.id; if (f) familyCount.set(f, (familyCount.get(f) ?? 0) + 1); }
   if (sp.gamme) list = list.filter((m) => placeModel(m).family?.id === sp.gamme);
   if (sp.tri === "prix") list = [...list].sort((a, b) => (Math.min(a.minNew ?? 1e9, a.minRefurb ?? 1e9) - Math.min(b.minNew ?? 1e9, b.minRefurb ?? 1e9)));
@@ -82,6 +85,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <form action="/catalogue" method="get" className="mt-6 grid gap-3 md:grid-cols-[1fr_auto_auto_auto_auto_auto] items-end bg-panel rounded-3xl p-4" role="search">
         {sp.marque && <input type="hidden" name="marque" value={sp.marque} />}
         {sp.gamme && <input type="hidden" name="gamme" value={sp.gamme} />}
+        {sp.min && <input type="hidden" name="min" value={sp.min} />}
         <label className="grid gap-1">
           <span className="text-sm font-semibold">Rechercher un modèle, une marque ou une gamme</span>
           <input name="q" defaultValue={q} placeholder="ex. Galaxy A, Redmi Note, One Plus 12" className="bg-page border border-line rounded-xl px-3 py-3" />

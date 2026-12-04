@@ -9,7 +9,7 @@ const KEY = "pickjust-theme";
 function current(): Theme {
   const set = document.documentElement.dataset.theme;
   if (set === "light" || set === "dark") return set;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 /** Bouton soleil / lune de l'en-tête : bascule entre thème clair et thème sombre. */
@@ -61,4 +61,4 @@ export function ThemeToggle() {
 }
 
 /** Script posé dans <head> : applique le choix enregistré avant le premier affichage (pas de flash blanc). */
-export const themeInitScript = `try{var t=localStorage.getItem("${KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+export const themeInitScript = `try{var t=localStorage.getItem("${KEY}");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}`;

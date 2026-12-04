@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
-import { FrenchFlag, Logo } from "@/components/Logo";
+import { FrenchFlag } from "@/components/Logo";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeaderSearch } from "@/components/HeaderSearch";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description: "Entre ton budget, réponds à 3 questions rapides et découvre quel smartphone acheter, dans quel état et pourquoi.",
 };
 
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }], width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fafafa", width: "device-width", initialScale: 1 };
 
 
 
@@ -34,19 +34,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen flex flex-col">
+      <body className="premium min-h-screen flex flex-col">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-secondary">
           Aller au contenu
         </a>
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
-            <Link href="/" aria-label="PickJust, accueil" className="shrink-0">
-              <span className="pj-logo-old">
-                <span className="sm:hidden"><Logo size={22} /></span>
-                <span className="hidden sm:block"><Logo size={28} /></span>
-              </span>
-              {/* Nouvelle identité : visible seulement sur l'aperçu local (.premium), voir globals.css. */}
-              <span className="pj-logo-new items-center gap-2">
+            <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">
+              <span className="inline-flex items-center gap-2">
                 <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
                 <FrenchFlag height={10} />
               </span>
