@@ -71,6 +71,18 @@ describe("tableau 2023–2026", () => {
     expect(db.prepare("SELECT value, level FROM specs WHERE model_id='samsung-galaxy-a26-5g' AND key='chip'").get()).toEqual({ value: '"Exynos 1380"', level: "officiel" });
     expect(db.prepare("SELECT value FROM specs WHERE model_id='samsung-galaxy-a57-5g' AND key='chip'").get()).toEqual({ value: '"Autre"' });
   });
+  it("relevés officiels : corrigent une valeur Open Icecat désignée, qu'un nouvel import Icecat ne peut plus réécrire", () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(`CREATE TABLE models (id TEXT, brand_id TEXT, name TEXT, is_test INTEGER DEFAULT 0);
+      CREATE TABLE specs (model_id TEXT, key TEXT, value TEXT, kind TEXT, source_name TEXT, source_url TEXT, checked_at TEXT, level TEXT, PRIMARY KEY (model_id, key, kind));
+      INSERT INTO models (id, brand_id, name) VALUES ('samsung-galaxy-z-flip8','samsung','Galaxy Z Flip8');
+      INSERT INTO specs VALUES ('samsung-galaxy-z-flip8','expandable','true','annonce','Open Icecat',NULL,NULL,'autorise');`);
+    expect(importReleves(db).replaced).toBe(1);
+    expect(db.prepare("SELECT value, level FROM specs WHERE model_id='samsung-galaxy-z-flip8' AND key='expandable'").get()).toEqual({ value: "false", level: "officiel" });
+    // Même garde que l'upsert Icecat : seules les lignes editorial/autorise sont réécrites.
+    db.prepare("UPDATE specs SET value='true' WHERE model_id='samsung-galaxy-z-flip8' AND key='expandable' AND level IN ('editorial','autorise')").run();
+    expect(db.prepare("SELECT value FROM specs WHERE model_id='samsung-galaxy-z-flip8' AND key='expandable'").get()).toEqual({ value: "false" });
+  });
   it("relevés officiels : capacités ajoutées seulement si absentes", () => {
     const db = new DatabaseSync(":memory:");
     db.exec(`CREATE TABLE models (id TEXT, brand_id TEXT, name TEXT, is_test INTEGER DEFAULT 0);

@@ -132,7 +132,7 @@ export function importTableau(db: DatabaseSync): TableauResult {
 
 // ───────────── Relevés manuels sur pages officielles (data/sources/official-releves.json) ─────────────
 
-interface Releves { checked_at: string; sources: Record<string, string>; models: Record<string, { src: string; url: string; values: Record<string, unknown>; replaceEditorial?: string[]; note?: string;
+interface Releves { checked_at: string; sources: Record<string, string>; models: Record<string, { src: string; url: string; values: Record<string, unknown>; replaceEditorial?: string[]; correctAuthorized?: string[]; note?: string;
   /** Capacités (et RAM) lues sur la page officielle : ajoutées seulement si absentes, jamais modifiées. */
   configs?: { storage: number; ram: number | null }[] }> }
 
@@ -141,6 +141,8 @@ interface Releves { checked_at: string; sources: Record<string, string>; models:
  * encore en ligne. Niveau « officiel » avec l'URL de la page ; complète uniquement les champs vides.
  * Exception explicite : les clés listées dans `replaceEditorial` remplacent une valeur de niveau « editorial »
  * (saisie à revérifier), jamais une valeur officielle ou autorisée.
+ * Correction explicite : les clés listées dans `correctAuthorized` remplacent aussi une valeur « autorise » (Open Icecat)
+ * reconnue fausse ; passée au niveau « officiel », elle n'est plus jamais réécrite par un import Icecat ultérieur.
  */
 export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), "data", "sources", "official-releves.json")) {
   const data = JSON.parse(fs.readFileSync(file, "utf8")) as Releves;
@@ -149,6 +151,8 @@ export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), 
     ON CONFLICT(model_id, key, kind) DO NOTHING`);
   const replace = db.prepare(`UPDATE specs SET value=?, source_name=?, source_url=?, checked_at=?, level='officiel'
     WHERE model_id=? AND key=? AND kind='annonce' AND level='editorial'`);
+  const correct = db.prepare(`UPDATE specs SET value=?, source_name=?, source_url=?, checked_at=?, level='officiel'
+    WHERE model_id=? AND key=? AND kind='annonce' AND level IN ('editorial','autorise')`);
   let addConfig: ReturnType<DatabaseSync["prepare"]> | null = null;
   const res = { filled: 0, replaced: 0, configs: 0, unknown: [] as string[] };
   for (const [id, m] of Object.entries(data.models)) {
@@ -157,7 +161,8 @@ export function importReleves(db: DatabaseSync, file = path.join(process.cwd(), 
     for (const [k, v] of Object.entries(m.values)) {
       const added = Number(put.run(id, k, JSON.stringify(v), src, m.url, data.checked_at).changes);
       res.filled += added;
-      if (!added && m.replaceEditorial?.includes(k)) res.replaced += Number(replace.run(JSON.stringify(v), src, m.url, data.checked_at, id, k).changes);
+      if (!added && m.correctAuthorized?.includes(k)) res.replaced += Number(correct.run(JSON.stringify(v), src, m.url, data.checked_at, id, k).changes);
+      else if (!added && m.replaceEditorial?.includes(k)) res.replaced += Number(replace.run(JSON.stringify(v), src, m.url, data.checked_at, id, k).changes);
     }
     for (const c of m.configs ?? []) {
       addConfig ??= db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING");

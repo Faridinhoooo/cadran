@@ -22,6 +22,17 @@
   "realme-fr": "realme France — page produit officielle (realme.com/fr)"
  },
  "models": {
+  "samsung-galaxy-z-flip8": {
+   "src": "samsung-fr",
+   "url": "https://www.samsung.com/fr/smartphones/galaxy-z-flip8/specs/",
+   "values": {
+    "expandable": false
+   },
+   "correctAuthorized": [
+    "expandable"
+   ],
+   "note": "aucune mémoire externe dans la rubrique Stockage/Mémoire ; correction éditoriale de la donnée Open Icecat"
+  },
   "apple-iphone-14-pro-max": {
    "src": "apple",
    "url": "https://support.apple.com/fr-fr/111846",
