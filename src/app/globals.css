@@ -104,8 +104,14 @@
   --font-display: var(--font-display);
 }
 
+/*
+ * « only light » : le thème clair interdit l'assombrissement automatique des navigateurs intégrés (WebView Android de
+ * Snapchat, Instagram, etc. en mode sombre). Sans « only », ces WebView jugent la page dépourvue de thème sombre et
+ * l'assombrissent elles-mêmes (logo invisible, photos ternies, retour au thème clair impossible). Le thème sombre du
+ * site reste déclaré « dark ».
+ */
 html {
-  color-scheme: light;
+  color-scheme: only light;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -420,7 +426,7 @@ html.theme-switching * {
   --fade-to: #6b7079;
   --dots: rgba(10, 10, 10, 0.06);
   --header-bg: rgba(250, 250, 250, 0.82);
-  color-scheme: light;
+  color-scheme: only light;
 }
 :root[data-theme="dark"]:has(.premium) {
   --page: #090909;

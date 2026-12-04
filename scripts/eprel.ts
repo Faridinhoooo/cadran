@@ -220,6 +220,7 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
   const sigCount = new Map<string, Set<string>>();
   for (const [id, r] of chosen) sigCount.set(sig(r), new Set([...(sigCount.get(sig(r)) ?? []), id]));
   let rejected = 0;
+  const rejectedIds = new Set<string>();
   for (const [id, r] of [...chosen]) {
     const known = db.prepare("SELECT value FROM specs WHERE model_id=? AND key='battery_mah' AND kind='annonce'").get(id) as { value: string } | undefined;
     const typical = known ? Number(JSON.parse(known.value)) : null;
@@ -227,25 +228,29 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
     const copied = (sigCount.get(sig(r))?.size ?? 0) > 1;
     if (ratio < 0.88 || ratio > 1.05 || copied) {
       chosen.delete(id);
+      rejectedIds.add(id);
       rejected++;
       stats.notes.push(`fiche EPREL écartée pour ${id} (${r.modelIdentifier}) : ${copied ? "valeurs identiques à d'autres modèles" : `capacité ${r.ratedBatteryCapacity} mAh incohérente avec ${typical} mAh publiés`}`);
     }
   }
 
+  const fresh: EprelReleve["models"] = {};
   for (const [id, r] of chosen) {
     const url = `https://eprel.ec.europa.eu/screen/product/${GROUP}/${r.eprelRegistrationNumber}`;
+    const values = eprelValues(r);
     // Autonomie selon le protocole commun de l'étiquette : la seule mesure comparable entre toutes les marques.
-    put(id, "autonomy_h", "mesure", r.batteryEndurancePerCycleInHours, url, true);
-    put(id, "battery_mah", "annonce", r.ratedBatteryCapacity, url, false);
-    put(id, "eu_battery_cycles", "annonce", r.batteryEnduranceInCycles ? r.batteryEnduranceInCycles * 100 : null, url, true);
-    put(id, "eu_repairability", "annonce", r.repairabilityClass, url, true);
-    put(id, "eu_drop_class", "annonce", r.repeatedFreeFallReliabilityClass, url, true);
-    put(id, "eu_update_years", "annonce", r.minYearsSoftwareUpdates, url, true);
-    put(id, "eu_energy_class", "annonce", r.energyClass, url, true);
-    put(id, "ip", "annonce", r.ingressProtectionRating, url, false);
+    for (const [key, kind, over] of EPREL_KEYS) put(id, key, kind, values[key], url, over);
+    fresh[id] = { registration: String(r.eprelRegistrationNumber), checked_at: today, values };
   }
+  // Réponse du jour fusionnée avec le relevé précédent : une valeur officielle absente aujourd'hui (réponse incomplète,
+  // fiche non rattachée) est conservée avec sa date et réappliquée ; une nouvelle valeur officielle la remplace.
+  const merged = mergeEprelReleve(readEprelReleve(root), fresh);
+  // Fiche écartée aujourd'hui par un garde-fou : ses anciennes valeurs restent dans le fichier mais ne sont pas réappliquées.
+  const kept = applyKept(db, stats, merged.file, new Set(chosen.keys()), new Date(), rejectedIds);
+  if (kept) stats.notes.push(`${kept} valeur(s) EPREL absente(s) de la réponse du jour reprise(s) du relevé précédent`);
+  if (merged.corrected) stats.notes.push(`${merged.corrected} valeur(s) EPREL corrigée(s) par la réponse du jour`);
   // Relevé local mis à jour depuis l'API (hors build Vercel, dont le disque n'est pas conservé).
-  if (process.env.VERCEL !== "1") writeEprelReleve(db, root);
+  if (process.env.VERCEL !== "1") fs.writeFileSync(relevePath(root), JSON.stringify(merged.file, null, 2) + "\n");
   if (process.env.EPREL_DEBUG) for (const [id, r] of chosen) stats.notes.push(`  ${id} ← ${r.supplierOrTrademark} ${r.modelIdentifier} (${r.ratedBatteryCapacity} mAh, ${r.batteryEndurancePerCycleInHours} h)`);
   stats.notes.push(`${records.length} fiches smartphone EPREL ; ${chosen.size} modèles du catalogue rattachés ; ${unmatched} fiches sans correspondance certaine (ignorées) ; ${rejected} écartées par les garde-fous ; ${codeToModel.size} codes connus`);
 }
@@ -285,10 +290,75 @@ function putEprel(db: DatabaseSync, stats: Stats, id: string, key: string, kind:
   stats.updated++;
 }
 
-export interface EprelReleve { _about: string; checked_at: string; models: Record<string, { registration: string; checked_at: string; values: Record<string, unknown> }> }
+/** Valeur conservée d'un relevé précédent (absente de la réponse du jour), avec la date où elle a été relevée. */
+export interface EprelKept { value: unknown; releve_le: string }
+export interface EprelEntry { registration: string; checked_at: string; values: Record<string, unknown>; conserves?: Record<string, EprelKept> }
+export interface EprelReleve { _about: string; checked_at: string; models: Record<string, EprelEntry> }
 const relevePath = (root: string) => path.join(root, "data", "sources", "eprel-releve.json");
+const ABOUT = "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, chaque valeur seulement si elle a été relevée il y a moins de 60 jours. « conserves » : valeurs absentes d'une réponse ultérieure (réponse incomplète), gardées avec leur date ; une nouvelle valeur officielle les remplace. Source : Commission européenne, base EPREL.";
 
-/** Exporte les valeurs EPREL présentes dans la base locale (dernier relevé) vers le fichier versionné. */
+/** Valeurs d'une fiche EPREL, sous les clés du catalogue (valeurs absentes omises : jamais de zéro ni de « non »). */
+export function eprelValues(r: EprelRecord): Record<string, unknown> {
+  const v: Record<string, unknown> = {
+    autonomy_h: r.batteryEndurancePerCycleInHours, battery_mah: r.ratedBatteryCapacity,
+    eu_battery_cycles: r.batteryEnduranceInCycles ? r.batteryEnduranceInCycles * 100 : null, eu_repairability: r.repairabilityClass,
+    eu_drop_class: r.repeatedFreeFallReliabilityClass, eu_update_years: r.minYearsSoftwareUpdates, eu_energy_class: r.energyClass, ip: r.ingressProtectionRating,
+  };
+  return Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null && x !== undefined));
+}
+
+export function readEprelReleve(root = process.cwd()): EprelReleve | null {
+  const f = relevePath(root);
+  return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8")) as EprelReleve) : null;
+}
+
+/**
+ * Fusionne la réponse du jour avec le relevé précédent, sans jamais rien supprimer :
+ *  - valeur présente aujourd'hui : elle s'applique (et corrige l'ancienne si elle diffère : nouvelle preuve officielle) ;
+ *  - valeur absente aujourd'hui pour la même fiche EPREL (même numéro d'enregistrement) : conservée avec sa date ;
+ *  - modèle absent de la réponse du jour : entrée précédente conservée telle quelle ;
+ *  - autre numéro d'enregistrement (nouvelle fiche officielle) : la nouvelle fiche remplace l'ancienne.
+ */
+export function mergeEprelReleve(prev: EprelReleve | null, fresh: EprelReleve["models"]): { file: EprelReleve; corrected: number } {
+  const models: EprelReleve["models"] = {};
+  let corrected = 0;
+  for (const id of [...new Set([...Object.keys(prev?.models ?? {}), ...Object.keys(fresh)])].sort()) {
+    const p = prev?.models[id], f = fresh[id];
+    if (!f) { models[id] = p!; continue; }
+    if (!p || String(p.registration) !== String(f.registration)) { models[id] = f; continue; }
+    const conserves: Record<string, EprelKept> = { ...(p.conserves ?? {}) };
+    for (const [k, v] of Object.entries(p.values)) if (!(k in f.values)) conserves[k] ??= { value: v, releve_le: p.checked_at };
+    for (const [k, v] of Object.entries(f.values)) {
+      const old = k in p.values ? p.values[k] : conserves[k]?.value;
+      if (old !== undefined && JSON.stringify(old) !== JSON.stringify(v)) corrected++;
+      delete conserves[k];
+    }
+    models[id] = Object.keys(conserves).length ? { ...f, conserves } : f;
+  }
+  const dates = Object.values(models).map((m) => m.checked_at).sort();
+  return { file: { _about: ABOUT, checked_at: dates.at(-1) ?? new Date().toISOString().slice(0, 10), models }, corrected };
+}
+
+const fresh60 = (date: string, today: Date) => Math.floor((today.getTime() - new Date(`${date}T00:00:00Z`).getTime()) / 864e5) <= EPREL_RELEVE_MAX_JOURS;
+
+/** Applique ce que la réponse du jour n'a pas donné : modèles non rattachés aujourd'hui et valeurs conservées. */
+function applyKept(db: DatabaseSync, stats: Stats, rel: EprelReleve, today: Set<string>, now = new Date(), skip: Set<string> = new Set()): number {
+  const known = new Set((db.prepare("SELECT id FROM models").all() as { id: string }[]).map((r) => r.id));
+  let n = 0;
+  for (const [id, m] of Object.entries(rel.models)) {
+    if (!known.has(id) || skip.has(id)) continue;
+    const url = `https://eprel.ec.europa.eu/screen/product/${GROUP}/${m.registration}`;
+    for (const [key, kind, over] of EPREL_KEYS) {
+      const v = today.has(id) ? undefined : m.values[key];
+      if (v !== undefined && fresh60(m.checked_at, now)) { putEprel(db, stats, id, key, kind, v, url, over, m.checked_at); n++; }
+      const c = m.conserves?.[key];
+      if (c && !(key in m.values) && fresh60(c.releve_le, now)) { putEprel(db, stats, id, key, kind, c.value, url, over, c.releve_le); n++; }
+    }
+  }
+  return n;
+}
+
+/** Exporte les valeurs EPREL présentes dans la base locale vers le fichier versionné, fusionnées avec le relevé précédent. */
 export function writeEprelReleve(db: DatabaseSync, root = process.cwd()): number {
   const rows = db.prepare("SELECT model_id, key, value, source_url, checked_at FROM specs WHERE source_name=? ORDER BY model_id, key").all(SOURCE) as { model_id: string; key: string; value: string; source_url: string; checked_at: string }[];
   const models: EprelReleve["models"] = {};
@@ -299,13 +369,9 @@ export function writeEprelReleve(db: DatabaseSync, root = process.cwd()): number
     e.values[r.key] = JSON.parse(r.value);
     if (r.checked_at < e.checked_at) e.checked_at = r.checked_at;
   }
-  const dates = Object.values(models).map((m) => m.checked_at).sort();
-  const file: EprelReleve = {
-    _about: "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, et seulement si le relevé a moins de 60 jours. Source : Commission européenne, base EPREL.",
-    checked_at: dates[0] ?? new Date().toISOString().slice(0, 10), models,
-  };
+  const { file } = mergeEprelReleve(readEprelReleve(root), models);
   fs.writeFileSync(relevePath(root), JSON.stringify(file, null, 2) + "\n");
-  return Object.keys(models).length;
+  return Object.keys(file.models).length;
 }
 
 /** Applique le relevé versionné (mode sans clé). Trop ancien : rien n'est appliqué, la raison est journalisée. */
@@ -315,15 +381,12 @@ export function applyEprelReleve(db: DatabaseSync, stats: Stats, root = process.
   const rel = JSON.parse(fs.readFileSync(f, "utf8")) as EprelReleve;
   const age = Math.floor((today.getTime() - new Date(`${rel.checked_at}T00:00:00Z`).getTime()) / 864e5);
   if (age > EPREL_RELEVE_MAX_JOURS) return `EPREL : relevé du ${rel.checked_at} trop ancien (${age} jours > ${EPREL_RELEVE_MAX_JOURS}) — non appliqué ; clé API à configurer (EPREL_API_KEY)`;
+  // Chaque valeur n'est appliquée que si elle a moins de EPREL_RELEVE_MAX_JOURS jours (valeurs conservées comprises).
+  const before = stats.updated;
+  applyKept(db, stats, rel, new Set(), today);
   const known = new Set((db.prepare("SELECT id FROM models").all() as { id: string }[]).map((r) => r.id));
-  let n = 0;
-  for (const [id, m] of Object.entries(rel.models)) {
-    if (!known.has(id)) continue;
-    const url = `https://eprel.ec.europa.eu/screen/product/${GROUP}/${m.registration}`;
-    for (const [key, kind, over] of EPREL_KEYS) putEprel(db, stats, id, key, kind, m.values[key], url, over, m.checked_at);
-    n++;
-  }
-  return `EPREL sans clé API : relevé versionné du ${rel.checked_at} appliqué à ${n} fiches (aucun appel réseau)`;
+  const n = Object.keys(rel.models).filter((id) => known.has(id)).length;
+  return `EPREL sans clé API : relevé versionné du ${rel.checked_at} appliqué à ${n} fiches (${stats.updated - before} valeurs, aucun appel réseau)`;
 }
 
 if (/eprel\.ts$/.test(process.argv[1] ?? "") && process.argv.includes("--releve-local")) {
