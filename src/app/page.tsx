@@ -220,14 +220,11 @@ export default function Home() {
         <p className="eyebrow">Catalogue</p>
         <h2 id="marques" className="display text-4xl sm:text-6xl mt-2">Par marque.</h2>
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
-          {[...brandTiles].sort((x, y) => x.name.localeCompare(y.name, "fr")).map((b) => (
-            <li key={b.id} className="min-w-0">
-              <Link href={`/catalogue?marque=${b.id}`} className="pj-card h-full flex items-start justify-between gap-3 px-4 sm:px-5 py-4">
-                <span className="min-w-0">
-                  <span className="block font-semibold truncate">{b.name}</span>
-                  <span className="block text-xs text-muted tabular-nums mt-1.5">{b.n} modèle{b.n > 1 ? "s" : ""}</span>
-                </span>
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0 mt-1 text-muted"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          {brandTiles.map((b, i) => (
+            <li key={b.id} className={`min-w-0 ${i === brandTiles.length - 1 && brandTiles.length % 2 ? "col-span-2 sm:col-span-1" : ""}`}>
+              <Link href={`/catalogue?marque=${b.id}`} className="pj-card !rounded-full h-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
+                <span className="font-semibold truncate">{b.name}</span>
+                <span className="text-sm text-muted tabular-nums shrink-0">{b.n}<span className="sr-only"> modèle{b.n > 1 ? "s" : ""}</span></span>
               </Link>
             </li>
           ))}
