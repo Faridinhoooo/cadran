@@ -23,6 +23,8 @@ import { chipIndexes, chipScore, tierFromScore, type ChipMeasures } from "../src
 import { fetchIcecat, importIcecat, mapIcecat } from "./icecat";
 import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
 import { importXiaomiArchive } from "./xiaomi-archive";
+import { suspectSpecs } from "./spec-guard";
+import { applyCorrections, readCorrections } from "./corrections";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { publishedModelSql } from "../src/lib/catalog-policy";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
@@ -1272,6 +1274,15 @@ async function main() {
     run.finish();
     console.log(`[Tableau 2023–2026] ${run.stats.notes.join(" ; ")}`);
   }
+  // Corrections vérifiées sur pages officielles : après toutes les sources, en comparaison stricte (data/sources/corrections-verifiees.json).
+  {
+    const run = startRun(db, "Corrections vérifiées (comparaison stricte)");
+    const r = applyCorrections(db, readCorrections());
+    run.stats.updated = r.applied.length + r.emptied.length;
+    run.stats.notes.push(`${r.applied.length} appliquée(s), ${r.emptied.length} champ(s) inconnu(s) vérifié(s) vidé(s) d'une source non officielle` + (r.emptied.length ? ` (${r.emptied.join(" ; ")})` : "") + (r.skipped.length ? ` ; ignorée(s) : ${r.skipped.join(" ; ")}` : ""));
+    run.finish();
+    console.log(`[Corrections vérifiées] ${run.stats.notes.join(" ; ")}`);
+  }
   if (want("media")) await importMedia(db);
   // Photos libres validées (liste versionnée) : importées à chaque build, y compris sans l'étape « media ».
   {
@@ -1291,6 +1302,12 @@ async function main() {
     run.stats.notes.push(`statut éditorial recalculé pour ${writePublicationStatus(db)} fiches`);
     run.finish();
     console.log(`[Audit du catalogue] ${run.stats.notes.join(" ; ")}`);
+  }
+  // Garde-fou : valeurs d'écran, de puce ou de caméras suspectes, toutes marques. Signalées seulement (rien n'est modifié ni bloqué).
+  {
+    const suspects = suspectSpecs(db);
+    if (suspects.length) console.log(`[Valeurs suspectes] ${suspects.length} à vérifier : ${suspects.map((s) => `${s.model_id} ${s.key}=${s.value}`).join(" ; ")}`);
+    else console.log("[Valeurs suspectes] aucune");
   }
   await reportProblems(db, startedAt);
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;

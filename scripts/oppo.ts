@@ -37,7 +37,8 @@ function measure(cells: string[], unit: "mm" | "g"): number | null {
 }
 
 export function parseOppoSpecs(text: string, modelName: string) {
-  const t = text.replace(/’/g, "'").replace(/[®™]/g, "").replace(/：/g, ":").replace(/\s+\|\s+TM\s+\|\s+/g, " ");
+  // « Qualcomm Snapdragon | ® | 6 Gen 1 » : la marque en exposant coupe la cellule ; elle est recollée avant le découpage.
+  const t = text.replace(/\s*\|\s*(?:®|™|TM)\s*\|\s*/g, " ").replace(/’/g, "'").replace(/[®™]/g, "").replace(/：/g, ":").replace(/\s+\|\s+TM\s+\|\s+/g, " ");
   const cells = t.split(" | ").map((c) => c.trim());
   const v: Record<string, unknown> = {};
 
@@ -65,8 +66,11 @@ export function parseOppoSpecs(text: string, modelName: string) {
   if (tech && /OLED|LCD/i.test(tech)) v.screen_tech = tech.replace(/^[ÉE]cran principal ?: ?/i, "").replace(/\s+/g, " ");
 
   const chip = cellsAfter(cells, /^(Plateforme \(SoC\)|SoC|Mod[èe]le de (?:la )?puce|Processeur|Plateforme)$/i, 1)[0];
-  if (chip && /snapdragon|dimensity|helio|mediatek|qualcomm|unisoc/i.test(chip))
-    v.chip = chip.replace(/^Plateforme mobile\s+/i, "").replace(/^Qualcomm\s+/i, "").replace(/\s+/g, " ").trim();
+  // Une famille de puce est exigée : « Qualcomm Kryo 685 CPU@2.8GHz » (Reno12 F 4G) décrit le processeur central, pas la puce.
+  // Orthographe normalisée sans rien ajouter : « Dimensité » → « Dimensity », « Snapdragon7 » → « Snapdragon 7 ».
+  if (chip && /snapdragon|dimensit[yé]|helio|mediatek|unisoc/i.test(chip))
+    v.chip = chip.replace(/^Plateforme mobile\s+/i, "").replace(/^Qualcomm\s+/i, "").replace(/Dimensité/g, "Dimensity").replace(/Snapdragon(?=\d)/g, "Snapdragon ")
+      .replace(/\s+/g, " ").trim();
 
   const batSeg = cellsAfter(cells, /^Capacit[ée] (?:de la )?batterie$/i, 2).join(" | ");
   const bat = batSeg.match(/(\d[\d ]{2,5}) ?mAh/i) ?? t.match(/Valeur typique ?: ?(\d[\d ]{2,5}) ?mAh/i);

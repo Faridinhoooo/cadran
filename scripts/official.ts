@@ -455,6 +455,19 @@ export async function importSamsungSpecs(db: DatabaseSync, stats: Stats) {
 
 // ───────────────────────── Xiaomi France : page « Caractéristiques » officielle ─────────────────────────
 
+const XIAOMI_CAMERA = /(Appareil photo principal|Caméra principale|Objectif principal|Caméra grand-angle|Appareil photo ultra grand-angle|Caméra ultra grand-angle|Objectif ultra grand-angle|Super téléobjectif|Téléobjectif(?: flottant| périscopique)?|Caméra à téléobjectif|Caméra téléobjectif|Caméra périscope|Objectif macro|Caméra macro|Caméra de profondeur|Objectif de profondeur)([^|]{0,40}?)(?:\| ?)?(?:de )?(\d+) ?(?:MP|Mpx)\b/g;
+function xiaomiCameraKind(label: string) {
+  if (/ultra grand-angle/.test(label)) return "ultra grand-angle";
+  if (/principal|^Caméra grand-angle$/.test(label)) return "principal";
+  if (/éléobjectif|périscope/.test(label)) return "téléobjectif";
+  return /macro/.test(label) ? "macro" : "de profondeur";
+}
+
+/** Technologies d'écran reconnues : toute autre mention (nom commercial, adjectif, préposition) n'est pas un type d'écran. */
+export const SCREEN_TECH = /\b(?:AMOLED|OLED|LCD|IPS|LTPO)\b/;
+/** Familles de puces reconnues : un slogan (« Puissant ») n'est pas une puce. */
+export const CHIP_FAMILY = /\b(?:Snapdragon|Dimensity|Helio|MediaTek|UNISOC|Unisoc|Tensor|Exynos|XRING|Xring|Kirin|Apple A\d+|A\d+ (?:Pro|Bionic))\b/;
+
 // Le nom du modèle n'est plus lu : la 5G se prouve dans la rubrique réseau uniquement (paramètre gardé pour les appels existants).
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function parseXiaomiSpecs(text: string, _modelName?: string) {
@@ -477,7 +490,9 @@ export function parseXiaomiSpecs(text: string, _modelName?: string) {
   }
   const bat = t.match(/Batterie (?:de )?([\d ]+) mAh/) ?? t.match(/\| Batterie \| ([\d ]+) mAh/) ?? t.match(/(\d[\d ]{2,5}) ?mAh/);
   if (bat) v.battery_mah = num(bat[1]);
-  const charge = t.match(/(?:HyperCharge|Charge(?: turbo| rapide| filaire)?)(?: de| jusqu'à)? (\d+) ?W(?![/\w])/i);
+  // « 67 W HyperCharge | Prend en charge 50 W PPS » (Xiaomi 17T) : la charge propriétaire annoncée prime sur la compatibilité PPS.
+  const hyper = t.match(/(\d+) ?W HyperCharge/i);
+  const charge = hyper ?? t.match(/(?:HyperCharge|Charge(?: turbo| rapide| filaire)?)(?: de| jusqu'à)? (\d+) ?W(?![/\w])(?! PPS)/i);
   if (charge) v.charge_w = Number(charge[1]);
   const scr = t.match(/\| Écran ([^|]*?)(?: de)? ([\d,]+) pouces/);
   const scr2 = t.match(/\| ([\d,]+) ?(?:″|"|pouces) écran ([^|]+?) \|/);
@@ -500,23 +515,28 @@ export function parseXiaomiSpecs(text: string, _modelName?: string) {
   const hz = t.match(/Taux de rafraîchissement : (?:jusqu'à )?(\d+) Hz/);
   if (hz) v.refresh_hz = Number(hz[1]);
   const chipRaw = t.match(/\| (?:Processeur|Chipset) \| ([^|]+?) \|/)?.[1] ?? t.match(/\b((?:Snapdragon|MediaTek|UNISOC|Dimensity|Helio)[^|,]{1,30})/)?.[1];
-  if (chipRaw)
-    v.chip = chipRaw.replace(/\s*Mobile Platform/i, "").replace(/^Plateforme mobile /i, "").replace(/^Processeur /i, "")
+  // La cellule peut commencer par un slogan (« Puissant processeur Snapdragon 7s Gen 2 ») : on part du nom de famille, sinon rien.
+  const chipAt = chipRaw?.search(CHIP_FAMILY) ?? -1;
+  if (chipRaw && chipAt >= 0)
+    v.chip = chipRaw.slice(chipAt).replace(/\s*Mobile Platform/i, "").replace(/^Plateforme mobile /i, "").replace(/^Processeur /i, "")
       .replace(/\s+(?:gravure|Technologie|processeur|CPU).*$/i, "").trim();
   // Appareils photo arrière (section avant « Caméra avant »)
   const rearEnd = t.indexOf("Caméra avant");
   const rear = rearEnd > 0 ? t.slice(Math.max(0, t.indexOf("Caméra arrière")), rearEnd) : t;
-  const cams = [...rear.matchAll(/\| (Caméra principale|Objectif principal|Caméra ultra grand-angle|Objectif ultra grand-angle|Téléobjectif(?: périscopique)?|Caméra téléobjectif|Objectif macro|Caméra macro|Caméra de profondeur|Caméra)(?: de)? (\d+) ?(?:MP|Mpx)\b/g)]
-    .map((m, i) => `${m[2]} Mpx ${i === 0 && m[1] === "Caméra" ? "principal" : m[1].replace(/^Caméra |^Objectif /, "").replace(/^principale$/, "principal").replace(/^Téléobjectif.*$/, "téléobjectif")}`);
+  // Libellé reconnu, puis (dans la même cellule ou la suivante) le nombre de mégapixels. Les libellés réels varient :
+  // « Caméra principale 48 MP », « Appareil photo principal de 50 MP », « Caméra grand-angle 108 MP » (= principal),
+  // « Appareil photo principal Leica 23 mm | 50 MP », « Téléobjectif flottant Leica 70 mm | 50 MP », « Caméra périscope Leica 120 mm | 50 MP ».
+  const cams = [...rear.matchAll(XIAOMI_CAMERA)].map((m) => `${m[3]} Mpx ${xiaomiCameraKind(m[1])}`);
   // Fiches récentes : « Caméra principale Leica de 23 mm | 200 Mpx », « Téléobjectif périscopique Leica de 115 mm | 50 MP ».
-  const blocks = [...rear.matchAll(/\| (Caméra principale|Téléobjectif(?: périscopique)?|Caméra ultra grand-angle)([^|]*)\| (\d+) ?(?:MP|Mpx)\b/g)]
-    .map((m) => ({ kind: m[1].startsWith("Téléobjectif") ? "téléobjectif" : m[1] === "Caméra principale" ? "principal" : "ultra grand-angle", mp: m[3], mm: Number(m[2].match(/(\d+) mm/)?.[1] ?? NaN) }));
-  if (!cams.length && blocks.length) for (const b of blocks) cams.push(`${b.mp} Mpx ${b.kind}`);
-  if (!cams.length) {
-    const main = rear.match(/(?:caméra|appareil photo)[^|]{0,20}? (\d+) ?MP/i);
-    if (main) cams.push(`${main[1]} Mpx principal`);
+  const blocks = [...rear.matchAll(/\| (Caméra principale|Appareil photo principal|Téléobjectif(?: périscopique)?|Caméra ultra grand-angle)([^|]*)\| (\d+) ?(?:MP|Mpx)\b/g)]
+    .map((m) => ({ kind: m[1].startsWith("Téléobjectif") ? "téléobjectif" : /principal/.test(m[1]) ? "principal" : "ultra grand-angle", mp: m[3], mm: Number(m[2].match(/(\d+) mm/)?.[1] ?? NaN) }));
+  if (!cams.some((c) => c.endsWith(" principal"))) {
+    // Format 2023 : « | Caméra 50 MP » en premier ; résumé « Triple caméra 64 MP + 8 MP + 2 MP » (le premier capteur est le principal).
+    const main = rear.match(/\| Caméra (\d+) ?(?:MP|Mpx)\b/) ?? rear.match(/\b(?:Double|Triple|Quadruple) caméra (\d+) ?MP ?\+/i);
+    if (main) cams.unshift(`${main[1]} Mpx principal`);
   }
-  if (cams.length) v.cameras = [...new Set(cams)].join(", ");
+  // Sans capteur principal identifié, aucune valeur : une liste de capteurs secondaires serait trompeuse.
+  if (cams.some((c) => c.endsWith(" principal"))) v.cameras = [...new Set(cams)].join(", ");
   if (/\bOIS\b|stabilisation optique/i.test(rear)) v.ois = true;
   const zoom = rear.match(/zoom optique (?:de )?(\d+(?:,\d+)?) ?x/i);
   // Sans zoom annoncé : rapport des focales équivalentes téléobjectif / principale (75 mm / 23 mm ≈ 3,3x).
@@ -541,7 +561,7 @@ export function parseXiaomiSpecs(text: string, _modelName?: string) {
   if (/eSIM/i.test(t.slice(t.indexOf("Réseau")))) v.esim = true;
   if (/\| NFC \| Oui|Prend en charge (?:le )?NFC|\| NFC \|/i.test(t) && !/\| NFC \| Non/.test(t)) v.nfc = true;
   if (/Stockage extensible|microSD/i.test(t)) v.expandable = true;
-  const ips = [...new Set([...t.matchAll(/\bIP6[4-9]\b/g)].map((m) => m[0]))].sort();
+  const ips = [...new Set([...t.matchAll(/\bIP[5-6]\d\b/g)].map((m) => m[0]))].sort();
   if (ips.length) v.ip = ips.join("/");
   // Capacités vendues : « 8 Go + 256 Go » (récent) ou « 4+128/6+128 » (2023)
   let configs = [...t.matchAll(/\| (\d+) ?(?:Go|GB) ?\+ ?(\d+) ?(Go|To|GB|TB)/g)].map((m) => ({ ram: Number(m[1]), storage: Number(m[2]) * (/T/.test(m[3]) ? 1024 : 1) }));
@@ -555,6 +575,13 @@ export function parseXiaomiSpecs(text: string, _modelName?: string) {
   if (typeof v.screen_tech === "string") {
     const tech = v.screen_tech.replace(/\s+(?:de|d'|du)\s*$/i, "").trim();
     if (tech) v.screen_tech = tech; else delete v.screen_tech;
+  }
+  // Type d'écran : seulement une technologie reconnue (« Dot Drop », « DotDisplay », « ultra-lumineux » n'en sont pas).
+  // À défaut, la ligne officielle « Composition de l'écran » du résumé, si elle nomme une technologie.
+  if (typeof v.screen_tech === "string" && !SCREEN_TECH.test(v.screen_tech)) delete v.screen_tech;
+  if (v.screen_tech === undefined) {
+    const comp = t.match(/Composition de l'écran:? ?\|? ?([^|]+?) ?\|/)?.[1]?.trim();
+    if (comp && SCREEN_TECH.test(comp)) v.screen_tech = comp;
   }
   return { specs: v, configs };
 }

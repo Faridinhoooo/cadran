@@ -1,0 +1,75 @@
+{
+  "_about": "Corrections vérifiées sur la page officielle française, appliquées après toutes les sources par scripts/corrections.ts, en comparaison stricte (seulement si la base contient exactement ancienne_valeur ; null = champ vide). nouvelle_valeur null = inconnue vérifiée : le champ reste vide, toute valeur non officielle qui le remplirait est retirée. Les corrections des relevés mi.com sont dans xiaomi-archive-corrections.json. Résolution des contradictions du 04-12-2026 : export/consolidation-2026-12-04/14-decisions-contradictions.json.",
+  "corrections": [
+    {
+      "model_id": "asus-rog-phone-8",
+      "key": "cameras",
+      "ancienne_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+      "nouvelle_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+      "citation": "Main Camera : Sony IMX890 50 MP · Second Camera : 13 MP, 120° ultrawide-angle camera · Third Rear Camera : 32MP, f/2.4, OIS, 3X optical zoom · Third Rear Camera : 5MP, macro camera",
+      "source_url": "https://rog.asus.com/fr/phones/rog-phone-8/spec/",
+      "relu_le": "2026-12-04",
+      "motif": "La page attribue deux capteurs différents au même emplacement « Third Rear Camera ». Le capteur macro 5 Mpx n'est pas établi : il est retiré. Les trois capteurs nommés sans ambiguïté sont conservés."
+    },
+    {
+      "model_id": "asus-rog-phone-8-pro",
+      "key": "cameras",
+      "ancienne_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+      "nouvelle_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+      "citation": "Third Rear Camera : 32MP, f/2.4, OIS, 3X optical zoom … Main Camera : Sony IMX890 50 MP … Second Camera : 13 MP, 120° ultrawide-angle camera … Third Rear Camera : 5MP, macro camera",
+      "source_url": "https://rog.asus.com/fr/phones/rog-phone-8-pro/spec/",
+      "relu_le": "2026-12-04",
+      "motif": "Même incohérence interne que le ROG Phone 8 : deux « Third Rear Camera ». Le macro 5 Mpx est retiré."
+    },
+    {
+      "model_id": "asus-zenfone-11-ultra",
+      "key": "cameras",
+      "ancienne_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+      "nouvelle_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+      "citation": "32 MP, f/2.4, built-in OIS · Sony IMX890 50 MP · 13 MP, 120° ultrawide-angle camera · 5MP, macro camera",
+      "source_url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/",
+      "relu_le": "2026-12-04",
+      "motif": "Bloc caméras identique à celui des ROG Phone 8 (même incohérence) : le macro 5 Mpx n'est pas établi et est retiré."
+    },
+    {
+      "model_id": "samsung-galaxy-xcover7",
+      "key": "cameras",
+      "ancienne_valeur": "50 Mpx + 50 Mpx + 50 Mpx",
+      "nouvelle_valeur": "50 Mpx principal",
+      "citation": "Résolution de l'appareil photo arrière (Multiple) 50.0 MP · Ouverture de l'appareil photo arrière (Multiple) f1.8",
+      "source_url": "https://www.samsung.com/fr/business/smartphones/xcover/galaxy-xcover7-enterprise-edition-sm-g556bzkdeeb/",
+      "relu_le": "2026-12-04",
+      "motif": "La fiche Samsung France de la référence SM-G556BZKDEEB (celle de la fiche Icecat) n'annonce qu'une résolution et une ouverture arrière : un seul capteur de 50 Mpx."
+    },
+    {
+      "model_id": "honor-magic7-lite",
+      "key": "ip",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": "IP64",
+      "citation": "testé dans des conditions de laboratoire contrôlées et a obtenu une certification IP64 selon les normes IEC 60529",
+      "source_url": "https://www.honor.com/fr/phones/honor-magic7-lite/",
+      "relu_le": "2026-12-04",
+      "motif": "La page produit France donne IP64 avec la mention de certification IEC 60529. Le guide d'achat HONOR (article commercial) écrit IP65 sans mention de certification : la page produit certifiée prime."
+    },
+    {
+      "model_id": "nothing-phone-2a-plus",
+      "key": "resolution",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": null,
+      "citation": "Page France https://fr.nothing.tech/products/phone-2a-plus : HTTP 404 le 04-12-2026",
+      "source_url": "https://fr.nothing.tech/products/phone-2a-plus",
+      "relu_le": "2026-12-04",
+      "motif": "Inconnue vérifiée : deux résolutions officielles divergentes (2412 × 1084 / 2412 × 1080), aucune page officielle lisible pour trancher. Le champ reste vide."
+    },
+    {
+      "model_id": "xiaomi-13-lite",
+      "key": "ip",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": null,
+      "citation": "FAQ France : « Xiaomi 13 Lite adopte un classement de résistance à l’eau IP68 » ; fiche caractéristiques France : aucun indice",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-654370/",
+      "relu_le": "2026-12-04",
+      "motif": "Inconnue vérifiée : sources officielles contradictoires (FAQ France IP68, ancienne documentation allemande IP53, fiche sans indice). Le champ reste vide."
+    }
+  ]
+}

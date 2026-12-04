@@ -78,3 +78,20 @@ describe("identifiants candidats Xiaomi", () => {
     expect(m.matches.filter((x) => cand.has(x.value))).toEqual([]);
   });
 });
+
+describe("Archive mi.com : valeurs corrigées le 04-12-2026", () => {
+  it("plus aucune valeur d'écran, de puce ou de caméras suspecte, et chaque correction est journalisée avec son ancienne valeur", async () => {
+    const { isSuspectSpec } = await import("../scripts/spec-guard");
+    const archive = readXiaomiArchive()!;
+    const suspects = archive.models.flatMap((m) => m.specs.filter((s) => isSuspectSpec(s.key, JSON.parse(s.value))).map((s) => `${m.id} ${s.key}`));
+    expect(suspects).toEqual([]);
+    const journal = JSON.parse((await import("node:fs")).readFileSync("data/sources/xiaomi-archive-corrections.json", "utf8")).corrections as { model_id: string; key: string; ancienne_valeur: unknown; nouvelle_valeur: unknown }[];
+    expect(journal.length).toBe(38);
+    for (const e of journal) {
+      expect(e.ancienne_valeur).not.toBeNull();
+      const spec = archive.models.find((m) => m.id === e.model_id)!.specs.find((s) => s.key === e.key && s.kind === "annonce");
+      if (e.nouvelle_valeur === null) expect(spec).toBeUndefined();
+      else expect(JSON.parse(spec!.value)).toEqual(e.nouvelle_valeur);
+    }
+  });
+});

@@ -68,7 +68,8 @@ export function parseHonorSpecs(pairs: HonorPair[], modelName: string) {
   const type = all(/^Type$/i).find((t) => /OLED|LCD|TFT/i.test(t));
   if (type) v.screen_tech = type.replace(/[ÉE]cran (?:interne|principal) ?: ?/i, "").replace(/\s*[ÉE]cran externe.*$/i, "").split(/,/)[0].trim();
   const chip = get(/^Mod[èe]le de (?:CPU|processeur)$/i) ?? get(/^Processeur$/i);
-  if (chip) v.chip = chip.replace(/[®™]/g, "").replace(/^(?:Processeur|Plateforme mobile)\s+/i, "").replace(/^Qualcomm\s+/i, "").replace(/Dimension (\d)/, "Dimensity $1").replace(/\s+/g, " ").trim();
+  // Sélecteur de variante invisible (U+FE0F) collé à « ® » sur la page du Magic8 Pro : retiré avec les marques.
+  if (chip) v.chip = chip.replace(/[®™\uFE0F]/g, "").replace(/^(?:Processeur|Plateforme mobile)\s+/i, "").replace(/^Qualcomm\s+/i, "").replace(/Dimension (\d)/, "Dimensity $1").replace(/\s+/g, " ").trim();
 
   // Configurations « 8Go + 256Go » (valeur sans libellé propre, souvent rattachée à « Système »).
   const seen = new Set<string>();
@@ -86,10 +87,18 @@ export function parseHonorSpecs(pairs: HonorPair[], modelName: string) {
 
   const rear = get(/^Appareil photo arri[èe]re$/i);
   if (rear) {
-    const lenses = [...rear.matchAll(/(?:Cam[ée]ra\s+)?([^\d+]*?)\s*(\d{1,3}) ?(?:MP|Mpx)/gi)].map((m, i) => {
-      const head = m[1].toLowerCase();
-      // HONOR appelle « grand-angle » l'ultra grand-angle quand il n'est pas la caméra principale.
-      const kind = /ultra[- ]?grand[- ]?angle/.test(head) || (i > 0 && /grand[- ]?angle/.test(head)) ? "ultra grand-angle"
+    const found = [...rear.matchAll(/(?:Cam[ée]ra\s+)?([^\d+]*?)\s*(\d{1,3}) ?(?:MP|Mpx)/gi)];
+    const heads = found.map((m) => m[1].toLowerCase());
+    const hasPrincipal = heads.some((h) => /principal/.test(h));
+    const hasUltra = heads.some((h) => /ultra[- ]?grand[- ]?angle/.test(h));
+    const lenses = found.map((m, i) => {
+      const head = heads[i];
+      // HONOR appelle « grand-angle » l'ultra grand-angle quand il n'est pas la caméra principale (« principale 108 MP, grand-angle 5 MP »).
+      // Mais quand l'ultra grand-angle est nommé à part (Magic V5 : « ultra grand-angle 50, grand-angle 50 (OIS), téléobjectif 64 »),
+      // le « grand-angle » est le capteur principal, même s'il n'est pas cité en premier.
+      const plainWide = /grand[- ]?angle/.test(head) && !/ultra[- ]?grand[- ]?angle/.test(head) && !/principal/.test(head);
+      const wideIsUltra = plainWide && (hasPrincipal || (!hasUltra && i > 0));
+      const kind = /ultra[- ]?grand[- ]?angle/.test(head) || wideIsUltra ? "ultra grand-angle"
         : /t[ée]l[ée]objectif|p[ée]riscope/.test(head) ? "téléobjectif"
         : /macro/.test(head) ? "macro" : /profondeur|bokeh/.test(head) ? "de profondeur" : "principal";
       return { mp: Number(m[2]), kind };

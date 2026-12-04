@@ -75,4 +75,13 @@ describe("Fiches officielles realme, ASUS, HONOR", () => {
     expect(specs).toMatchObject({ height_mm: 161.5, weight_g: 187, chip: "Snapdragon 7 Gen 3", battery_mah: 5100, five_g: true });
     expect(configs).toContainEqual({ ram: 12, storage: 512 });
   });
+  it("HONOR : le « grand-angle » est le capteur principal quand l'ultra grand-angle est nommé à part, même cité en premier", async () => {
+    const { parseHonorSpecs, readHonorCache } = await import("../scripts/honor");
+    const cams = (id: string) => parseHonorSpecs(readHonorCache()[id].pairs, id).specs.cameras;
+    // « Caméra ultra grand-angle 50 Mpx (f/2,0) Caméra grand-angle 50 Mpx (f/1,6, OIS) Caméra téléobjectif 64 Mpx »
+    expect(cams("honor-magic-v5")).toBe("50 Mpx principal, 50 Mpx ultra grand-angle, 64 Mpx téléobjectif");
+    expect(cams("honor-magic-v6")).toBe("50 Mpx principal, 50 Mpx ultra grand-angle, 64 Mpx téléobjectif");
+    // « Appareil photo principal grand angle de 50MP … ultra grand-angle 50MP … Periscope 180MP » : inchangé.
+    expect(cams("honor-magic6-rsr-porsche-design")).toBe("50 Mpx principal, 50 Mpx ultra grand-angle, 180 Mpx téléobjectif");
+  });
 });

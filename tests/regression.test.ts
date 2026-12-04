@@ -33,11 +33,13 @@ describe("Xiaomi France — formats récent et 2023", () => {
   it.each([
     ["xiaomi-redmi-note-15-pro-plus-5g.txt", "REDMI Note 15 Pro+ 5G", { chip: "Snapdragon 7s Gen 4", screen_in: 6.83, battery_mah: 6500, charge_w: 100, five_g: true, esim: true }, [256, 512]],
     ["xiaomi-redmi-note-12.txt", "REDMI Note 12", { chip: "Snapdragon 685", screen_in: 6.67, battery_mah: 5000, charge_w: 33, five_g: false }, [128, 128, 128]],
-    ["xiaomi-redmi-15.txt", "REDMI 15", { screen_in: 6.9, screen_tech: "DotDisplay" }, null],
+    ["xiaomi-redmi-15.txt", "REDMI 15", { screen_in: 6.9 }, null],
     ["xiaomi-redmi-a7-pro.txt", "REDMI A7 Pro", { chip: "UNISOC T7250", screen_in: 6.9, battery_mah: 6000, five_g: false }, null],
   ])("%s", (f, name, expected, storages) => {
     const r = parseXiaomiSpecs(page(f as string), name as string);
     expect(r.specs).toMatchObject(expected as Record<string, unknown>);
+    // « DotDisplay » est un nom commercial, pas une technologie d'écran (correction du 04-12-2026).
+    if (f === "xiaomi-redmi-15.txt") expect(r.specs.screen_tech).toBeUndefined();
     if (storages) expect(r.configs.map((c) => c.storage)).toEqual(storages);
   });
 });
