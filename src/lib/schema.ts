@@ -153,6 +153,13 @@ CREATE TABLE IF NOT EXISTS catalog_audit (
   fr_kind TEXT, fr_url TEXT, fr_date TEXT, model_code TEXT, missing TEXT, updated_at TEXT NOT NULL
 );
 
+-- Règle de publication préparée « 5G + France + 24 mois de correctifs » (scripts/eligibility.ts), calculée à chaque
+-- import ; utilisée seulement si catalog-policy.json passe publicationRule à « 5g_france_support24 ».
+CREATE TABLE IF NOT EXISTS catalog_eligibility (
+  model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, reason TEXT NOT NULL, security_end TEXT, months_left INTEGER,
+  publish_until TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL
+);
+
 -- Statut éditorial calculé (src/lib/validation.ts) à chaque import : utilisé par le filtrage public (étape C).
 CREATE TABLE IF NOT EXISTS publication_status (
   model_id TEXT PRIMARY KEY, status TEXT NOT NULL, conditions_ok INTEGER NOT NULL, validated INTEGER NOT NULL,

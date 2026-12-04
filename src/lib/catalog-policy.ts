@@ -13,6 +13,22 @@ export interface CatalogPolicy {
    * (conditions réunies ET validation manuelle). Les autres fiches restent en base, jamais supprimées.
    */
   publicationFilter: PublicationFilter;
+  /**
+   * Règle de publication : « actuelle » = 5G + présence en France depuis 2023 (table catalog_audit, choix actuel) ;
+   * « 5g_france_support24 » = règle préparée : 5G + commercialisation en France sans borne de date + au moins 24 mois
+   * de correctifs de sécurité restants, recalculés à la date de la requête (table catalog_eligibility, scripts/eligibility.ts).
+   */
+  publicationRule?: PublicationRule;
+}
+
+export type PublicationRule = "actuelle" | "5g_france_support24";
+const RULES: PublicationRule[] = ["actuelle", "5g_france_support24"];
+
+/** Règle effective : celle du fichier versionné ; en local seulement (jamais sur Vercel), CATALOG_PUBLICATION_RULE permet de la tester. */
+export function publicationRuleFrom(fileValue: unknown, env: Record<string, string | undefined> = process.env): PublicationRule {
+  const local = env.VERCEL !== "1" ? env.CATALOG_PUBLICATION_RULE : undefined;
+  for (const v of [local, fileValue]) if (RULES.includes(v as PublicationRule)) return v as PublicationRule;
+  return "actuelle";
 }
 
 export type PublicationFilter = "aucun" | "conditions_remplies" | "valides";
@@ -39,6 +55,7 @@ export function catalogPolicy(root = process.cwd()): CatalogPolicy {
     acceptStartingPrices: j.acceptStartingPrices === true,
     maxOfferAgeDays: Number(j.maxOfferAgeDays ?? 3),
     publicationFilter: publicationFilterFrom(j.publicationFilter),
+    publicationRule: publicationRuleFrom(j.publicationRule),
   };
   return cache;
 }
@@ -66,7 +83,9 @@ export function pricedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Dat
  * les compteurs et les recommandations.
  */
 export function publishedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Date()): string {
-  const audited = "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
+  const audited = p.publicationRule === "5g_france_support24"
+    ? `m.id IN (SELECT model_id FROM catalog_eligibility WHERE decision='éligible' AND publish_until > '${now.toISOString().slice(0, 10)}')`
+    : "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
   const parts = [audited];
   if (p.publicationFilter === "conditions_remplies") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE conditions_ok=1)");
   if (p.publicationFilter === "valides") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE status='PUBLISHED')");

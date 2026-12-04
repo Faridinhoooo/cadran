@@ -15,6 +15,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
+import { evaluateEligibility } from "./eligibility";
 import { writePublicationStatus } from "../src/lib/validation-data";
 import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
@@ -1310,6 +1311,9 @@ async function main() {
     for (const [id, p] of Object.entries(fixes)) if (p.officialName) db.prepare("UPDATE models SET name=? WHERE id=?").run(p.officialName, id);
     auditCatalog(db, run.stats);
     run.stats.notes.push(`statut éditorial recalculé pour ${writePublicationStatus(db)} fiches`);
+    // Règle préparée (non appliquée sauf réglage publicationRule) : 5G + France sans borne de date + 24 mois de correctifs.
+    const elig = evaluateEligibility(db);
+    run.stats.notes.push(`règle préparée (5G + France + 24 mois) : ${Object.entries(elig).map(([k, v]) => `${v} ${k}`).join(", ")}`);
     run.finish();
     console.log(`[Audit du catalogue] ${run.stats.notes.join(" ; ")}`);
   }

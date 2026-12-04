@@ -4,5 +4,7 @@
   "acceptStartingPrices": false,
   "maxOfferAgeDays": 3,
   "publicationFilter": "aucun",
-  "_about_publicationFilter": "Étape C (filtrage public par statut éditorial) : « aucun » (actuel, aucun filtrage), « conditions_remplies » ou « valides » (fiches validées à la main seulement). Les fiches filtrées restent en base et dans les sources ; leurs pages répondent « introuvable » et sortent du plan du site. En local, CATALOG_PUBLICATION_FILTER permet de tester sans modifier ce fichier ; cette variable est ignorée sur Vercel."
+  "_about_publicationFilter": "Étape C (filtrage public par statut éditorial) : « aucun » (actuel, aucun filtrage), « conditions_remplies » ou « valides » (fiches validées à la main seulement). Les fiches filtrées restent en base et dans les sources ; leurs pages répondent « introuvable » et sortent du plan du site. En local, CATALOG_PUBLICATION_FILTER permet de tester sans modifier ce fichier ; cette variable est ignorée sur Vercel.",
+  "publicationRule": "actuelle",
+  "_about_publicationRule": "Règle de publication : « actuelle » (5G + présence en France depuis 2023, choix actuel) ou « 5g_france_support24 » (préparée, non appliquée : 5G + commercialisation en France sans borne de date + au moins 24 mois de correctifs de sécurité restants, recalculés chaque jour ; échéances : table support et data/sources/support-releves.json, jamais inventées). En local, CATALOG_PUBLICATION_RULE permet de tester sans modifier ce fichier ; ignorée sur Vercel."
 }
