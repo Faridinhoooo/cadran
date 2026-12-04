@@ -23,9 +23,9 @@ describe("verdict", () => {
     const tensor = verdict({ ...base, specs: { chip: "Tensor G5", chip_score: 67, chip_tier: 4, chip_gaming: 50, refresh_hz: 120 }, security: sec })!;
     expect(tensor.buyIf.join(" ")).not.toMatch(/jeux exigeants/);
     expect(tensor.buyIf.join(" ")).toMatch(/rapide au quotidien/);
-    expect(tensor.avoidIf.join(" ")).toMatch(/partie graphique moyenne dans les tests \(indice jeux 50\/100\)/);
+    expect(tensor.avoidIf.join(" ")).toMatch(/partie graphique moyenne dans les tests publiés/);
     const elite = verdict({ ...base, specs: { chip: "Snapdragon 8 Elite", chip_score: 91, chip_tier: 5, chip_gaming: 92, refresh_hz: 144 }, security: sec })!;
-    expect(elite.buyIf[0]).toBe("tu joues à des jeux exigeants : puce Snapdragon 8 Elite parmi les plus puissantes du marché (indice jeux PickJust 92/100), écran 144 Hz");
+    expect(elite.buyIf[0]).toBe("tu joues à des jeux exigeants : puce Snapdragon 8 Elite parmi les plus puissantes du marché, écran 144 Hz");
     // Puce de rang 5 en général mais GPU en retrait : pas de « jeux exigeants ».
     const cpuOnly = verdict({ ...base, specs: { chip: "Puce Y", chip_score: 86, chip_tier: 5, chip_gaming: 70 }, security: sec })!;
     expect(JSON.stringify(cpuOnly)).not.toMatch(/jeux exigeants/);
@@ -61,7 +61,7 @@ describe("alternatives", () => {
     const pool = [target, phone("eco", 480, 64), phone("eco-faible", 300, 40), phone("top", 780, 85), phone("trop-cher", 900, 95), phone("mini", 620, 68, 6.1)];
     const out = alternatives(target, pool);
     expect(out.map((a) => [a.kind, a.model.id])).toEqual([["moins_cher", "eco"], ["mieux", "top"], ["compact", "mini"]]);
-    expect(out[0].reason).toBe("120 € de moins au plus bas relevé, puce de niveau proche (indice 64 contre 70).");
+    expect(out[0].reason).toBe("120 € de moins au plus bas relevé, puce de niveau proche.");
   });
   it("ne mélange ni les systèmes ni les pliants", () => {
     expect(alternatives(target, [target, phone("ios", 400, 90, 6.1, "ios"), phone("fold", 500, 80, 6.2, "android", "pliant")])).toEqual([]);
@@ -70,7 +70,7 @@ describe("alternatives", () => {
     const t = phone("cible", null, 70);
     const out = alternatives(t, [t, phone("eco", 300, 66), phone("mini", 300, 66, 6.0)]);
     expect(out.map((a) => [a.kind, a.model.id])).toEqual([["compact", "mini"]]);
-    expect(out[0].reason).toBe("Écran de 6″ au lieu de 6,5″, puce de niveau proche (indice 66 contre 70).");
+    expect(out[0].reason).toBe("Écran de 6″ au lieu de 6,5″, puce de niveau proche.");
   });
 });
 

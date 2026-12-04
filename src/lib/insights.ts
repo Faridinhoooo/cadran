@@ -64,9 +64,9 @@ function strengths(i: VerdictInput): Point[] {
   // est présentée comme rapide, pas comme une puce de joueur.
   const gamer = gaming !== null ? gaming >= 85 : tier !== null && tier >= 5;
   if (gamer && score !== null)
-    out.push({ w: 8, theme: "jeux", short: "la puissance", long: `tu joues à des jeux exigeants : ${chipLabel} parmi les plus puissantes du marché (indice jeux PickJust ${gaming ?? score}/100)${hz && hz >= 120 ? `, écran ${hz} Hz` : ""}` });
+    out.push({ w: 8, theme: "jeux", short: "la puissance", long: `tu joues à des jeux exigeants : ${chipLabel} parmi les plus puissantes du marché${hz && hz >= 120 ? `, écran ${hz} Hz` : ""}` });
   else if (tier !== null && tier >= 4 && score !== null)
-    out.push({ w: 4, theme: "rapidite", short: "la rapidité", long: `tu veux un téléphone rapide au quotidien et beaucoup d'applis ouvertes : ${chipLabel} (indice PickJust ${score}/100)` });
+    out.push({ w: 4, theme: "rapidite", short: "la rapidité", long: `tu veux un téléphone rapide au quotidien et beaucoup d'applis ouvertes : ${chipLabel}` });
 
   const auto = i.reviews.autonomie?.verdict;
   const mah = num(s.battery_mah);
@@ -108,7 +108,7 @@ function weaknesses(i: VerdictInput): Point[] {
   const tier = num(s.chip_tier), gm = num(s.chip_gaming);
   if (tier !== null && tier <= 2) out.push({ w: 6, theme: "jeux", short: "une puce modeste", long: `tu joues à des jeux 3D récents : puce d'entrée de gamme (niveau ${tier}/5)` });
   else if (gm !== null && gm < 55 && tier !== null && tier >= 4)
-    out.push({ w: 5, theme: "jeux", short: "une puce moins à l'aise en jeu 3D", long: `tu joues beaucoup à des jeux 3D exigeants : rapide au quotidien, mais partie graphique moyenne dans les tests (indice jeux ${gm}/100)` });
+    out.push({ w: 5, theme: "jeux", short: "une puce moins à l'aise en jeu 3D", long: `tu joues beaucoup à des jeux 3D exigeants : rapide au quotidien, mais partie graphique moyenne dans les tests publiés` });
 
   const g = num(s.weight_g), w = num(s.width_mm);
   if (g !== null && g >= 215) out.push({ w: 5, theme: "format", short: "un poids élevé", long: `tu veux un téléphone léger : ${dec(g)} g` });
@@ -182,7 +182,7 @@ export function alternatives(target: AltCandidate, pool: AltCandidate[]): Altern
       const gap = chip(cheaper)! - c;
       out.push({
         kind: "moins_cher", title: "Moins cher, presque aussi puissant", model: cheaper,
-        reason: `${eur(p - priceOf(cheaper)!)} de moins au plus bas relevé, puce ${gap > 0 ? "plus puissante" : gap === 0 ? "aussi puissante" : "de niveau proche"} (indice ${chip(cheaper)} contre ${c}).`,
+        reason: `${eur(p - priceOf(cheaper)!)} de moins au plus bas relevé, puce ${gap > 0 ? "plus puissante" : gap === 0 ? "aussi puissante" : "de niveau proche"}.`,
       });
     }
     const better = same
@@ -192,7 +192,7 @@ export function alternatives(target: AltCandidate, pool: AltCandidate[]): Altern
       used.add(better.id);
       out.push({
         kind: "mieux", title: "Un cran au-dessus", model: better,
-        reason: `Pour ${eur(priceOf(better)! - p)} de plus au plus bas relevé, une puce nettement plus puissante (indice ${chip(better)} contre ${c}).`,
+        reason: `Pour ${eur(priceOf(better)! - p)} de plus au plus bas relevé, une puce nettement plus puissante.`,
       });
     }
   }
@@ -204,7 +204,7 @@ export function alternatives(target: AltCandidate, pool: AltCandidate[]): Altern
     if (compact)
       out.push({
         kind: "compact", title: "Le même esprit, en plus petit", model: compact,
-        reason: `Écran de ${dec(num(compact.specs.screen_in)!)}″ au lieu de ${dec(inch)}″, puce de niveau proche (indice ${chip(compact)} contre ${c})${priceOf(compact) !== null && p !== null ? `, ${priceOf(compact)! <= p ? `${eur(p - priceOf(compact)!)} de moins` : `${eur(priceOf(compact)! - p)} de plus`}` : ""}.`,
+        reason: `Écran de ${dec(num(compact.specs.screen_in)!)}″ au lieu de ${dec(inch)}″, puce de niveau proche${priceOf(compact) !== null && p !== null ? `, ${priceOf(compact)! <= p ? `${eur(p - priceOf(compact)!)} de moins` : `${eur(priceOf(compact)! - p)} de plus`}` : ""}.`,
       });
   }
   return out;

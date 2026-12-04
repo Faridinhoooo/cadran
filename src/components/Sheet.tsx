@@ -43,44 +43,52 @@ export function Glance({ items }: { items: GlanceItem[] }) {
 }
 
 const TIER_WORDS = ["Usage essentiel", "Polyvalent, sans excès", "Polyvalent", "Haut de gamme", "Très haut de gamme"];
+const TIER_TEXT = [
+  "Convient aux messages, appels, à la navigation et à la vidéo. Les jeux 3D récents seront limités.",
+  "Convient aux usages courants et aux jeux simples ; les applications lourdes peuvent ralentir.",
+  "À l'aise au quotidien ; les jeux exigeants restent possibles avec des réglages graphiques réduits.",
+  "Très à l'aise au quotidien, en photo et dans la plupart des jeux 3D.",
+  "Parmi les puces les plus rapides mesurées : jeux 3D exigeants, montage vidéo et multitâche.",
+];
+/** Libellé public d'un niveau ; une estimation n'est jamais présentée au niveau de la meilleure puce du marché. */
+export const tierWord = (tier: number, estimated: boolean) => (estimated ? `${TIER_WORDS[Math.min(tier, 4) - 1]} (à confirmer)` : TIER_WORDS[tier - 1]);
 
 /**
- * Performances : un seul indicateur, en niveau (1 à 5) plutôt qu'en note, avec la puce de référence du marché.
- * `estimated` : indice déduit d'une puce voisine faute de mesure publiée ; dit explicitement.
+ * Performances : un seul repère en cinq niveaux. Le curseur n'est placé que sur une mesure publiée ; une puce
+ * estimée (pas de test comparable) n'a pas de position précise.
  */
 export function Performance({ chip, tier, estimated, source, reference }: { chip: string | null; tier: number | null; estimated: boolean; source: string | null; reference: string | null }) {
   if (!chip) return null;
+  const placed = tier !== null && !estimated;
   return (
     <section aria-labelledby="perf" className="mt-12">
       <h2 id="perf" className="display text-2xl sm:text-3xl">Performances</h2>
       <div className="pj-card !transform-none mt-5 p-5 sm:p-8">
-        <div className="flex items-center gap-3 text-muted"><Icon name="chip" size={30} className="text-text" /><span className="font-semibold text-text">Puissance du processeur</span></div>
+        <div className="flex items-center gap-3"><Icon name="chip" size={30} /><span className="font-semibold">Puissance du processeur</span></div>
         <p className="display text-3xl sm:text-5xl mt-4">{chip}</p>
-        {tier ? (
-          <>
-            <p className="text-lg sm:text-xl font-semibold mt-2">{TIER_WORDS[tier - 1]}{estimated && <span className="text-muted font-normal"> · estimation</span>}</p>
-            <div className="mt-6" role="img" aria-label={`Niveau ${tier} sur 5 : ${TIER_WORDS[tier - 1]}`}>
-              <div className="grid grid-cols-5 gap-2">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <span key={n} className={`relative h-2.5 rounded-full ${n <= tier ? "bg-text" : "bg-line"}`} style={n <= tier ? { opacity: 0.25 + n * 0.15 } : undefined}>
-                    {n === tier && <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 size-5 rounded-full bg-text ring-4 ring-panel" />}
-                  </span>
-                ))}
-              </div>
-              <div className="flex justify-between text-xs sm:text-sm text-muted mt-3"><span>Usage essentiel</span><span>Polyvalent</span><span>Référence du marché</span></div>
-            </div>
-            <div className="border-t border-line mt-6 pt-5 text-sm text-muted space-y-1.5 leading-relaxed">
-              <p className="text-text font-semibold text-base">Ce que cela signifie</p>
-              <p>{tier >= 4 ? "Fluide dans tous les usages, y compris les jeux exigeants et la retouche photo." : tier === 3 ? "À l'aise au quotidien et dans la plupart des jeux, avec des réglages adaptés." : "Suffisant pour les messages, la navigation et la vidéo ; limité pour les jeux exigeants."}</p>
-              {estimated
-                ? <p>Aucune mesure publiée pour cette puce : niveau estimé d&apos;après la puce mesurée la plus proche de la même famille, en attente d&apos;un test.</p>
-                : source && <p>Mesure : {source}.</p>}
-              {reference && <p>Référence actuelle du marché, toutes marques : {reference}.</p>}
-            </div>
-          </>
-        ) : (
-          <p className="text-muted mt-3">Niveau non évalué : aucune mesure comparable publiée pour cette puce.</p>
-        )}
+        <p className="text-lg sm:text-xl font-semibold mt-2">{tier ? tierWord(tier, estimated) : "Niveau non évalué"}</p>
+        <div className="mt-6" role="img" aria-label={placed ? `Niveau ${tier} sur 5 : ${TIER_WORDS[tier! - 1]}` : "Position non mesurée"}>
+          <div className="grid grid-cols-5 gap-2">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span key={n} className={`relative h-2.5 rounded-full ${placed && n <= tier! ? "bg-text" : "bg-line"}`} style={placed && n <= tier! ? { opacity: 0.25 + n * 0.15 } : undefined}>
+                {placed && n === tier && <span className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 size-5 rounded-full bg-text ring-4 ring-panel" />}
+              </span>
+            ))}
+          </div>
+          <div className="flex justify-between text-xs sm:text-sm text-muted mt-3"><span>Usage essentiel</span><span>Polyvalent</span><span>Référence du marché</span></div>
+        </div>
+        <div className="border-t border-line mt-6 pt-5 text-sm text-muted space-y-1.5 leading-relaxed">
+          <p className="text-text font-semibold text-base">Ce que cela signifie</p>
+          {placed ? (
+            <>
+              <p>{TIER_TEXT[tier! - 1]}</p>
+              {source && <p>D&apos;après des mesures publiées ({source}). Un test de performance n&apos;est pas l&apos;usage réel : la chauffe et l&apos;optimisation comptent aussi.</p>}
+            </>
+          ) : (
+            <p>Aucune mesure comparable n&apos;est encore publiée pour cette puce : son niveau exact reste à confirmer. PICKJUST la positionnera dès qu&apos;un test documenté sera disponible.</p>
+          )}
+          {reference && <p>Référence actuelle du marché (mesurée), toutes marques : {reference}.</p>}
+        </div>
       </div>
     </section>
   );
@@ -88,8 +96,11 @@ export function Performance({ chip, tier, estimated, source, reference }: { chip
 
 export interface UsageTests { light: string | null; classic: string | null; intense: string | null; screenTime: string | null; source: string; protocol: string; date: string }
 
-/** Autonomie : tests indépendants d'abord ; mesures EPREL à part ; jamais de conversion mAh → jours. */
-export function Battery({ tests, capacity, charge, cycles, energyClass, eprelHours }: { tests: UsageTests | null; capacity: string | null; charge: string | null; cycles: string | null; energyClass: string | null; eprelHours: string | null }) {
+/**
+ * Autonomie au quotidien : tests indépendants détaillés d'abord ; sinon un constat sobre. La mesure EPREL est
+ * repliée avec son contexte ; aucune conversion mAh ou EPREL → jours d'utilisation.
+ */
+export function Battery({ tests, testsListed, capacity, charge, cycles, energyClass, eprelHours }: { tests: UsageTests | null; testsListed: boolean; capacity: string | null; charge: string | null; cycles: string | null; energyClass: string | null; eprelHours: string | null }) {
   const extras = ([["Capacité", capacity], ["Recharge", charge], ["Durabilité", cycles], ["Classe énergétique", energyClass]] as const).filter(([, v]) => v);
   return (
     <section aria-labelledby="autonomie" className="mt-12">
@@ -106,7 +117,17 @@ export function Battery({ tests, capacity, charge, cycles, energyClass, eprelHou
           <li className="text-xs text-muted">Test indépendant : {tests.source}, {tests.date}.</li>
         </ul>
       ) : (
-        <p className="pj-card !transform-none mt-5 p-5 flex items-center gap-3"><Icon name="battery" /><span><span className="font-semibold">Autonomie en usage réel non documentée</span><span className="block text-sm text-muted">Aucun test indépendant fiable et réutilisable publié pour ce modèle.</span></span></p>
+        <div className="pj-card !transform-none mt-5 p-5 flex items-start gap-3">
+          <Icon name="battery" className="shrink-0 mt-0.5" />
+          <p>
+            <span className="font-semibold">Autonomie quotidienne non documentée</span>
+            <span className="block text-sm text-muted mt-0.5">
+              {testsListed
+                ? <>Des tests indépendants sont référencés, mais sans mesure détaillée exploitable (durée par usage ou temps d&apos;écran). <a href="#tests" className="underline">Voir les avis des tests</a></>
+                : "Aucune mesure détaillée d'autonomie en usage réel n'est encore référencée pour ce modèle."}
+            </span>
+          </p>
+        </div>
       )}
       {extras.length > 0 && (
         <>
@@ -119,9 +140,14 @@ export function Battery({ tests, capacity, charge, cycles, energyClass, eprelHou
         </>
       )}
       {eprelHours && (
-        <div className="pj-card !transform-none mt-3 p-5">
-          <p className="font-semibold">Autonomie EPREL : {eprelHours} par cycle de charge</p>
-          <p className="text-sm text-muted mt-1">Protocole standardisé européen (étiquette énergie), déclaré par le fabricant. Mesure distincte des tests en conditions réelles : elle ne se traduit pas directement en jours d&apos;utilisation.</p>
+        <div className="mt-3">
+          <Fold id="eprel" title="Mesure européenne et protocole de test">
+            <p>Endurance déclarée sur l&apos;étiquette énergie européenne (EPREL) : <strong>{eprelHours} par cycle de charge</strong>.</p>
+            <p className="text-sm text-muted mt-2 leading-relaxed">
+              Ce protocole standardisé enchaîne des périodes d&apos;activité (appels, navigation, vidéo) et de veille, jusqu&apos;à épuisement de la batterie.
+              Il sert à comparer les téléphones entre eux dans les mêmes conditions. Il ne correspond ni au temps d&apos;écran, ni à une garantie d&apos;autonomie au quotidien.
+            </p>
+          </Fold>
         </div>
       )}
     </section>
@@ -131,16 +157,19 @@ export function Battery({ tests, capacity, charge, cycles, energyClass, eprelHou
 /** « L'avis PICKJUST » : points forts et points à considérer, seulement ceux que les données justifient. */
 export function Advice({ pros, cons }: { pros: string[]; cons: string[] }) {
   if (!pros.length && !cons.length) return null;
-  const col = (title: string, list: string[]) => (
+  const col = (title: string, list: string[], empty: string) => (
     <div className="pj-card !transform-none p-5">
       <h3 className="font-bold text-lg">{title}</h3>
-      {list.length ? <ul className="mt-3 space-y-2 text-muted">{list.map((x) => <li key={x} className="flex gap-2"><span aria-hidden>•</span><span>{x}</span></li>)}</ul> : <p className="mt-3 text-sm text-muted">Rien de notable d&apos;après les données disponibles.</p>}
+      {list.length ? <ul className="mt-3 space-y-2 text-muted">{list.map((x) => <li key={x} className="flex gap-2"><span aria-hidden>•</span><span>{x}</span></li>)}</ul> : <p className="mt-3 text-sm text-muted">{empty}</p>}
     </div>
   );
   return (
     <section aria-labelledby="avis" className="mt-12">
       <h2 id="avis" className="display text-2xl sm:text-3xl">L&apos;avis PICKJUST</h2>
-      <div className="mt-5 grid md:grid-cols-2 gap-3 sm:gap-4">{col("Points forts", pros)}{col("À considérer", cons)}</div>
+      <div className="mt-5 grid md:grid-cols-2 gap-3 sm:gap-4">
+        {col("Points forts", pros, "Atouts encore insuffisamment documentés : consulte les caractéristiques détaillées.")}
+        {col("À considérer", cons, "Limites encore insuffisamment documentées : vérifie les tests publiés et les caractéristiques détaillées avant d'acheter.")}
+      </div>
     </section>
   );
 }

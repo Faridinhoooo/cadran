@@ -88,11 +88,11 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
             },
           })
         ) : cur && !broken.has(cur.id) ? (
-          <img src={large(cur)} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} className="w-full h-full object-contain mix-blend-multiply"
+          <img src={large(cur)} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
             onError={() => setBroken((b) => new Set(b).add(cur.id))} />
         ) : (
           <>
-            <img src={illustrationFor(form)} alt={`Illustration indicative (${name})`} className="w-full h-full object-contain p-[10%]" />
+            <img src={illustrationFor(form)} alt={`Illustration indicative (${name})`} className="absolute inset-0 w-full h-full object-contain p-[10%]" />
             <span className="absolute bottom-2 right-3 text-xs font-semibold text-black/60">Illustration indicative — aucun visuel autorisé disponible</span>
           </>
         )}
