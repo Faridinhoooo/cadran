@@ -35,7 +35,7 @@ function useSelection() {
   return ids;
 }
 
-export function CompareToggle({ id, name }: { id: string; name: string }) {
+export function CompareToggle({ id, name, className }: { id: string; name: string; className?: string }) {
   const ids = useSelection();
   const on = ids.includes(id);
   const full = !on && ids.length >= 3;
@@ -45,7 +45,7 @@ export function CompareToggle({ id, name }: { id: string; name: string }) {
       aria-pressed={on}
       disabled={full}
       onClick={() => write(on ? ids.filter((x) => x !== id) : [...ids, id])}
-      className={`text-sm font-semibold px-4 py-2 min-h-[44px] border rounded-full ${on ? "border-red text-text bg-red-soft" : "border-line text-muted hover:text-text"} disabled:opacity-40`}
+      className={`${className ?? "text-sm font-semibold px-4 py-2 min-h-[44px] border rounded-full"} ${on ? "border-red text-text bg-red-soft" : "border-line text-muted hover:text-text"} disabled:opacity-40`}
     >
       {on ? "✓ Dans le comparateur" : full ? "Comparateur plein (3)" : "+ Comparer"}
       <span className="sr-only"> {name}</span>

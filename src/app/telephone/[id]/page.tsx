@@ -31,6 +31,15 @@ import { Alternatives, SupportTimeline, VerdictBox } from "@/components/Insights
 import { PriceWatchButton } from "@/components/PriceWatch";
 import { ShareButton } from "@/components/ShareButton";
 import { thumbnails } from "@/lib/queries";
+import { Advice, Battery, Fold, Glance, Indices, Performance, type GlanceItem } from "@/components/Sheet";
+import { chipMeasure, marketReference } from "@/lib/chip-measure";
+
+/** Fiches affichées avec la nouvelle structure (aperçu local avant généralisation). */
+const SHEET_V2 = new Set(["samsung-galaxy-z-flip8"]);
+const hoursLabel = (h: number) => { const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? `${H} h ${String(M).padStart(2, "0")}` : `${H} h`; };
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const fr = (n: number) => n.toLocaleString("fr-FR");
+const noScore = (estimated: boolean) => (t: string) => t.replace(/\s*\(indice [^)]*PickJust[^)]*\)/gi, estimated ? " (niveau estimé)" : "").replace(/\s*\(indice PickJust[^)]*\)/gi, "");
 
 export const dynamic = "force-dynamic";
 
@@ -341,6 +350,227 @@ export default async function Page({ params, searchParams }: Params) {
     </>
   );
 
+  const offersBody = (
+    <>
+        <div className="grid md:grid-cols-3 gap-4 mt-4">
+            <OfferBlock title="Neuf" offers={offers} cond="neuf" today={today} />
+            <OfferBlock title="Reconditionné professionnel" offers={offers} cond="reconditionne" today={today} />
+            <section className="bg-panel rounded-3xl p-5 cut-sm" aria-labelledby="b-occ">
+              <h3 id="b-occ" className="display text-xl">Occasion entre particuliers</h3>
+              <p className="tag mt-2">Estimation de marché, pas une offre</p>
+              {market?.ok ? (
+                <>
+                  <p className="text-3xl font-extrabold tabular-nums mt-2">{euros(market.median)}</p>
+                  <p className="text-sm">Fourchette centrale : {euros(market.p25)} – {euros(market.p75)} · {market.count} annonces du {dateFr(market.from)} au {dateFr(market.to)}</p>
+                  <p className="text-xs text-muted mt-2">Prix demandés par les vendeurs sur eBay France (API officielle), hors frais de livraison et de protection acheteur. Annonces pour pièces, bloquées, accessoires et vendeurs peu évalués exclues.</p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-3 font-semibold">Trop peu d&apos;annonces comparables pour estimer le prix</p>
+                  <p className="text-xs text-muted mt-2">
+                    Fenêtre de {MARKET_WINDOW_DAYS} jours, minimum 5 annonces du même modèle, même capacité et état comparable.
+                    Source : annonces d&apos;occasion eBay France (API officielle), actualisées chaque jour dès que l&apos;accès est configuré.
+                  </p>
+                </>
+              )}
+            </section>
+          </div>
+          <div className="mt-4">
+            <UsedLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null} emphasis={!offers.some((o) => o.available)} />
+          </div>
+          <div className="mt-4">
+            <ShopLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null}
+              title={offers.some((o) => o.available) ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
+          </div>
+      </>
+  );
+  const testsBody = (
+    <>
+        {ASPECTS.some((a) => press[a]) ? (
+            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+              {ASPECTS.map((a) => {
+                const r = press[a];
+                const name = a === "video" ? "Vidéo" : a === "photo" ? "Photo" : "Autonomie réelle";
+                return (
+                  <div key={a} className="bg-panel rounded-3xl p-4">
+                    <dt className="text-sm text-muted">{name}</dt>
+                    <dd className={`font-bold text-lg ${r?.verdict === "tres_bon" ? "text-ok" : r?.verdict === "faible" ? "text-warn" : ""}`}>
+                      {r ? verdictLabel(r.verdict) : <span className="text-muted font-normal text-base">Pas assez de tests</span>}
+                    </dd>
+                    {r && (
+                      <dd className="text-xs text-muted mt-1">
+                        {r.count} tests :{" "}
+                        {r.sources.map((s, i) => (
+                          <span key={s.url + a}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-text">{s.source}</a></span>
+                        ))}
+                      </dd>
+                    )}
+                  </div>
+                );
+              })}
+            </dl>
+          ) : (
+            <p className="mt-3 text-muted">Pas encore assez de tests publiés pour ce modèle : seul l&apos;équipement annoncé est pris en compte.</p>
+          )}
+      </>
+  );
+  const faqBlock = (
+(() => {
+        const t = (c: "neuf" | "reconditionne") => { const [p, sub] = tile(c); return p ? `${p}${sub ? ` (${sub})` : ""}` : null; };
+        const faq = buildFaq({ name: m.name, brand: m.brand_name, release: m.release_date ? rel.date : null, specs, net5g: audit?.net5g ?? null, priceNew: t("neuf"), priceRefurb: t("reconditionne") });
+        if (!faq.length) return null;
+        return (
+          <section aria-labelledby="faq" className="mt-12">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+              "@context": "https://schema.org", "@type": "FAQPage",
+              mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }).replace(/</g, "\\u003c") }} />
+            <h2 id="faq" className="display text-2xl sm:text-3xl mb-4">Questions fréquentes</h2>
+            <div className="bg-panel rounded-3xl divide-y divide-line overflow-hidden">
+              {faq.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-5 py-4 min-h-[56px] flex items-center justify-between gap-4 font-semibold hover:bg-panel-2">
+                    <span>{f.q}</span>
+                    <span aria-hidden className="text-muted shrink-0 group-open:rotate-180 transition-transform">▾</span>
+                  </summary>
+                  <p className="px-5 pb-4 -mt-1 text-text/85 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="text-xs text-muted mt-2">Réponses générées à partir des caractéristiques sourcées de cette fiche.</p>
+          </section>
+        );
+      })()
+  );
+
+  const jsonLd = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(
+          productJsonLd(
+            m,
+            media.find((x) => x.quality === "detoure")?.url ?? null,
+            configs.flatMap((c) => c.offers).filter((o) => isFresh(o, today) && o.capacity_status !== "prix_de_depart"),
+            siteConfig().url.replace(/\/$/, ""),
+          ),
+        ).replace(/</g, "\u003c"),
+      }}
+    />
+  );
+  const crumbs = <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, { href: `/catalogue?marque=${m.brand_id}`, label: m.brand_name }, ...(m.series_id ? [{ href: `/catalogue?marque=${m.brand_id}&gamme=${m.series_id}`, label: m.series_name ?? "" }] : []), { label: m.name }]} />;
+
+  if (SHEET_V2.has(id)) {
+    const ram = sel?.ram_gb ?? num(specs.ram_gb);
+    const tier = num(specs.chip_tier);
+    const cm = chipMeasure(specs.chip);
+    const tierWord = tier ? ["Usage essentiel", "Polyvalent, sans excès", "Polyvalent", "Haut de gamme", "Très haut de gamme"][tier - 1] : null;
+    const eprelH = num(measured.autonomy_h);
+    const screen = num(specs.screen_in), hz = num(specs.refresh_hz);
+    const secValue = sec.state === "en_cours" ? `Jusqu'${sec.precision === "mois" ? "en" : "au"} ${sec.dateLabel}` : sec.state === "periode_terminee" ? "Terminés" : "Date à confirmer";
+    const glance: GlanceItem[] = [
+      { icon: "chip", label: "Performances", value: typeof specs.chip === "string" ? specs.chip : "Non communiquée", note: tierWord ? `${tierWord}${cm?.estimated ? " (estimation)" : ""}` : "Niveau non évalué", muted: typeof specs.chip !== "string" },
+      { icon: "battery", label: "Autonomie", value: "Non documentée", note: eprelH ? `En usage réel · EPREL : ${hoursLabel(eprelH)} par cycle` : "Aucun test indépendant publié", muted: true },
+      { icon: "screen", label: "Écran", value: screen ? `${String(screen).replace(".", ",")}″${hz ? ` · ${hz} Hz` : ""}` : "Non communiqué", note: typeof specs.screen_tech === "string" ? specs.screen_tech : "Taille et fluidité", muted: !screen },
+      { icon: "camera", label: "Photographie", value: typeof specs.cameras === "string" ? specs.cameras.replace(/ \+ /g, " + ") : "Non communiquée", note: specs.ois === true ? "Stabilisation optique" : "Configuration des capteurs", muted: typeof specs.cameras !== "string" },
+      { icon: "memory", label: "Mémoire", value: [ram ? `${ram} Go` : null, configs.length ? configs.map((c) => storageLabel(c.storage_gb)).join(" / ") : null].filter(Boolean).join(" / ") || "Non communiquée", note: "RAM et stockage" },
+      { icon: "shield", label: "Sécurité", value: secValue, note: sec.state === "en_cours" && sec.remainingLabel ? `Correctifs encore ${sec.remainingLabel}` : sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés` : "Fin de support à documenter", muted: sec.state !== "en_cours" },
+    ];
+    const bestCond: "neuf" | "reconditionne" | null = priceNew !== null && (priceRefurb === null || priceNew <= priceRefurb) ? "neuf" : priceRefurb !== null ? "reconditionne" : null;
+    const lead = describe({ name: m.name, brand: m.brand_name, form: m.form_factor, segment: segmentOf(specs), releaseLabel: m.release_date ? rel.date : null, specs, storages: configs.map((c) => c.storage_gb), ram }).split(/(?<=\.)\s/)[0];
+    return (
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-28">
+        {jsonLd}
+        {crumbs}
+        <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-8 lg:gap-12 items-start">
+          <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} /></div>
+          <div>
+            <p className="eyebrow">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
+            <h1 className="display text-4xl sm:text-6xl mt-2">{m.name}</h1>
+            <p className="mt-3 text-lg text-muted max-w-xl">{lead}</p>
+            {configs.length > 1 && (
+              <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Capacité">
+                {configs.map((c) => (
+                  <Link key={c.id} href={`/telephone/${id}?go=${c.storage_gb}`} scroll={false} aria-current={c.id === sel?.id ? "true" : undefined}
+                    className={`chip ${c.id === sel?.id ? "!border-text font-semibold" : ""}`}>{storageLabel(c.storage_gb)}</Link>
+                ))}
+              </div>
+            )}
+            <div className="mt-6">
+              <p className="text-muted">{sel ? storageLabel(sel.storage_gb) : ""}{bestCond ? ` · ${bestCond === "neuf" ? "Neuf" : "Reconditionné"}` : ""}</p>
+              {currentBest !== null && bestCond ? (
+                <>
+                  <p className="display text-5xl mt-1 tabular-nums">{euros(currentBest)}</p>
+                  <p className="text-sm text-muted mt-1">{tile(bestCond)[1]}</p>
+                </>
+              ) : (
+                <p className="display text-2xl mt-1 text-muted">Pas d&apos;offre vérifiée récente</p>
+              )}
+            </div>
+            <div className="mt-6 grid gap-3 max-w-lg">
+              <MoreSpecsButton target="offres" className="btn btn-primary min-h-[48px] w-full">Voir les offres →</MoreSpecsButton>
+              <CompareToggle id={id} name={m.name} className="text-base font-semibold px-4 py-2 min-h-[48px] border rounded-full w-full" />
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {sel && <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} />}
+              <ShareButton title={`${m.name} sur PickJust`} text={v?.headline} />
+            </div>
+            {/^import/.test(audit?.fr_kind ?? "") && (
+              <p className="mt-4 rounded-2xl border border-line bg-panel p-4 text-sm"><span className="font-semibold">Modèle d&apos;importation.</span> Pas vendu officiellement par la marque en France : vérifie la version globale ou européenne, la garantie et le service après-vente.</p>
+            )}
+            <p className="text-xs text-muted mt-4">
+              {affiliate ? "Certains liens vers les vendeurs sont affiliés, sans effet sur le classement ni sur le prix payé." : "Classement et prix indépendants : PickJust ne touche aucune commission."}{" "}
+              <Link href="/classement" className="underline">Comment nous classons</Link>
+            </p>
+          </div>
+        </div>
+
+        <Glance items={glance} />
+        <Performance chip={typeof specs.chip === "string" ? specs.chip : null} tier={tier} estimated={!!cm?.estimated} source={cm?.source ?? null} reference={marketReference()} />
+        <Battery
+          tests={null}
+          capacity={num(specs.battery_mah) ? `${fr(num(specs.battery_mah)!)} mAh` : null}
+          charge={num(specs.charge_w) ? `${fr(num(specs.charge_w)!)} W` : null}
+          cycles={num(specs.eu_battery_cycles) ? `${fr(num(specs.eu_battery_cycles)!)} cycles` : null}
+          energyClass={typeof specs.eu_energy_class === "string" ? `Classe ${specs.eu_energy_class}` : null}
+          eprelHours={eprelH ? hoursLabel(eprelH) : null}
+        />
+        {/* Pas de note chiffrée dans l'avis : l'indice de puce reste un niveau (estimé quand aucune mesure n'est publiée). */}
+        <Advice pros={(v?.buyIf ?? []).map(noScore(!!cm?.estimated))} cons={(v?.avoidIf ?? []).map(noScore(!!cm?.estimated))} />
+        <Indices scores={[]} />
+
+        <div className="mt-12 space-y-3">
+          <Fold id="offres" title={`Toutes les offres${sel ? ` en ${storageLabel(sel.storage_gb)}` : ""} et historique des prix`}>
+            <p className="text-sm text-muted">Une offre est utilisée si elle a été vérifiée il y a moins de {OFFER_MAX_AGE_DAYS} jours et que son coût total est connu.</p>
+            {offersBody}
+            {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
+          </Fold>
+          <Fold id="tout" title="Caractéristiques techniques détaillées">
+            <SpecSheet lines={specLines} footer={<>
+              {hiddenSpecs > 0 && <span>{hiddenSpecs} non publiée{hiddenSpecs > 1 ? "s" : ""} par le fabricant</span>}
+              {officialSources.length > 0 && <span>Pages officielles : {officialSources.map((o, i) => <span key={o.url}>{i > 0 && ", "}<a href={o.url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{o.name}</a></span>)}</span>}
+            </>} />
+          </Fold>
+          <Fold id="suivi" title="Mises à jour, durabilité, sources et méthodologie">
+            <SupportTimeline release={m.release_date} sec={sec} today={today} />
+            <div className="mt-6"><SpecSheet lines={followLines} legend={false} footer={support?.source_url ? (
+              <span>Source : <a href={support.source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.source_name}</a>{support.checked_at && <>, vérifiée le {dateFr(support.checked_at)}</>}</span>
+            ) : <span>Aucune source publiée pour le suivi de ce modèle.</span>} /></div>
+            <p className="text-sm text-muted mt-4"><Link href="/couverture" className="underline">Sources et méthode</Link> · <Link href="/classement" className="underline">Comment nous classons</Link></p>
+          </Fold>
+          <Fold id="tests" title="Avis des tests publiés">
+            <p className="text-sm text-muted">Résumé par PickJust des tests de la presse spécialisée (au moins deux tests pour un verdict). Un avis n&apos;est pas une mesure.</p>
+            {testsBody}
+          </Fold>
+        </div>
+
+        <Alternatives id={id} items={alts} thumbs={thumbnails()} />
+        {faqBlock}
+        <CompareTray />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 pb-28">
       <script
@@ -411,36 +641,7 @@ export default async function Page({ params, searchParams }: Params) {
       <section className="mt-12" aria-labelledby="prix">
         <h2 id="prix" className="display text-3xl">Neuf, reconditionné ou d&apos;occasion {sel && <span className="text-red">· {storageLabel(sel.storage_gb)}</span>}</h2>
         <p className="text-sm text-muted mt-1">Prix pour la capacité sélectionnée uniquement. Une offre est utilisée si elle a été vérifiée il y a moins de {OFFER_MAX_AGE_DAYS} jours et que son coût total est connu.</p>
-        <div className="grid md:grid-cols-3 gap-4 mt-4">
-          <OfferBlock title="Neuf" offers={offers} cond="neuf" today={today} />
-          <OfferBlock title="Reconditionné professionnel" offers={offers} cond="reconditionne" today={today} />
-          <section className="bg-panel rounded-3xl p-5 cut-sm" aria-labelledby="b-occ">
-            <h3 id="b-occ" className="display text-xl">Occasion entre particuliers</h3>
-            <p className="tag mt-2">Estimation de marché, pas une offre</p>
-            {market?.ok ? (
-              <>
-                <p className="text-3xl font-extrabold tabular-nums mt-2">{euros(market.median)}</p>
-                <p className="text-sm">Fourchette centrale : {euros(market.p25)} – {euros(market.p75)} · {market.count} annonces du {dateFr(market.from)} au {dateFr(market.to)}</p>
-                <p className="text-xs text-muted mt-2">Prix demandés par les vendeurs sur eBay France (API officielle), hors frais de livraison et de protection acheteur. Annonces pour pièces, bloquées, accessoires et vendeurs peu évalués exclues.</p>
-              </>
-            ) : (
-              <>
-                <p className="mt-3 font-semibold">Trop peu d&apos;annonces comparables pour estimer le prix</p>
-                <p className="text-xs text-muted mt-2">
-                  Fenêtre de {MARKET_WINDOW_DAYS} jours, minimum 5 annonces du même modèle, même capacité et état comparable.
-                  Source : annonces d&apos;occasion eBay France (API officielle), actualisées chaque jour dès que l&apos;accès est configuré.
-                </p>
-              </>
-            )}
-          </section>
-        </div>
-        <div className="mt-4">
-          <UsedLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null} emphasis={!offers.some((o) => o.available)} />
-        </div>
-        <div className="mt-4">
-          <ShopLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null}
-            title={offers.some((o) => o.available) ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
-        </div>
+        {offersBody}
       </section>
 
       {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
@@ -453,32 +654,7 @@ export default async function Page({ params, searchParams }: Params) {
           Ce qu&apos;en disent les tests publiés par la presse spécialisée, résumé par PickJust (au moins deux tests pour un verdict).
           Un avis de testeur n&apos;est pas une mesure : il complète l&apos;équipement annoncé.
         </p>
-        {ASPECTS.some((a) => press[a]) ? (
-          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-            {ASPECTS.map((a) => {
-              const r = press[a];
-              const name = a === "video" ? "Vidéo" : a === "photo" ? "Photo" : "Autonomie réelle";
-              return (
-                <div key={a} className="bg-panel rounded-3xl p-4">
-                  <dt className="text-sm text-muted">{name}</dt>
-                  <dd className={`font-bold text-lg ${r?.verdict === "tres_bon" ? "text-ok" : r?.verdict === "faible" ? "text-warn" : ""}`}>
-                    {r ? verdictLabel(r.verdict) : <span className="text-muted font-normal text-base">Pas assez de tests</span>}
-                  </dd>
-                  {r && (
-                    <dd className="text-xs text-muted mt-1">
-                      {r.count} tests :{" "}
-                      {r.sources.map((s, i) => (
-                        <span key={s.url + a}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-text">{s.source}</a></span>
-                      ))}
-                    </dd>
-                  )}
-                </div>
-              );
-            })}
-          </dl>
-        ) : (
-          <p className="mt-3 text-muted">Pas encore assez de tests publiés pour ce modèle : seul l&apos;équipement annoncé est pris en compte.</p>
-        )}
+        {testsBody}
       </section>
 
       <details id="tout" className="group mt-12 scroll-mt-20">
@@ -522,32 +698,7 @@ export default async function Page({ params, searchParams }: Params) {
         </div>
       </details>
 
-      {(() => {
-        const t = (c: "neuf" | "reconditionne") => { const [p, sub] = tile(c); return p ? `${p}${sub ? ` (${sub})` : ""}` : null; };
-        const faq = buildFaq({ name: m.name, brand: m.brand_name, release: m.release_date ? rel.date : null, specs, net5g: audit?.net5g ?? null, priceNew: t("neuf"), priceRefurb: t("reconditionne") });
-        if (!faq.length) return null;
-        return (
-          <section aria-labelledby="faq" className="mt-12">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-              "@context": "https://schema.org", "@type": "FAQPage",
-              mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-            }).replace(/</g, "\\u003c") }} />
-            <h2 id="faq" className="display text-2xl sm:text-3xl mb-4">Questions fréquentes</h2>
-            <div className="bg-panel rounded-3xl divide-y divide-line overflow-hidden">
-              {faq.map((f) => (
-                <details key={f.q} className="group">
-                  <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-5 py-4 min-h-[56px] flex items-center justify-between gap-4 font-semibold hover:bg-panel-2">
-                    <span>{f.q}</span>
-                    <span aria-hidden className="text-muted shrink-0 group-open:rotate-180 transition-transform">▾</span>
-                  </summary>
-                  <p className="px-5 pb-4 -mt-1 text-text/85 leading-relaxed">{f.a}</p>
-                </details>
-              ))}
-            </div>
-            <p className="text-xs text-muted mt-2">Réponses générées à partir des caractéristiques sourcées de cette fiche.</p>
-          </section>
-        );
-      })()}
+      {faqBlock}
       <CompareTray />
     </div>
   );

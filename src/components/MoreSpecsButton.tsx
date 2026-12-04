@@ -1,11 +1,11 @@
 "use client";
 
 /** Ouvre le panneau « Toutes les caractéristiques » (élément <details>) et y fait défiler la page. */
-export function MoreSpecsButton({ target, children }: { target: string; children: React.ReactNode }) {
+export function MoreSpecsButton({ target, children, className = "btn btn-ghost min-h-[44px] text-sm" }: { target: string; children: React.ReactNode; className?: string }) {
   return (
     <a
       href={`#${target}`}
-      className="btn btn-ghost min-h-[44px] text-sm"
+      className={className}
       onClick={(e) => {
         const d = document.getElementById(target) as HTMLDetailsElement | null;
         if (!d) return;

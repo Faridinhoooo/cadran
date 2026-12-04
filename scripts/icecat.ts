@@ -110,7 +110,9 @@ export function mapIcecat(p: IcecatProduct) {
   for (const k of Object.keys(v)) if (typeof v[k] === "number" && !Number.isFinite(v[k] as number)) delete v[k];
   const storage = byId.get("8730")?.match(/(\d+)\s*(Go|To|GB|TB)/i);
   const ramGb = typeof v.ram_gb === "number" && v.ram_gb > 0 ? v.ram_gb : null;
-  const main = p.Image?.Pic500x500 || p.Image?.HighPic || p.Image?.LowPic || null;
+  // Haute définition pour l'affichage en grand (fiche), 500 px pour les vignettes et la navigation.
+  const main = p.Image?.HighPic || p.Image?.Pic500x500 || p.Image?.LowPic || null;
+  const mainThumb = p.Image?.Pic500x500 || main;
   const sec = byId.get("45537")?.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
   return {
     specs: v,
@@ -122,15 +124,40 @@ export function mapIcecat(p: IcecatProduct) {
     color: byId.get("1766") ?? null,
     colorName: byId.get("17956") ?? null,
     image: main,
+    imageThumb: mainThumb,
     // Galerie : images produit publiques seulement (IsPrivate = 0), hors image principale déjà retenue.
     gallery: (p.Gallery ?? [])
       .filter((g) => String(g.IsPrivate ?? "0") === "0" && (g.Type ?? "ProductImage") === "ProductImage" && g.IsMain !== "Y")
-      .map((g) => ({ url: g.Pic500x500 || g.Pic || "", thumb: g.ThumbPic ?? null }))
+      .map((g) => ({ url: g.Pic || g.Pic500x500 || "", thumb: g.Pic500x500 || g.ThumbPic || null }))
       .filter((g) => /^https:\/\//.test(g.url) && g.url !== main),
   };
 }
 
 const GALLERY_MAX = 8;
+
+/**
+ * Photos Icecat d'un modèle : url = haute définition (affichage en grand), thumb_url = 500 px (vignettes).
+ * Une ligne déjà enregistrée en 500 px pour la même image est mise à niveau au lieu d'être dupliquée.
+ */
+export function saveIcecatMedia(db: DatabaseSync, modelId: string, m: Pick<ReturnType<typeof mapIcecat>, "image" | "imageThumb" | "gallery">, brand: string, src: string, stats: Stats) {
+  const upgrade = db.prepare("UPDATE OR IGNORE media SET url=?, thumb_url=? WHERE model_id=? AND url=? AND provider='Icecat'");
+  if (m.image) {
+    if (m.imageThumb && m.imageThumb !== m.image) upgrade.run(m.image, m.imageThumb, modelId, m.imageThumb);
+    db.prepare(`INSERT INTO media (model_id, kind, view, url, thumb_url, license, author, source_url, provider, checked_at, quality)
+        VALUES (?, 'photo', 'face', ?, ?, ?, ?, ?, 'Icecat', ?, 'detoure')
+      ON CONFLICT(model_id, url) DO UPDATE SET checked_at=excluded.checked_at, license=excluded.license, thumb_url=excluded.thumb_url`).run(modelId, m.image, m.imageThumb ?? m.image, ICECAT_LICENSE, brand, src, now());
+    stats.added++;
+  }
+  // Galerie de la même fiche (même licence) : autres vues du modèle exact, réservées à la fiche détaillée
+  // (qualité « photo » : jamais utilisées comme vignette de carte, qui reste le visuel principal détouré).
+  for (const g of m.gallery.slice(0, GALLERY_MAX)) {
+    if (g.thumb && g.thumb !== g.url) upgrade.run(g.url, g.thumb, modelId, g.thumb);
+    const res = db.prepare(`INSERT INTO media (model_id, kind, view, url, thumb_url, license, author, source_url, provider, checked_at, quality)
+        VALUES (?, 'photo', 'autre', ?, ?, ?, ?, ?, 'Icecat', ?, 'photo')
+      ON CONFLICT(model_id, url) DO UPDATE SET checked_at=excluded.checked_at, license=excluded.license, thumb_url=excluded.thumb_url`).run(modelId, g.url, g.thumb ?? g.url, ICECAT_LICENSE, brand, src, now());
+    stats.added += Number(res.changes);
+  }
+}
 
 type Variant = { storage_gb: number | null; ram_gb: number | null; color: string | null; region: string | null };
 
@@ -228,20 +255,7 @@ export async function importIcecat(db: DatabaseSync, stats: Stats, root = proces
           VALUES (?, ?, 'jour', 'Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)', ?, ?, 'autorise')
         ON CONFLICT(model_id) DO UPDATE SET security_end=excluded.security_end, security_end_precision='jour', source_name=excluded.source_name,
           source_url=excluded.source_url, checked_at=excluded.checked_at, level='autorise' WHERE support.level NOT IN ('officiel', 'absence_verifiee')`).run(t.modelId, m.securityEnd, src, today());
-    if (m.image) {
-      db.prepare(`INSERT INTO media (model_id, kind, view, url, thumb_url, license, author, source_url, provider, checked_at, quality)
-          VALUES (?, 'photo', 'face', ?, ?, ?, ?, ?, 'Icecat', ?, 'detoure')
-        ON CONFLICT(model_id, url) DO UPDATE SET checked_at=excluded.checked_at, license=excluded.license`).run(t.modelId, m.image, m.image, ICECAT_LICENSE, r.product.GeneralInfo.Brand, src, now());
-      stats.added++;
-    }
-    // Galerie de la même fiche (même licence) : autres vues du modèle exact, réservées à la fiche détaillée
-    // (qualité « photo » : jamais utilisées comme vignette de carte, qui reste le visuel principal détouré).
-    for (const g of m.gallery.slice(0, GALLERY_MAX)) {
-      const res = db.prepare(`INSERT INTO media (model_id, kind, view, url, thumb_url, license, author, source_url, provider, checked_at, quality)
-          VALUES (?, 'photo', 'autre', ?, ?, ?, ?, ?, 'Icecat', ?, 'photo')
-        ON CONFLICT(model_id, url) DO UPDATE SET checked_at=excluded.checked_at, license=excluded.license`).run(t.modelId, g.url, g.thumb ?? g.url, ICECAT_LICENSE, r.product.GeneralInfo.Brand, src, now());
-      stats.added += Number(res.changes);
-    }
+    saveIcecatMedia(db, t.modelId, m, r.product.GeneralInfo.Brand, src, stats);
   };
 
   for (const [key, t] of targets) {

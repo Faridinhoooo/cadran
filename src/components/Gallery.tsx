@@ -18,6 +18,9 @@ export interface GalleryMedia {
   color: string | null;
 }
 
+/** Image affichée en grand : haute définition Icecat (vignette 500 px réservée à la navigation) ; autres sources : version déjà réduite. */
+const large = (p: GalleryMedia) => (p.provider === "Icecat" ? p.url : p.thumb_url ?? p.url);
+
 const VIEW: Record<string, string> = { face: "Face", dos: "Dos", profil: "Profil", autre: "Vue" };
 const MV_SRC = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
 
@@ -85,7 +88,7 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
             },
           })
         ) : cur && !broken.has(cur.id) ? (
-          <img src={cur.thumb_url ?? cur.url} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} className="w-full h-full object-contain mix-blend-multiply"
+          <img src={large(cur)} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} className="w-full h-full object-contain mix-blend-multiply"
             onError={() => setBroken((b) => new Set(b).add(cur.id))} />
         ) : (
           <>
@@ -99,7 +102,7 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
       {photos.length > 1 && mode !== "3d" && (
         <div className="flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
           {photos.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-red" : "border-transparent"}`}>
+            <button key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-text" : "border-transparent"}`}>
               <img src={p.thumb_url ?? p.url} alt="" className="w-full h-full object-contain" />
               <span className="sr-only">Afficher la vue {VIEW[p.view ?? "autre"]} {i + 1}</span>
             </button>
