@@ -88,17 +88,14 @@ export default function Home() {
       {/* ——— Héros ——— */}
       <section className="relative">
         <div className="pj-glow absolute left-1/2 -translate-x-1/2 -top-48 w-[56rem] h-[40rem] pointer-events-none" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-12 sm:pt-20 pb-12 sm:pb-16 text-center">
-          <p className="rise inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs sm:text-sm text-muted">
-            <FrenchFlag height={11} /> Comparateur indépendant · prix du marché français
-          </p>
-          <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem] mt-6">
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 text-center">
+          <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem]">
             Le bon smartphone.
             <br />
             <span className="pj-fade-text">Au juste prix.</span>
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-            Ton budget, tes besoins, jusqu&apos;à trois recommandations. Des prix relevés chez les vendeurs, datés, et la raison de chaque choix.
+            Ton budget, tes besoins, jusqu&apos;à trois recommandations indépendantes, aux prix du marché français.
           </p>
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
             <BudgetForm />

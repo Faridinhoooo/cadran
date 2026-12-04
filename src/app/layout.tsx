@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
-import { FrenchFlag } from "@/components/Logo";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeaderSearch } from "@/components/HeaderSearch";
@@ -41,10 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">
-              <span className="inline-flex items-center gap-2">
-                <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
-                <FrenchFlag height={10} />
-              </span>
+              <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
             </Link>
             <HeaderSearch />
             <NavLinks />
