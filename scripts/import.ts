@@ -16,6 +16,7 @@ import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
 import { evaluateEligibility } from "./eligibility";
+import { mergeAcquiredProofs, mergeAcquiredSupport, pageCache, restoreAcquiredSupport, readOfferSnapshot, readSourceSnapshot, writeOfferSnapshot, writeSourceSnapshot, PROTECTED_OFFER_SOURCES } from "./last-valid";
 import { writePublicationStatus } from "../src/lib/validation-data";
 import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
 import { isExcludedBrand } from "../src/lib/brand-policy";
@@ -118,10 +119,12 @@ interface ModelInput {
   frSource?: string | null;
   discontinued?: boolean;
   releaseLevel?: "communautaire" | "editorial" | "officiel";
+  /** Identifiant imposé (offre rejouée : celui de la fiche d'origine, même si son nom officiel a changé depuis). */
+  id?: string;
 }
 
 function upsertModel(db: DatabaseSync, m: ModelInput, stats: { added: number; updated: number }): string {
-  const id = modelSlug(m.brandName, m.name);
+  const id = m.id ?? modelSlug(m.brandName, m.name);
   const seriesId = `${m.brand}-${slugify(m.series)}`;
   db.prepare("INSERT INTO series (id, brand_id, name) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name").run(seriesId, m.brand, m.series);
   const exists = db.prepare("SELECT fr_status FROM models WHERE id=?").get(id) as { fr_status: string } | undefined;
@@ -243,9 +246,14 @@ async function importEol(db: DatabaseSync) {
     let data: { result: { releases: Record<string, unknown>[]; links: { releasePolicy: string | null; html: string } } };
     try {
       data = JSON.parse(await get(`https://endoflife.date/api/v1/products/${product}/`));
+      if (!Array.isArray(data?.result?.releases) || !data.result.releases.length) throw new Error("réponse sans modèles");
+      writeSourceSnapshot(`endoflife-${product}`, data, now().slice(0, 10));
     } catch (e) {
-      run.stats.notes.push(`${product}: ${(e as Error).message}`);
-      continue;
+      // Source indisponible : dernier relevé valide versionné, pour qu'aucune fiche ne disparaisse.
+      const snap = readSourceSnapshot<typeof data>(`endoflife-${product}`);
+      run.stats.notes.push(`${product}: ${(e as Error).message}${snap ? ` — dernier relevé valide du ${snap.releve_le} repris` : " — aucun relevé valide conservé"}`);
+      if (!snap) continue;
+      data = snap.data;
     }
     for (const r of data.result.releases as Record<string, any>[]) {
       if (!r.releaseDate || r.releaseDate < "2023-01-01") continue;
@@ -559,10 +567,14 @@ export interface OfferInput {
  * Enregistre le relevé RÉUSSI d'une source. Appelée uniquement après une lecture complète :
  * en cas d'échec, rien n'est modifié (dernier relevé et sa date conservés).
  */
-export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[], stats: { added: number; updated: number; notes: string[] }) {
+export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[], stats: { added: number; updated: number; notes: string[] }, opts: { asOf?: string } = {}) {
   if (!offers.length) throw new Error("aucune offre lue : relevé considéré en échec, données précédentes conservées");
+  // Rejeu du dernier relevé valide (opts.asOf) : ajout seulement, à la date de ce relevé, offres indisponibles (aucun prix
+  // affiché), jamais d'écrasement d'une offre ou d'une preuve plus récente.
+  const replay = opts.asOf;
+  const stamp = replay ?? now();
   // Les offres de la source non revues dans ce relevé réussi passent indisponibles.
-  db.prepare("UPDATE offers SET available=0 WHERE source=? AND is_test=0").run(source);
+  if (!replay) db.prepare("UPDATE offers SET available=0 WHERE source=? AND is_test=0").run(source);
   const shippingPolicy = loadShippingPolicies()[source];
   for (const raw of offers) {
     const o = applyShippingPolicy(raw, shippingPolicy);
@@ -578,15 +590,16 @@ export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[
       upsertModel(db, {
         brand: o.create.brand, brandName: o.create.brandName, name: o.create.name, series, form, os: o.create.os,
         release: null, releaseSource: "Date de lancement non renseignée (modèle découvert dans une boutique française)",
-        frStatus: "confirme", frSource: o.url,
+        id: o.modelId, frStatus: "confirme", frSource: replay ? `Vendu par ${o.seller} en France, relevé du ${stamp.slice(0, 10)} (${o.url})` : o.url,
       }, { added: 0, updated: 0 });
       stats.notes.push(`fiche créée depuis la boutique : ${o.create.name}`);
     }
     const configId = `${o.modelId}-${o.storageGb}`;
     db.prepare("INSERT INTO configs (id, model_id, storage_gb) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING").run(configId, o.modelId, o.storageGb);
     // Une offre française établit la vente en France à la date du relevé, pas la date de lancement.
-    db.prepare("UPDATE models SET fr_status='confirme', fr_source=? WHERE id=?").run(`Vendu par ${o.seller} en France, relevé du ${now().slice(0, 10)} (${o.url})`, o.modelId);
+    db.prepare(`UPDATE models SET fr_status='confirme', fr_source=? WHERE id=?${replay ? " AND fr_status<>'confirme'" : ""}`).run(`Vendu par ${o.seller} en France, relevé du ${stamp.slice(0, 10)} (${o.url})`, o.modelId);
     const exists = db.prepare("SELECT 1 FROM offers WHERE id=?").get(o.id);
+    if (replay && exists) continue;
     db.prepare(`INSERT INTO offers (id, config_id, condition, seller, platform, price, mandatory_fees, shipping, color, grade, battery_note,
       warranty, returns_policy, url, available, checked_at, source, is_test, market, stock, shipping_status, shipping_note, capacity_status, first_seen_at, is_demo,
       currency, price_conditions, variant_label, ram_gb)
@@ -597,13 +610,31 @@ export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[
       stock=excluded.stock, shipping_status=excluded.shipping_status, shipping_note=excluded.shipping_note, capacity_status=excluded.capacity_status,
       currency=excluded.currency, price_conditions=excluded.price_conditions, variant_label=excluded.variant_label, ram_gb=excluded.ram_gb`).run(
       o.id, configId, o.condition, o.seller, o.platform, o.price, o.mandatoryFees, o.shipping, o.color, o.grade, o.batteryNote,
-      o.warranty, o.returnsPolicy, o.url, o.stock === "rupture" ? 0 : 1, now(), source,
-      o.stock, o.shippingStatus, o.shippingNote, o.capacityStatus ?? "confirmee", now(),
+      o.warranty, o.returnsPolicy, o.url, replay || o.stock === "rupture" ? 0 : 1, stamp, source,
+      o.stock, o.shippingStatus, o.shippingNote, o.capacityStatus ?? "confirmee", stamp,
       o.currency ?? "EUR", o.priceConditions ?? null, o.variantLabel ?? null, o.ramGb ?? null,
     );
     if (exists) stats.updated++;
     else stats.added++;
   }
+}
+
+/** Relevé réussi d'une boutique protégée : enregistré comme dernier relevé valide (imports locaux seulement). */
+function rememberOffers(source: string, offers: OfferInput[]) {
+  writeOfferSnapshot(source, offers, now().slice(0, 10));
+}
+
+/**
+ * Relevé en échec : rejoue le dernier relevé valide versionné, pour qu'aucun smartphone déjà vérifié ne disparaisse
+ * (la base de production est reconstruite de zéro à chaque build). Aucun prix n'est affiché pour ces offres.
+ */
+export function keepLastValidOffers(db: DatabaseSync, source: string, stats: { added: number; updated: number; notes: string[] }) {
+  if (!(PROTECTED_OFFER_SOURCES as readonly string[]).includes(source)) return;
+  const snap = readOfferSnapshot<OfferInput>(source);
+  if (!snap?.offres.length) { stats.notes.push("aucun relevé valide conservé pour cette source"); return; }
+  const before = stats.added;
+  saveOffers(db, source, snap.offres, stats, { asOf: `${snap.releve_le}T00:00:00.000Z` });
+  stats.notes.push(`dernier relevé valide du ${snap.releve_le} repris : ${stats.added - before} offre(s) conservée(s) comme preuve de vente et adresse des fiches officielles, sans prix affiché`);
 }
 
 function plainText(html: string) {
@@ -650,9 +681,11 @@ async function importAppleStore(db: DatabaseSync) {
       }
     }
     saveOffers(db, "apple-store-fr", [...offers.values()], run.stats);
+    rememberOffers("apple-store-fr", [...offers.values()]);
     run.finish();
   } catch (e) {
     run.stats.notes.push((e as Error).message);
+    keepLastValidOffers(db, "apple-store-fr", run.stats);
     run.finish("echec");
   }
 }
@@ -699,9 +732,11 @@ async function importAppleRefurb(db: DatabaseSync) {
       });
     }
     saveOffers(db, "apple-refurb-fr", offers, run.stats);
+    rememberOffers("apple-refurb-fr", offers);
     run.finish();
   } catch (e) {
     run.stats.notes.push((e as Error).message);
+    keepLastValidOffers(db, "apple-refurb-fr", run.stats);
     run.finish("echec");
   }
 }
@@ -765,9 +800,11 @@ async function importSamsung(db: DatabaseSync) {
       });
     }
     saveOffers(db, "samsung-fr", offers, run.stats);
+    rememberOffers("samsung-fr", offers);
     run.finish();
   } catch (e) {
     run.stats.notes.push((e as Error).message);
+    keepLastValidOffers(db, "samsung-fr", run.stats);
     run.finish("echec");
   }
 }
@@ -796,10 +833,12 @@ export async function runOfferSource(db: DatabaseSync, name: string, source: str
     if (prev >= 5 && offers.length < prev * 0.5 && process.env.FORCE_IMPORT !== "1")
       throw new Error(`anomalie : ${offers.length} offres lues contre ${prev} au relevé précédent — données précédentes conservées (FORCE_IMPORT=1 pour accepter)`);
     saveOffers(db, source, offers, run.stats);
+    rememberOffers(source, offers);
     run.finish();
     return true;
   } catch (e) {
     run.stats.notes.push((e as Error).message);
+    keepLastValidOffers(db, source, run.stats);
     run.finish("echec");
     return false;
   }
@@ -820,14 +859,27 @@ function saveRegulatoryCode(db: DatabaseSync, code: string, modelId: string, sou
 
 async function importOppo(db: DatabaseSync, stats: { added: number; updated: number; notes: string[] }) {
   const inv = oppoInventory();
-  let ok = 0;
+  type Kept = { url: string; locale: string; specs: Record<string, unknown>; configs: { storage: number; ram: number | null }[]; cph: string[]; sv: number | null; svUrl: string | null };
+  const cache = pageCache<Kept>("oppo", now().slice(0, 10));
+  let ok = 0, kept = 0;
   const missing: string[] = [];
   for (const e of inv.models) {
-    const page = await fetchOppoSpecs(e.slug);
+    // Page lue : résultat enregistré (imports locaux) ; page muette : dernier relevé valide, pour qu'aucune fiche
+    // vérifiée ne disparaisse sur un échec temporaire du site OPPO.
+    const live = await fetchOppoSpecs(e.slug);
+    let page: (Kept & { releve_le?: string }) | null = null;
+    if (live) {
+      const overview = await fetchOppoOverview(live.url);
+      const sv = overview ? parseSupervoocW(overview.text) : null;
+      page = { url: live.url, locale: live.locale, ...parseOppoSpecs(live.text, e.name), cph: [...new Set(live.text.match(/\bCPH\d{4}\b/g) ?? [])], sv, svUrl: overview?.url ?? null };
+      cache.keep(e.slug, page);
+    } else page = cache.get(e.slug);
     if (!page) {
       missing.push(e.name);
       continue;
     }
+    if (!live) kept++;
+    const keptNote = live ? "" : ` — dernier relevé valide du ${page.releve_le}`;
     const before = db.prepare("SELECT 1 FROM models WHERE id=?").get(modelSlug("OPPO", e.name));
     const fr = page.locale === "France";
     const existing = db.prepare("SELECT fr_status FROM models WHERE id=?").get(modelSlug("OPPO", e.name)) as { fr_status: string } | undefined;
@@ -839,21 +891,19 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
       frSource: fr ? `Page officielle OPPO France : ${page.url}` : undefined,
     }, stats);
     if (!before) stats.notes.push(`ajouté : ${e.name} (${page.locale})`);
-    const { specs, configs } = parseOppoSpecs(page.text, e.name);
-    const source = `OPPO — caractéristiques officielles (site ${page.locale})`;
+    const { specs, configs, sv, svUrl } = page;
+    const source = `OPPO — caractéristiques officielles (site ${page.locale})${keptNote}`;
     for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, source, page.url, stats);
     // Charge : la page produit annonce la puissance SUPERVOOC, parfois absente de la page « Caractéristiques ».
-    const overview = await fetchOppoOverview(page.url);
-    const sv = overview ? parseSupervoocW(overview.text) : null;
-    if (overview && sv && sv > Number(specs.charge_w ?? 0))
-      upsertSpec(db, id, "charge_w", sv, `OPPO — page produit officielle (site ${page.locale})`, overview.url, stats);
+    if (svUrl && sv && sv > Number(specs.charge_w ?? 0))
+      upsertSpec(db, id, "charge_w", sv, `OPPO — page produit officielle (site ${page.locale})${keptNote}`, svUrl, stats);
     // Page produit relue sans valeur claire : une ancienne valeur qui en venait n'est plus justifiée.
-    else if (overview) db.prepare("DELETE FROM specs WHERE model_id=? AND key='charge_w' AND kind='annonce' AND source_name LIKE 'OPPO — page produit officielle%'").run(id);
+    else if (svUrl) db.prepare("DELETE FROM specs WHERE model_id=? AND key='charge_w' AND kind='annonce' AND source_name LIKE 'OPPO — page produit officielle%'").run(id);
     for (const c of configs)
       db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=excluded.ram_gb").run(`${id}-${c.storage}`, id, c.storage, c.ram);
     // Code réglementaire (CPHxxxx) affiché sur la page officielle : sert seulement au rattachement EPREL (schéma « regulatory »,
     // jamais utilisé pour rapprocher une offre marchande). Page européenne seulement, et un seul code pour éviter toute ambiguïté.
-    const cph = [...new Set(page.text.match(/\bCPH\d{4}\b/g) ?? [])];
+    const cph = page.cph;
     if (cph.length === 1 && ["France", "Belgique", "Luxembourg"].includes(page.locale))
       saveRegulatoryCode(db, cph[0], id, `OPPO — page Caractéristiques officielle (site ${page.locale})`);
     else if (cph.length > 1) stats.notes.push(`${e.name} : plusieurs codes réglementaires (${cph.join(", ")}), aucun retenu`);
@@ -861,9 +911,10 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
         VALUES (?, 'OPPO — aucune échéance datée publiée sur la page consultée', ?, ?, 'consulte')
       ON CONFLICT(model_id) DO NOTHING`).run(id, page.url, new Date().toISOString().slice(0, 10));
     ok++;
-    await new Promise((r) => setTimeout(r, 300));
+    if (live) await new Promise((r) => setTimeout(r, 300));
   }
-  stats.notes.push(`${ok}/${inv.models.length} fiches OPPO relevées` + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
+  cache.save();
+  stats.notes.push(`${ok}/${inv.models.length} fiches OPPO relevées` + (kept ? ` (dont ${kept} reprise(s) du dernier relevé valide, page indisponible)` : "") + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
 }
 
 // ───────────────────────── HONOR : inventaire et fiches officielles ─────────────────────────
@@ -902,14 +953,23 @@ async function importHonor(db: DatabaseSync, stats: { added: number; updated: nu
 // ───────────────────────── realme : inventaire et fiches officielles ─────────────────────────
 async function importRealme(db: DatabaseSync, stats: { added: number; updated: number; notes: string[] }) {
   const inv = realmeInventory();
-  let ok = 0;
+  type Kept = { url: string; specs: Record<string, unknown>; configs: { storage: number; ram: number | null }[] };
+  const cache = pageCache<Kept>("realme", now().slice(0, 10));
+  let ok = 0, kept = 0;
   const missing: string[] = [];
   for (const e of inv.models) {
-    const page = await fetchRealmeSpecs(e.slug);
+    // Même protection qu'OPPO : dernier relevé valide si la page realme ne répond pas.
+    const live = await fetchRealmeSpecs(e.slug);
+    let page: (Kept & { releve_le?: string }) | null = null;
+    if (live) {
+      page = { url: live.url, ...parseRealmeSpecs(live.text, e.name) };
+      cache.keep(e.slug, page);
+    } else page = cache.get(e.slug);
     if (!page) {
       missing.push(e.name);
       continue;
     }
+    if (!live) kept++;
     const before = db.prepare("SELECT 1 FROM models WHERE id=?").get(modelSlug("realme", e.name));
     const id = upsertModel(db, {
       brand: "realme", brandName: "realme", name: e.name, series: e.series, os: "android", form: "classique",
@@ -917,29 +977,40 @@ async function importRealme(db: DatabaseSync, stats: { added: number; updated: n
       frStatus: "confirme", frSource: `Boutique officielle realme France : ${page.url}`,
     }, stats);
     if (!before) stats.notes.push(`ajouté : ${e.name}`);
-    const { specs, configs } = parseRealmeSpecs(page.text, e.name);
-    for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, "realme France — caractéristiques officielles", page.url, stats);
+    const { specs, configs } = page;
+    const source = `realme France — caractéristiques officielles${live ? "" : ` — dernier relevé valide du ${page.releve_le}`}`;
+    for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, source, page.url, stats);
     for (const c of configs)
       db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET ram_gb=COALESCE(excluded.ram_gb, configs.ram_gb)").run(`${id}-${c.storage}`, id, c.storage, c.ram);
     db.prepare(`INSERT INTO support (model_id, source_name, source_url, checked_at, level)
         VALUES (?, 'realme — aucune échéance datée publiée sur la page consultée', ?, ?, 'consulte')
       ON CONFLICT(model_id) DO NOTHING`).run(id, page.url, new Date().toISOString().slice(0, 10));
     ok++;
-    await new Promise((r) => setTimeout(r, 400));
+    if (live) await new Promise((r) => setTimeout(r, 400));
   }
-  stats.notes.push(`${ok}/${inv.models.length} fiches realme` + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
+  cache.save();
+  stats.notes.push(`${ok}/${inv.models.length} fiches realme` + (kept ? ` (dont ${kept} reprise(s) du dernier relevé valide, page indisponible)` : "") + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
 }
 
 // ───────────────────────── ASUS : fiches officielles ─────────────────────────
 async function importAsus(db: DatabaseSync, stats: { added: number; updated: number; notes: string[] }) {
-  let ok = 0;
+  type Kept = { specs: Record<string, unknown>; configs: { storage: number; ram: number | null }[] };
+  const cache = pageCache<Kept>("asus", now().slice(0, 10));
+  let ok = 0, kept = 0;
   const missing: string[] = [];
   for (const m of ASUS_MODELS) {
+    // Même protection qu'OPPO et realme : dernier relevé valide si la page ASUS ne répond pas.
     const text = await fetchAsusSpecs(m.url);
-    if (!text) {
+    let page: (Kept & { releve_le?: string }) | null = null;
+    if (text) {
+      page = parseAsusSpecs(text, m.name);
+      cache.keep(m.url, page);
+    } else page = cache.get(m.url);
+    if (!page) {
       missing.push(m.name);
       continue;
     }
+    if (!text) kept++;
     const before = db.prepare("SELECT 1 FROM models WHERE id=?").get(modelSlug("ASUS", m.name));
     const id = upsertModel(db, {
       brand: "asus", brandName: "ASUS", name: m.name, series: m.series, os: "android", form: "classique",
@@ -947,14 +1018,16 @@ async function importAsus(db: DatabaseSync, stats: { added: number; updated: num
       frStatus: "confirme", frSource: `Page officielle ASUS France : ${m.url}`,
     }, stats);
     if (!before) stats.notes.push(`ajouté : ${m.name}`);
-    const { specs, configs } = parseAsusSpecs(text, m.name);
-    for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, "ASUS France — caractéristiques officielles", m.url, stats);
+    const { specs, configs } = page;
+    const source = `ASUS France — caractéristiques officielles${text ? "" : ` — dernier relevé valide du ${page.releve_le}`}`;
+    for (const [k, v] of Object.entries(specs)) upsertSpec(db, id, k, v, source, m.url, stats);
     for (const c of configs)
       db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING").run(`${id}-${c.storage}`, id, c.storage, c.ram);
     ok++;
-    await new Promise((r) => setTimeout(r, 500));
+    if (text) await new Promise((r) => setTimeout(r, 500));
   }
-  stats.notes.push(`${ok}/${ASUS_MODELS.length} fiches ASUS` + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
+  cache.save();
+  stats.notes.push(`${ok}/${ASUS_MODELS.length} fiches ASUS` + (kept ? ` (dont ${kept} reprise(s) du dernier relevé valide, page indisponible)` : "") + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
 }
 
 // ───────────────────────── Xiaomi Store France ─────────────────────────
@@ -1309,7 +1382,14 @@ async function main() {
     const proofFile = path.join(process.cwd(), "data", "sources", "catalog-proofs.json");
     const fixes = fs.existsSync(proofFile) ? (JSON.parse(fs.readFileSync(proofFile, "utf8")).models ?? {}) as Record<string, { officialName?: string }> : {};
     for (const [id, p] of Object.entries(fixes)) if (p.officialName) db.prepare("UPDATE models SET name=? WHERE id=?").run(p.officialName, id);
+    // Échéances officielles déjà établies : reprises seulement si le relevé du jour n'en donne aucune (source indisponible).
+    const restored = restoreAcquiredSupport(db);
+    if (restored.length) run.stats.notes.push(`${restored.length} échéance(s) officielle(s) reprise(s) du dernier relevé valide (source indisponible)`);
     auditCatalog(db, run.stats);
+    const acquired = mergeAcquiredProofs(db, now().slice(0, 10));
+    if (acquired) run.stats.notes.push(`${acquired} preuve(s) enregistrée(s) comme dernière preuve valide`);
+    const supKept = mergeAcquiredSupport(db, now().slice(0, 10));
+    if (supKept) run.stats.notes.push(`${supKept} échéance(s) officielle(s) enregistrée(s) comme dernier relevé valide`);
     run.stats.notes.push(`statut éditorial recalculé pour ${writePublicationStatus(db)} fiches`);
     // Règle préparée (non appliquée sauf réglage publicationRule) : 5G + France sans borne de date + 24 mois de correctifs.
     const elig = evaluateEligibility(db);

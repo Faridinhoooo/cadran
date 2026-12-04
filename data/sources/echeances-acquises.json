@@ -1,0 +1,1975 @@
+{
+ "_about": "Échéances de correctifs officielles déjà relevées, reprises seulement si le relevé du jour n'en donne aucune (scripts/last-valid.ts). Ajout seulement, mis à jour par les imports locaux. Une échéance officielle du jour l'emporte toujours ; un minimum garanti reste un minimum.",
+ "models": {
+  "google-pixel-10": {
+   "security_end": "2032-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-10-pro": {
+   "security_end": "2032-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-10-pro-fold": {
+   "security_end": "2032-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-10-pro-xl": {
+   "security_end": "2032-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-10a": {
+   "security_end": "2033-03-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-11": {
+   "security_end": "2033-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-11-pro": {
+   "security_end": "2033-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-11-pro-fold": {
+   "security_end": "2033-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-11-pro-xl": {
+   "security_end": "2033-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-6": {
+   "security_end": "2026-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-6-pro": {
+   "security_end": "2026-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-6a": {
+   "security_end": "2027-07-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-7": {
+   "security_end": "2027-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-7-pro": {
+   "security_end": "2027-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-7a": {
+   "security_end": "2028-05-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-8": {
+   "security_end": "2030-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-8-pro": {
+   "security_end": "2030-10-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-8a": {
+   "security_end": "2031-05-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-9": {
+   "security_end": "2031-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-9-pro": {
+   "security_end": "2031-09-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-9-pro-fold": {
+   "security_end": "2031-09-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-9-pro-xl": {
+   "security_end": "2031-08-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-9a": {
+   "security_end": "2032-04-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "google-pixel-fold": {
+   "security_end": "2028-06-01",
+   "security_end_precision": "mois",
+   "security_end_confirmed": 0,
+   "source_name": "Google — aide Pixel (page officielle)",
+   "source_url": "https://support.google.com/pixelphone/answer/15738422?hl=fr",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "oneplus-15": {
+   "security_end": "2031-11-13",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OnePlus Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-11-13 (« OnePlus 15 »)",
+   "source_url": "https://www.oneplus.com/uk/psti",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oneplus-15r": {
+   "security_end": "2031-12-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OnePlus Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-12-31 (« OnePlus 15R »)",
+   "source_url": "https://www.oneplus.com/uk/psti",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oneplus-nord-4": {
+   "security_end": "2030-08-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OnePlus Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2030-08-08 (« OnePlus Nord 4 »)",
+   "source_url": "https://www.oneplus.com/uk/psti",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a38": {
+   "security_end": "2026-10-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2026-10-01 (« A38 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a40": {
+   "security_end": "2027-08-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2027-08-28 (« A40 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a5-5g": {
+   "security_end": "2031-07-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-07-01 (« A5 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a5-pro-5g": {
+   "security_end": "2031-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-02-28 (« A5 Pro 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a6-5g": {
+   "security_end": "2032-03-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-03-06 (« OPPO A6 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a6-pro-5g": {
+   "security_end": "2032-03-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-03-06 (« OPPO A6 Pro 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a60-5g": {
+   "security_end": "2027-08-24",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2027-08-24 (« A60 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a6x": {
+   "security_end": "2032-03-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-03-06 (« OPPO A6x »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a6x-5g": {
+   "security_end": "2032-08-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-08-01 (« OPPO A6x 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a78-5g": {
+   "security_end": "2026-02-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2026-02-01 (« A78 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-a80-5g": {
+   "security_end": "2027-07-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2027-07-15 (« A80 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x10": {
+   "security_end": "2032-10-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-10-23 (« OPPO Find X10 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x10-pro-max": {
+   "security_end": "2032-10-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-10-23 (« OPPO Find X10 Pro Max »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x8-pro": {
+   "security_end": "2030-11-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2030-11-23 (« OPPO Find X8 Pro »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x9": {
+   "security_end": "2031-10-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-10-28 (« OPPO Find X9 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x9-pro": {
+   "security_end": "2031-10-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-10-28 (« OPPO Find X9 Pro »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-find-x9-ultra": {
+   "security_end": "2032-05-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-05-08 (« OPPO Find X9 Ultra »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno10": {
+   "security_end": "2026-07-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2026-07-01 (« Reno10 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno12": {
+   "security_end": "2028-06-27",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2028-06-27 (« Reno12 »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno12-fs-5g": {
+   "security_end": "2027-07-13",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2027-07-13 (« Reno12 FS 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno12-pro": {
+   "security_end": "2028-06-18",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2028-06-18 (« Reno12 Pro »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno13": {
+   "security_end": "2031-02-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-02-17 (« Reno 13 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno13-f": {
+   "security_end": "2031-02-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-02-17 (« Reno13 F 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno13-fs-5g": {
+   "security_end": "2031-02-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-02-17 (« Reno13 FS 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno13-pro": {
+   "security_end": "2031-02-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2031-02-17 (« Reno 13 Pro 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno15-f": {
+   "security_end": "2032-01-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-01-01 (« OPPO Reno15 F 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno15-fs": {
+   "security_end": "2032-01-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-01-01 (« OPPO Reno15 FS 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno16": {
+   "security_end": "2032-07-03",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-07-03 (« OPPO Reno16 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno16-f": {
+   "security_end": "2032-07-03",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-07-03 (« OPPO Reno16 F 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno16-fs": {
+   "security_end": "2032-07-03",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-07-03 (« OPPO Reno16 FS 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "oppo-reno16-pro": {
+   "security_end": "2032-07-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "OPPO Royaume-Uni — Product Security Update Period (PSTI) : correctifs de sécurité jusqu'au 2032-07-01 (« OPPO Reno16 Pro 5G »)",
+   "source_url": "https://www.oppo.com/uk/psti/",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-c65": {
+   "security_end": "2026-11-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-11-06 (« POCO C65 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-c75": {
+   "security_end": "2028-09-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-09-26 (« POCO C75 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-c81-pro": {
+   "security_end": "2032-06-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-06-23 (« POCO C81 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-c85": {
+   "security_end": "2031-08-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-08-28 (« POCO C85 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-c95-pro": {
+   "security_end": "2032-10-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-10-01 (« POCO C95 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f5": {
+   "security_end": "2026-05-09",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-05-09 (« POCO F5 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f5-pro": {
+   "security_end": "2026-05-09",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-05-09 (« POCO F5 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f6": {
+   "security_end": "2028-05-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-05-23 (« POCO F6 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f6-pro": {
+   "security_end": "2028-05-22",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-05-22 (« POCO F6 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f7": {
+   "security_end": "2031-06-24",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-06-24 (« POCO F7 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f7-pro": {
+   "security_end": "2031-03-27",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-03-27 (« POCO F7 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f7-ultra": {
+   "security_end": "2031-03-27",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-03-27 (« POCO F7 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f8-pro": {
+   "security_end": "2031-11-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-11-26 (« POCO F8 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f8-ultra": {
+   "security_end": "2031-11-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-11-26 (« POCO F8 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f9-pro": {
+   "security_end": "2032-09-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-09-01 (« POCO F9 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-f9-ultra": {
+   "security_end": "2032-09-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-09-01 (« POCO F9 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-m6-pro": {
+   "security_end": "2028-01-11",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-11 (« POCO M6 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-m8": {
+   "security_end": "2032-01-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-08 (« POCO M8 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-m8-pro": {
+   "security_end": "2032-01-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-08 (« POCO M8 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x5-5g": {
+   "security_end": "2027-02-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-02-06 (« POCO X5 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x5-pro-5g": {
+   "security_end": "2026-02-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-02-06 (« POCO X5 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x6-5g": {
+   "security_end": "2028-01-11",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-11 (« POCO X6 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x7": {
+   "security_end": "2029-01-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-30 (« POCO X7 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x7-pro": {
+   "security_end": "2029-01-07",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-07 (« POCO X7 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x8": {
+   "security_end": "2032-09-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-09-01 (« POCO X8 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x8-pro": {
+   "security_end": "2032-03-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-03-17 (« POCO X8 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x8-pro-max": {
+   "security_end": "2032-03-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-03-17 (« POCO X8 Pro Max »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "poco-x8s": {
+   "security_end": "2032-10-25",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-10-25 (« POCO X8s »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-12": {
+   "security_end": "2027-06-16",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-06-16 (« Redmi 12 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-12-5g": {
+   "security_end": "2027-09-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-09-01 (« Redmi 12 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-12c": {
+   "security_end": "2026-03-10",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-03-10 (« Redmi 12C »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-13c": {
+   "security_end": "2026-11-10",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-11-10 (« Redmi 13C »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-14c": {
+   "security_end": "2028-09-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-09-26 (« Redmi 14C »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-15": {
+   "security_end": "2029-09-22",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-09-22 (« Redmi 15 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-15-5g": {
+   "security_end": "2029-08-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-08-01 (« Redmi 15 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-15c": {
+   "security_end": "2031-08-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-08-28 (« Redmi 15C »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-15c-5g": {
+   "security_end": "2031-09-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-09-30 (« Redmi 15C 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-17": {
+   "security_end": "2032-08-07",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-08-07 (« REDMI 17 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-17-5g": {
+   "security_end": "2032-08-06",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-08-06 (« REDMI 17 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-a2": {
+   "security_end": "2026-03-24",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-03-24 (« Redmi A2 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-a3": {
+   "security_end": "2027-02-21",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-02-21 (« Redmi A3 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-a5": {
+   "security_end": "2029-04-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-04-30 (« REDMI A5 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-a7-pro": {
+   "security_end": "2032-04-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-04-01 (« REDMI A7 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-12": {
+   "security_end": "2027-03-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-03-23 (« Redmi Note 12 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-12-5g": {
+   "security_end": "2026-03-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-03-23 (« Redmi Note 12 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-12-pro": {
+   "security_end": "2026-04-20",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2026-04-20 (« Redmi Note 12 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-12-pro-5g": {
+   "security_end": "2027-03-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-03-23 (« Redmi Note 12 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-12-pro-plus-5g": {
+   "security_end": "2027-03-23",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-03-23 (« Redmi Note 12 Pro+ 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-13": {
+   "security_end": "2028-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-15 (« Redmi Note 13 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-13-5g": {
+   "security_end": "2028-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-15 (« Redmi Note 13 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-13-pro": {
+   "security_end": "2028-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-15 (« Redmi Note 13 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-13-pro-5g": {
+   "security_end": "2028-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-15 (« Redmi Note 13 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-13-pro-plus-5g": {
+   "security_end": "2028-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-01-15 (« Redmi Note 13 Pro+ 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-14": {
+   "security_end": "2031-03-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-03-01 (« Redmi Note 14 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-14-5g": {
+   "security_end": "2029-01-09",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-09 (« Redmi Note 14 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-14-pro": {
+   "security_end": "2029-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-15 (« Redmi Note 14 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-14-pro-5g": {
+   "security_end": "2029-01-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-30 (« Redmi Note 14 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-14-pro-plus-5g": {
+   "security_end": "2029-01-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-01-01 (« Redmi Note 14 Pro+ 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-15": {
+   "security_end": "2032-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-15 (« REDMI Note 15 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-15-5g": {
+   "security_end": "2032-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-15 (« REDMI Note 15 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-15-pro": {
+   "security_end": "2032-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-15 (« REDMI Note 15 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-15-pro-5g": {
+   "security_end": "2032-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-15 (« REDMI Note 15 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-15-pro-plus-5g": {
+   "security_end": "2032-01-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-01-15 (« REDMI Note 15 Pro+ 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-17": {
+   "security_end": "2032-08-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-08-31 (« REDMI Note 17 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-17-5g": {
+   "security_end": "2032-08-27",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-08-27 (« REDMI Note 17 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-17-pro-5g": {
+   "security_end": "2032-08-27",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-08-27 (« REDMI Note 17 Pro 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "redmi-note-17-pro-max-5g": {
+   "security_end": "2032-09-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-09-17 (« REDMI Note 17 Pro Max 5G »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a05s": {
+   "security_end": "2027-10-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a057gzkueub/117393915.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a13-5g": {
+   "security_end": "2025-12-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a136bzkueub/99822154.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a14": {
+   "security_end": "2027-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a145rzkueub/108600203.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a14-5g": {
+   "security_end": "2027-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a146pzkdeub/108600076.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a15": {
+   "security_end": "2029-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a155fzkdeub/117818511.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a15-5g": {
+   "security_end": "2029-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a156bzkdeub/117818146.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a16": {
+   "security_end": "2031-08-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a165fzkbeub/122283001.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a16-5g": {
+   "security_end": "2030-10-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a166bzkdeub/122282998.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a17-5g": {
+   "security_end": "2031-08-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbaeub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a18": {
+   "security_end": "2032-10-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a18-black-128gb-galaxy-a18-sm-a185fzkdeub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a23-5g": {
+   "security_end": "2026-09-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a236bzkueub/101287064.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a25-5g": {
+   "security_end": "2029-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a256bzkdeub/117487963.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a27-5g": {
+   "security_end": "2032-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a27-5g-light-pink-128gb-sm-a276blibeub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a33-5g": {
+   "security_end": "2027-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a336bzkgeub/96944439.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a34-5g": {
+   "security_end": "2028-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a346bzkaeub/108600046.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a35-5g": {
+   "security_end": "2028-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a356bzkgeub/118632427.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a36-5g": {
+   "security_end": "2031-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a366bzkgeub/128696441.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a37-5g": {
+   "security_end": "2032-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzageub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a53-5g": {
+   "security_end": "2027-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a536bzkneub/97249186.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a54-5g": {
+   "security_end": "2028-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a546bzkdeub/108764621.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a55-5g": {
+   "security_end": "2028-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-a556bzkaeub/118637166.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-a57-5g": {
+   "security_end": "2032-03-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbbeub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s23": {
+   "security_end": "2028-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s911bzkdeub/107934938.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s23-fe": {
+   "security_end": "2028-10-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s711bzadeub/117066474.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s23-plus": {
+   "security_end": "2028-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s916bzkdeub/107934859.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s23-ultra": {
+   "security_end": "2028-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s918bzkdeub/107934891.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s24": {
+   "security_end": "2031-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s921bzkdeub/118055399.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s24-fe": {
+   "security_end": "2031-10-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s721bzkdeub/122347384.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s24-plus": {
+   "security_end": "2031-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s926bzkdeub/118051709.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s24-ultra": {
+   "security_end": "2031-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s928bzkgeub/118051715.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s25": {
+   "security_end": "2032-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s931bzkdeub/125227637.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s25-edge": {
+   "security_end": "2032-05-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s937blbgeub/130374937.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s25-fe": {
+   "security_end": "2032-09-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s731bzkdeub/134315231.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s25-plus": {
+   "security_end": "2032-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-s936bzkdeub/125227630.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s25-ultra": {
+   "security_end": "2032-01-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s25-ultra-titanium-jetblack-256gb-certified-re-newed-sm5s938bakdeuh/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s26": {
+   "security_end": "2033-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvhrfr/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s26-fe": {
+   "security_end": "2033-09-30",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s26-plus": {
+   "security_end": "2033-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgrfr/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-s26-ultra": {
+   "security_end": "2033-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-1tb-certified-re-newed-sm5s948bzvhrfr/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-xcover7": {
+   "security_end": "2029-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-g556bzkdeeb/117639030.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-xcover7-pro": {
+   "security_end": "2032-05-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-g766bzkdeeb/130374939.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-flip4": {
+   "security_end": "2027-08-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f721bzaheub/101287073.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-flip6": {
+   "security_end": "2031-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f741blbgeub/121013348.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-flip7": {
+   "security_end": "2032-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-flip7-jetblack-512gb-certified-re-newed-sm5f766bzkhrfr/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-flip7-fe": {
+   "security_end": "2032-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f761bzkgeub/132622690.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-flip8": {
+   "security_end": "2033-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f776bligeub/148400068.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-fold4": {
+   "security_end": "2027-08-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f936bzkneub/101613509.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-fold6": {
+   "security_end": "2031-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f956bdbbeub/121013352.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-fold7": {
+   "security_end": "2032-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Samsung France — fiche produit (« Mise à jour de sécurité jusqu'au »)",
+   "source_url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-fold7-jetblack-256gb-certified-re-newed-sm5f966bzkbrfr/",
+   "level": "officiel",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-fold8": {
+   "security_end": "2033-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f971blvbeub/148400060.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "samsung-galaxy-z-fold8-ultra": {
+   "security_end": "2033-07-31",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Open Icecat — « Terme de la mise à jour de sécurité » (donnée fabricant)",
+   "source_url": "https://icecat.biz/fr/p/samsung/sm-f976bzvbeub/148400073.html",
+   "level": "autorise",
+   "checked_at": "2026-12-04",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13": {
+   "security_end": "2028-03-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-03-08 (« Xiaomi 13 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13-lite": {
+   "security_end": "2027-03-02",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2027-03-02 (« Xiaomi 13 Lite »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13-pro": {
+   "security_end": "2028-03-08",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-03-08 (« Xiaomi 13 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13-ultra": {
+   "security_end": "2028-06-12",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-06-12 (« Xiaomi 13 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13t": {
+   "security_end": "2028-10-04",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-10-04 (« Xiaomi 13T »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-13t-pro": {
+   "security_end": "2028-10-04",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2028-10-04 (« Xiaomi 13T Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-14": {
+   "security_end": "2029-02-25",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-02-25 (« Xiaomi 14 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-14-ultra": {
+   "security_end": "2029-03-15",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-03-15 (« Xiaomi 14 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-14t": {
+   "security_end": "2029-09-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-09-26 (« Xiaomi 14T »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-14t-pro": {
+   "security_end": "2029-09-26",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-09-26 (« Xiaomi 14T Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-15": {
+   "security_end": "2031-03-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-03-01 (« Xiaomi 15 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-15-ultra": {
+   "security_end": "2031-03-01",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-03-01 (« Xiaomi 15 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-15t": {
+   "security_end": "2031-09-24",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-09-24 (« Xiaomi 15T »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-15t-pro": {
+   "security_end": "2031-09-24",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2031-09-24 (« Xiaomi 15T Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-17": {
+   "security_end": "2032-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-02-28 (« Xiaomi 17 »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-17-ultra": {
+   "security_end": "2032-02-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-02-28 (« Xiaomi 17 Ultra »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-17t": {
+   "security_end": "2032-05-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-05-28 (« Xiaomi 17T »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-17t-pro": {
+   "security_end": "2032-05-28",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-05-28 (« Xiaomi 17T Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-18-pro": {
+   "security_end": "2032-11-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-11-17 (« Xiaomi 18 Pro »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-18-pro-max": {
+   "security_end": "2032-11-17",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2032-11-17 (« Xiaomi 18 Pro Max »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  },
+  "xiaomi-mix-flip": {
+   "security_end": "2029-07-18",
+   "security_end_precision": "jour",
+   "security_end_confirmed": 0,
+   "source_name": "Xiaomi Security Center — Product Software Support Information : correctifs de sécurité jusqu'au 2029-07-18 (« Xiaomi MIX Flip »)",
+   "source_url": "https://trust.mi.com/misrc/updates/detail?tab=phone",
+   "level": "officiel",
+   "checked_at": "2026-12-03",
+   "vu_le": "2026-12-04"
+  }
+ }
+}

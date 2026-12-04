@@ -1,0 +1,2096 @@
+{
+ "source": "oppo",
+ "pages": {
+  "series-a/a18": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a18/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 163.74,
+    "width_mm": 75.03,
+    "thickness_mm": 8.16,
+    "weight_g": 188,
+    "screen_in": 6.56,
+    "refresh_hz": 90,
+    "chip": "MediaTek Helio G85",
+    "battery_mah": 5000,
+    "cameras": "8 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P/720P@30fps",
+    "five_g": false,
+    "ram_gb": 4,
+    "colors": [
+     "Glowing Black"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2591"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a18/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a38": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a38/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 163.74,
+    "width_mm": 75.03,
+    "thickness_mm": 8.16,
+    "weight_g": 190,
+    "screen_in": 6.56,
+    "refresh_hz": 60,
+    "chip": "MediaTek Helio G85",
+    "battery_mah": 5000,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Prise en charge : 1080p / 720p à 30 fps",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 4
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2579"
+   ],
+   "sv": 33,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a38/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a40": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a40/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 165.77,
+    "width_mm": 76.08,
+    "thickness_mm": 7.68,
+    "weight_g": 186,
+    "screen_in": 6.67,
+    "resolution": "1604 × 720",
+    "refresh_hz": 90,
+    "screen_tech": "LCD",
+    "chip": "Snapdragon 6s 4G Gen1",
+    "battery_mah": 5100,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080/720p en 30 ips",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 6,
+    "colors": [
+     "Noir étincelant",
+     "Blanc étoilé"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 6,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2669"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a40/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a40m": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a40m/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.77,
+    "width_mm": 76.08,
+    "thickness_mm": 7.68,
+    "weight_g": 186,
+    "screen_in": 6.67,
+    "refresh_hz": 90,
+    "chip": "Snapdragon 6s 4G Gen1",
+    "battery_mah": 5100,
+    "cameras": "50 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P@30fps, 720P@30fps",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2669"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a40m/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a5/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.24,
+    "thickness_mm": 7.99,
+    "weight_g": 193,
+    "resolution": "720 × 1604",
+    "refresh_hz": 90,
+    "screen_tech": "LCD",
+    "chip": "Snapdragon 6s 4G Gen 1",
+    "battery_mah": 6000,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Pris en charge : 1080p/720p en 30 ips",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP65",
+    "ram_gb": 4
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    },
+    {
+     "ram": 6,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2727"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.24,
+    "thickness_mm": 7.99,
+    "weight_g": 194,
+    "screen_in": 6.67,
+    "resolution": "1604 × 720",
+    "refresh_hz": 240,
+    "chip": "MediaTek Dimensity 6300",
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Prise en charge : 1080P 30 fps, 720P 30 fps",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP65",
+    "ram_gb": 4
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2735"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 164.82,
+    "width_mm": 75.53,
+    "thickness_mm": 7.76,
+    "weight_g": 194,
+    "screen_in": 6.67,
+    "resolution": "720 × 1604",
+    "refresh_hz": 90,
+    "screen_tech": "LCD",
+    "chip": "Snapdragon 6s 4G Gen1",
+    "battery_mah": 5800,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080p/720p en 30 ips (1080p par défaut)",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2711"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5-pro-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 164.82,
+    "width_mm": 75.53,
+    "thickness_mm": 7.76,
+    "weight_g": 194,
+    "screen_in": 6.67,
+    "resolution": "1604 × 720",
+    "refresh_hz": 120,
+    "screen_tech": "LCD",
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 5800,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080p/720p en 60/30 ips (1080p en 30 ips par défaut)",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2695"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a58": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a58/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.65,
+    "width_mm": 75.98,
+    "thickness_mm": 7.99,
+    "weight_g": 192,
+    "chip": "MediaTek Helio G85",
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P/720P@30fps",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 6
+   },
+   "configs": [
+    {
+     "ram": 6,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2577"
+   ],
+   "sv": 33,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a58/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5m": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a5m/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.24,
+    "thickness_mm": 7.99,
+    "weight_g": 193,
+    "resolution": "720 × 1604",
+    "refresh_hz": 90,
+    "chip": "Snapdragon 6s 4G Gen 1 Mobile Platform",
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Prise en charge : 1080P 30fps, 720P 30fps",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP65",
+    "ram_gb": 8,
+    "colors": [
+     "Pourpre foncé"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2727"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5m/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a5x": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a5x/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.24,
+    "thickness_mm": 7.99,
+    "weight_g": 193,
+    "resolution": "720 × 1604",
+    "refresh_hz": 90,
+    "chip": "Snapdragon 6s 4G Gen 1 Mobile Platform",
+    "cameras": "32 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Prise en charge : 1080P 30fps, 720P 30fps",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP65",
+    "ram_gb": 4,
+    "colors": [
+     "Noir bleu"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2725"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5x/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a6-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 166.61,
+    "width_mm": 78.51,
+    "thickness_mm": 8.61,
+    "weight_g": 209,
+    "screen_in": 6.75,
+    "resolution": "1570 × 720",
+    "refresh_hz": 120,
+    "screen_tech": "LCD",
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 6550,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 1080p : 60 i/s (mémoire de 4 Go non prise en charge), 30 i/s",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 6,
+    "colors": [
+     "Noir Saphir",
+     "Or Aurore"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 6,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2831"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a6-pro-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.2,
+    "width_mm": 75.02,
+    "thickness_mm": 8,
+    "weight_g": 185,
+    "screen_in": 6.57,
+    "resolution": "2372 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 6500,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 1080p : 60 i/s, 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8,
+    "colors": [
+     "Noir Stellaire",
+     "Titane Lunaire"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2781"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a60": {
+   "url": "https://www.oppo.com/tn/smartphones/series-a/a60/specs/",
+   "locale": "Tunisie",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.02,
+    "thickness_mm": 7.68,
+    "weight_g": 186,
+    "screen_in": 6.67,
+    "refresh_hz": 90,
+    "screen_tech": "LCD (LTPS/A-Si)",
+    "chip": "Snapdragon 680",
+    "battery_mah": 5000,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 2 Mpx principal",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "1080P@30 fps, 720P@30 fps",
+    "five_g": false,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2631"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/tn/smartphones/series-a/a60/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a60-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.71,
+    "width_mm": 76.02,
+    "thickness_mm": 7.68,
+    "weight_g": 187,
+    "screen_in": 6.67,
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 5100,
+    "cameras": "50 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P@60fps/30fps, 720P@30fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 4
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2683"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a6k": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a6k/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 166.61,
+    "width_mm": 78.51,
+    "thickness_mm": 8.61,
+    "weight_g": 205,
+    "screen_in": 6.75,
+    "resolution": "570 × 720",
+    "refresh_hz": 120,
+    "screen_tech": "LCD",
+    "chip": "Snapdragon 685",
+    "battery_mah": 6100,
+    "cameras": "50 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 1080p : 30 ips",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP64",
+    "ram_gb": 4,
+    "colors": [
+     "Cristal Noir",
+     "Cristal Bleu"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2891"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6k/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a6x": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a6x/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 166.61,
+    "width_mm": 78.51,
+    "thickness_mm": 8.61,
+    "weight_g": 205,
+    "screen_in": 6.75,
+    "resolution": "570 × 720",
+    "refresh_hz": 120,
+    "screen_tech": "LCD",
+    "chip": "Snapdragon 685",
+    "battery_mah": 6100,
+    "cameras": "13 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 1080p : 30 i/s",
+    "five_g": false,
+    "nfc": true,
+    "ip": "IP64",
+    "ram_gb": 4,
+    "colors": [
+     "Noir Violet",
+     "Bleu Glacier"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2819"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6x/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a6x-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 166.61,
+    "width_mm": 78.51,
+    "thickness_mm": 8.61,
+    "weight_g": 209,
+    "screen_in": 6.75,
+    "resolution": "1570 × 720",
+    "refresh_hz": 120,
+    "screen_tech": "LCD",
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 6100,
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 1080p : 60 i/s (mémoire de 4 Go non prise en charge), 30 i/s",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP64",
+    "ram_gb": 4,
+    "colors": [
+     "Noir Violet",
+     "Bleu Glacier"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2783"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a7-pro-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 159.08,
+    "width_mm": 75.81,
+    "thickness_mm": 8.8,
+    "weight_g": 200,
+    "screen_in": 6.57,
+    "resolution": "2372 × 1080",
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 6360 MAX",
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "colors": [
+     "Shine Titanium",
+     "Surfing Blue"
+    ]
+   },
+   "configs": [],
+   "cph": [
+    "CPH2931"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a78": {
+   "url": "https://www.oppo.com/ma/smartphones/series-a/a78/specs/",
+   "locale": "Maroc",
+   "specs": {
+    "height_mm": 160.01,
+    "width_mm": 73.23,
+    "thickness_mm": 7.93,
+    "weight_g": 180,
+    "refresh_hz": 90,
+    "screen_tech": "Rigidité AMOLED",
+    "chip": "Snapdragon 680",
+    "battery_mah": 5000,
+    "charge_w": 67,
+    "cameras": "50 Mpx principal",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "1080P/720P@30fps",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 8,
+    "colors": [
+     "Noir Brume",
+     "Vert d'eau"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    },
+    {
+     "ram": 8,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2565"
+   ],
+   "sv": 67,
+   "svUrl": "https://www.oppo.com/ma/smartphones/series-a/a78/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a78-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 75.1,
+    "thickness_mm": 7.99,
+    "weight_g": 188,
+    "screen_in": 6.56,
+    "resolution": "1612 × 720",
+    "refresh_hz": 90,
+    "chip": "MediaTek 6833",
+    "cameras": "50 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P / 720P en 30 ips",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 4
+   },
+   "configs": [
+    {
+     "ram": 4,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2483"
+   ],
+   "sv": 33,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a79-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.6,
+    "width_mm": 76,
+    "thickness_mm": 7.99,
+    "weight_g": 193,
+    "screen_in": 6.72,
+    "refresh_hz": 60,
+    "battery_mah": 5000,
+    "cameras": "50 Mpx principal, 2 Mpx principal",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080p@30fps et 720p@30fps",
+    "five_g": true,
+    "nfc": true
+   },
+   "configs": [],
+   "cph": [
+    "CPH2557"
+   ],
+   "sv": 33,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a80-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.79,
+    "width_mm": 76.14,
+    "thickness_mm": 7.68,
+    "weight_g": 186,
+    "screen_in": 6.67,
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 5100,
+    "cameras": "50 Mpx principal, 2 Mpx de profondeur",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P@60fps/30fps, 720P@30fps ; Défaut: 1080P@30fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2639"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-a/a98-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 165.6,
+    "width_mm": 76.1,
+    "thickness_mm": 8.2,
+    "weight_g": 192,
+    "screen_in": 6.72,
+    "refresh_hz": 120,
+    "chip": "Snapdragon 695 (SDM 695)",
+    "cameras": "64 Mpx principal, 2 Mpx principal, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Caméra arrière compatible 1080P@30fps",
+    "five_g": true,
+    "nfc": true
+   },
+   "configs": [],
+   "cph": [
+    "CPH2529"
+   ],
+   "sv": 67,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-n/find-n3": {
+   "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/specs/",
+   "locale": "Maroc",
+   "specs": {
+    "height_mm": 153.4,
+    "width_mm": 73.3,
+    "thickness_mm": 11.7,
+    "weight_g": 245,
+    "screen_in": 7.82,
+    "refresh_hz": 120,
+    "screen_tech": "écran pliable OLED",
+    "chip": "Snapdragon 8 Gen 2",
+    "battery_mah": 4805,
+    "charge_w": 67,
+    "cameras": "48 Mpx principal, 48 Mpx ultra grand-angle, 64 Mpx téléobjectif, 16 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 6,
+    "video": "4K à 60 ips/30 ips, 1080P à 60 ips/30 ips, 720P à 60 ips/30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ram_gb": 16,
+    "colors": [
+     "Noir classique",
+     "Champagne Or"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 16,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2499"
+   ],
+   "sv": 67,
+   "svUrl": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-n/find-n3-flip": {
+   "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/specs/",
+   "locale": "Maroc",
+   "specs": {
+    "height_mm": 85.5,
+    "width_mm": 75.8,
+    "thickness_mm": 16.45,
+    "weight_g": 198,
+    "screen_in": 6.8,
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (flexible)",
+    "chip": "MediaTek Dimensity 9200",
+    "battery_mah": 4300,
+    "charge_w": 44,
+    "cameras": "50 Mpx principal, 48 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+    "ois": true,
+    "video": "4K à 30 ips, 1080P à 60 ips/30 ips, 720P à 60 ips/30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ram_gb": 12,
+    "colors": [
+     "Crème Or",
+     "Rose brumeux",
+     "Noir élégant"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2519"
+   ],
+   "sv": null,
+   "svUrl": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x10": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 156.51,
+    "width_mm": 74.29,
+    "thickness_mm": 8.35,
+    "weight_g": 210,
+    "screen_in": 6.59,
+    "resolution": "2768 × 1272",
+    "refresh_hz": 144,
+    "screen_tech": "Écran flexible AMOLED",
+    "chip": "MediaTek Dimensity 9600M",
+    "battery_mah": 7150,
+    "charge_w": 80,
+    "wireless": true,
+    "cameras": "200 Mpx principal, 2 Mpx principal, 50 Mpx ultra grand-angle, 200 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 2.8,
+    "video": "Vidéo 8K : 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Corail Éclatant",
+     "Gris Brume",
+     "Bleu Glacier"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2911"
+   ],
+   "sv": 50,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x10-pro-max": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 161.32,
+    "width_mm": 76.57,
+    "thickness_mm": 8.4,
+    "weight_g": 226,
+    "screen_in": 6.78,
+    "resolution": "2772 × 1272",
+    "refresh_hz": 144,
+    "screen_tech": "Écran flexible AMOLED",
+    "chip": "MediaTek Dimensity 9600 Pro",
+    "battery_mah": 7150,
+    "charge_w": 80,
+    "wireless": true,
+    "cameras": "200 Mpx principal, 2 Mpx principal, 200 Mpx ultra grand-angle, 200 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "Vidéo 8K : 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Gris Titane",
+     "Blanc Lune"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2913"
+   ],
+   "sv": 50,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x8-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 162.27,
+    "width_mm": 76.67,
+    "thickness_mm": 8.34,
+    "weight_g": 215,
+    "screen_in": 6.78,
+    "resolution": "2780 × 1264",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 9400",
+    "battery_mah": 5910,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle, 50 Mpx téléobjectif, 50 Mpx téléobjectif",
+    "ois": true,
+    "video": "Vidéo 4K/1080p en 60/30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ram_gb": 16,
+    "colors": [
+     "Blanc Perle",
+     "Noir Stellaire"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 16,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2659"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x9": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 156.98,
+    "width_mm": 73.93,
+    "thickness_mm": 7.99,
+    "weight_g": 203,
+    "screen_in": 6.59,
+    "resolution": "2760 × 1256",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 9 500",
+    "battery_mah": 7025,
+    "charge_w": 80,
+    "wireless": true,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle, 50 Mpx téléobjectif, 2 Mpx monochrome",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "Vidéo 4K : 120 ips, 60 ips, 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Noir Stellaire",
+     "Gris Titane"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2797"
+   ],
+   "sv": 50,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x9-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 161.26,
+    "width_mm": 76.46,
+    "thickness_mm": 8.25,
+    "weight_g": 224,
+    "screen_in": 6.78,
+    "resolution": "2772 × 1272",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 9 500",
+    "battery_mah": 7500,
+    "charge_w": 80,
+    "wireless": true,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle, 200 Mpx téléobjectif, 2 Mpx monochrome",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "Vidéo 4K : 120 ips, 60 ips, 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 16,
+    "colors": [
+     "Blanc Soie",
+     "Charbon Titane"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 16,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2791"
+   ],
+   "sv": 50,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-find-x/find-x9-ultra": {
+   "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 163.16,
+    "width_mm": 76.97,
+    "thickness_mm": 8.65,
+    "weight_g": 235,
+    "screen_in": 6.82,
+    "refresh_hz": 144,
+    "screen_tech": "Écran AMOLED",
+    "chip": "Snapdragon 8 Elite Gen 5",
+    "battery_mah": 7050,
+    "charge_w": 100,
+    "wireless": true,
+    "cameras": "200 Mpx principal, 50 Mpx ultra grand-angle, 200 Mpx téléobjectif, 50 Mpx téléobjectif, 2 Mpx monochrome",
+    "ois": false,
+    "optical_zoom": 10,
+    "video": "Vidéo 8K : 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Orange Canyon",
+     "Toundra Umber"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2841"
+   ],
+   "sv": 100,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno10": {
+   "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 162.43,
+    "width_mm": 74.19,
+    "thickness_mm": 7.99,
+    "weight_g": 185,
+    "screen_in": 6.7,
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 7050",
+    "cameras": "64 Mpx principal, 8 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 2,
+    "video": "4K@30fps, 1080P@60fps/30fps et 720P@60fps/30fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2531"
+   ],
+   "sv": 67,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno10/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno10-pro": {
+   "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 162.3,
+    "width_mm": 74.2,
+    "thickness_mm": 7.89,
+    "weight_g": 185,
+    "screen_in": 6.7,
+    "refresh_hz": 120,
+    "chip": "Snapdragon 778G (SDM778G)",
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 2,
+    "video": "4K@30fps, 1080P@60fps/30fpset 720P@60fps/30fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2525"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno11": {
+   "url": "https://www.oppo.com/ma/smartphones/series-reno/reno11/specs/",
+   "locale": "Maroc",
+   "specs": {
+    "height_mm": 162.4,
+    "width_mm": 74.3,
+    "thickness_mm": 7.99,
+    "weight_g": 182,
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED FHD+",
+    "chip": "MediaTek Dimensity 7050",
+    "battery_mah": 4870,
+    "charge_w": 67,
+    "cameras": "50 Mpx principal, 8 Mpx principal, 32 Mpx téléobjectif",
+    "ois": true,
+    "video": "4K à 30 ips, 1080P à 60 ips/30 ips, 720P à 60 ips/30 ips",
+    "five_g": true,
+    "nfc": true
+   },
+   "configs": [],
+   "cph": [
+    "CPH2599"
+   ],
+   "sv": 67,
+   "svUrl": "https://www.oppo.com/ma/smartphones/series-reno/reno11/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno12": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 161.4,
+    "width_mm": 74.1,
+    "thickness_mm": 7.57,
+    "weight_g": 177,
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED 3D flexible avec deux bords incurvés de même hauteur",
+    "chip": "MediaTek Dimensity 7300-Energy",
+    "battery_mah": 4880,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K@30 fps, 1080P@60 fps/30 fps, 720P@30 fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2625"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno12-f-4g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-f-4g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 163.1,
+    "width_mm": 75.8,
+    "thickness_mm": 7.69,
+    "weight_g": 187,
+    "screen_in": 6.67,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "OLED (rigide)",
+    "battery_mah": 5000,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "1080p/720p en 30 ips",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 8,
+    "colors": [
+     "Orange ambré",
+     "Gris mat"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    },
+    {
+     "ram": 8,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2687"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-f-4g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno12-f-5g": {
+   "url": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 163.1,
+    "width_mm": 75.8,
+    "thickness_mm": 7.76,
+    "weight_g": 187,
+    "screen_in": 6.67,
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 6300",
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080P/720P @ 30 fps/60 fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2637"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno12-fs-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 163.1,
+    "width_mm": 75.8,
+    "thickness_mm": 7.76,
+    "weight_g": 187,
+    "screen_in": 6.67,
+    "refresh_hz": 120,
+    "screen_tech": "OLED (plat)",
+    "chip": "MediaTek Dimensity 6300",
+    "battery_mah": 5000,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080p/720p en 30/60 ips",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2637"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno12-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 161.5,
+    "width_mm": 74.8,
+    "thickness_mm": 7.4,
+    "weight_g": 180,
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED flexible avec quatre faces incurvées de même hauteur",
+    "chip": "MediaTek Dimensity 7300-Energy",
+    "battery_mah": 4880,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": true,
+    "video": "4K@30fps, 1080p/720p@30fps, 1080p@60fps",
+    "five_g": true,
+    "nfc": true,
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2629"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno13": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 157.9,
+    "width_mm": 74.73,
+    "thickness_mm": 7.24,
+    "weight_g": 181,
+    "screen_in": 6.59,
+    "resolution": "2760 × 1256",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 8350",
+    "battery_mah": 5600,
+    "charge_w": 55,
+    "cameras": "50 Mpx principal, 8 Mpx principal, 2 Mpx monochrome",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K/1080p en 60/30 ips, 720p en 30 ips",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2689"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno13-f-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 162.2,
+    "width_mm": 75.05,
+    "thickness_mm": 7.76,
+    "weight_g": 192,
+    "screen_in": 6.67,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (rigide)",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 5800,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K en 30 ips, 1080p/720p en 60/30 ips",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2699"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno13-fs-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 162.2,
+    "width_mm": 75.05,
+    "thickness_mm": 7.76,
+    "weight_g": 192,
+    "screen_in": 6.67,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (rigide)",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 5800,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K en 30 ips, 1080p/720p en 60/30 ips",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2699"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno13-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 162.73,
+    "width_mm": 76.55,
+    "thickness_mm": 7.55,
+    "weight_g": 195,
+    "screen_in": 6.83,
+    "resolution": "2800 × 1272",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "MediaTek Dimensity 8350",
+    "battery_mah": 5800,
+    "charge_w": 55,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 3.5,
+    "video": "4K/1080p en 60/30 ips, 720p en 30 ips",
+    "five_g": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 12
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2697"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno14": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 157.9,
+    "width_mm": 74.73,
+    "thickness_mm": 7.42,
+    "weight_g": 187,
+    "screen_in": 6.59,
+    "resolution": "1256 × 2760",
+    "refresh_hz": 120,
+    "chip": "MediaTek Dimensity 8350",
+    "battery_mah": 6000,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 3.5,
+    "video": "4K/1080p en 60/30 ips ; Vidéo 720p en 30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Blanc opale",
+     "Vert émeraude"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 256
+    },
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2737"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno14-f-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.12,
+    "width_mm": 74.97,
+    "thickness_mm": 7.78,
+    "weight_g": 180,
+    "screen_in": 6.57,
+    "resolution": "2372 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 6000,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K en 30ips, 1080p/720p en 60/30ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8,
+    "colors": [
+     "Bleu opale",
+     "Vert émeraude"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2743"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno14-fs-5g": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.12,
+    "width_mm": 74.97,
+    "thickness_mm": 7.78,
+    "weight_g": 180,
+    "screen_in": 6.57,
+    "resolution": "2372 × 1080",
+    "refresh_hz": 120,
+    "screen_tech": "AMOLED (Flexible)",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 6000,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "4K en 30 ips, 1080p/720p en 60/30 ips",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Bleu opale",
+     "Vert émeraude"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2743"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno15": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158,
+    "width_mm": 74.83,
+    "thickness_mm": 7.77,
+    "weight_g": 197,
+    "screen_in": 6.59,
+    "refresh_hz": 120,
+    "screen_tech": "Corning Gorilla GG7i Glass+AMOLED",
+    "chip": "Snapdragon 7 Gen 4",
+    "battery_mah": 6500,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 60 i/s, 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8,
+    "colors": [
+     "Noir Crépuscule",
+     "Aurore Blanche"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2825"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno15-f": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.18,
+    "width_mm": 74.93,
+    "thickness_mm": 8.14,
+    "weight_g": 189,
+    "screen_in": 6.57,
+    "refresh_hz": 120,
+    "screen_tech": "Corning Gorilla Glass+AMOLED",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 6500,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 4K : 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8,
+    "colors": [
+     "Noir Crépuscule",
+     "Bleu Aurore"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2801"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno15-fs": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.18,
+    "width_mm": 74.93,
+    "thickness_mm": 8.14,
+    "weight_g": 189,
+    "screen_in": 6.57,
+    "refresh_hz": 120,
+    "screen_tech": "Corning Gorilla Glass+AMOLED",
+    "chip": "Snapdragon 6 Gen 1",
+    "battery_mah": 6500,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 2 Mpx macro",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "Vidéo 4K : 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 8,
+    "colors": [
+     "Noir Crépuscule",
+     "Bleu Aurore"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2801"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno15-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 151.21,
+    "width_mm": 72.42,
+    "thickness_mm": 7.99,
+    "weight_g": 187,
+    "screen_in": 6.32,
+    "resolution": "2640 × 1216",
+    "refresh_hz": 120,
+    "screen_tech": "Corning Gorilla Glass 7i+AMOLED",
+    "chip": "MediaTek Dimensity 8450",
+    "battery_mah": 6200,
+    "charge_w": 80,
+    "cameras": "200 Mpx principal, 50 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 60 i/s, 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68/IP69",
+    "ram_gb": 12,
+    "colors": [
+     "Brun Crépuscule",
+     "Bleu Aurore"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2813"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno16": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 151.21,
+    "width_mm": 72.42,
+    "thickness_mm": 8.36,
+    "weight_g": 188,
+    "screen_in": 6.32,
+    "refresh_hz": 120,
+    "screen_tech": "Crystal Guard + AMOLED",
+    "chip": "Snapdragon 7 Gen 4",
+    "battery_mah": 6000,
+    "charge_w": 80,
+    "cameras": "50 Mpx principal, 50 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 60 i/s, 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 8,
+    "colors": [
+     "Violet Noir",
+     "Blanc Pop"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2865"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno16-f": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.16,
+    "width_mm": 74.93,
+    "thickness_mm": 8.58,
+    "weight_g": 196,
+    "screen_in": 6.57,
+    "refresh_hz": 120,
+    "screen_tech": "Crystal Guard + AMOLED",
+    "chip": "MediaTek Dimensity 7300-Energy",
+    "battery_mah": 6500,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 8,
+    "colors": [
+     "Violet Noir",
+     "Blanc Pop"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 256
+    }
+   ],
+   "cph": [
+    "CPH2859"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno16-fs": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 158.16,
+    "width_mm": 74.93,
+    "thickness_mm": 8.58,
+    "weight_g": 196,
+    "screen_in": 6.57,
+    "refresh_hz": 120,
+    "screen_tech": "Crystal Guard + AMOLED",
+    "chip": "MediaTek Dimensity 7300-Energy",
+    "battery_mah": 6500,
+    "charge_w": 45,
+    "cameras": "50 Mpx principal, 8 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 8,
+    "colors": [
+     "Violet Noir",
+     "Blanc Pop"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2859"
+   ],
+   "sv": 45,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno16-pro": {
+   "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/",
+   "locale": "France",
+   "specs": {
+    "height_mm": 151.21,
+    "width_mm": 72.42,
+    "thickness_mm": 8.36,
+    "weight_g": 188,
+    "screen_in": 6.32,
+    "refresh_hz": 144,
+    "screen_tech": "Crystal Guard + AMOLED",
+    "chip": "Dimensity 8550 SUPER",
+    "battery_mah": 6000,
+    "charge_w": 80,
+    "cameras": "200 Mpx principal, 50 Mpx ultra grand-angle, 50 Mpx téléobjectif",
+    "ois": false,
+    "optical_zoom": 3.5,
+    "video": "Vidéo 4K : 60 i/s, 30 i/s",
+    "five_g": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68",
+    "ram_gb": 12,
+    "colors": [
+     "Starlight Black",
+     "Blanc Pop"
+    ]
+   },
+   "configs": [
+    {
+     "ram": 12,
+     "storage": 512
+    }
+   ],
+   "cph": [
+    "CPH2863"
+   ],
+   "sv": 80,
+   "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/",
+   "releve_le": "2026-12-04"
+  },
+  "series-reno/reno8-t": {
+   "url": "https://www.oppo.com/befr/smartphones/series-reno/reno8-t/specs/",
+   "locale": "Belgique",
+   "specs": {
+    "height_mm": 160.8,
+    "width_mm": 73.84,
+    "thickness_mm": 7.8,
+    "weight_g": 180,
+    "screen_in": 6.43,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 90,
+    "chip": "MediaTek Helio G99",
+    "cameras": "100 Mpx principal, 2 Mpx macro, 2 Mpx de profondeur",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "1080p / 720p en 30 ips",
+    "five_g": false,
+    "nfc": true,
+    "ram_gb": 8
+   },
+   "configs": [
+    {
+     "ram": 8,
+     "storage": 128
+    }
+   ],
+   "cph": [
+    "CPH2481"
+   ],
+   "sv": 33,
+   "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno8-t/",
+   "releve_le": "2026-12-04"
+  }
+ }
+}

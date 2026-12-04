@@ -12,10 +12,13 @@
  * La date de sortie du modèle et la date de la preuve française sont distinctes. Une fiche sans preuve complète reste
  * dans l'audit (table catalog_audit) avec la preuve manquante ; une fiche exclusivement 4G sort du catalogue public.
  * Les preuves vérifiées à la main vivent dans data/sources/catalog-proofs.json : elles survivent à chaque reconstruction.
+ * Si une source officielle est indisponible le jour du build, la dernière preuve valide déjà établie
+ * (data/sources/preuves-acquises.json, scripts/last-valid.ts) remplace la preuve manquante, jamais une preuve contraire.
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
+import { KEPT, readAcquiredProofs, type AcquiredProof } from "./last-valid";
 
 export const FR_SINCE = "2023-01-01";
 
@@ -50,8 +53,9 @@ export function readProofs(root = process.cwd()): ProofFile {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : { models: {} };
 }
 
-export function auditCatalog(db: DatabaseSync, stats: { updated: number; notes: string[] }) {
+export function auditCatalog(db: DatabaseSync, stats: { updated: number; notes: string[] }, acquired: Record<string, AcquiredProof> = readAcquiredProofs()) {
   const proofs = readProofs().models;
+  let kept = 0;
   db.exec(`CREATE TABLE IF NOT EXISTS catalog_audit (
     model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, public INTEGER NOT NULL, reason TEXT,
     net5g TEXT, net5g_url TEXT, net5g_source TEXT, net5g_checked TEXT,
@@ -88,6 +92,10 @@ export function auditCatalog(db: DatabaseSync, stats: { updated: number; notes: 
     }
     if (!fr && m.fr_status === "confirme") fr = classifyFrance(m.fr_source);
     if (fr && !fr.url) fr = null; // une preuve sans lien n'est pas traçable
+    // ── Source indisponible aujourd'hui : dernière preuve valide déjà établie (jamais contre une preuve du jour).
+    const a = acquired[m.id];
+    if (g.v === "inconnu" && a?.net5g) { g = { v: "oui", url: a.net5g.url, src: `${a.net5g.source ?? "source officielle"} (${KEPT}, vue le ${a.vu_le})`, checked: a.net5g.checked }; kept++; }
+    if (!fr && a?.france) { fr = { kind: `${a.france.kind} (${KEPT}, vue le ${a.vu_le})`, url: a.france.url, date: a.france.date }; kept++; }
 
     const missing = [g.v === "inconnu" ? "preuve 5G de la variante" : null, fr ? null : "preuve de présence en France depuis 2023"].filter(Boolean) as string[];
     let decision: string, reason: string;
@@ -102,4 +110,5 @@ export function auditCatalog(db: DatabaseSync, stats: { updated: number; notes: 
     stats.updated++;
   }
   stats.notes.push(Object.entries(tally).map(([k, v]) => `${v} ${k}`).join(", "));
+  if (kept) stats.notes.push(`${kept} preuve(s) reprise(s) du dernier relevé valide (source indisponible)`);
 }

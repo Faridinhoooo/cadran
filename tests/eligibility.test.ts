@@ -15,13 +15,19 @@ describe("règle préparée : décision", () => {
     const d = decideEligibility({ ...base, support: sup("2029-06-01") }, TODAY);
     expect(d).toMatchObject({ decision: "éligible", monthsLeft: 29, until: "2027-06-01" });
   });
-  it("moins de 24 mois ou correctifs terminés : exclu", () => {
-    expect(decideEligibility({ ...base, support: sup("2028-11-01") }, TODAY).decision).toBe("exclu");
-    expect(decideEligibility({ ...base, support: sup("2025-01") }, TODAY).reason).toMatch(/terminés/);
+  it("minimum garanti insuffisant ou échu : en attente, jamais « fin de support »", () => {
+    expect(decideEligibility({ ...base, support: sup("2028-11-01") }, TODAY)).toMatchObject({ decision: "en attente de vérification", supportStatus: "minimum garanti < 24 mois" });
+    const d = decideEligibility({ ...base, support: sup("2025-01") }, TODAY);
+    expect(d).toMatchObject({ decision: "en attente de vérification", supportStatus: "minimum garanti échu" });
+    expect(d.reason).toMatch(/fin non confirmée/);
+  });
+  it("seule une fin confirmée par la source exclut", () => {
+    expect(decideEligibility({ ...base, support: { ...sup("2028-11-01"), confirmed: true } }, TODAY)).toMatchObject({ decision: "exclu", supportStatus: "fin confirmée < 24 mois" });
+    expect(decideEligibility({ ...base, support: { ...sup("2031-01-01"), confirmed: true } }, TODAY).decision).toBe("éligible");
   });
   it("calcul dynamique : le même modèle sort quand la date du jour avance", () => {
     expect(decideEligibility({ ...base, support: sup("2029-01-01") }, "2026-12-04").decision).toBe("éligible");
-    expect(decideEligibility({ ...base, support: sup("2029-01-01") }, "2027-01-02").decision).toBe("exclu");
+    expect(decideEligibility({ ...base, support: sup("2029-01-01") }, "2027-01-02").decision).toBe("en attente de vérification");
   });
   it("sans échéance : en attente, jamais une date inventée", () => {
     const d = decideEligibility(base, TODAY);
@@ -31,15 +37,16 @@ describe("règle préparée : décision", () => {
     expect(decideEligibility({ ...base, eprelBound: "2030-06-20" }, TODAY)).toMatchObject({ decision: "éligible", until: "2028-06-20" });
     expect(decideEligibility({ ...base, eprelBound: "2028-06-20" }, TODAY).decision).toBe("en attente de vérification");
   });
-  it("niveau B : exclut sous 24 mois, ne rend jamais éligible", () => {
-    expect(decideEligibility({ ...base, minimumB: { end: "2028-08-11", source: "b", url: "https://b" } }, TODAY).decision).toBe("exclu");
+  it("niveau B : information seulement, jamais éligible ni exclu", () => {
+    expect(decideEligibility({ ...base, minimumB: { end: "2028-08-11", source: "b", url: "https://b" } }, TODAY)).toMatchObject({ decision: "en attente de vérification", supportStatus: "minimum garanti < 24 mois" });
     expect(decideEligibility({ ...base, minimumB: { end: "2032-01-01", source: "b", url: "https://b" } }, TODAY).decision).toBe("en attente de vérification");
   });
-  it("une échéance officielle prime sur un minimum de niveau B", () => {
+  it("EPREL peut compléter un minimum officiel trop court ; une échéance officielle prime sur un minimum B", () => {
+    expect(decideEligibility({ ...base, support: sup("2027-06-01"), eprelBound: "2030-06-20" }, TODAY).decision).toBe("éligible");
     expect(decideEligibility({ ...base, support: sup("2031-01-01"), minimumB: { end: "2027-01-01", source: "b", url: "https://b" } }, TODAY).decision).toBe("éligible");
   });
   it("5G et France d'abord ; la preuve France n'a plus de borne de date", () => {
-    expect(decideEligibility({ ...base, net5g: "non", support: sup("2031-01-01") }, TODAY).decision).toBe("exclu");
+    expect(decideEligibility({ ...base, net5g: "non", support: sup("2031-01-01") }, TODAY)).toMatchObject({ decision: "exclu", supportStatus: "non examiné" });
     expect(decideEligibility({ ...base, net5g: "inconnu", support: sup("2031-01-01") }, TODAY).decision).toBe("indéterminé");
     expect(decideEligibility({ ...base, france: null, support: sup("2031-01-01") }, TODAY).decision).toBe("indéterminé");
     expect(decideEligibility({ ...base, support: sup("2031-01-01") }, TODAY).decision).toBe("éligible"); // preuve France de 2021
@@ -84,7 +91,8 @@ describe("règle préparée : réglage et filtrage", () => {
       INSERT INTO catalog_audit (model_id, decision, public, net5g, updated_at) VALUES ('long','publiée',1,'oui','x'), ('court','publiée',1,'oui','x'), ('inconnu','publiée',1,'oui','x');
       INSERT INTO support (model_id, security_end, security_end_confirmed, source_name, source_url, level) VALUES
         ('long','2030-01-01',0,'s','https://s','officiel'), ('court','2027-06-01',0,'s','https://s','officiel');`);
-    expect(evaluateEligibility(db, TODAY, [])).toEqual({ "éligible": 1, exclu: 1, "en attente de vérification": 1 });
+    expect(evaluateEligibility(db, TODAY, [])).toEqual({ "éligible": 1, "en attente de vérification": 2 });
+    expect(db.prepare("SELECT support_status FROM catalog_eligibility WHERE model_id='court'").get()).toEqual({ support_status: "minimum garanti < 24 mois" });
     const p = (rule: CatalogPolicy["publicationRule"]): CatalogPolicy => ({ publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 3, publicationFilter: "aucun", publicationRule: rule });
     const visible = (rule: CatalogPolicy["publicationRule"], now: string) =>
       (db.prepare(`SELECT m.id FROM models m WHERE ${publishedModelSql(p(rule), new Date(now))} ORDER BY m.id`).all() as { id: string }[]).map((r) => r.id);

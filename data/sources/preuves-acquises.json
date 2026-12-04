@@ -1,0 +1,4314 @@
+{
+ "_about": "Preuves 5G et vente en France déjà établies sur une source officielle, conservées pour qu'un échec temporaire d'une source ne retire aucun smartphone vérifié (scripts/last-valid.ts). Ajout seulement, mis à jour par les imports locaux. Une preuve contraire du jour ou une décision manuelle l'emporte toujours.",
+ "models": {
+  "apple-iphone-12": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP830?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-12-mini": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP829?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-mini",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-12-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP831?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-12-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP832?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-12-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-13": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP851?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-13-mini": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP847?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/iphone-13-mini",
+    "date": "2026-12-02"
+   }
+  },
+  "apple-iphone-13-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP852?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-13-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP848?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-13-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-14": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP873?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-14-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP874?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-14-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP875?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-14-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP876?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-14-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-15": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP901?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-15-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP902?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-15-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP903?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-15-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP904?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-15-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-16": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/121029",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-16-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/121030",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-16-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/121031",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-16-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/121032",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-16-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-16e": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/122208",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250002",
+    "date": "2025-05-22"
+   }
+  },
+  "apple-iphone-17": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/125089",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-17-air": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/125092",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-air",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-17-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/125090",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-17-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/125091",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-17-pro-max",
+    "date": "2026-11-30"
+   }
+  },
+  "apple-iphone-17e": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/126470",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Apple Store France)",
+    "url": "https://www.apple.com/fr/shop/buy-iphone/iphone-17e",
+    "date": "2026-12-03"
+   }
+  },
+  "apple-iphone-18-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/148590",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Apple Store France)",
+    "url": "https://www.apple.com/fr/shop/buy-iphone/iphone-18-pro",
+    "date": "2026-12-03"
+   }
+  },
+  "apple-iphone-18-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/148591",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Apple Store France)",
+    "url": "https://www.apple.com/fr/shop/buy-iphone/iphone-18-pro",
+    "date": "2026-12-03"
+   }
+  },
+  "apple-iphone-duo": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/fr-fr/148588",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Apple Store France)",
+    "url": "https://www.apple.com/fr/shop/buy-iphone/iphone-duo",
+    "date": "2026-12-03"
+   }
+  },
+  "apple-iphone-se-2022": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.apple.com/kb/SP867?locale=fr_FR",
+    "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/iphone-reconditionne/iphone-se-2022",
+    "date": "2026-11-30"
+   }
+  },
+  "asus-rog-phone-8": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://rog.asus.com/fr/phones/rog-phone-8/spec/",
+    "source": "ASUS France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   }
+  },
+  "asus-rog-phone-8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://rog.asus.com/fr/phones/rog-phone-8-pro/spec/",
+    "source": "ASUS France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   }
+  },
+  "asus-rog-phone-9": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://rog.asus.com/fr/phones/rog-phone-9/spec/",
+    "source": "ASUS France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   }
+  },
+  "asus-rog-phone-9-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://rog.asus.com/fr/phones/rog-phone-9-pro/spec/",
+    "source": "ASUS France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   }
+  },
+  "asus-zenfone-11-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/",
+    "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM077240013",
+    "date": "2024-10-15"
+   }
+  },
+  "asus-zenfone-12-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/",
+    "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
+    "checked": "2026-11-30"
+   }
+  },
+  "google-pixel-10": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-10-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-10-pro-fold": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro Fold » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_10_pro_fold?hl=fr",
+    "date": "2026-11-24"
+   }
+  },
+  "google-pixel-10-pro-xl": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro XL » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-10-pro-xl",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-10a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10a » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_10a?hl=fr",
+    "date": "2026-11-24"
+   }
+  },
+  "google-pixel-11": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_11?hl=fr",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-11-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_11_pro?hl=fr",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-11-pro-fold": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro Fold » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_11_pro_fold?hl=fr",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-11-pro-xl": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro XL » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "boutique officielle (Google Store France)",
+    "url": "https://store.google.com/fr/product/pixel_11_pro?hl=fr",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-6",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-6-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-6-pro",
+    "date": "2026-12-02"
+   }
+  },
+  "google-pixel-6a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6a » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-6a",
+    "date": "2026-12-02"
+   }
+  },
+  "google-pixel-7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-7",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-7-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-7a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7a » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM013240004",
+    "date": "2025-04-29"
+   }
+  },
+  "google-pixel-8": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-8",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-8-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-8a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8a » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM013240005",
+    "date": "2025-04-24"
+   }
+  },
+  "google-pixel-9": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-9-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-9-pro-fold": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro Fold » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro-fold",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-9-pro-xl": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro XL » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/google/google-pixel-9-pro-xl",
+    "date": "2026-11-30"
+   }
+  },
+  "google-pixel-9a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9a » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250003",
+    "date": "2025-05-22"
+   }
+  },
+  "google-pixel-fold": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+    "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel Fold » (rubrique réseau)",
+    "checked": "2026-11-30"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/google-pixel-fold",
+    "date": "2026-12-02"
+   }
+  },
+  "honor-200": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-200/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-200/spec/",
+    "date": null
+   }
+  },
+  "honor-200-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-200-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM057240017",
+    "date": "2024-11-28"
+   }
+  },
+  "honor-200-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-200-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/honor-200-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "honor-200-smart": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-200-smart/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED091250006",
+    "date": "2025-06-26"
+   }
+  },
+  "honor-400": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-400/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED091250005",
+    "date": "2025-06-26"
+   }
+  },
+  "honor-400-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-400-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250004",
+    "date": "2025-05-22"
+   }
+  },
+  "honor-400-smart": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-400-smart/spec/",
+    "date": null
+   }
+  },
+  "honor-400-smart-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-400-smart-5g/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-400-smart-5g/spec/",
+    "date": null
+   }
+  },
+  "honor-600": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-600/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-600/spec/",
+    "date": null
+   }
+  },
+  "honor-600-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-600-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-600-lite/spec/",
+    "date": null
+   }
+  },
+  "honor-600-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-600-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-600-pro/spec/",
+    "date": null
+   }
+  },
+  "honor-600-smart-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-600-smart-5g/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-600-smart-5g/spec/",
+    "date": null
+   }
+  },
+  "honor-70-lite": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-70-lite/",
+    "date": null
+   }
+  },
+  "honor-90": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-90/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-10-24"
+   }
+  },
+  "honor-90-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-90-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "honor-90-smart-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-90-smart-5g/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-90-smart-5g/spec/",
+    "date": null
+   }
+  },
+  "honor-magic-v2": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic-v2/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-03-20"
+   }
+  },
+  "honor-magic-v2-rsr-porsche-design": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic-v2-rsr-porsche-design/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic-v2-rsr-porsche-design/spec/",
+    "date": null
+   }
+  },
+  "honor-magic-v3": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic-v3/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic-v3/spec/",
+    "date": null
+   }
+  },
+  "honor-magic-v5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic-v5/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic-v5/spec/",
+    "date": null
+   }
+  },
+  "honor-magic-v6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic-v6/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic-v6/spec/",
+    "date": null
+   }
+  },
+  "honor-magic5-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic5-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-03-21"
+   }
+  },
+  "honor-magic5-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic5-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-10-16"
+   }
+  },
+  "honor-magic6-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic6-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic6-lite",
+    "date": "2026-11-30"
+   }
+  },
+  "honor-magic6-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic6-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-03-20"
+   }
+  },
+  "honor-magic6-rsr-porsche-design": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic6-rsr-porsche-design/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic6-rsr-porsche-design/spec/",
+    "date": null
+   }
+  },
+  "honor-magic7-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic7-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic7-lite/spec/",
+    "date": null
+   }
+  },
+  "honor-magic7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic7-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED077250001",
+    "date": "2025-03-18"
+   }
+  },
+  "honor-magic7-rsr-porsche-design": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic7-rsr-porsche-design/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic7-rsr-porsche-design/spec/",
+    "date": null
+   }
+  },
+  "honor-magic8-lite": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic8-lite/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic8-lite",
+    "date": "2026-11-30"
+   }
+  },
+  "honor-magic8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.honor.com/fr/phones/honor-magic8-pro/spec/",
+    "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/honor/magic8-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "honor-magic9-pro-max": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-magic9-pro-max/",
+    "date": null
+   }
+  },
+  "honor-x5c-plus": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-x5c-plus/spec/",
+    "date": null
+   }
+  },
+  "honor-x6b": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM057240016",
+    "date": "2024-11-28"
+   }
+  },
+  "honor-x7a": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.honor.com/fr/phones/honor-x7a/spec/",
+    "date": null
+   }
+  },
+  "nokia-g22": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "nokia-g42-5g": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-03-27"
+   }
+  },
+  "nothing-phone-2": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2",
+    "date": "2026-12-02"
+   }
+  },
+  "nothing-phone-2a": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2a",
+    "date": "2026-12-02"
+   }
+  },
+  "nothing-phone-2a-plus": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED077250008",
+    "date": "2025-06-12"
+   }
+  },
+  "nothing-phone-3": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://fr.nothing.tech/products/phone-3",
+    "source": "Nothing — page produit officielle (bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-3",
+    "date": "2026-12-02"
+   }
+  },
+  "nothing-phone-4a": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://fr.nothing.tech/products/phone-4a",
+    "source": "Nothing — page produit officielle (bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Nothing)",
+    "url": "https://fr.nothing.tech/products/phone-4a",
+    "date": "2026-12-02"
+   }
+  },
+  "nothing-phone-4a-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://fr.nothing.tech/products/phone-4a-pro",
+    "source": "Nothing — page produit officielle (bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Nothing)",
+    "url": "https://fr.nothing.tech/products/phone-4a-pro",
+    "date": "2026-12-02"
+   }
+  },
+  "nothing-phone-4b": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://fr.nothing.tech/products/phone-4b",
+    "source": "Nothing — page produit officielle (bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Nothing)",
+    "url": "https://fr.nothing.tech/products/phone-4b",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-11": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/11/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-11",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-12": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/12/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-12",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-12r": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/12r/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-12r",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-13": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/13/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-13",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-13r": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/13r/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-13r",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-15": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/15/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   }
+  },
+  "oneplus-15r": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/15r/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   }
+  },
+  "oneplus-nord-3-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-3-5g/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-3",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-nord-4": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-4/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-4",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-nord-5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-5/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-5",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-nord-ce3-lite-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-ce-3-lite-5g/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-ce-3-lite",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-nord-ce4-lite-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-ce4-lite-5g/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   }
+  },
+  "oneplus-nord-ce5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/nord-ce5/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-nord-ce5",
+    "date": "2026-12-02"
+   }
+  },
+  "oneplus-open": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oneplus.com/uk/open/specs",
+    "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oneplus-open",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-a40": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a40/specs/",
+    "date": null
+   }
+  },
+  "oppo-a5": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a5/specs/",
+    "date": null
+   }
+  },
+  "oppo-a5-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-a5-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/specs/",
+    "date": null
+   }
+  },
+  "oppo-a5-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-a6-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-a6-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-a60-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-a6k": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6k/specs/",
+    "date": null
+   }
+  },
+  "oppo-a6x": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6x/specs/",
+    "date": null
+   }
+  },
+  "oppo-a6x-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-a7-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-a78-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oppo-a78-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-a79-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-a80-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED057250005",
+    "date": "2025-04-29"
+   }
+  },
+  "oppo-a98-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oppo-a98",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-find-n3": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/specs/",
+    "source": "OPPO — caractéristiques officielles (site Maroc)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oppo-find-n3",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-find-n3-flip": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/specs/",
+    "source": "OPPO — caractéristiques officielles (site Maroc)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-find-x10": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/",
+    "date": null
+   }
+  },
+  "oppo-find-x10-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
+    "date": null
+   }
+  },
+  "oppo-find-x8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/",
+    "date": null
+   }
+  },
+  "oppo-find-x9": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/",
+    "date": null
+   }
+  },
+  "oppo-find-x9-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/",
+    "date": null
+   }
+  },
+  "oppo-find-x9-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno10": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oppo-reno10",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-reno10-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-reno11": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/ma/smartphones/series-reno/reno11/specs/",
+    "source": "OPPO — caractéristiques officielles (site Maroc)",
+    "checked": "2026-12-04"
+   }
+  },
+  "oppo-reno12": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED013250002",
+    "date": "2025-05-07"
+   }
+  },
+  "oppo-reno12-f": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED013250003",
+    "date": "2025-05-07"
+   }
+  },
+  "oppo-reno12-f-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site Belgique)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/oppo-reno12-f-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "oppo-reno12-fs-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno12-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno13": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno13-f": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno13-fs-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno13-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED077250014",
+    "date": "2025-06-12"
+   }
+  },
+  "oppo-reno14": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno14-f": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno14-fs-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno15": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno15-f": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno15-fs": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno15-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno16": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno16-f": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno16-fs": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/",
+    "date": null
+   }
+  },
+  "oppo-reno16-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/",
+    "source": "OPPO — caractéristiques officielles (site France)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/",
+    "date": null
+   }
+  },
+  "poco-c65": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-c65/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-c75": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-c75/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-c81-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.mi.com/fr/product/poco-c81-pro/",
+    "date": null
+   }
+  },
+  "poco-c85": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.mi.com/fr/product/poco-c85/",
+    "date": null
+   }
+  },
+  "poco-c95-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-c95-pro/buy/?gid=4223718777",
+    "date": "2026-12-03"
+   }
+  },
+  "poco-f5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f5/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f5/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f5-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f5-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f5-pro/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f6/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f6/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f6-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f6-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f6-pro/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f7/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f7/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f7-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f7-pro/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f7-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f7-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-f7-ultra/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-f8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f8-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.mi.com/fr/product/poco-f8-pro/",
+    "date": null
+   }
+  },
+  "poco-f8-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f8-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.mi.com/fr/product/poco-f8-ultra/",
+    "date": null
+   }
+  },
+  "poco-f9-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f9-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-f9-pro/buy/?gid=4223717994",
+    "date": "2026-12-03"
+   }
+  },
+  "poco-f9-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-f9-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-f9-ultra/buy/?gid=4223717993",
+    "date": "2026-12-03"
+   }
+  },
+  "poco-m6-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-m6-pro/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-x5-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x5-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-x5-5g/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-x5-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x5-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-x5-pro-5g/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-x6-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x6/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   }
+  },
+  "poco-x6-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x6-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/xiaomi-poco-x6-pro",
+    "date": "2026-12-02"
+   }
+  },
+  "poco-x7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x7/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-x7/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-x7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x7-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/poco-x7-pro/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "poco-x8": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x8/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-x8/buy/?gid=4223718623",
+    "date": "2026-12-03"
+   }
+  },
+  "poco-x8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x8-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-x8-pro/buy/?gid=4223715419",
+    "date": "2026-12-03"
+   }
+  },
+  "poco-x8-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/poco-x8-pro-max/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.mi.com/fr/product/poco-x8-pro-max/",
+    "date": null
+   }
+  },
+  "poco-x8s": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/poco-x8s/buy/?gid=4223719365",
+    "date": "2026-12-03"
+   }
+  },
+  "realme-11-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-11-pro-plus/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-11-pro-plus/specs",
+    "date": null
+   }
+  },
+  "realme-12-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-12-plus/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-12-plus/specs",
+    "date": null
+   }
+  },
+  "realme-12-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-12-pro-plus/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-12-pro-plus/specs",
+    "date": null
+   }
+  },
+  "realme-12x-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-12x/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-12x/specs",
+    "date": null
+   }
+  },
+  "realme-14-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-14-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-14-5g/specs",
+    "date": null
+   }
+  },
+  "realme-14-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-14-pro-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED033250016",
+    "date": "2025-04-10"
+   }
+  },
+  "realme-14-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-14-pro-plus-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-14-pro-plus-5g/specs",
+    "date": null
+   }
+  },
+  "realme-14t-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-14t-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-14t-5g/specs",
+    "date": null
+   }
+  },
+  "realme-14x-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-14x-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-14x-5g/specs",
+    "date": null
+   }
+  },
+  "realme-16-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-16-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-16-5g/specs",
+    "date": null
+   }
+  },
+  "realme-16-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-16-pro-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-16-pro-5g/specs",
+    "date": null
+   }
+  },
+  "realme-16-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-16-pro-plus-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-16-pro-plus-5g/specs",
+    "date": null
+   }
+  },
+  "realme-c55": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-c55/specs",
+    "date": null
+   }
+  },
+  "realme-c61": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-c61/specs",
+    "date": null
+   }
+  },
+  "realme-c67": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-c67/specs",
+    "date": null
+   }
+  },
+  "realme-c71": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-c71/specs",
+    "date": null
+   }
+  },
+  "realme-c75": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-c75/specs",
+    "date": null
+   }
+  },
+  "realme-gt-6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-gt-6/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-gt-6/specs",
+    "date": null
+   }
+  },
+  "realme-gt-6t": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-gt-6t/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-gt-6t/specs",
+    "date": null
+   }
+  },
+  "realme-gt-7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-gt-7-5g/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-gt-7-5g/specs",
+    "date": null
+   }
+  },
+  "realme-gt-7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-gt-7-pro/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-gt-7-pro/specs",
+    "date": null
+   }
+  },
+  "realme-gt-8-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.realme.com/fr/realme-gt-8-pro/specs",
+    "source": "realme France — caractéristiques officielles",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-gt-8-pro/specs",
+    "date": null
+   }
+  },
+  "realme-note-50": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED085250005",
+    "date": "2025-07-02"
+   }
+  },
+  "realme-note-60": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-note60/specs",
+    "date": null
+   }
+  },
+  "realme-note-70t": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-note-70t/specs",
+    "date": null
+   }
+  },
+  "realme-p3": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "annonce de commercialisation en France",
+    "url": "https://www.lesmobiles.com/actualite/le-realme-p3-debarque-en-france-avec-un-rapport-qualite-prix-redoutable",
+    "date": null
+   }
+  },
+  "realme-p3-lite": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.realme.com/fr/realme-p3-lite/specs",
+    "date": null
+   }
+  },
+  "redmi-12": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-12/",
+    "date": null
+   }
+  },
+  "redmi-12-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-12-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-12-5g/",
+    "date": null
+   }
+  },
+  "redmi-12c": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-02"
+   }
+  },
+  "redmi-13": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250010",
+    "date": "2025-05-22"
+   }
+  },
+  "redmi-13c": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-02"
+   }
+  },
+  "redmi-13c-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-13c-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-13c-5g/buy/?gid=4223704501",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-14c": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-10-15"
+   }
+  },
+  "redmi-15": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-15/buy/?gid=4223711623",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-15-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-15-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-15-5g/buy/?gid=4223712938",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-15c": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-15c/buy/?gid=4223711579",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-15c-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-15c-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-15c-5g/buy/?gid=4223711741",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-17": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-17/buy/?gid=4223717665",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-17-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-17-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-17-5g/buy/?gid=4223718003",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-17c-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-17c-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-17c-5g/buy/?gid=4223718006",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-a2": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-a2/",
+    "date": null
+   }
+  },
+  "redmi-a3": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED033250019",
+    "date": "2025-04-10"
+   }
+  },
+  "redmi-a5": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-a5/",
+    "date": null
+   }
+  },
+  "redmi-a7-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-a7-pro/buy/?gid=4223715750",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-12": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-12/",
+    "date": null
+   }
+  },
+  "redmi-note-12-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-12-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-12-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-12-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-12-pro/",
+    "date": null
+   }
+  },
+  "redmi-note-12-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-12-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-12-pro-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-12-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-12-pro-plus-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-12-pro-plus-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-13": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-13/",
+    "date": null
+   }
+  },
+  "redmi-note-13-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-13-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-13-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-13-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-13-pro/",
+    "date": null
+   }
+  },
+  "redmi-note-13-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-13-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-13-pro-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-13-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-13-pro-plus-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-13-pro-plus-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-14": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-14/",
+    "date": null
+   }
+  },
+  "redmi-note-14-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-14-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-14-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-14-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED091250009",
+    "date": "2025-06-26"
+   }
+  },
+  "redmi-note-14-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "site officiel France (boutique Xiaomi)",
+    "url": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/",
+    "date": null
+   }
+  },
+  "redmi-note-14-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-14-pro-plus-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/redmi-note-14-pro-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "redmi-note-15": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-15/buy/?gid=4223713455",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-15-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-15-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-15-5g/buy/?gid=4223713452",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-15-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-15-pro/buy/?gid=4223713443",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-15-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/buy/?gid=4223713430",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-15-pro-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-15-pro-plus-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-15-pro-plus-5g/buy/?gid=4223713422",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-17": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-17/buy/?gid=4223718119",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-17-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-17-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-17-5g/buy/?gid=4223718110",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-17-pro-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-17-pro-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-17-pro-5g/buy/?gid=4223718100",
+    "date": "2026-12-03"
+   }
+  },
+  "redmi-note-17-pro-max-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/redmi-note-17-pro-max-5g/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/redmi-note-17-pro-max-5g/buy/?gid=4223718090",
+    "date": "2026-12-03"
+   }
+  },
+  "samsung-galaxy-a05s": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-03"
+   }
+  },
+  "samsung-galaxy-a13-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a136bzkueub/99822154.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a13-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-a14-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a146pzkdeub/108600076.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "samsung-galaxy-a15": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-03"
+   }
+  },
+  "samsung-galaxy-a15-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a156bzkdeub/117818146.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM091240004",
+    "date": "2024-10-16"
+   }
+  },
+  "samsung-galaxy-a16": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250007",
+    "date": "2025-05-22"
+   }
+  },
+  "samsung-galaxy-a16-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a166bzkdeub/122282998.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a16-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-a17-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbaeub/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France (Samsung Newsroom France)",
+    "url": "https://news.samsung.com/fr/galaxy_a17_5g",
+    "date": "2025-08-22"
+   }
+  },
+  "samsung-galaxy-a18": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a18-black-128gb-galaxy-a18-sm-a185fzkdeub/",
+    "date": "2026-12-04"
+   }
+  },
+  "samsung-galaxy-a23-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a236bzkueub/101287064.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "samsung-galaxy-a25-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a256bzkdeub/117487963.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-03"
+   }
+  },
+  "samsung-galaxy-a26-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a266bzkbeub/128696453.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED077250013",
+    "date": "2025-06-12"
+   }
+  },
+  "samsung-galaxy-a27-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a27-5g-light-pink-128gb-sm-a276blibeub/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a27-5g-light-pink-128gb-sm-a276blibeub/",
+    "date": "2026-12-03"
+   }
+  },
+  "samsung-galaxy-a33-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a336bzkgeub/96944439.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-a33-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-a34-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a346bzkaeub/108600046.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-06-21"
+   }
+  },
+  "samsung-galaxy-a35-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a356bzkgeub/118632427.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-10-15"
+   }
+  },
+  "samsung-galaxy-a36-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a366bzkgeub/128696441.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED038250008",
+    "date": "2025-05-22"
+   }
+  },
+  "samsung-galaxy-a37-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzageub/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France (Samsung Newsroom France)",
+    "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+    "date": "2026-04-10"
+   }
+  },
+  "samsung-galaxy-a53-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a536bzkneub/97249186.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a53",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-a54-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a546bzkdeub/108764621.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a54",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-a55-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a556bzkaeub/118637166.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a55",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-a56-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-a566bzkaeub/128696438.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-a56",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-a57-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbbeub/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "site officiel France (Samsung Newsroom France)",
+    "url": "https://news.samsung.com/fr/commercialisation_galaxy_a57_a37",
+    "date": "2026-04-10"
+   }
+  },
+  "samsung-galaxy-s21-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g991bzadeub/88166693.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-s21-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-s21-fe-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g990bzadeub/96051373.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-s21-fe-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-s21-plus-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g996bzkdeub/88166676.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s21-1",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s21-ultra-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g998bzkdeub/88166683.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s21-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s22": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s901bzkdeub/96571528.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s22-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s906bzkdeub/96571530.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s22-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s908bzkdeub/96571542.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s22-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s23": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s911bzkdeub/107934938.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s23-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s711bzadeub/117066474.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-fe",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s23-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s916bzkdeub/107934859.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s23-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s918bzkdeub/107934891.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s23-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s24": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s921bzkdeub/118055399.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s24-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s721bzkdeub/122347384.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-fe",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s24-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s926bzkdeub/118051709.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s24-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s928bzkgeub/118051715.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s24-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s25": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s931bzkdeub/125227637.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s25-edge": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s937blbgeub/130374937.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-edge",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s25-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s731bzkdeub/134315231.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-fe",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s25-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-s936bzkdeub/125227630.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s25-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s25-ultra-titanium-jetblack-256gb-certified-re-newed-sm5s938bakdeuh/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s25-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s26": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvhrfr/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s26-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+    "date": "2026-12-03"
+   }
+  },
+  "samsung-galaxy-s26-plus": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgrfr/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26-plus",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-s26-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-1tb-certified-re-newed-sm5s948bzvhrfr/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-s26-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-xcover7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g556bzkdeeb/117639030.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-03-20"
+   }
+  },
+  "samsung-galaxy-xcover7-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-g766bzkdeeb/130374939.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-xcover7-pro",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-z-flip3-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f711bzkaeub/92868182.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "place de marché française (Back Market FR, offre reconditionnée)",
+    "url": "https://www.backmarket.fr/fr-fr/p/galaxy-z-flip3-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "samsung-galaxy-z-flip4": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f721bzaheub/101287073.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip4",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-flip5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f731bzaheub/113009088.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip5",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-flip6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f741blbgeub/121013348.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip6",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-flip7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-flip7-jetblack-512gb-certified-re-newed-sm5f766bzkhrfr/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip7",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-flip7-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f761bzkgeub/132622690.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-flip7-fe",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-flip8": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f776bligeub/148400068.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-z-flip8/buy/?modelCode=SM-F776BLIGEUB",
+    "date": "2026-11-24"
+   }
+  },
+  "samsung-galaxy-z-fold3-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f926bzkdeub/92868174.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold3",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-fold4": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f936bzkneub/101613509.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold4",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-fold5": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f946bzkneub/113009105.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-12-19"
+   }
+  },
+  "samsung-galaxy-z-fold6": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f956bdbbeub/121013352.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold6",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-fold7": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-fold7-jetblack-256gb-certified-re-newed-sm5f966bzkbrfr/",
+    "source": "Samsung France — fiche produit (samsung.com/fr)",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/samsung/galaxy-z-fold7",
+    "date": "2026-11-30"
+   }
+  },
+  "samsung-galaxy-z-fold8": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f971blvbeub/148400060.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-z-fold8/buy/?modelCode=SM-F971BLVBEUB",
+    "date": "2026-11-24"
+   }
+  },
+  "samsung-galaxy-z-fold8-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://icecat.biz/fr/p/samsung/sm-f976bzvbeub/148400073.html",
+    "source": "Open Icecat — données fournies par le fabricant",
+    "checked": "2026-12-04"
+   },
+   "france": {
+    "kind": "boutique officielle (Samsung France)",
+    "url": "https://www.samsung.com/fr/smartphones/galaxy-z-fold8-ultra/buy/?modelCode=SM-F976BZVBEUB",
+    "date": "2026-11-24"
+   }
+  },
+  "sony-xperia-1-v": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-02"
+   }
+  },
+  "sony-xperia-10-v": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "sony-xperia-5-v": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-02"
+   }
+  },
+  "vivo-v23-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/fr/products/param/v235g",
+    "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.vivo.com/fr/products/v235g",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-v29-lite-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/fr/products/param/v29-lite-5g",
+    "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "site officiel France",
+    "url": "https://www.vivo.com/fr/products/v29-lite-5g",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-v70": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/v70",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur NOWBUY), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-v70-5g-8gb-256gb-659-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-v70-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/v70-fe",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-v70-fe-5g-8gb-256gb-683-bleu",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-v70-lite-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/v70-lite-5g",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-v70-lite-5g-6gb-256gb-6-77-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x200-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x200-pro",
+    "source": "vivo España — caractéristiques officielles (rubrique réseau, bandes 5G)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (Back Market FR, reconditionné), version européenne",
+    "url": "https://www.backmarket.fr/fr-fr/p/vivo-x200-pro",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x300-fe": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x300-fe",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-x300-fe-5g-12gb-512gb-6-31-violet",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x300-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x300-pro",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Seentech), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-x300-pro-5g-16gb-512gb-6-78-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x300-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x300-ultra",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-x300-ultra-5g-16-go-1-to-6-82-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x500-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x500-pro",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-x500-pro-5g-12-go-256-go-6-36-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x500-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/x500-pro-max",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur iCube), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-x500-pro-max-5g-12-go-512-go-6-85-gris",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-x80": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/en/products/param/x80",
+    "source": "vivo — caractéristiques officielles (site mondial, rubrique réseau ; le X80 n'existe qu'en version 5G)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/COM057230009",
+    "date": "2023-11-30"
+   }
+  },
+  "vivo-x90-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/fr/products/param/x90-pro",
+    "source": "vivo France — caractéristiques officielles (rubrique réseau)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-09-19"
+   }
+  },
+  "vivo-y21-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/y21-5g",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur PcComponentes), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-y21-5g-4-go-256-go-6-74-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "vivo-y31-5g": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.vivo.com/es/products/param/y31-5g",
+    "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
+    "checked": "2026-12-02"
+   },
+   "france": {
+    "kind": "import : vendu sur un site français (PcComponentes.fr, vendeur Digital Bay), version européenne",
+    "url": "https://www.pccomponentes.fr/vivo-y31-5g-6gb-256gb-672-noir",
+    "date": "2026-12-02"
+   }
+  },
+  "xiaomi-13": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-13/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/13",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-13-lite": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/xiaomi-13-lite/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-13-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-13-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2023-06-21"
+   }
+  },
+  "xiaomi-13-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-13t": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/13t",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-13t-pro": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://data.anfr.fr/",
+    "date": "2024-04-03"
+   }
+  },
+  "xiaomi-14": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-14/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-14-ultra": {
+   "vu_le": "2026-12-04",
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-14t": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-14t/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14t",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-14t-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-14t-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/14t-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-15": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-15/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-15-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-15-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15-ultra",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-15t": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-15t/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15t",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-15t-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-15t-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/15t-pro",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-17": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-17/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "reconditionneur (Recommerce, France)",
+    "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/17",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-17-ultra": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-17-ultra/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle (Xiaomi France)",
+    "url": "https://www.mi.com/fr/product/xiaomi-17-ultra/buy/",
+    "date": "2026-11-30"
+   }
+  },
+  "xiaomi-17t": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-17t/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/xiaomi-17t/buy/?gid=4223716726",
+    "date": "2026-12-03"
+   }
+  },
+  "xiaomi-17t-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-17t-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/xiaomi-17t-pro/buy/?gid=4223716712",
+    "date": "2026-12-03"
+   }
+  },
+  "xiaomi-18-pro": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-18-pro/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/xiaomi-18-pro/buy/?gid=4223719420",
+    "date": "2026-12-03"
+   }
+  },
+  "xiaomi-18-pro-max": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "boutique officielle",
+    "url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/buy/?gid=4223719409",
+    "date": "2026-12-03"
+   }
+  },
+  "xiaomi-mix-flip": {
+   "vu_le": "2026-12-04",
+   "net5g": {
+    "url": "https://www.mi.com/fr/product/xiaomi-mix-flip/specs/",
+    "source": "Xiaomi France — caractéristiques (mi.com/fr)",
+    "checked": "2026-12-01"
+   },
+   "france": {
+    "kind": "contrôle ANFR (prélevé sur le marché français)",
+    "url": "https://www.anfr.fr/das/RED077250010",
+    "date": "2025-06-12"
+   }
+  }
+ }
+}

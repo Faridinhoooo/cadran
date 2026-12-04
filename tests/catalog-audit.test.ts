@@ -76,7 +76,7 @@ describe("Règle de publication (base en mémoire)", () => {
   add("reseau-inconnu", "Vendu par X en France, relevé du 2026-11-30 (https://boutique.test/c)", null);
   add("5g-saisie-a-la-main", "Vendu par X en France, relevé du 2026-11-30 (https://boutique.test/d)", ["true", "editorial"]);
   add("5g-sans-france", null, ["true", "officiel"]);
-  auditCatalog(db, { updated: 0, notes: [] });
+  auditCatalog(db, { updated: 0, notes: [] }, {});
   const dec = (id: string) => (db.prepare("SELECT decision, public FROM catalog_audit WHERE model_id=?").get(id) as { decision: string; public: number });
   it("publiée seulement avec une preuve 5G ET une preuve France", () => {
     expect(dec("cinq-g-france")).toEqual({ decision: "publiée", public: 1 });
@@ -88,7 +88,7 @@ describe("Règle de publication (base en mémoire)", () => {
     expect(dec("5g-saisie-a-la-main").public).toBe(0);
   });
   it("deux audits successifs ne créent aucun doublon", () => {
-    auditCatalog(db, { updated: 0, notes: [] });
+    auditCatalog(db, { updated: 0, notes: [] }, {});
     expect((db.prepare("SELECT COUNT(*) n FROM catalog_audit").get() as { n: number }).n).toBe(5);
   });
 });

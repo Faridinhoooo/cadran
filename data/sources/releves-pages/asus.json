@@ -1,0 +1,257 @@
+{
+ "source": "asus",
+ "pages": {
+  "https://rog.asus.com/fr/phones/rog-phone-8-pro/spec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 76.8,
+    "thickness_mm": 8.9,
+    "weight_g": 225,
+    "chip": "Snapdragon 8 Gen 3",
+    "ram_gb": 16,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 165,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "8K à 24 ips",
+    "battery_mah": 5500,
+    "charge_w": 65,
+    "wireless": true,
+    "five_g": true,
+    "nfc": true,
+    "colors": [
+     "Phantom Black"
+    ],
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 1024
+    },
+    {
+     "ram": null,
+     "storage": 512
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://rog.asus.com/fr/phones/rog-phone-8/spec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 76.8,
+    "thickness_mm": 8.9,
+    "weight_g": 225,
+    "chip": "Snapdragon 8 Gen 3",
+    "ram_gb": 12,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 165,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "8K à 24 ips",
+    "battery_mah": 5500,
+    "charge_w": 65,
+    "wireless": true,
+    "five_g": true,
+    "nfc": true,
+    "colors": [
+     "Rebel Grey",
+     "Phantom Black"
+    ],
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 256
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://rog.asus.com/fr/phones/rog-phone-9-pro/spec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 77,
+    "thickness_mm": 8.9,
+    "weight_g": 227,
+    "chip": "Snapdragon 8 Elite",
+    "ram_gb": 16,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 165,
+    "refresh_game_hz": 185,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "8K à 30 ips",
+    "battery_mah": 5800,
+    "charge_w": 65,
+    "five_g": true,
+    "nfc": true,
+    "colors": [
+     "Phantom Black"
+    ],
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 512
+    },
+    {
+     "ram": null,
+     "storage": 1024
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://rog.asus.com/fr/phones/rog-phone-9/spec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 77,
+    "thickness_mm": 8.9,
+    "weight_g": 227,
+    "chip": "Snapdragon 8 Elite",
+    "ram_gb": 12,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 165,
+    "refresh_game_hz": 185,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 5 Mpx macro",
+    "ois": true,
+    "optical_zoom": 1,
+    "video": "8K à 30 ips",
+    "battery_mah": 5800,
+    "charge_w": 65,
+    "five_g": true,
+    "nfc": true,
+    "colors": [
+     "Phantom Black",
+     "Storm White"
+    ],
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 512
+    },
+    {
+     "ram": null,
+     "storage": 256
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-10/techspec/": {
+   "specs": {
+    "height_mm": 146.5,
+    "width_mm": 68.1,
+    "thickness_mm": 9.4,
+    "weight_g": 172,
+    "chip": "Snapdragon 8 Gen 2",
+    "ram_gb": 8,
+    "screen_in": 5.9,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 144,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle",
+    "ois": false,
+    "optical_zoom": 1,
+    "video": "8K à 24 ips",
+    "battery_mah": 4300,
+    "charge_w": 30,
+    "wireless": true,
+    "nfc": true
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 512
+    },
+    {
+     "ram": null,
+     "storage": 256
+    },
+    {
+     "ram": null,
+     "storage": 128
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 76.8,
+    "thickness_mm": 8.9,
+    "weight_g": 225,
+    "chip": "Snapdragon 8 Gen 3",
+    "ram_gb": 12,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 144,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "8K à 24 ips",
+    "battery_mah": 5500,
+    "charge_w": 65,
+    "wireless": true,
+    "nfc": true,
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 512
+    },
+    {
+     "ram": null,
+     "storage": 256
+    }
+   ],
+   "releve_le": "2026-12-04"
+  },
+  "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/": {
+   "specs": {
+    "height_mm": 163.8,
+    "width_mm": 77,
+    "thickness_mm": 8.9,
+    "weight_g": 220,
+    "chip": "Snapdragon 8 Elite",
+    "ram_gb": 16,
+    "screen_in": 6.78,
+    "resolution": "2400 × 1080",
+    "refresh_hz": 144,
+    "screen_tech": "AMOLED",
+    "cameras": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif",
+    "ois": true,
+    "optical_zoom": 3,
+    "video": "8K à 30 ips",
+    "battery_mah": 5500,
+    "charge_w": 65,
+    "wireless": true,
+    "esim": true,
+    "nfc": true,
+    "ip": "IP68"
+   },
+   "configs": [
+    {
+     "ram": null,
+     "storage": 512
+    }
+   ],
+   "releve_le": "2026-12-04"
+  }
+ }
+}
