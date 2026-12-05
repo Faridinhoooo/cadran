@@ -496,3 +496,14 @@ html.theme-switching * {
 /* Aplats « rouges » historiques (bandeau meilleur choix, barre de progression) : encre monochrome. */
 :root:has(.premium) .bg-red { background-color: var(--ink); }
 :root:has(.premium) .bg-red.text-white { color: var(--on-ink); }
+
+/* Halo diffus derrière les smartphones décoratifs de l'accueil (gris bleuté à gauche, lavande à droite). */
+.hero-halo { position: absolute; top: 40px; width: 560px; height: 640px; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.hero-halo-l { left: -180px; background: radial-gradient(closest-side, rgba(125,155,205,.6), rgba(125,155,205,0)); }
+.hero-halo-r { right: -180px; background: radial-gradient(closest-side, rgba(155,145,225,.6), rgba(155,145,225,0)); }
+:root[data-theme="dark"] .hero-halo-l { background: radial-gradient(closest-side, rgba(90,130,210,.5), rgba(90,130,210,0)); }
+:root[data-theme="dark"] .hero-halo-r { background: radial-gradient(closest-side, rgba(140,120,230,.5), rgba(140,120,230,0)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-halo-l { background: radial-gradient(closest-side, rgba(90,130,210,.5), rgba(90,130,210,0)); }
+  :root:not([data-theme="light"]) .hero-halo-r { background: radial-gradient(closest-side, rgba(140,120,230,.5), rgba(140,120,230,0)); }
+}

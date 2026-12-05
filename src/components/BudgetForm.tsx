@@ -30,7 +30,7 @@ export function BudgetForm({ defaultValue, id = "budget" }: { defaultValue?: num
         </button>
       </div>
       <p id={`${id}-aide`} className="text-sm text-muted mt-2">
-        Montant exact au centime près (ex. 327,50), entre 50 € et 5 000 €. Coût total maximum, livraison et frais obligatoires compris.
+        De 50 € à 5 000 €, livraison et frais obligatoires inclus.
       </p>
     </form>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BudgetForm } from "@/components/BudgetForm";
 import { FrenchFlag } from "@/components/Logo";
-import { PhoneIllustration, PhotoFrame } from "@/components/ui";
+import { PhotoFrame } from "@/components/ui";
 import { brands, catalogSummaries, lastUpdate, type ModelSummary } from "@/lib/queries";
 import { dateTimeFr, euros } from "@/lib/format";
 import { cardVisual } from "@/lib/visual";
@@ -50,14 +50,6 @@ export default function Home() {
   const priced = all.filter((m) => Number.isFinite(lowest(m)));
   const allBrands = brands();
 
-  // Héros : un modèle par gamme, de marques différentes si possible, avec une photographie autorisée.
-  const withPhoto = priced.filter(hasPhoto);
-  const hero: ModelSummary[] = [];
-  for (const r of [RANGES[1], RANGES[2], RANGES[0]]) {
-    const inRange = withPhoto.filter((x) => lowest(x) > r.min && lowest(x) <= r.max && !hero.includes(x));
-    const m = inRange.find((x) => !hero.some((h) => h.brand_id === x.brand_id)) ?? inRange[0];
-    if (m) hero.push(m);
-  }
   const ranges = RANGES.map((r) => {
     const band = priced.filter((m) => lowest(m) > r.min && lowest(m) <= r.max);
     // Photos autorisées uniquement ; les autres marques de la gamme sont citées en texte.
@@ -88,14 +80,24 @@ export default function Home() {
       {/* ——— Héros ——— */}
       <section className="relative">
         <div className="pj-glow absolute left-1/2 -translate-x-1/2 -top-48 w-[56rem] h-[40rem] pointer-events-none" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 text-center">
-          <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem]">
+        {/* Décor : deux smartphones génériques (aucune marque), seulement sur grand écran pour laisser la place au formulaire. */}
+        <div aria-hidden className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
+          <div className="hero-halo hero-halo-l" />
+          <div className="hero-halo hero-halo-r" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif local */}
+          <img src="/illustrations/accueil-gauche.svg" alt="" className="absolute top-36 -left-24 xl:-left-10 w-[230px] xl:w-[270px] -rotate-[14deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif local */}
+          <img src="/illustrations/accueil-droite.svg" alt="" className="absolute top-28 -right-24 xl:-right-10 w-[230px] xl:w-[270px] rotate-[14deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]" />
+        </div>
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
+          <p className="rise text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-muted">Comparateur indépendant de smartphones</p>
+          <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem] mt-4">
             Le bon smartphone.
             <br />
             <span className="pj-fade-text">Au juste prix.</span>
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-            Ton budget, tes besoins, jusqu&apos;à trois recommandations indépendantes, aux prix du marché français.
+            Ton budget, tes besoins : jusqu&apos;à 3 recommandations et des offres vérifiées sur le marché français.
           </p>
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
             <BudgetForm />
@@ -106,15 +108,19 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="rise rise-3 mt-12 sm:mt-16 grid grid-cols-3 items-end gap-3 sm:gap-6 max-w-3xl mx-auto">
-            {hero.length ? hero.map((m, i) => (
-              <Link key={m.id} href={`/telephone/${m.id}`} className={`group block ${i === 1 ? "" : "sm:scale-90 origin-bottom"}`}>
-                <PhotoFrame media={m.thumb} alt={m.name} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-[24px] transition-transform duration-500 group-hover:-translate-y-1.5" />
-                <p className="mt-3 text-xs sm:text-sm font-medium truncate">{m.name}</p>
-                <p className="text-xs text-muted tabular-nums">dès {euros(lowest(m))}</p>
-              </Link>
-            )) : <PhoneIllustration className="col-span-3 w-48 mx-auto float" />}
-          </div>
+          {/* Réassurance : PICKJUST compare, il ne vend pas. */}
+          <ul className="rise rise-3 mt-10 sm:mt-14 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 sm:divide-x sm:divide-line text-sm sm:text-base font-semibold">
+            {[
+              { t: "Gratuit", d: <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01" /> },
+              { t: "Classement indépendant", d: <><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></> },
+              { t: "Nous ne vendons aucun téléphone", d: <><path d="M3 4h2l2.4 11h10.2L20 8H7" /><circle cx="9" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /><path d="M3 3l18 18" /></> },
+            ].map((x) => (
+              <li key={x.t} className="flex items-center gap-2.5 sm:px-6">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red shrink-0">{x.d}</svg>
+                {x.t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

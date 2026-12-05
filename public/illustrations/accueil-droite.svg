@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 640" role="img" aria-hidden="true">
+  <!-- Décor de l'accueil : smartphone générique vu de dos (aucune marque, aucun logo, module photo générique). -->
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e6e77"/><stop offset="0.05" stop-color="#ececf0"/><stop offset="0.5" stop-color="#b4b4bd"/><stop offset="0.95" stop-color="#f4f4f7"/><stop offset="1" stop-color="#75757e"/></linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9d9df"/><stop offset="1" stop-color="#8a8a93"/></linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6678"/><stop offset="0.5" stop-color="#3a4252"/><stop offset="1" stop-color="#1f242e"/></linearGradient>
+    <radialGradient id="satin" cx="0.3" cy="0.25" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="module" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d788b"/><stop offset="1" stop-color="#3a4252"/></linearGradient>
+    <radialGradient id="lens" cx="0.38" cy="0.35" r="0.7"><stop offset="0" stop-color="#3b4f7a"/><stop offset="0.45" stop-color="#121826"/><stop offset="1" stop-color="#050608"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f4"/><stop offset="0.5" stop-color="#8c8c95"/><stop offset="1" stop-color="#d6d6dc"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="0.56" stop-color="#fff" stop-opacity="0.07"/><stop offset="0.75" stop-color="#fff" stop-opacity="0.02"/></linearGradient>
+  </defs>
+  <rect x="312" y="150" width="8" height="54" rx="3" fill="url(#btn)"/>
+  <rect x="312" y="216" width="8" height="54" rx="3" fill="url(#btn)"/>
+  <rect x="0" y="190" width="8" height="84" rx="3" fill="url(#btn)"/>
+  <rect x="5" y="5" width="310" height="630" rx="57" fill="url(#metal)"/>
+  <rect x="5.75" y="5.75" width="308.5" height="628.5" rx="56.25" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="10" y="10" width="300" height="620" rx="52" fill="url(#back)"/>
+  <rect x="10" y="10" width="300" height="620" rx="52" fill="url(#satin)"/>
+  <rect x="26" y="26" width="128" height="184" rx="38" fill="url(#module)"/>
+  <rect x="26.75" y="26.75" width="126.5" height="182.5" rx="37.25" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g>
+    <circle cx="76" cy="80" r="34" fill="url(#ring)"/>
+    <circle cx="76" cy="80" r="30" fill="#0a0b0e"/>
+    <circle cx="76" cy="80" r="22" fill="url(#lens)"/>
+    <circle cx="69" cy="72" r="5" fill="#fff" fill-opacity="0.35"/>
+    <circle cx="76" cy="156" r="34" fill="url(#ring)"/>
+    <circle cx="76" cy="156" r="30" fill="#0a0b0e"/>
+    <circle cx="76" cy="156" r="22" fill="url(#lens)"/>
+    <circle cx="69" cy="148" r="5" fill="#fff" fill-opacity="0.35"/>
+    <circle cx="130" cy="80" r="9" fill="#f6eed6"/>
+    <circle cx="130" cy="80" r="9" fill="none" stroke="#9a9aa2" stroke-width="1.5"/>
+    <circle cx="130" cy="156" r="3.5" fill="#1a1d24"/>
+  </g>
+  <rect x="10" y="10" width="300" height="620" rx="52" fill="url(#glass)"/>
+</svg>
