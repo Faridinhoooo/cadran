@@ -70,6 +70,576 @@
       "source_url": "https://www.mi.com/fr/support/faq/details/KA-654370/",
       "relu_le": "2026-12-04",
       "motif": "Inconnue vérifiée : sources officielles contradictoires (FAQ France IP68, ancienne documentation allemande IP53, fiche sans indice). Le champ reste vide."
+    },
+    {
+      "model_id": "apple-iphone-15",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-15-plus",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-16",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-16-plus",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-16-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-16-pro-max",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-16e",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17-pro-max",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://support.apple.com/fr-fr/118569",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-18-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-18-pro",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-18-pro-max",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-18-pro-max",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.apple.com/fr/iphone-18-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17-air",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://www.apple.com/fr/iphone-air/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-duo",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 eSIM — Deux lignes actives, sous réserve de compatibilité opérateur.",
+      "source_url": "https://www.apple.com/fr/iphone-duo/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-duo",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.apple.com/fr/iphone-duo/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10-pro-fold",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10-pro-fold",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_10_pro_fold_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10-pro-xl",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10a",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-10a",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_10a_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_11_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro-fold",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro-fold",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_fold_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro-xl",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-11-pro-xl",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-8",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-8-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-8a",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-9",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-9-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-9-pro-fold",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-9-pro-xl",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "google-pixel-9a",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : nano-SIM + eSIM, 2 eSIM — DSDS ; deux profils eSIM selon appareil et opérateur ; documentation applicable aux Pixel 7 et ultérieurs, exception eSIM seule aux États-Unis.",
+      "source_url": "https://support.google.com/pixelphone/answer/9449293?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM, nano-SIM + eSIM",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14t-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM, nano-SIM + eSIM, 2 eSIM",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14t-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14t-pro",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14t-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15-ultra",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM, nano-SIM + eSIM, 2 eSIM",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-15-ultra/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15-ultra",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-15-ultra/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15t-pro",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM, nano-SIM + eSIM, 2 eSIM",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-15t-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15t-pro",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-15t-pro/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14-ultra",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-511302/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14-ultra",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14-ultra/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14-ultra",
+      "key": "ip",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": "IP68",
+      "citation": "Valeur relevée par le lot de preuves n°1 : indice d'étanchéité = \"IP68\" sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-14-ultra/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15t",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Combinaisons confirmées : 2 nano-SIM, nano-SIM + eSIM, 2 eSIM",
+      "source_url": "https://www.mi.com/fr/product/xiaomi-15t/specs/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15t",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = false sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-907860/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-14t",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = false sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-704505/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-15",
+      "key": "wireless",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Valeur relevée par le lot de preuves n°1 : recharge sans fil = true sur la page citée (citation textuelle non fournie par le lot).",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-775591/",
+      "relu_le": "2026-12-05",
+      "motif": "Lot de preuves questionnaire n°1 (2026-12-05) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
     }
   ]
 }

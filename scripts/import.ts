@@ -1387,6 +1387,20 @@ async function main() {
     run.finish();
     console.log(`[Corrections vérifiées] ${run.stats.notes.join(" ; ")}`);
   }
+  // Capacités vérifiées (data/sources/capacites-verifiees.json) : seulement pour un modèle qui n'a encore aucune capacité.
+  // Ni mémoire vive, ni prix, ni EAN : seule la capacité est créée (identifiant « modèle-Go », même convention que les offres).
+  {
+    const run = startRun(db, "Capacités vérifiées (data/sources/capacites-verifiees.json)");
+    const list = (readJson("capacites-verifiees.json").capacites ?? []) as { model_id: string; stockage_go: number[]; source_url: string; relu_le: string }[];
+    for (const c of list) {
+      if (!db.prepare("SELECT 1 FROM models WHERE id=?").get(c.model_id)) { run.stats.notes.push(`modèle inconnu ${c.model_id}`); continue; }
+      if (db.prepare("SELECT 1 FROM configs WHERE model_id=? AND storage_gb>0").get(c.model_id)) { run.stats.notes.push(`${c.model_id} a déjà des capacités : ignoré`); continue; }
+      for (const gb of c.stockage_go) db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,NULL) ON CONFLICT(id) DO NOTHING").run(`${c.model_id}-${gb}`, c.model_id, gb);
+      run.stats.added += c.stockage_go.length;
+    }
+    run.finish();
+    console.log(`[Capacités vérifiées] ${run.stats.added} capacité(s) ajoutée(s)${run.stats.notes.length ? " ; " + run.stats.notes.join(" ; ") : ""}`);
+  }
   if (want("media")) await importMedia(db);
   // Photos libres validées (liste versionnée) : importées à chaque build, y compris sans l'étape « media ».
   {

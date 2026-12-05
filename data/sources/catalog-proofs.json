@@ -1689,6 +1689,12 @@
         "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/buy/",
         "checked": "2026-11-30",
         "date": "2026-11-30"
+      },
+      "net5g": {
+        "value": true,
+        "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/specs/",
+        "source": "Xiaomi France — caractéristiques techniques (lot de preuves questionnaire n°1)",
+        "checked": "2026-12-05"
       }
     },
     "poco-c65": {

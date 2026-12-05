@@ -1,0 +1,40 @@
+{
+  "_about": "Capacités de stockage confirmées pour les versions vendues en France, ajoutées seulement si le modèle n'a encore aucune capacité. Convention interne : Go, 1 To = 1024 (affiché « 1 To »). Aucune mémoire vive, aucun prix, aucun EAN n'est déduit : seule la capacité est créée. Appliqué par scripts/import.ts (bloc « Capacités vérifiées »).",
+  "capacites": [
+    {
+      "model_id": "google-pixel-10-pro-fold",
+      "stockage_go": [
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://store.google.com/fr/product/pixel_10_pro_fold_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "citation": "Capacités listées sur Google Store France : 256 Go, 512 Go, 1 To (lot de preuves questionnaire n°1 ; « 1 To = 1000 Go » converti selon la convention interne 1024)."
+    }
+  ],
+  "en_attente": [
+    {
+      "model_id": "google-pixel-11-pro",
+      "stockage_propose_go": [
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Page Google Store commune Pixel 11 Pro / Pro XL : capacités non attribuées modèle par modèle dans la preuve. Non appliqué tant qu'une citation propre à ce modèle n'est pas fournie."
+    },
+    {
+      "model_id": "google-pixel-11-pro-xl",
+      "stockage_propose_go": [
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-05",
+      "motif": "Page Google Store commune Pixel 11 Pro / Pro XL : capacités non attribuées modèle par modèle dans la preuve. Non appliqué tant qu'une citation propre à ce modèle n'est pas fournie."
+    }
+  ]
+}
