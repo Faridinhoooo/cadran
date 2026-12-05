@@ -183,8 +183,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                 const sub = !!parentOf(b.id);
                 return (
                   <li key={b.id} className={sub ? "pl-5 relative before:absolute before:left-[1.35rem] before:top-0 before:bottom-0 before:w-px before:bg-line" : ""}>
-                    {on && brandFamilies.length > 0 ? (
-                      // Marque active : un clic replie ou déplie ses gammes, sans changer le filtre.
+                    {on && brandFamilies.length > 1 ? (
+                      // Marque active avec plusieurs gammes : un clic replie ou déplie ses gammes, sans changer le filtre (une seule gamme : pas de sous-menu).
                       <details open className="group/fam">
                         <summary aria-current="true" className={`${side(on, sub)} list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden`}>
                           {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} />
