@@ -5,7 +5,7 @@ import { parseBudget } from "@/lib/money";
 import { brands } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Trouver mon smartphone en 3 questions", description: "Indique ton budget, l'état souhaité, tes priorités et ton système : PickJust te propose 3 smartphones dans ton budget et explique pourquoi.", alternates: { canonical: "/trouver" } };
+export const metadata: Metadata = { title: "Trouver mon smartphone en 7 questions", description: "Indique ton budget, ton usage, tes priorités et tes exigences : PickJust te propose jusqu'à 3 smartphones dans ton budget et explique pourquoi.", alternates: { canonical: "/trouver" } };
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;

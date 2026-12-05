@@ -8,6 +8,7 @@
 import { securityDeadline, keepYearsVerdict, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
 import { reviewSign, type PressReviews } from "./reviews";
+import { BUDGET_USE_WEIGHT, OS_PREFERENCE_BONUS, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
 
 /** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
 export const OFFER_MAX_AGE_DAYS = 3;
@@ -15,13 +16,19 @@ export const OFFER_MAX_AGE_DAYS = 3;
 export const AUTONOMY_H_PER_MAH = 0.0103;
 
 export type Condition = "neuf" | "reconditionne" | "occasion";
-export type Priority = "photo" | "autonomie" | "jeux" | "une_main" | "longevite" | "prix";
+export type Priority = "photo" | "video" | "autonomie" | "fluidite" | "jeux" | "ecran" | "une_main" | "longevite" | "resistance" | "prix";
+/** Usages déclarés (question 3) : préférences, n'excluent aucun modèle. */
+export type UseCase = "photo" | "video" | "jeux" | "media" | "travail" | "appels";
 export type OsChoice = "ios" | "android" | "any";
 
 export const PRIORITY_LABELS: Record<Priority, string> = {
-  photo: "les photos et vidéos",
+  photo: "l'appareil photo",
+  video: "la qualité vidéo",
   autonomie: "l'autonomie",
-  jeux: "les jeux exigeants",
+  fluidite: "la fluidité",
+  jeux: "les performances en jeu",
+  ecran: "la qualité d'écran",
+  resistance: "la résistance",
   une_main: "l'utilisation à une main",
   longevite: "la durée de suivi",
   prix: "le prix",
@@ -36,7 +43,7 @@ export const CONDITION_LABELS: Record<Condition, string> = {
 export interface Answers {
   budget: number;
   conditions: Condition[];
-  priorities: Priority[]; // 1 ou 2
+  priorities: Priority[]; // 1 à 3, par ordre d'importance
   os: OsChoice;
   keepYears?: number | null;
   minStorage?: number | null;
@@ -51,10 +58,21 @@ export interface Answers {
   size?: SizePref | null;
   /** Pour qui est le téléphone (absent = pour soi). */
   forWho?: ForWho | null;
+  /** Usages cochés (préférence). */
+  usages?: UseCase[];
+  /** « Plutôt iPhone / plutôt Android » (os = "any") : bonus, n'exclut rien. */
+  osPref?: "ios" | "android" | null;
+  /** Exigences indispensables : seule une donnée publiée positive les satisfait. */
+  needWireless?: boolean;
+  needWater?: boolean;
+  /** Double SIM confirmée (deux SIM physiques, SIM + eSIM ou deux eSIM simultanées), sans exiger l'eSIM. */
+  needDualSim?: boolean;
+  /** Le format choisi (size) devient indispensable. */
+  sizeStrict?: boolean;
 }
 
 export type Usage = "leger" | "moyen" | "intensif";
-export type SizePref = "compact" | "standard" | "grand";
+export type SizePref = "compact" | "standard" | "grand" | "pliable";
 export type ForWho = "enfant" | "senior";
 
 /** Chiffre d'étanchéité de l'indice IP (IP68 → 8, IPX8 → 8, IP66/IP68 → 8) ; null si inconnu. */
@@ -140,7 +158,7 @@ export interface Recommendation extends Entry {
 }
 
 export interface Blocker {
-  criterion: "budget" | "stockage" | "systeme" | "etat" | "esim" | "5g" | "marques" | "offres";
+  criterion: "budget" | "stockage" | "systeme" | "etat" | "esim" | "5g" | "marques" | "offres" | "sans_fil" | "etanche" | "format" | "double_sim";
   message: string;
   suggestion: { label: string; patch: Partial<Answers> } | null;
 }
@@ -160,7 +178,7 @@ export interface VerifyCard {
 }
 
 export type Funnel = Record<
-  "total" | "indisponible" | "perime" | "demo" | "variante" | "systeme" | "etat" | "stockage" | "esim" | "net5g" | "marques" | "hors_budget" | "a_verifier" | "confirmee",
+  "total" | "indisponible" | "perime" | "demo" | "variante" | "systeme" | "etat" | "stockage" | "esim" | "net5g" | "exigences" | "marques" | "hors_budget" | "a_verifier" | "confirmee",
   number
 >;
 
@@ -194,19 +212,38 @@ export function availableWithinBudget(o: OfferLite, budget: number, today: Date)
 
 // ───────────── Contraintes ─────────────
 
-type Constraint = "budget" | "etat" | "systeme" | "stockage" | "esim" | "5g" | "marques";
+type Constraint = "budget" | "etat" | "systeme" | "stockage" | "esim" | "5g" | "marques" | "sans_fil" | "etanche" | "format" | "double_sim";
+
+/** Le format correspond-il, d'après une donnée publiée ? Inconnu = non (une donnée inconnue ne valide jamais une exigence). */
+export function formatMatches(m: Pick<CandidateModel, "form_factor" | "specs">, size: SizePref): boolean {
+  if (size === "pliable") return m.form_factor === "pliable";
+  if (m.form_factor === "pliable") return false;
+  const inch = typeof m.specs.screen_in === "number" ? m.specs.screen_in : null;
+  if (inch === null) return false;
+  return size === "compact" ? inch <= 6.3 : size === "grand" ? inch >= 6.7 : inch > 6.3 && inch < 6.7;
+}
+
+/** Exigences liées au modèle (pas à l'offre). Renvoie la première exigence non satisfaite, sinon null. */
+function modelBlock(model: CandidateModel, answers: Answers, skip: Set<Constraint>): Constraint | null {
+  if (!skip.has("systeme") && answers.os !== "any" && model.os !== answers.os) return "systeme";
+  if (!skip.has("esim") && answers.esim && model.specs.esim !== true) return "esim";
+  if (!skip.has("5g") && answers.need5g && model.net5g !== "oui") return "5g";
+  if (!skip.has("sans_fil") && answers.needWireless && model.specs.wireless !== true) return "sans_fil";
+  if (!skip.has("double_sim") && answers.needDualSim && model.specs.dual_sim !== true) return "double_sim";
+  if (!skip.has("etanche") && answers.needWater && (waterDigit(model.specs.ip) ?? 0) < 7) return "etanche";
+  if (!skip.has("format") && answers.sizeStrict && answers.size && !formatMatches(model, answers.size)) return "format";
+  if (!skip.has("marques")) {
+    if (answers.includeBrands?.length && !answers.includeBrands.includes(model.brand_id)) return "marques";
+    if (answers.excludeBrands?.includes(model.brand_id)) return "marques";
+  }
+  return null;
+}
 
 export function admissibleEntries(answers: Answers, models: CandidateModel[], today: Date, ignore: Constraint[] = []): Entry[] {
   const skip = new Set(ignore);
   const out: Entry[] = [];
   for (const model of models) {
-    if (!skip.has("systeme") && answers.os !== "any" && model.os !== answers.os) continue;
-    if (!skip.has("esim") && answers.esim && model.specs.esim !== true) continue;
-    if (!skip.has("5g") && answers.need5g && model.net5g !== "oui") continue;
-    if (!skip.has("marques")) {
-      if (answers.includeBrands?.length && !answers.includeBrands.includes(model.brand_id)) continue;
-      if (answers.excludeBrands?.includes(model.brand_id)) continue;
-    }
+    if (modelBlock(model, answers, skip)) continue;
     for (const config of model.configs) {
       if (!skip.has("stockage") && answers.minStorage && config.storage_gb < answers.minStorage) continue;
       for (const offer of config.offers) {
@@ -313,6 +350,36 @@ export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date, 
       }
       return d.monthsLeft;
     }
+    case "video": {
+      // Vidéo 4K à 60 i/s, stabilisation optique, gamme de la puce, avis des tests (sans test : ni bonus ni pénalité).
+      const hasVideo = typeof s.video === "string" && s.video.trim() !== "";
+      if (!hasVideo && typeof s.ois !== "boolean") return null;
+      return (video4k60(s) ? 0.45 : 0) + (s.ois === true ? 0.3 : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.25 + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.video?.verdict);
+    }
+    case "fluidite": {
+      // Puissance mesurée (indice PickJust) ou gamme de puce, écran rapide, mémoire vive. Puce inconnue : non évalué.
+      const sc = num(s.chip_score) ?? (num(s.chip_tier) !== null ? num(s.chip_tier)! * 20 : null);
+      if (sc === null) return null;
+      const hz = num(s.refresh_hz) ?? 0;
+      const ram = e.config.ram_gb ?? num(s.ram_gb) ?? 0;
+      return (sc / 100) * 0.7 + (hz >= 120 ? 0.2 : hz >= 90 ? 0.1 : 0) + (ram >= 8 ? 0.1 : ram >= 6 ? 0.05 : 0);
+    }
+    case "ecran": {
+      // Technologie de dalle et fréquence d'affichage publiées ; ce qui n'est pas publié ne rapporte rien.
+      const tech = typeof s.screen_tech === "string" ? s.screen_tech : null;
+      const hz = num(s.refresh_hz);
+      if (tech === null && hz === null) return null;
+      const panel = tech === null ? 0 : /OLED/i.test(tech) ? (/LTPO|ProMotion/i.test(tech) ? 0.65 : 0.55) : 0.2;
+      return panel + (hz === null ? 0 : hz >= 120 ? 0.35 : hz >= 90 ? 0.2 : 0);
+    }
+    case "resistance": {
+      // Étanchéité (indice IP) et, si publiée, classe de résistance aux chutes de l'étiquette UE. Indice IP inconnu : non évalué.
+      const w = waterDigit(s.ip);
+      if (w === null) return null;
+      const water = w >= 8 ? 1 : w === 7 ? 0.85 : w >= 5 ? 0.5 : w === 4 ? 0.3 : 0.1;
+      const drop = s.eu_drop_class === "A" ? 1 : s.eu_drop_class === "B" ? 0.66 : s.eu_drop_class === "C" ? 0.33 : 0;
+      return water * 0.7 + drop * 0.3;
+    }
     case "prix":
       return -e.total;
   }
@@ -337,7 +404,8 @@ export function profileFit(e: Entry, answers: Answers, today: Date): { fit: numb
   const parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> = {};
   const inch = num(s.screen_in);
   if (answers.size) {
-    if (inch === null || e.model.form_factor === "pliable") parts.taille = 0.5;
+    if (answers.size === "pliable") parts.taille = e.model.form_factor === "pliable" ? 1 : 0;
+    else if (inch === null || e.model.form_factor === "pliable") parts.taille = 0.5;
     else if (answers.size === "compact") parts.taille = clamp01(1 - Math.max(0, inch - 6.3) / 0.5);
     else if (answers.size === "grand") parts.taille = clamp01(1 - Math.max(0, 6.7 - inch) / 0.5);
     else parts.taille = clamp01(1 - (inch < 6.3 ? 6.3 - inch : inch > 6.69 ? inch - 6.69 : 0) / 0.4);
@@ -396,12 +464,20 @@ export function video4k60(specs: Record<string, unknown>): boolean {
   return rates.some((r) => r >= 60);
 }
 
+/** Critères mesurés associés à chaque usage déclaré. */
+export const USAGE_METRICS: Record<UseCase, Priority[]> = {
+  photo: ["photo"], video: ["video"], jeux: ["jeux"], media: ["ecran", "autonomie"], travail: ["fluidite", "autonomie"], appels: ["autonomie", "prix"],
+};
+
 export function rank(answers: Answers, entries: Entry[], today: Date) {
-  const prios = answers.priorities.slice(0, 2);
-  const weights = prios.length === 2 ? [0.65, 0.35] : [1];
-  const mask = prios.includes("photo") ? photoMask(entries.map((e) => e.model.specs)) : undefined;
+  const prios = answers.priorities.slice(0, 3);
+  const weights = PRIORITY_RANK_WEIGHTS[(prios.length || 1) as 1 | 2 | 3];
+  // Usages cochés → critères mesurés correspondants (préférence, jamais un filtre).
+  const useMetrics = [...new Set((answers.usages ?? []).flatMap((u) => USAGE_METRICS[u]))];
+  const mask = prios.includes("photo") || useMetrics.includes("photo") ? photoMask(entries.map((e) => e.model.specs)) : undefined;
   const raws = prios.map((p) => entries.map((e) => rawMetric(p, e, answers, today, mask)));
   const norms = raws.map(normalizeAll);
+  const useNorms = useMetrics.map((p) => normalizeAll(entries.map((e) => rawMetric(p, e, answers, today, mask))));
   const minByModel = new Map<string, number>();
   for (const e of entries) minByModel.set(e.model.id, Math.min(minByModel.get(e.model.id) ?? Infinity, e.total));
   let scored = entries.map((e, i) => {
@@ -417,9 +493,12 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
     // Un modèle qui exploite bien le budget (≥ 85 %) passe devant un modèle bien moins cher et un peu meilleur
     // sur un seul critère. Un modèle à moins de 45 % du budget ne reçoit pas ce bonus.
     // Calculé sur le prix le plus bas du modèle : le bonus ne pousse jamais une capacité plus chère du même téléphone.
-    if (prios[0] !== "prix") score += parts.budget = 0.38 * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
+    // Usages : moyenne des critères correspondants ; une donnée inconnue compte 0 (n'avantage jamais un modèle).
+    if (useNorms.length) score += USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
+    if (answers.osPref && e.model.os === answers.osPref) score += OS_PREFERENCE_BONUS;
+    if (prios[0] !== "prix") score += parts.budget = BUDGET_USE_WEIGHT * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
     // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
-    if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = 0.35 * profileFit(e, answers, today).fit;
+    if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = PROFILE_WEIGHT * profileFit(e, answers, today).fit;
     // Départage léger : à valeur égale, la moins chère passe devant.
     score += 0.02 * (1 - e.total / answers.budget);
     return { e, score, norms: n, parts };
@@ -501,6 +580,11 @@ export function decisiveSentence(p: Priority, e: Entry, answers: Answers, today:
       if (d.state !== "en_cours" && d.state !== "dernier_jour") return "Sa période garantie de correctifs de sécurité est terminée.";
       return `Ses correctifs de sécurité sont annoncés ${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}, soit encore ${d.remainingLabel} : le suivi le plus long des modèles admissibles.`;
     }
+    case "video":
+    case "fluidite":
+    case "ecran":
+    case "resistance":
+      return `Il est parmi les mieux placés des modèles admissibles pour ${PRIORITY_LABELS[p]}, d'après les caractéristiques publiées.`;
     case "prix":
       return `C'est l'offre admissible la moins chère qui répond à tes critères.`;
   }
@@ -581,13 +665,7 @@ function admissibleEntriesRaw(answers: Answers, models: CandidateModel[], today:
   const skip = new Set(ignore);
   const out: Entry[] = [];
   for (const model of models) {
-    if (!skip.has("systeme") && answers.os !== "any" && model.os !== answers.os) continue;
-    if (!skip.has("esim") && answers.esim && model.specs.esim !== true) continue;
-    if (!skip.has("5g") && answers.need5g && model.net5g !== "oui") continue;
-    if (!skip.has("marques")) {
-      if (answers.includeBrands?.length && !answers.includeBrands.includes(model.brand_id)) continue;
-      if (answers.excludeBrands?.includes(model.brand_id)) continue;
-    }
+    if (modelBlock(model, answers, skip)) continue;
     for (const config of model.configs) {
       if (!skip.has("stockage") && answers.minStorage && config.storage_gb < answers.minStorage) continue;
       for (const offer of config.offers) {
@@ -651,6 +729,8 @@ export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today
         ? `Il ressort pour la durée de suivi : correctifs annoncés ${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}.`
         : `Aucune échéance de correctifs n'est confirmée pour ce modèle : il ressort ici surtout pour son prix (${price}).`;
     }
+    default:
+      return e.model.specs && answers.priorities[0] ? `Il ressort pour ${PRIORITY_LABELS[answers.priorities[0]]} d'après les caractéristiques publiées (${price}).` : fallback;
   }
 }
 
@@ -682,7 +762,7 @@ function toVerifyCards(answers: Answers, models: CandidateModel[], today: Date):
 
 /** Comptage des offres éliminées, par raison (première raison rencontrée). */
 export function offerFunnel(answers: Answers, models: CandidateModel[], today: Date): Funnel {
-  const f: Funnel = { total: 0, indisponible: 0, perime: 0, demo: 0, variante: 0, systeme: 0, etat: 0, stockage: 0, esim: 0, net5g: 0, marques: 0, hors_budget: 0, a_verifier: 0, confirmee: 0 };
+  const f: Funnel = { total: 0, indisponible: 0, perime: 0, demo: 0, variante: 0, systeme: 0, etat: 0, stockage: 0, esim: 0, net5g: 0, exigences: 0, marques: 0, hors_budget: 0, a_verifier: 0, confirmee: 0 };
   for (const m of models)
     for (const c of m.configs)
       for (const o of c.offers) {
@@ -696,6 +776,8 @@ export function offerFunnel(answers: Answers, models: CandidateModel[], today: D
         if (answers.minStorage && c.storage_gb < answers.minStorage) { f.stockage++; continue; }
         if (answers.esim && m.specs.esim !== true) { f.esim++; continue; }
         if (answers.need5g && m.net5g !== "oui") { f.net5g++; continue; }
+        const extra = modelBlock(m, answers, new Set<Constraint>(["systeme", "esim", "5g", "marques"]));
+        if (extra) { f.exigences++; continue; }
         if ((answers.includeBrands?.length && !answers.includeBrands.includes(m.brand_id)) || answers.excludeBrands?.includes(m.brand_id)) { f.marques++; continue; }
         const t = offerTotal(o);
         if (t !== null) {
@@ -743,19 +825,13 @@ export function topChoices(answers: Answers, models: CandidateModel[], today: Da
   });
   const out = ranked.slice(0, count).map((x, i) => pick(x, i));
 
-  // « Les deux me vont » : au moins un iPhone et au moins un Android parmi les choix, si c'est possible dans le
-  // budget. On cherche d'abord dans les états choisis, puis en reconditionné et en occasion.
-  if (answers.os === "any" && count >= 2) {
+  // « Peu importe » : au moins un iPhone et au moins un Android parmi les choix, si c'est possible avec les MÊMES
+  // critères (budget, état, exigences) : aucun critère n'est assoupli automatiquement.
+  if (answers.os === "any" && !answers.osPref && count >= 2) {
     for (const sys of ["ios", "android"] as const) {
       if (out.some((c) => c.model.os === sys)) continue;
-      let alt = ranked.find((x) => x.e.model.os === sys);
-      let other = false;
-      if (!alt) {
-        const wide: Answers = { ...answers, conditions: ["neuf", "reconditionne", "occasion"] };
-        const more = [...admissibleEntries(wide, models, today), ...verifyEntries(wide, models, today)].filter((e) => e.model.os === sys);
-        alt = rank(wide, confirmedFirst(more), today)[0];
-        other = !!alt && !answers.conditions.includes(alt.e.offer.condition);
-      }
+      const alt = ranked.find((x) => x.e.model.os === sys);
+      const other = false;
       if (!alt) continue;
       // Remplace le dernier choix de l'autre système (on garde le n°1 tel quel).
       const replaceAt = out.length < count ? out.length : [...out.keys()].reverse().find((i) => i > 0 && out.filter((c) => c.model.os === out[i].model.os).length > 1) ?? out.length - 1;
@@ -850,6 +926,34 @@ export function diagnose(answers: Answers, models: CandidateModel[], today: Date
       criterion: "5g",
       message: "Des offres existent dans ton budget, mais pour des modèles dont la compatibilité 5G n'est pas prouvée (4G uniquement ou non confirmée).",
       suggestion: { label: "Accepter la 4G", patch: { need5g: false } },
+    });
+  }
+  if (answers.needWireless && anyEntries(answers, models, today, ["sans_fil"]).length) {
+    blockers.push({
+      criterion: "sans_fil",
+      message: "Des offres respectent tes autres critères, mais aucune pour un modèle dont la recharge sans fil est confirmée.",
+      suggestion: { label: "Retirer la recharge sans fil", patch: { needWireless: false } },
+    });
+  }
+  if (answers.needDualSim && anyEntries(answers, models, today, ["double_sim"]).length) {
+    blockers.push({
+      criterion: "double_sim",
+      message: "Des offres respectent tes autres critères, mais la double SIM n'est confirmée pour aucun de ces modèles (une donnée inconnue ne valide pas une exigence).",
+      suggestion: { label: "Retirer la double SIM", patch: { needDualSim: false } },
+    });
+  }
+  if (answers.needWater && anyEntries(answers, models, today, ["etanche"]).length) {
+    blockers.push({
+      criterion: "etanche",
+      message: "Des offres respectent tes autres critères, mais aucune pour un modèle annoncé étanche à l'immersion (IP67 ou IP68).",
+      suggestion: { label: "Retirer l'étanchéité", patch: { needWater: false } },
+    });
+  }
+  if (answers.sizeStrict && answers.size && anyEntries(answers, models, today, ["format"]).length) {
+    blockers.push({
+      criterion: "format",
+      message: "Des offres respectent tes autres critères, mais pas dans le format exigé.",
+      suggestion: { label: "Garder le format comme simple préférence", patch: { sizeStrict: false } },
     });
   }
   if ((answers.includeBrands?.length || answers.excludeBrands?.length) && anyEntries(answers, models, today, ["marques"]).length) {

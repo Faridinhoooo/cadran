@@ -1,10 +1,11 @@
 // Réponses du questionnaire ⇄ paramètres d'URL. Toutes les réponses vivent dans l'URL des
 // résultats : modifier une réponse ne change que ce paramètre, les autres sont conservées.
-import type { Answers, Condition, OsChoice, Priority } from "./engine";
+import type { Answers, Condition, OsChoice, Priority, UseCase } from "./engine";
 import { parseBudget } from "./money";
 
 const CONDITIONS: Condition[] = ["neuf", "reconditionne", "occasion"];
-const PRIORITIES: Priority[] = ["photo", "autonomie", "jeux", "une_main", "longevite", "prix"];
+const PRIORITIES: Priority[] = ["photo", "video", "autonomie", "fluidite", "jeux", "ecran", "une_main", "longevite", "resistance", "prix"];
+const USES: UseCase[] = ["photo", "video", "jeux", "media", "travail", "appels"];
 
 type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -15,7 +16,7 @@ export function parseAnswers(p: Params): Answers | null {
   if (!parsed.ok) return null;
   const budget = parsed.value;
   const conditions = list(p.etat).filter((c): c is Condition => CONDITIONS.includes(c as Condition));
-  const priorities = list(p.prio).filter((c): c is Priority => PRIORITIES.includes(c as Priority)).slice(0, 2);
+  const priorities = list(p.prio).filter((c): c is Priority => PRIORITIES.includes(c as Priority)).slice(0, 3);
   const osRaw = one(p.os);
   const os: OsChoice = osRaw === "ios" || osRaw === "android" ? osRaw : "any";
   const keep = Number(one(p.annees));
@@ -32,8 +33,14 @@ export function parseAnswers(p: Params): Answers | null {
     includeBrands: list(p.marques),
     excludeBrands: list(p.sauf),
     usage: (["leger", "moyen", "intensif"] as const).find((u) => u === one(p.usage)) ?? null,
-    size: (["compact", "standard", "grand"] as const).find((u) => u === one(p.taille)) ?? null,
+    size: (["compact", "standard", "grand", "pliable"] as const).find((u) => u === one(p.taille)) ?? null,
     forWho: (["enfant", "senior"] as const).find((u) => u === one(p.pour)) ?? null,
+    usages: list(p.usages).filter((u): u is UseCase => USES.includes(u as UseCase)),
+    osPref: os === "any" ? ((["ios", "android"] as const).find((u) => u === one(p.ospref)) ?? null) : null,
+    needWireless: one(p.sansfil) === "1",
+    needWater: one(p.etanche) === "1",
+    needDualSim: one(p.doublesim) === "1",
+    sizeStrict: one(p.format) === "1" && !!one(p.taille),
   };
 }
 
@@ -52,6 +59,12 @@ export function toParams(a: Answers): URLSearchParams {
   if (a.usage) q.set("usage", a.usage);
   if (a.size) q.set("taille", a.size);
   if (a.forWho) q.set("pour", a.forWho);
+  if (a.usages?.length) q.set("usages", a.usages.join(","));
+  if (a.os === "any" && a.osPref) q.set("ospref", a.osPref);
+  if (a.needWireless) q.set("sansfil", "1");
+  if (a.needWater) q.set("etanche", "1");
+  if (a.needDualSim) q.set("doublesim", "1");
+  if (a.sizeStrict && a.size) q.set("format", "1");
   return q;
 }
 

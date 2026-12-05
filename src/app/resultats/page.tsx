@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ton résultat", robots: { index: false, follow: true } };
 
 const PRIO_SHORT: Record<Priority, string> = {
-  photo: "Photos et vidéos", autonomie: "Autonomie", jeux: "Jeux exigeants", une_main: "Utilisation à une main", longevite: "Le garder longtemps", prix: "Dépenser le moins possible",
+  photo: "Appareil photo", video: "Qualité vidéo", autonomie: "Autonomie", fluidite: "Fluidité", jeux: "Performances en jeu", ecran: "Qualité d'écran", resistance: "Résistance", une_main: "Utilisation à une main", longevite: "Le garder longtemps", prix: "Dépenser le moins possible",
 };
 
 function EditRow({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
@@ -120,7 +120,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const refine = [
     answers.minStorage ? `${storageLabel(answers.minStorage)} minimum` : null,
     answers.esim ? "eSIM indispensable" : null,
+    answers.needDualSim ? "Double SIM indispensable" : null,
     answers.need5g ? "5G indispensable" : null,
+    answers.needWireless ? "Recharge sans fil indispensable" : null,
+    answers.needWater ? "Étanche indispensable" : null,
+    answers.sizeStrict && answers.size ? "Format indispensable" : null,
     answers.includeBrands?.length ? `Marques : ${answers.includeBrands.map((b) => brandNames.get(b) ?? b).join(", ")}` : null,
     answers.excludeBrands?.length ? `Sauf : ${answers.excludeBrands.map((b) => brandNames.get(b) ?? b).join(", ")}` : null,
   ].filter(Boolean);
@@ -164,18 +168,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <Opt key={p} href={q({ priorities: [answers.priorities[0], p] })} on={answers.priorities[1] === p}>{PRIO_SHORT[p]}</Opt>
           ))}
         </EditRow>
-        <EditRow label="Système" value={answers.os === "ios" ? "iPhone" : answers.os === "android" ? "Android" : "Les deux me vont"}>
+        <EditRow label="Système" value={answers.os === "ios" ? "iPhone uniquement" : answers.os === "android" ? "Android uniquement" : answers.osPref === "ios" ? "Plutôt iPhone" : answers.osPref === "android" ? "Plutôt Android" : "Peu importe"}>
           <Opt href={q({ os: "ios" })} on={answers.os === "ios"}>iPhone</Opt>
           <Opt href={q({ os: "android" })} on={answers.os === "android"}>Android</Opt>
-          <Opt href={q({ os: "any" })} on={answers.os === "any"}>Les deux</Opt>
+          <Opt href={q({ os: "any", osPref: "ios" })} on={answers.os === "any" && answers.osPref === "ios"}>Plutôt iPhone</Opt>
+          <Opt href={q({ os: "any", osPref: "android" })} on={answers.os === "any" && answers.osPref === "android"}>Plutôt Android</Opt>
+          <Opt href={q({ os: "any", osPref: null })} on={answers.os === "any" && !answers.osPref}>Peu importe</Opt>
         </EditRow>
-        <EditRow label="Usage" value={answers.usage === "leger" ? "Léger" : answers.usage === "moyen" ? "Moyen" : answers.usage === "intensif" ? "Intensif" : "Sans préférence"}>
+        <EditRow label="Usage" value={answers.usage === "leger" ? "Léger" : answers.usage === "moyen" ? "Régulier" : answers.usage === "intensif" ? "Intensif" : "Sans préférence"}>
           <Opt href={q({ usage: null })} on={!answers.usage}>Sans préférence</Opt>
-          {(["leger", "moyen", "intensif"] as const).map((u) => <Opt key={u} href={q({ usage: u })} on={answers.usage === u}>{u === "leger" ? "Léger" : u === "moyen" ? "Moyen" : "Intensif"}</Opt>)}
+          {(["leger", "moyen", "intensif"] as const).map((u) => <Opt key={u} href={q({ usage: u })} on={answers.usage === u}>{u === "leger" ? "Léger" : u === "moyen" ? "Régulier" : "Intensif"}</Opt>)}
         </EditRow>
-        <EditRow label="Taille d'écran" value={answers.size === "compact" ? "Compact" : answers.size === "standard" ? "Standard" : answers.size === "grand" ? "Grand écran" : "Sans préférence"}>
-          {([["compact", "Compact"], ["standard", "Standard"], ["grand", "Grand écran"]] as const).map(([z, l]) => <Opt key={z} href={q({ size: z })} on={answers.size === z}>{l}</Opt>)}
-          <Opt href={q({ size: null })} on={!answers.size}>Sans préférence</Opt>
+        <EditRow label="Taille d'écran" value={answers.size === "compact" ? "Compact" : answers.size === "standard" ? "Standard" : answers.size === "grand" ? "Grand écran" : answers.size === "pliable" ? "Pliable" : "Sans préférence"}>
+          {([["compact", "Compact"], ["standard", "Standard"], ["grand", "Grand écran"], ["pliable", "Pliable"]] as const).map(([z, l]) => <Opt key={z} href={q({ size: z })} on={answers.size === z}>{l}</Opt>)}
+          <Opt href={q({ size: null, sizeStrict: false })} on={!answers.size}>Sans préférence</Opt>
         </EditRow>
         <EditRow label="Pour qui" value={answers.forWho === "enfant" ? "Un enfant ou un ado" : answers.forWho === "senior" ? "Un proche âgé" : "Pour moi"}>
           <Opt href={q({ forWho: null })} on={!answers.forWho}>Pour moi</Opt>
@@ -189,12 +195,26 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <EditRow label="Affiner" value={refine.length ? refine.join(" · ") : "Aucun critère"}>
           <span className="w-full text-sm text-muted">Stockage minimum</span>
           {[null, 128, 256, 512].map((g) => <Opt key={String(g)} href={q({ minStorage: g })} on={(answers.minStorage ?? null) === g}>{g ? storageLabel(g) : "Sans préférence"}</Opt>)}
+          <span className="w-full text-sm text-muted mt-2">Double SIM</span>
+          <Opt href={q({ needDualSim: true })} on={!!answers.needDualSim}>Indispensable</Opt>
+          <Opt href={q({ needDualSim: false })} on={!answers.needDualSim}>Peu importe</Opt>
           <span className="w-full text-sm text-muted mt-2">eSIM</span>
           <Opt href={q({ esim: true })} on={!!answers.esim}>Indispensable</Opt>
           <Opt href={q({ esim: false })} on={!answers.esim}>Peu importe</Opt>
           <span className="w-full text-sm text-muted mt-2">Réseau</span>
           <Opt href={q({ need5g: true })} on={!!answers.need5g}>5G indispensable</Opt>
           <Opt href={q({ need5g: false })} on={!answers.need5g}>4G acceptée</Opt>
+          <span className="w-full text-sm text-muted mt-2">Recharge sans fil</span>
+          <Opt href={q({ needWireless: true })} on={!!answers.needWireless}>Indispensable</Opt>
+          <Opt href={q({ needWireless: false })} on={!answers.needWireless}>Peu importe</Opt>
+          <span className="w-full text-sm text-muted mt-2">Étanchéité</span>
+          <Opt href={q({ needWater: true })} on={!!answers.needWater}>Indispensable</Opt>
+          <Opt href={q({ needWater: false })} on={!answers.needWater}>Peu importe</Opt>
+          {answers.size && <>
+            <span className="w-full text-sm text-muted mt-2">Format</span>
+            <Opt href={q({ sizeStrict: true })} on={!!answers.sizeStrict}>Indispensable</Opt>
+            <Opt href={q({ sizeStrict: false })} on={!answers.sizeStrict}>Simple préférence</Opt>
+          </>}
           <Link href={`/trouver?${toParams(answers)}`} className="w-full text-sm underline mt-2">Choisir des marques…</Link>
         </EditRow>
       </aside>

@@ -181,8 +181,31 @@ function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
       const w = num(s.width_mm), g = num(s.weight_g);
       return w !== null && g !== null ? `Pour l'utiliser à une main : ${dec(w)} mm de large et ${dec(g)} g.` : null;
     }
+    case "fluidite": {
+      const sc = num(s.chip_score), hz = num(s.refresh_hz);
+      return typeof s.chip === "string"
+        ? `Pour la fluidité, puce ${s.chip}${sc !== null ? ` (indice PickJust ${sc}/100)` : ""}${hz && hz >= 90 ? ` et écran ${hz} Hz` : ""}.`
+        : null;
+    }
+    case "video": {
+      const f = [video4k60(s) ? "la vidéo 4K à 60 i/s" : null, s.ois === true ? "une stabilisation optique" : null].filter((x): x is string => !!x);
+      return f.length ? `Pour la vidéo, il réunit ${joinFr(f)} (caractéristiques annoncées).` : null;
+    }
+    case "ecran": {
+      const tech = typeof s.screen_tech === "string" ? s.screen_tech : null, hz = num(s.refresh_hz);
+      const f = [tech ? `dalle ${tech}` : null, hz ? `${hz} Hz` : null].filter((x): x is string => !!x);
+      return f.length ? `Écran : ${f.join(", ")} (caractéristiques annoncées).` : null;
+    }
+    case "resistance": {
+      const ip = typeof s.ip === "string" ? s.ip : null;
+      if (!ip) return null;
+      const drop = typeof s.eu_drop_class === "string" ? `, classe ${s.eu_drop_class} de résistance aux chutes (étiquette UE)` : "";
+      return `Résistance : indice ${ip} annoncé${drop}.`;
+    }
     case "prix":
       return "C'est le prix le plus bas parmi les offres qui respectent tes critères.";
+    default:
+      return null;
   }
 }
 
@@ -192,6 +215,10 @@ const NO_DATA: Record<Priority, string> = {
   autonomie: "Sa batterie n'est pas renseignée : son autonomie n'a pas pu être comparée.",
   jeux: "Sa puce n'est pas renseignée : ses performances n'ont pas pu être comparées.",
   une_main: "Ses dimensions ne sont pas renseignées : la prise en main n'a pas pu être comparée.",
+  video: "Ses caractéristiques vidéo ne sont pas publiées : ce critère n'a pas pu être comparé.",
+  fluidite: "Sa puce n'est pas renseignée : sa fluidité n'a pas pu être comparée.",
+  ecran: "Les caractéristiques de son écran ne sont pas publiées : ce critère n'a pas pu être comparé.",
+  resistance: "Son indice d'étanchéité n'est pas publié : sa résistance n'a pas pu être comparée.",
   prix: "",
 };
 
@@ -341,6 +368,7 @@ function tradeoff(p0: Priority, c: Choice, answers: Answers, today: Date): strin
 
 const PRIORITY_LABELS_SHORT: Record<Priority, string> = {
   photo: "la photo", autonomie: "l'autonomie", jeux: "les jeux", une_main: "l'usage à une main", longevite: "la durée de suivi", prix: "le prix",
+  video: "la vidéo", fluidite: "la fluidité", ecran: "l'écran", resistance: "la résistance",
 };
 
 // ───────── Point d'entrée ─────────

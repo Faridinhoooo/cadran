@@ -104,8 +104,18 @@ describe("Modifier une priorité", () => {
     expect(r2.picks[0].explanation[0]).toContain("batterie");
   });
   it("les réponses font l'aller-retour par l'URL", () => {
-    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, need5g: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior" };
+    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, need5g: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior", usages: ["photo", "jeux"], osPref: null, needWireless: true, needWater: true, needDualSim: true, sizeStrict: true };
     expect(parseAnswers(Object.fromEntries(toParams(a)))).toEqual(a);
+  });
+  it("une ancienne URL de résultats reste lisible", () => {
+    const a = parseAnswers({ budget: "400", etat: "neuf", prio: "une_main,prix", os: "any", pour: "senior" })!;
+    expect(a.priorities).toEqual(["une_main", "prix"]);
+    expect(a.forWho).toBe("senior");
+    expect(a.needWireless).toBe(false);
+  });
+  it("« plutôt iPhone » ne s'applique que si les deux systèmes sont acceptés", () => {
+    expect(parseAnswers({ budget: "400", os: "any", ospref: "ios" })!.osPref).toBe("ios");
+    expect(parseAnswers({ budget: "400", os: "android", ospref: "ios" })!.osPref).toBeNull();
   });
 });
 
@@ -227,10 +237,20 @@ describe("« Les deux me vont » : un iPhone et un Android parmi les 3 choix", (
     expect(c.find((x) => x.model.os === "ios")?.diversity).toBe("ios");
     expect(c).toHaveLength(3);
   });
-  it("cherche en reconditionné si l'iPhone n'existe pas dans l'état coché, et le signale", () => {
+  it("n'ajoute jamais un iPhone dans un état non coché (aucun critère assoupli automatiquement)", () => {
     const c = topChoices({ ...base, conditions: ["neuf"], priorities: ["autonomie"] }, [...androids, phone("i1", "ios", 390, 3500, "reconditionne")], TODAY);
-    const ios = c.find((x) => x.model.os === "ios");
-    expect(ios?.otherCondition).toBe(true);
+    expect(c.every((x) => x.offer.condition === "neuf")).toBe(true);
+  });
+  it("exigences : une donnée inconnue ne valide jamais la recharge sans fil ni l'étanchéité", () => {
+    const sansInfo = phone("x1", "android", 300, 5000);
+    const ok = model({ id: "x2", name: "x2", os: "android", specs: { battery_mah: 5000, screen_in: 6.3, chip_tier: 3, wireless: true, ip: "IP68" }, configs: [{ id: "x2-128", storage_gb: 128, ram_gb: 8, offers: [offer({ id: "o-x2", price: 300 })] }] });
+    const c = topChoices({ ...base, priorities: ["autonomie"], needWireless: true, needWater: true }, [sansInfo, ok], TODAY);
+    expect(c.map((x) => x.model.id)).toEqual(["x2"]);
+  });
+  it("format pliable indispensable : seuls les pliables restent", () => {
+    const pli = model({ id: "p1", name: "p1", os: "android", form_factor: "pliable", specs: { screen_in: 7.6, chip_tier: 4 }, configs: [{ id: "p1-256", storage_gb: 256, ram_gb: 12, offers: [offer({ id: "o-p1", price: 380 })] }] });
+    const c = topChoices({ ...base, priorities: ["fluidite"], size: "pliable", sizeStrict: true }, [...androids, pli], TODAY);
+    expect(c.map((x) => x.model.id)).toEqual(["p1"]);
   });
   it("aucun iPhone dans le budget : on ne dépasse jamais le budget pour en ajouter un", () => {
     const c = topChoices({ ...base, priorities: ["autonomie"] }, [...androids, phone("i1", "ios", 900, 3500)], TODAY);
@@ -250,5 +270,14 @@ describe("5G : préférence de l'utilisateur, pas une règle de publication", ()
     const wide: Answers = { ...base, budget: 5000, conditions: ["neuf", "reconditionne", "occasion"] };
     expect(ids(wide)).toEqual(["g4", "g5", "inconnu"]);
     expect(ids({ ...wide, need5g: true })).toEqual(["g5"]);
+  });
+});
+
+describe("Double SIM", () => {
+  const mk = (id: string, specs: Record<string, unknown>) =>
+    model({ id, name: id, os: "android", specs: { battery_mah: 5000, screen_in: 6.3, chip_tier: 3, ...specs }, configs: [{ id: `${id}-128`, storage_gb: 128, ram_gb: 8, offers: [offer({ id: `o-${id}`, price: 300 })] }] });
+  it("acceptée quand elle est confirmée, même sans eSIM ; une eSIM seule ou une donnée inconnue ne suffit pas", () => {
+    const c = topChoices({ ...base, priorities: ["autonomie"], needDualSim: true }, [mk("deux-physiques", { dual_sim: true, esim: false }), mk("esim-seule", { esim: true }), mk("inconnu", {})], TODAY);
+    expect(c.map((x) => x.model.id)).toEqual(["deux-physiques"]);
   });
 });

@@ -17,6 +17,7 @@ const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : n
 const dec = (v: number) => String(v).replace(".", ",");
 
 const PRIO_PROFILE: Record<string, string> = {
+  video: "la vidéo", fluidite: "la fluidité", ecran: "la qualité d'écran", resistance: "la résistance",
   photo: "la photo", autonomie: "l'autonomie", jeux: "les jeux", une_main: "un format maniable", longevite: "la durée de vie", prix: "le prix le plus bas",
 };
 
@@ -24,8 +25,8 @@ const PRIO_PROFILE: Record<string, string> = {
 export function ProfileSummary({ answers }: { answers: Answers }) {
   const bits = [
     `orienté ${answers.priorities.map((p) => PRIO_PROFILE[p]).join(" puis ")}`,
-    answers.usage ? `usage ${answers.usage === "leger" ? "léger" : answers.usage === "moyen" ? "moyen" : "intensif"}` : null,
-    answers.size ? (answers.size === "compact" ? "écran compact" : answers.size === "grand" ? "grand écran" : "écran standard") : null,
+    answers.usage ? `usage ${answers.usage === "leger" ? "léger" : answers.usage === "moyen" ? "régulier" : "intensif"}` : null,
+    answers.size ? (answers.size === "compact" ? "écran compact" : answers.size === "grand" ? "grand écran" : answers.size === "pliable" ? "format pliable" : "écran standard") : null,
     answers.forWho ? (answers.forWho === "enfant" ? "pour un enfant ou un ado" : "pour un proche âgé") : null,
     answers.minStorage ? `${storageLabel(answers.minStorage)} minimum` : null,
     answers.keepYears ? `à garder ${answers.keepYears} an${answers.keepYears > 1 ? "s" : ""}` : null,
