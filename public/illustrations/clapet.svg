@@ -1,49 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustration indicative d'un smartphone à clapet, écran allumé">
-  <!-- Pliable à clapet ouvert, vu de face, écran allumé : pli horizontal. Générique : aucun logo ni objectif photo. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustration indicative d'un smartphone à clapet">
+  <!-- Clapet ouvert, silhouette générique et neutre : aucun logo ni objectif photo. -->
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b3b42"/>
-      <stop offset="1" stop-color="#1c1c21"/>
-    </linearGradient>
-    <linearGradient id="wall" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#ffb3a7"/>
-      <stop offset="0.38" stop-color="#ff5a5f"/>
-      <stop offset="0.72" stop-color="#b3176a"/>
-      <stop offset="1" stop-color="#3a1250"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.75" cy="0.22" r="0.6">
-      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.75"/>
-      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="crease" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#000" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#000" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="screen"><rect x="138" y="38" width="124" height="324" rx="19"/></clipPath>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
-    </filter>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e9ee"/><stop offset="1" stop-color="#b9b9c2"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#3a3b45"/><stop offset="1" stop-color="#17171c"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/></filter>
   </defs>
   <g filter="url(#shadow)">
-    <rect x="132" y="32" width="136" height="336" rx="24" fill="url(#body)"/>
-    <g clip-path="url(#screen)">
-      <rect x="138" y="38" width="124" height="324" fill="url(#wall)"/>
-      <rect x="138" y="38" width="124" height="324" fill="url(#glow)"/>
-      <path d="M138 270 C178 244 220 288 262 258 L262 362 L138 362 Z" fill="#ffffff" fill-opacity="0.12"/>
-      <rect x="150" y="49" width="16" height="4" rx="2" fill="#fff" fill-opacity="0.85"/>
-      <rect x="234" y="49" width="18" height="4" rx="2" fill="#fff" fill-opacity="0.85"/>
-      <text x="200" y="112" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="600" fill="#fff" letter-spacing="-1">12:30</text>
-      <rect x="170" y="121" width="60" height="5" rx="2.5" fill="#fff" fill-opacity="0.7"/>
-      <g fill="#fff" fill-opacity="0.32">
-        <rect x="152" y="326" width="19" height="19" rx="6"/>
-        <rect x="180" y="326" width="19" height="19" rx="6"/>
-        <rect x="208" y="326" width="19" height="19" rx="6"/>
-        <rect x="236" y="326" width="19" height="19" rx="6"/>
-      </g>
-      <rect x="138" y="186" width="124" height="28" fill="url(#crease)"/>
-    </g>
-    <line x1="132" y1="200" x2="268" y2="200" stroke="#0d0d10" stroke-width="1.5" stroke-opacity="0.6"/>
-    <circle cx="200" cy="51" r="4" fill="#0a0a0b"/>
+    <rect x="140" y="36" width="120" height="328" rx="28" fill="url(#frame)"/>
+    <rect x="146" y="42" width="108" height="316" rx="23" fill="url(#glass)"/>
+    <rect x="146" y="42" width="108" height="316" rx="23" fill="url(#sheen)"/>
+    <line x1="146" y1="200" x2="254" y2="200" stroke="#fff" stroke-opacity="0.12" stroke-width="2"/>
+    <circle cx="200" cy="54" r="3.5" fill="#0b0b0e"/>
   </g>
 </svg>

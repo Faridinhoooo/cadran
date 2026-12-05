@@ -104,7 +104,7 @@ describe("Modifier une priorité", () => {
     expect(r2.picks[0].explanation[0]).toContain("batterie");
   });
   it("les réponses font l'aller-retour par l'URL", () => {
-    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior" };
+    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, need5g: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior" };
     expect(parseAnswers(Object.fromEntries(toParams(a)))).toEqual(a);
   });
 });
@@ -239,5 +239,16 @@ describe("« Les deux me vont » : un iPhone et un Android parmi les 3 choix", (
   it("Android uniquement : aucun iPhone ajouté", () => {
     const c = topChoices({ ...base, os: "android", priorities: ["autonomie"] }, [...androids, phone("i1", "ios", 390, 3500)], TODAY);
     expect(c.every((x) => x.model.os === "android" && !x.diversity)).toBe(true);
+  });
+});
+
+describe("5G : préférence de l'utilisateur, pas une règle de publication", () => {
+  it("4G acceptée par défaut ; « 5G indispensable » n'accepte qu'une compatibilité prouvée", () => {
+    const g4 = { ...phoneA, id: "g4", net5g: "non" as const };
+    const unknown = { ...phoneB, id: "inconnu", net5g: null };
+    const ids = (a: Answers) => [...new Set(admissibleEntries(a, [g4, unknown, { ...phoneA, id: "g5", net5g: "oui" as const }], TODAY).map((e) => e.model.id))].sort();
+    const wide: Answers = { ...base, budget: 5000, conditions: ["neuf", "reconditionne", "occasion"] };
+    expect(ids(wide)).toEqual(["g4", "g5", "inconnu"]);
+    expect(ids({ ...wide, need5g: true })).toEqual(["g5"]);
   });
 });

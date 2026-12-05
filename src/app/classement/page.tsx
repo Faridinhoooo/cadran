@@ -18,7 +18,7 @@ export default function Page() {
       <section>
         <h2>Qui est référencé</h2>
         <ul>
-          <li>Les smartphones commercialisés en France depuis le 1er janvier 2023, sauf les marques retirées du site (voir <Link href="/couverture">Sources et couverture</Link>).</li>
+          <li>Les smartphones vendus en France et encore suivis au moins 24 mois par des correctifs de sécurité démontrés (4G et 5G), sauf les marques retirées du site (voir <Link href="/couverture">Sources et couverture</Link>).</li>
           <li>Les offres des vendeurs dont les prix sont relevés automatiquement : Apple, Samsung, Xiaomi et Google (boutiques officielles françaises).</li>
           <li>Aucun vendeur ne paie pour être référencé. Un modèle sans offre reste consultable dans le catalogue.</li>
         </ul>

@@ -41,6 +41,8 @@ export interface Answers {
   keepYears?: number | null;
   minStorage?: number | null;
   esim?: boolean;
+  /** 5G exigée (préférence) : seule une compatibilité 5G prouvée la satisfait, une donnée inconnue ne la valide pas. */
+  need5g?: boolean;
   includeBrands?: string[];
   excludeBrands?: string[];
   /** Intensité d'utilisation au quotidien. */
@@ -113,6 +115,8 @@ export interface CandidateModel {
   /** Avis des tests publiés (verdict par aspect) ; absent = aucun test retenu. */
   reviews?: PressReviews;
   support: SupportRow | null;
+  /** Compatibilité 5G établie par l'audit (« oui », « non », sinon inconnue). */
+  net5g?: "oui" | "non" | null;
   configs: ConfigLite[];
 }
 
@@ -136,7 +140,7 @@ export interface Recommendation extends Entry {
 }
 
 export interface Blocker {
-  criterion: "budget" | "stockage" | "systeme" | "etat" | "esim" | "marques" | "offres";
+  criterion: "budget" | "stockage" | "systeme" | "etat" | "esim" | "5g" | "marques" | "offres";
   message: string;
   suggestion: { label: string; patch: Partial<Answers> } | null;
 }
@@ -156,7 +160,7 @@ export interface VerifyCard {
 }
 
 export type Funnel = Record<
-  "total" | "indisponible" | "perime" | "demo" | "variante" | "systeme" | "etat" | "stockage" | "esim" | "marques" | "hors_budget" | "a_verifier" | "confirmee",
+  "total" | "indisponible" | "perime" | "demo" | "variante" | "systeme" | "etat" | "stockage" | "esim" | "net5g" | "marques" | "hors_budget" | "a_verifier" | "confirmee",
   number
 >;
 
@@ -190,7 +194,7 @@ export function availableWithinBudget(o: OfferLite, budget: number, today: Date)
 
 // ───────────── Contraintes ─────────────
 
-type Constraint = "budget" | "etat" | "systeme" | "stockage" | "esim" | "marques";
+type Constraint = "budget" | "etat" | "systeme" | "stockage" | "esim" | "5g" | "marques";
 
 export function admissibleEntries(answers: Answers, models: CandidateModel[], today: Date, ignore: Constraint[] = []): Entry[] {
   const skip = new Set(ignore);
@@ -198,6 +202,7 @@ export function admissibleEntries(answers: Answers, models: CandidateModel[], to
   for (const model of models) {
     if (!skip.has("systeme") && answers.os !== "any" && model.os !== answers.os) continue;
     if (!skip.has("esim") && answers.esim && model.specs.esim !== true) continue;
+    if (!skip.has("5g") && answers.need5g && model.net5g !== "oui") continue;
     if (!skip.has("marques")) {
       if (answers.includeBrands?.length && !answers.includeBrands.includes(model.brand_id)) continue;
       if (answers.excludeBrands?.includes(model.brand_id)) continue;
@@ -578,6 +583,7 @@ function admissibleEntriesRaw(answers: Answers, models: CandidateModel[], today:
   for (const model of models) {
     if (!skip.has("systeme") && answers.os !== "any" && model.os !== answers.os) continue;
     if (!skip.has("esim") && answers.esim && model.specs.esim !== true) continue;
+    if (!skip.has("5g") && answers.need5g && model.net5g !== "oui") continue;
     if (!skip.has("marques")) {
       if (answers.includeBrands?.length && !answers.includeBrands.includes(model.brand_id)) continue;
       if (answers.excludeBrands?.includes(model.brand_id)) continue;
@@ -676,7 +682,7 @@ function toVerifyCards(answers: Answers, models: CandidateModel[], today: Date):
 
 /** Comptage des offres éliminées, par raison (première raison rencontrée). */
 export function offerFunnel(answers: Answers, models: CandidateModel[], today: Date): Funnel {
-  const f: Funnel = { total: 0, indisponible: 0, perime: 0, demo: 0, variante: 0, systeme: 0, etat: 0, stockage: 0, esim: 0, marques: 0, hors_budget: 0, a_verifier: 0, confirmee: 0 };
+  const f: Funnel = { total: 0, indisponible: 0, perime: 0, demo: 0, variante: 0, systeme: 0, etat: 0, stockage: 0, esim: 0, net5g: 0, marques: 0, hors_budget: 0, a_verifier: 0, confirmee: 0 };
   for (const m of models)
     for (const c of m.configs)
       for (const o of c.offers) {
@@ -689,6 +695,7 @@ export function offerFunnel(answers: Answers, models: CandidateModel[], today: D
         if (!answers.conditions.includes(o.condition)) { f.etat++; continue; }
         if (answers.minStorage && c.storage_gb < answers.minStorage) { f.stockage++; continue; }
         if (answers.esim && m.specs.esim !== true) { f.esim++; continue; }
+        if (answers.need5g && m.net5g !== "oui") { f.net5g++; continue; }
         if ((answers.includeBrands?.length && !answers.includeBrands.includes(m.brand_id)) || answers.excludeBrands?.includes(m.brand_id)) { f.marques++; continue; }
         const t = offerTotal(o);
         if (t !== null) {
@@ -836,6 +843,13 @@ export function diagnose(answers: Answers, models: CandidateModel[], today: Date
       criterion: "esim",
       message: "Des offres existent, mais la compatibilité eSIM n'est pas confirmée pour ces modèles (une donnée inconnue ne valide pas une exigence).",
       suggestion: { label: "Retirer l'exigence eSIM", patch: { esim: false } },
+    });
+  }
+  if (answers.need5g && anyEntries(answers, models, today, ["5g"]).length) {
+    blockers.push({
+      criterion: "5g",
+      message: "Des offres existent dans ton budget, mais pour des modèles dont la compatibilité 5G n'est pas prouvée (4G uniquement ou non confirmée).",
+      suggestion: { label: "Accepter la 4G", patch: { need5g: false } },
     });
   }
   if ((answers.includeBrands?.length || answers.excludeBrands?.length) && anyEntries(answers, models, today, ["marques"]).length) {

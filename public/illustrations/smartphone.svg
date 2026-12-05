@@ -1,51 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustration indicative d'un smartphone, écran allumé">
-  <!-- Illustration générique, écran allumé : aucun logo, aucun objectif photo, aucune interface d'un fabricant réel. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustration indicative d'un smartphone">
+  <!-- Silhouette générique et neutre : aucun logo, aucun objectif photo, aucune interface d'un fabricant réel. -->
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b3b42"/>
-      <stop offset="1" stop-color="#1c1c21"/>
-    </linearGradient>
-    <linearGradient id="wall" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#ffb3a7"/>
-      <stop offset="0.38" stop-color="#ff5a5f"/>
-      <stop offset="0.72" stop-color="#b3176a"/>
-      <stop offset="1" stop-color="#3a1250"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.75" cy="0.25" r="0.6">
-      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.75"/>
-      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="screen"><rect x="134" y="46" width="132" height="308" rx="21"/></clipPath>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
-    </filter>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e9ee"/><stop offset="1" stop-color="#b9b9c2"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#3a3b45"/><stop offset="1" stop-color="#17171c"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.16"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.18"/></filter>
   </defs>
   <g filter="url(#shadow)">
-    <rect x="128" y="40" width="144" height="320" rx="26" fill="url(#body)"/>
-    <g clip-path="url(#screen)">
-      <rect x="134" y="46" width="132" height="308" fill="url(#wall)"/>
-      <rect x="134" y="46" width="132" height="308" fill="url(#glow)"/>
-      <path d="M134 250 C175 222 220 268 266 236 L266 354 L134 354 Z" fill="#ffffff" fill-opacity="0.12"/>
-      <path d="M134 282 C180 262 214 300 266 276 L266 354 L134 354 Z" fill="#ffffff" fill-opacity="0.1"/>
-      <!-- barre d'état et horloge génériques -->
-      <rect x="146" y="57" width="16" height="4" rx="2" fill="#fff" fill-opacity="0.85"/>
-      <rect x="238" y="57" width="18" height="4" rx="2" fill="#fff" fill-opacity="0.85"/>
-      <text x="200" y="122" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="40" font-weight="600" fill="#fff" letter-spacing="-1">12:30</text>
-      <rect x="168" y="132" width="64" height="5" rx="2.5" fill="#fff" fill-opacity="0.7"/>
-      <!-- icônes génériques -->
-      <g fill="#fff" fill-opacity="0.32">
-        <rect x="148" y="318" width="20" height="20" rx="6"/>
-        <rect x="178" y="318" width="20" height="20" rx="6"/>
-        <rect x="208" y="318" width="20" height="20" rx="6"/>
-        <rect x="238" y="318" width="20" height="20" rx="6"/>
-      </g>
-    </g>
-    <rect x="134" y="46" width="132" height="308" rx="21" fill="url(#glare)"/>
-    <circle cx="200" cy="60" r="4.5" fill="#0a0a0b"/>
-    <rect x="272" y="118" width="3" height="34" rx="1.5" fill="#2c2c33"/>
+    <rect x="132" y="44" width="136" height="312" rx="30" fill="url(#frame)"/>
+    <rect x="138" y="50" width="124" height="300" rx="25" fill="url(#glass)"/>
+    <rect x="138" y="50" width="124" height="300" rx="25" fill="url(#sheen)"/>
+    <rect x="186" y="60" width="28" height="7" rx="3.5" fill="#0b0b0e"/>
   </g>
 </svg>

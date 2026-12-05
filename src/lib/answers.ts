@@ -28,6 +28,7 @@ export function parseAnswers(p: Params): Answers | null {
     keepYears: Number.isFinite(keep) && keep > 0 ? keep : null,
     minStorage: Number.isFinite(storage) && storage > 0 ? storage : null,
     esim: one(p.esim) === "1",
+    need5g: one(p["5g"]) === "1",
     includeBrands: list(p.marques),
     excludeBrands: list(p.sauf),
     usage: (["leger", "moyen", "intensif"] as const).find((u) => u === one(p.usage)) ?? null,
@@ -45,6 +46,7 @@ export function toParams(a: Answers): URLSearchParams {
   if (a.keepYears) q.set("annees", String(a.keepYears));
   if (a.minStorage) q.set("stockage", String(a.minStorage));
   if (a.esim) q.set("esim", "1");
+  if (a.need5g) q.set("5g", "1");
   if (a.includeBrands?.length) q.set("marques", a.includeBrands.join(","));
   if (a.excludeBrands?.length) q.set("sauf", a.excludeBrands.join(","));
   if (a.usage) q.set("usage", a.usage);

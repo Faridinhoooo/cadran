@@ -16,13 +16,14 @@ export interface CatalogPolicy {
   /**
    * Règle de publication : « actuelle » = 5G + présence en France depuis 2023 (table catalog_audit, choix actuel) ;
    * « 5g_france_support24 » = règle préparée : 5G + commercialisation en France sans borne de date + au moins 24 mois
-   * de correctifs de sécurité restants, recalculés à la date de la requête (table catalog_eligibility, scripts/eligibility.ts).
+   * de correctifs de sécurité restants, recalculés à la date de la requête (table catalog_eligibility, scripts/eligibility.ts) ;
+   * « france_support24 » = même règle sans exigence 5G (4G acceptée ; la 5G devient une préférence de l'utilisateur).
    */
   publicationRule?: PublicationRule;
 }
 
-export type PublicationRule = "actuelle" | "5g_france_support24";
-const RULES: PublicationRule[] = ["actuelle", "5g_france_support24"];
+export type PublicationRule = "actuelle" | "5g_france_support24" | "france_support24";
+const RULES: PublicationRule[] = ["actuelle", "5g_france_support24", "france_support24"];
 
 /** Règle effective : celle du fichier versionné ; en local seulement (jamais sur Vercel), CATALOG_PUBLICATION_RULE permet de la tester. */
 export function publicationRuleFrom(fileValue: unknown, env: Record<string, string | undefined> = process.env): PublicationRule {
@@ -83,9 +84,12 @@ export function pricedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Dat
  * les compteurs et les recommandations.
  */
 export function publishedModelSql(p: CatalogPolicy = catalogPolicy(), now = new Date()): string {
+  const day = now.toISOString().slice(0, 10);
   const audited = p.publicationRule === "5g_france_support24"
-    ? `m.id IN (SELECT model_id FROM catalog_eligibility WHERE decision='éligible' AND publish_until > '${now.toISOString().slice(0, 10)}')`
-    : "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
+    ? `m.id IN (SELECT model_id FROM catalog_eligibility WHERE decision='éligible' AND publish_until > '${day}')`
+    : p.publicationRule === "france_support24"
+      ? `m.id IN (SELECT model_id FROM catalog_eligibility WHERE decision_4g='éligible' AND publish_until_4g > '${day}')`
+      : "m.id IN (SELECT model_id FROM catalog_audit WHERE public=1)";
   const parts = [audited];
   if (p.publicationFilter === "conditions_remplies") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE conditions_ok=1)");
   if (p.publicationFilter === "valides") parts.push("m.id IN (SELECT model_id FROM publication_status WHERE status='PUBLISHED')");

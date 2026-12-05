@@ -72,12 +72,15 @@ export interface EligibilityInput {
 
 export interface EligibilityResult { decision: Eligibility; supportStatus: SupportStatus; reason: string; end: string | null; monthsLeft: number | null; until: string | null }
 
-/** Décision pure, testable : aucune lecture de base. */
-export function decideEligibility(i: EligibilityInput, today: string): EligibilityResult {
+/**
+ * Décision pure, testable : aucune lecture de base. require5g = false : règle « france_support24 » (4G acceptée, la 5G
+ * devient une préférence de l'utilisateur) ; les autres conditions sont identiques.
+ */
+export function decideEligibility(i: EligibilityInput, today: string, require5g = true): EligibilityResult {
   const none = { end: null, monthsLeft: null, until: null, supportStatus: "non examiné" as SupportStatus };
   if (i.manualDecision) return { decision: "exclu", reason: i.manualDecision === "doublon" ? "doublon" : "hors périmètre", ...none };
-  if (i.net5g === "non") return { decision: "exclu", reason: "4G uniquement", ...none };
-  if (i.net5g !== "oui") return { decision: "indéterminé", reason: "preuve 5G manquante", ...none };
+  if (require5g && i.net5g === "non") return { decision: "exclu", reason: "4G uniquement", ...none };
+  if (require5g && i.net5g !== "oui") return { decision: "indéterminé", reason: "preuve 5G manquante", ...none };
   if (!i.france?.url) return { decision: "indéterminé", reason: "preuve de commercialisation en France manquante", ...none };
 
   // Échéances candidates, de la plus fiable à la moins fiable ; la première qui laisse 24 mois rend éligible.
@@ -104,7 +107,7 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
   db.exec("DROP TABLE IF EXISTS catalog_eligibility");
   db.exec(`CREATE TABLE catalog_eligibility (
     model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, support_status TEXT NOT NULL, reason TEXT NOT NULL, security_end TEXT, months_left INTEGER,
-    publish_until TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL)`);
+    publish_until TEXT, decision_4g TEXT NOT NULL, reason_4g TEXT NOT NULL, publish_until_4g TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL)`);
   const proofs = readProofs().models;
   const byId = new Map<string, SupportReleve[]>();
   for (const r of releves) byId.set(r.id, [...(byId.get(r.id) ?? []), r]);
@@ -114,8 +117,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
   const eu = db.prepare("SELECT value, level FROM specs WHERE model_id=? AND key='eu_update_years' AND kind='annonce'");
   const anyOffer = db.prepare(`SELECT o.source, o.url, COALESCE(o.first_seen_at,o.checked_at) d FROM offers o JOIN configs c ON c.id=o.config_id
     WHERE c.model_id=? AND o.is_test=0 AND o.is_demo=0 ORDER BY d`);
-  const put = db.prepare(`INSERT INTO catalog_eligibility (model_id, decision, support_status, reason, security_end, months_left, publish_until, france_kind, france_url, support_source, support_url, computed_on)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const put = db.prepare(`INSERT INTO catalog_eligibility (model_id, decision, support_status, reason, security_end, months_left, publish_until, decision_4g, reason_4g, publish_until_4g, france_kind, france_url, support_source, support_url, computed_on)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
   const tally: Record<string, number> = {};
   for (const m of models) {
     const manual = proofs[m.id] ?? {};
@@ -139,14 +142,17 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
     else if (a) support = { end: a.fin!, kind: `minimum officiel (${a.type})`, source: a.source, url: a.url };
     const e = eu.get(m.id) as { value: string; level: string } | undefined;
     const years = e && (e.level === "officiel" || e.level === "autorise") ? Number(JSON.parse(e.value)) : 0;
-    const d = decideEligibility({
+    const input: EligibilityInput = {
       net5g: (m.net5g as EligibilityInput["net5g"]) ?? null, manualDecision: manual.decision, france, support,
       minimumB: b ? { end: b.fin!, source: b.type, url: b.url } : null,
       eprelBound: years > 0 ? eprelSecurityLowerBound(years) : null,
-    }, today);
+    };
+    const d = decideEligibility(input, today);
+    const d4 = decideEligibility(input, today, false);
     tally[d.decision] = (tally[d.decision] ?? 0) + 1;
+    tally[`4G acceptée : ${d4.decision}`] = (tally[`4G acceptée : ${d4.decision}`] ?? 0) + 1;
     const src = support ?? (b ? { source: `${b.type} : ${b.source}`, url: b.url } : null);
-    put.run(m.id, d.decision, d.supportStatus, d.reason, d.end, d.monthsLeft, d.until, france?.kind ?? null, france?.url ?? null, src?.source ?? null, src?.url ?? null, today);
+    put.run(m.id, d.decision, d.supportStatus, d.reason, d.end, d.monthsLeft, d.until, d4.decision, d4.reason, d4.until, france?.kind ?? null, france?.url ?? null, src?.source ?? null, src?.url ?? null, today);
   }
   return tally;
 }

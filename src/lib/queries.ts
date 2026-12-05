@@ -203,6 +203,7 @@ export function candidates(): CandidateModel[] {
     JOIN models m ON m.id=c.model_id WHERE o.is_test=0 AND m.is_test=0 AND ${excludedSql("m.brand_id")} AND ${publishedModelSql()}`);
   const policy = catalogPolicy();
   const thumbs = thumbnails();
+  const net = new Map(rows<{ model_id: string; net5g: string }>("SELECT model_id, net5g FROM catalog_audit").map((r) => [r.model_id, r.net5g]));
   return ids.map(({ id }) => {
     const m = getModel(id)!;
     const sp = specsFor(id);
@@ -210,6 +211,7 @@ export function candidates(): CandidateModel[] {
       id, name: m.name, brand_id: m.brand_id, brand_name: m.brand_name, os: m.os, form_factor: m.form_factor,
       image: thumbs.get(id)?.thumb_url ?? null, specs: specMap(sp), measured: specMap(sp, "mesure"),
       support: supportFor(id),
+      net5g: net.get(id) === "oui" ? "oui" : net.get(id) === "non" ? "non" : null,
       reviews: pressReviewsFor(id),
       // Un prix « à partir de » n'est pas rattaché à une capacité : écarté si la règle de publication l'exige.
       configs: configsFor(id).map((c) => ({ ...c, offers: c.offers.filter((o) => policy.acceptStartingPrices || o.capacity_status !== "prix_de_depart") })),
@@ -219,6 +221,8 @@ export function candidates(): CandidateModel[] {
 
 export interface ModelSummary extends ModelRow {
   thumb: MediaRow | null;
+  /** Compatibilité 5G établie par l'audit : « oui », « non », sinon inconnue (jamais déduite). */
+  net5g: "oui" | "non" | null;
   /** Prix le plus bas en neuf / reconditionné (coût total si connu, sinon prix affiché hors frais). */
   minNew: number | null;
   minRefurb: number | null;
@@ -243,6 +247,7 @@ export interface ModelSummary extends ModelRow {
 /** Données légères pour le catalogue (une requête par table, pas par modèle). */
 export function catalogSummaries(): ModelSummary[] {
   const thumbs = thumbnails();
+  const net = new Map(rows<{ model_id: string; net5g: string }>("SELECT model_id, net5g FROM catalog_audit").map((r) => [r.model_id, r.net5g]));
   // Prix le plus bas par état, présenté comme partout ailleurs (src/lib/price.ts) : coût total si les frais sont connus,
   // sinon prix affiché « hors frais ». À montant égal, une offre frais inclus passe devant.
   type Best = { amount: number; kind: PriceKind };
@@ -293,7 +298,7 @@ export function catalogSummaries(): ModelSummary[] {
   return allModels().map((m) => {
     const s = sup.get(m.id);
     return {
-      ...m, thumb: thumbs.get(m.id) ?? null, minNew: prices.get(m.id)?.neuf?.amount ?? null, minRefurb: prices.get(m.id)?.reco?.amount ?? null,
+      ...m, thumb: thumbs.get(m.id) ?? null, net5g: net.get(m.id) === "oui" ? "oui" : net.get(m.id) === "non" ? "non" : null, minNew: prices.get(m.id)?.neuf?.amount ?? null, minRefurb: prices.get(m.id)?.reco?.amount ?? null,
       newKind: prices.get(m.id)?.neuf?.kind ?? null, refurbKind: prices.get(m.id)?.reco?.kind ?? null,
       security_end: s?.security_end ?? null, security_end_precision: s?.security_end_precision ?? null, security_end_confirmed: s?.security_end_confirmed ?? 0,
       specs: specs.get(m.id) ?? {}, storages: storages.get(m.id) ?? [],

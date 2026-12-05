@@ -74,9 +74,10 @@ describe("relevés de support versionnés", () => {
 });
 
 describe("règle préparée : réglage et filtrage", () => {
-  it("non appliquée dans le fichier versionné ; variable locale ignorée sur Vercel", () => {
+  it("règle versionnée : France + 24 mois, 4G acceptée ; variable locale ignorée sur Vercel", () => {
     const j = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "sources", "catalog-policy.json"), "utf8"));
-    expect(j.publicationRule).toBe("actuelle");
+    expect(j.publicationRule).toBe("france_support24");
+    expect(publicationRuleFrom("france_support24", {})).toBe("france_support24");
     expect(publicationRuleFrom("actuelle", { CATALOG_PUBLICATION_RULE: "5g_france_support24" })).toBe("5g_france_support24");
     expect(publicationRuleFrom("actuelle", { CATALOG_PUBLICATION_RULE: "5g_france_support24", VERCEL: "1" })).toBe("actuelle");
     expect(publicationRuleFrom("autre", {})).toBe("actuelle");
@@ -87,11 +88,15 @@ describe("règle préparée : réglage et filtrage", () => {
       INSERT INTO models (id, brand_id, name, release_scope, fr_status, fr_source, created_at, updated_at, is_test) VALUES
         ('long','b','Long','monde','confirme','Prélèvement ANFR https://anfr.example/1','x','x',0),
         ('court','b','Court','monde','confirme','Prélèvement ANFR https://anfr.example/2','x','x',0),
-        ('inconnu','b','Inconnu','monde','confirme','Prélèvement ANFR https://anfr.example/3','x','x',0);
-      INSERT INTO catalog_audit (model_id, decision, public, net5g, updated_at) VALUES ('long','publiée',1,'oui','x'), ('court','publiée',1,'oui','x'), ('inconnu','publiée',1,'oui','x');
+        ('inconnu','b','Inconnu','monde','confirme','Prélèvement ANFR https://anfr.example/3','x','x',0),
+        ('quatreg','b','QuatreG','monde','confirme','Prélèvement ANFR https://anfr.example/4','x','x',0);
+      INSERT INTO catalog_audit (model_id, decision, public, net5g, updated_at) VALUES ('long','publiée',1,'oui','x'), ('court','publiée',1,'oui','x'), ('inconnu','publiée',1,'oui','x'), ('quatreg','exclue',0,'non','x');
       INSERT INTO support (model_id, security_end, security_end_confirmed, source_name, source_url, level) VALUES
-        ('long','2030-01-01',0,'s','https://s','officiel'), ('court','2027-06-01',0,'s','https://s','officiel');`);
-    expect(evaluateEligibility(db, TODAY, [])).toEqual({ "éligible": 1, "en attente de vérification": 2 });
+        ('long','2030-01-01',0,'s','https://s','officiel'), ('court','2027-06-01',0,'s','https://s','officiel'), ('quatreg','2030-01-01',0,'s','https://s','officiel');`);
+    expect(evaluateEligibility(db, TODAY, [])).toEqual({
+      "éligible": 1, "en attente de vérification": 2, exclu: 1,
+      "4G acceptée : éligible": 2, "4G acceptée : en attente de vérification": 2,
+    });
     expect(db.prepare("SELECT support_status FROM catalog_eligibility WHERE model_id='court'").get()).toEqual({ support_status: "minimum garanti < 24 mois" });
     const p = (rule: CatalogPolicy["publicationRule"]): CatalogPolicy => ({ publishOnlyPriced: false, acceptStartingPrices: false, maxOfferAgeDays: 3, publicationFilter: "aucun", publicationRule: rule });
     const visible = (rule: CatalogPolicy["publicationRule"], now: string) =>
@@ -99,6 +104,9 @@ describe("règle préparée : réglage et filtrage", () => {
     expect(visible("actuelle", TODAY)).toEqual(["court", "inconnu", "long"]);
     expect(visible("5g_france_support24", TODAY)).toEqual(["long"]);
     expect(visible("5g_france_support24", "2028-01-02")).toEqual([]); // 2030-01-01 − 24 mois dépassé
+    // 4G acceptée : le modèle 4G suivi 24 mois est publié ; la durée démontrée reste exigée.
+    expect(visible("france_support24", TODAY)).toEqual(["long", "quatreg"]);
+    expect(visible("france_support24", "2028-01-02")).toEqual([]);
     expect((db.prepare("SELECT COUNT(*) n FROM catalog_audit WHERE public=1").get() as { n: number }).n).toBe(3);
   });
 });

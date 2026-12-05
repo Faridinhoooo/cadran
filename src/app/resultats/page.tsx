@@ -120,6 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const refine = [
     answers.minStorage ? `${storageLabel(answers.minStorage)} minimum` : null,
     answers.esim ? "eSIM indispensable" : null,
+    answers.need5g ? "5G indispensable" : null,
     answers.includeBrands?.length ? `Marques : ${answers.includeBrands.map((b) => brandNames.get(b) ?? b).join(", ")}` : null,
     answers.excludeBrands?.length ? `Sauf : ${answers.excludeBrands.map((b) => brandNames.get(b) ?? b).join(", ")}` : null,
   ].filter(Boolean);
@@ -191,6 +192,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <span className="w-full text-sm text-muted mt-2">eSIM</span>
           <Opt href={q({ esim: true })} on={!!answers.esim}>Indispensable</Opt>
           <Opt href={q({ esim: false })} on={!answers.esim}>Peu importe</Opt>
+          <span className="w-full text-sm text-muted mt-2">Réseau</span>
+          <Opt href={q({ need5g: true })} on={!!answers.need5g}>5G indispensable</Opt>
+          <Opt href={q({ need5g: false })} on={!answers.need5g}>4G acceptée</Opt>
           <Link href={`/trouver?${toParams(answers)}`} className="w-full text-sm underline mt-2">Choisir des marques…</Link>
         </EditRow>
       </aside>
@@ -347,6 +351,7 @@ const FUNNEL_LABELS: [keyof Funnel, string][] = [
   ["etat", "écartées : état non choisi"],
   ["stockage", "écartées : stockage insuffisant ou capacité non précisée"],
   ["esim", "écartées : eSIM non confirmée"],
+  ["net5g", "écartées : 5G non prouvée"],
   ["marques", "écartées : filtre de marques"],
   ["perime", `écartées : prix relevé il y a plus de ${OFFER_MAX_AGE_DAYS} jours`],
   ["indisponible", "écartées : indisponibles ou en rupture"],

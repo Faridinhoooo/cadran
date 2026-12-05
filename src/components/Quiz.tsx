@@ -88,6 +88,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     keepYears: initial.keepYears ?? null,
     minStorage: initial.minStorage ?? null,
     esim: initial.esim ?? false,
+    need5g: initial.need5g ?? false,
     includeBrands: initial.includeBrands ?? [],
     excludeBrands: initial.excludeBrands ?? [],
     usage: initial.usage ?? null,
@@ -414,6 +415,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
             <label className="flex items-center gap-3 min-h-[44px]">
               <input type="checkbox" checked={!!s.esim} onChange={(e) => set({ esim: e.target.checked })} className="w-5 h-5 accent-[var(--red)]" />
               <span className="font-semibold">eSIM indispensable</span>
+            </label>
+            <label className="flex items-center gap-3 min-h-[44px]">
+              <input type="checkbox" checked={!!s.need5g} onChange={(e) => set({ need5g: e.target.checked })} className="w-5 h-5 accent-[var(--red)]" />
+              <span className="font-semibold">5G indispensable <span className="font-normal text-muted">(sinon, les modèles 4G sont aussi proposés)</span></span>
             </label>
             <fieldset>
               <legend className="font-semibold mb-2">Marques</legend>
