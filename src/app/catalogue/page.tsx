@@ -152,7 +152,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <nav aria-label="Marques" className="lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
         <Link href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes</Link>
         {navBrands.map((b) => (
-          <Link key={b.id} href={href({ marque: sp.marque === b.id ? undefined : b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
+          <Link key={b.id} href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
             {b.name} <span className="text-muted font-normal">{brandCount.get(b.id) ?? 0}</span>
           </Link>
         ))}
@@ -182,10 +182,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                 const sub = !!parentOf(b.id);
                 return (
                   <li key={b.id} className={sub ? "pl-5 relative before:absolute before:left-[1.35rem] before:top-0 before:bottom-0 before:w-px before:bg-line" : ""}>
-                    <Link href={href({ marque: on ? undefined : b.id, gamme: undefined })} aria-current={on ? "true" : undefined} title={on ? "Retirer ce filtre" : undefined} className={side(on, sub)}>
-                      {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} /><Chevron />
-                    </Link>
-                    {on && brandFamilies.length > 0 && (
+                    {on && brandFamilies.length > 0 ? (
+                      // Marque active : un clic replie ou déplie ses gammes, sans changer le filtre.
+                      <details open className="group/fam">
+                        <summary aria-current="true" className={`${side(on, sub)} list-none cursor-pointer select-none [&::-webkit-details-marker]:hidden`}>
+                          {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} />
+                          <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="shrink-0 text-muted transition-transform group-open/fam:rotate-90"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </summary>
                       <ul aria-label={`Gammes ${b.name}`} className="mt-1 mb-1.5 ml-[1.35rem] pl-2 border-l border-line grid grid-cols-[minmax(0,1fr)] gap-0.5">
                         <li><Link href={href({ gamme: undefined })} aria-current={!sp.gamme ? "true" : undefined} className={fam(!sp.gamme)}>
                           <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandTotal}</span>
@@ -196,6 +199,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                           </Link></li>
                         ))}
                       </ul>
+                      </details>
+                    ) : (
+                      <Link href={href({ marque: b.id, gamme: undefined })} aria-current={on ? "true" : undefined} className={side(on, sub)}>
+                        {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} /><Chevron />
+                      </Link>
                     )}
                   </li>
                 );
