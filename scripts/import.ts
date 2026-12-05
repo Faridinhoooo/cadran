@@ -1130,6 +1130,9 @@ async function importGoogleStore(db: DatabaseSync) {
 }
 
 // ───────────────────────── Contrôle des variantes ─────────────────────────
+/** Sources vérifiées par API (identifiant fabricant contrôlé à l'import) : aucune page lue par robot. */
+const API_VERIFIED = new Set(["ebay-fr"]);
+
 /**
  * Ouvre la page de destination de chaque offre active et vérifie qu'elle mentionne la capacité
  * et le prix importés. Écart → offre marquée « ecart » (exclue des résultats « dans le budget »).
@@ -1138,8 +1141,6 @@ async function verifyOffers(db: DatabaseSync) {
   const run = startRun(db, "Contrôle des pages vendeurs");
   // Sources dont la page produit charge le prix par script : contrôle automatique impossible sans navigateur.
   const JS_RENDERED = new Set(["xiaomi-fr"]);
-  // Sources lues par une API officielle, variante vérifiée par identifiant fabricant : aucune page lue par robot.
-  const API_VERIFIED = new Set(["ebay-fr"]);
   const rows = db.prepare(`SELECT o.id, o.url, o.price, o.capacity_status, o.source, c.storage_gb FROM offers o JOIN configs c ON c.id=o.config_id
     WHERE o.available=1 AND o.is_test=0`).all() as { id: string; url: string; price: number; capacity_status: string; source: string; storage_gb: number }[];
   for (const r of rows.filter((x) => JS_RENDERED.has(x.source)))
@@ -1265,18 +1266,6 @@ async function main() {
     }
     importManualOffers(db);
   }
-  // Adaptateurs de sources d'offres (scripts/offer-adapters.ts) : eBay aujourd'hui, réseaux d'affiliation ensuite.
-  if (want("offers") || want("ebay")) {
-    for (const a of OFFER_ADAPTERS) {
-      if (!a.configured()) { console.log(`[${a.label}] import désactivé ou clés absentes (${a.missing}) — étape ignorée`); continue; }
-      await runOfferSource(db, a.label, a.source, async () => {
-        const notes: string[] = [];
-        const offers = await a.read(db, notes);
-        console.log(`[${a.label}] ${notes.join(" ; ")}`);
-        return offers;
-      });
-    }
-  }
   if (want("offers") || want("verify")) await verifyOffers(db);
   // Cote d'occasion : API officielle eBay, active seulement si EBAY_CLIENT_ID / EBAY_CLIENT_SECRET sont configurés.
   if (want("offers") || want("occasion")) {
@@ -1354,6 +1343,21 @@ async function main() {
       put.run(r.model_id, "chip_tier", JSON.stringify(tierFromScore(sc)));
       const gm = chipScore(JSON.parse(r.value), gaming);
       if (gm !== null) put.run(r.model_id, "chip_gaming", JSON.stringify(gm));
+    }
+  }
+  // Adaptateurs de sources d'offres (scripts/offer-adapters.ts) : eBay aujourd'hui, réseaux d'affiliation ensuite.
+  // Après les sources officielles : sur une base neuve (build Vercel), les EAN et références Open Icecat et les codes
+  // réglementaires n'existent qu'à ce stade ; avant, presque aucune configuration n'était rattachable.
+  if (want("offers") || want("ebay")) {
+    for (const a of OFFER_ADAPTERS) {
+      if (!a.configured()) { console.log(`[${a.label}] import désactivé ou clés absentes (${a.missing}) — étape ignorée`); continue; }
+      await runOfferSource(db, a.label, a.source, async () => {
+        const notes: string[] = [];
+        const offers = await a.read(db, notes);
+        console.log(`[${a.label}] ${notes.join(" ; ")}`);
+        return offers;
+      });
+      if (API_VERIFIED.has(a.source)) db.prepare("UPDATE offers SET variant_check='ok', variant_checked_at=? WHERE source=? AND available=1").run(now(), a.source);
     }
   }
   // Tableau 2023–2026 (document fourni) : complète seulement les champs encore vides, après toutes les sources officielles.
