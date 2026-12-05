@@ -615,30 +615,6 @@
    "releve_le": "2026-12-04"
   },
   {
-   "id": "vivo-x300-pro",
-   "tier": "R",
-   "type": "vivo — liste Android Enterprise Recommended (portée « Global »)",
-   "fin": "2032-11",
-   "nature": "minimum annoncé (« at least ») ou échéance hors UE",
-   "source": "X300 Pro | End date: 11/2032 at least(Global)",
-   "url": "https://www.vivo.com/en/security",
-   "preuve": "X300 Pro | End date: 11/2032 at least(Global)",
-   "note": "REJETÉ : aucun code réglementaire ni lien EPREL sur les pages vivo UE/France : correspondance avec la variante européenne non démontrée",
-   "releve_le": "2026-12-04"
-  },
-  {
-   "id": "vivo-x300-ultra",
-   "tier": "R",
-   "type": "vivo — liste Android Enterprise Recommended (portée « Global »)",
-   "fin": "2031-07",
-   "nature": "minimum annoncé (« at least ») ou échéance hors UE",
-   "source": "X300 Ultra | End date: 07/2031 at least(Global)",
-   "url": "https://www.vivo.com/en/security",
-   "preuve": "X300 Ultra | End date: 07/2031 at least(Global)",
-   "note": "REJETÉ : aucun code réglementaire ni lien EPREL sur les pages vivo UE/France : correspondance avec la variante européenne non démontrée",
-   "releve_le": "2026-12-04"
-  },
-  {
    "id": "vivo-x500-pro",
    "tier": "R",
    "type": "vivo — liste Android Enterprise Recommended (portée « Global »)",
@@ -923,7 +899,7 @@
    "source": "EPREL 2360860 — V2514 : 5 ans après la fin de mise sur le marché ; première mise sur le marché UE 2025-10-14",
    "url": "https://eu-exstatic-vivofs.vivo.com/8Xa6evfY85lu15Pb/1761734447111/9699b90b757728c257b6d52c4fd37187.pdf",
    "preuve": "Durée déclarée à compter de la fin de mise sur le marché ; première mise sur le marché + durée = borne basse conservatrice.",
-   "note": "Le fabricant annonce aussi 7 ans de sécurité sur la page UE ; la fiche réglementaire déclare 5 ans après fin de mise sur le marché. Borne réglementaire seule retenue.; source complémentaire : https://www.vivo.com/eu/products/x300-pro",
+   "note": "Le fabricant annonce aussi 7 ans de sécurité sur la page UE ; la fiche réglementaire déclare 5 ans après fin de mise sur le marché. Borne réglementaire seule retenue.; source complémentaire : https://www.vivo.com/eu/products/x300-pro ; Relevé précédent rejeté (niveau R, 2026-12-04) : X300 Pro | End date: 11/2032 at least(Global) — https://www.vivo.com/en/security ; REJETÉ : aucun code réglementaire ni lien EPREL sur les pages vivo UE/France : correspondance avec la variante européenne non démontrée",
    "releve_le": "2026-12-05"
   },
   {
@@ -935,7 +911,7 @@
    "source": "EPREL 2547541 — V2562 : 5 ans après la fin de mise sur le marché ; première mise sur le marché UE 2026-03-27",
    "url": "https://eu-exstatic-vivofs.vivo.com/8Xa6evfY85lu15Pb/1775640752675/305adc28336820820596de30bd65c5c6.pdf",
    "preuve": "Durée déclarée à compter de la fin de mise sur le marché ; première mise sur le marché + durée = borne basse conservatrice.",
-   "note": "Le fabricant annonce aussi 7 ans de sécurité ; fiche réglementaire : 5 ans après fin de mise sur le marché. Borne réglementaire seule retenue.; source complémentaire : https://www.vivo.com/eu/products/x300-ultra",
+   "note": "Le fabricant annonce aussi 7 ans de sécurité ; fiche réglementaire : 5 ans après fin de mise sur le marché. Borne réglementaire seule retenue.; source complémentaire : https://www.vivo.com/eu/products/x300-ultra ; Relevé précédent rejeté (niveau R, 2026-12-04) : X300 Ultra | End date: 07/2031 at least(Global) — https://www.vivo.com/en/security ; REJETÉ : aucun code réglementaire ni lien EPREL sur les pages vivo UE/France : correspondance avec la variante européenne non démontrée",
    "releve_le": "2026-12-05"
   },
   {
