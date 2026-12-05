@@ -1,12 +1,14 @@
 import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brandAliases, brands, catalogSummaries, type ModelSummary } from "@/lib/queries";
+import { brandAliases, brands, catalogSummaries, publicationSecurity, type ModelSummary, type PublicationSecurity } from "@/lib/queries";
 import { searchModels } from "@/lib/search";
 import { euros } from "@/lib/format";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
-import { deadline, type Deadline } from "@/lib/support";
-import { Crumbs, Thumb } from "@/components/ui";
+import { deadline } from "@/lib/support";
+import { Crumbs } from "@/components/ui";
+import { PhoneVisual } from "@/components/PhoneVisual";
+import { cardVisual } from "@/lib/visual";
 import { CompareToggle, CompareTray } from "@/components/CompareTray";
 import { compareByRange, familiesOf, familyById, placeModel } from "@/lib/families";
 
@@ -20,6 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const sp = await searchParams;
   const today = new Date();
   const all = catalogSummaries();
+  const pubSec = publicationSecurity();
   const allBrands = brands();
   const q = sp.q ?? "";
 
@@ -103,7 +106,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             <span className="sr-only">Rechercher un modèle, une marque ou une gamme</span>
             <input name="q" defaultValue={q} placeholder="Rechercher : Galaxy A, Redmi Note, Pixel 9…" className="w-full bg-page border border-line rounded-lg px-3 py-2 min-h-[40px]" />
           </label>
-          <button className="btn btn-primary !min-h-[40px] !py-2 !px-4 text-sm">Chercher</button>
+          <button className="btn btn-primary !min-h-[40px] !py-2 !px-4 text-sm">Rechercher</button>
         </div>
         <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-2.5 px-2.5 items-center md:flex-wrap md:overflow-visible">
           <select name="os" defaultValue={sp.os ?? ""} aria-label="Système" className={select}>
@@ -130,7 +133,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           <select name="tri" defaultValue={sp.tri ?? ""} aria-label="Tri" className={select}>
             <option value="">Tri : par gamme</option><option value="recent">Plus récents</option><option value="prix">Prix croissant</option><option value="nom">Nom</option>
           </select>
-          <button className="shrink-0 text-sm font-semibold px-3 min-h-[40px] rounded-lg border border-line hover:border-text/40">Appliquer</button>
           {active > 0 && <Link href={href({ os: undefined, forme: undefined, segment: undefined, reseau: undefined, annee: undefined, offre: undefined, max: undefined, tri: undefined })} className="shrink-0 text-sm underline text-muted px-1">Effacer ({active})</Link>}
         </div>
       </form>
@@ -145,7 +147,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         ))}
       </nav>
       {brandFamilies.length > 1 && (
-        <nav aria-label="Gammes" className="lg:hidden mt-2 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
+        <nav aria-label="Gammes" className="mt-2 lg:mt-3 -mx-4 px-4 lg:mx-0 lg:px-0 flex gap-2 overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible">
           <Link href={href({ gamme: undefined })} className={chip(!sp.gamme, true)}>Toutes les gammes</Link>
           {brandFamilies.map((f) => (
             <Link key={f.id} href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={chip(sp.gamme === f.id, true)}>
@@ -155,36 +157,45 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         </nav>
       )}
 
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[200px_minmax(0,1fr)] gap-6 items-start">
-        {/* Marques sur ordinateur : menu fixe pendant le défilement. */}
-        <nav aria-label="Marques et gammes" className="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto text-sm pr-1">
-          <h2 className="font-bold uppercase tracking-wider text-muted text-[11px] mb-1.5">Marques</h2>
-          <ul>
-            <li><Link href={href({ marque: undefined, gamme: undefined })} className={side(!sp.marque)}>Toutes <span className="text-muted font-normal">{all.length}</span></Link></li>
-            {navBrands.map((b) => (
-              <li key={b.id}>
-                <Link href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={`${side(sp.marque === b.id)} ${parentOf(b.id) ? "pl-4" : ""}`}>
-                  {b.name} <span className="text-muted font-normal">{brandCount.get(b.id) ?? 0}</span>
-                </Link>
-                {sp.marque === b.id && brandFamilies.length > 0 && (
-                  <ul className="ml-2 pl-2 border-l border-line mb-1">
-                    {brandFamilies.map((f) => (
-                      <li key={f.id}>
-                        <Link href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={`flex justify-between gap-2 py-1 px-2 rounded-md ${sp.gamme === f.id ? "text-red font-bold" : "text-muted hover:text-text"}`}>
-                          <span>{f.label}</span><span className="tabular-nums">{familyCount.get(f.id)}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[236px_minmax(0,1fr)] gap-6 items-start">
+        {/* Menu sur ordinateur : marques puis gammes de la marque choisie, fixe pendant le défilement. */}
+        <aside className="hidden lg:flex flex-col gap-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar text-sm">
+          <nav aria-label="Marques" className="bg-panel/70 border border-line rounded-2xl p-2">
+            <h2 className="px-2.5 pt-1.5 pb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Marques</h2>
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
+              <li><Link href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
+                <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span><Count n={all.length} on={!sp.marque} /><Chevron />
+              </Link></li>
+              {navBrands.map((b) => {
+                const on = sp.marque === b.id;
+                const sub = !!parentOf(b.id);
+                return (
+                  <li key={b.id} className={sub ? "pl-5 relative before:absolute before:left-[1.35rem] before:top-0 before:bottom-0 before:w-px before:bg-line" : ""}>
+                    <Link href={href({ marque: b.id, gamme: undefined })} aria-current={on ? "true" : undefined} className={side(on, sub)}>
+                      {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} /><Chevron />
+                    </Link>
+                    {on && brandFamilies.length > 0 && (
+                      <ul aria-label={`Gammes ${b.name}`} className="mt-1 mb-1.5 ml-[1.35rem] pl-2 border-l border-line grid grid-cols-[minmax(0,1fr)] gap-0.5">
+                        <li><Link href={href({ gamme: undefined })} aria-current={!sp.gamme ? "true" : undefined} className={fam(!sp.gamme)}>
+                          <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandFamilies.reduce((t, f) => t + (familyCount.get(f.id) ?? 0), 0)}</span>
+                        </Link></li>
+                        {brandFamilies.map((f) => (
+                          <li key={f.id}><Link href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={fam(sp.gamme === f.id)}>
+                            <span className="flex-1 min-w-0 truncate">{f.label}</span><span className="tabular-nums text-[11px]">{familyCount.get(f.id) ?? 0}</span>
+                          </Link></li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </aside>
 
         <section aria-label="Résultats">
           {(() => {
-            // Une section repliable par gamme (et par marque si aucune marque n'est choisie), une sous-section par génération.
+            // Une section repliable par gamme (et par marque si aucune marque n'est choisie) ; générations dans l'ordre, en grille continue.
             type Group = { key: string; brand: string; family: string; famId: string | null; count: number; gens: { label: string | null; items: ModelSummary[] }[] };
             const groups: Group[] = [];
             for (const m of shown) {
@@ -199,9 +210,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
               gen.items.push(m);
             }
             if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères.</p>;
-            const grid = (items: ModelSummary[]) => (
+            const grid = (items: ModelSummary[], inRange = false) => (
               <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
-                {items.map((m) => <Card key={m.id} m={m} today={today} />)}
+                {items.map((m) => <Card key={m.id} m={m} today={today} inRange={inRange} pub={pubSec.get(m.id)} />)}
               </ul>
             );
             if (!byRange) return grid(groups.flatMap((g) => g.gens.flatMap((x) => x.items)));
@@ -209,21 +220,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
               <details key={g.key} open className="group/sec mb-3 border border-line rounded-2xl bg-panel/40 open:bg-transparent" id={g.famId ? `gamme-${g.famId}` : undefined}>
                 <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 px-3 py-2.5 min-h-[44px] [&::-webkit-details-marker]:hidden">
                   <h2 id={`g-${gi}`} className="font-extrabold text-base sm:text-lg tracking-tight">
-                    {!sp.marque || g.brand !== brand?.name ? <span className="text-muted font-semibold">{g.brand} · </span> : null}{g.family}
+                    {(!sp.marque || g.brand !== brand?.name) && !startsWithBrand(g.family, g.brand) ? <span className="text-muted font-semibold">{g.brand} · </span> : null}{g.family}
                   </h2>
                   <span className="flex items-center gap-2 text-xs text-muted">
                     {g.count} modèle{g.count > 1 ? "s" : ""}
                     <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden className="transition-transform group-open/sec:rotate-180"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </span>
                 </summary>
-                <div className="px-2 pb-2">
-                  {g.gens.map((gen, ji) => (
-                    <div key={ji} className={ji ? "mt-3" : ""}>
-                      {gen.label && <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5 px-1">{gen.label}</h3>}
-                      {grid(gen.items)}
-                    </div>
-                  ))}
-                </div>
+                {/* Grille continue : les générations se suivent dans l'ordre (récente d'abord) sans retour à la ligne forcé. */}
+                <div className="px-2 pb-2">{grid(g.gens.flatMap((x) => x.items), true)}</div>
               </details>
             ));
           })()}
@@ -243,11 +248,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
 const chip = (on: boolean, small = false) =>
   `shrink-0 inline-flex items-center gap-1.5 px-3 ${small ? "py-1.5 min-h-[36px] text-xs" : "py-2 min-h-[40px] text-sm"} rounded-full border font-semibold whitespace-nowrap ${on ? "border-red bg-red-soft" : "border-line hover:border-text/40"}`;
-const side = (on: boolean) => `flex justify-between gap-2 py-1.5 px-2 rounded-md ${on ? "text-red font-bold bg-red-soft" : "hover:bg-panel"}`;
+const side = (on: boolean, small = false) =>
+  `group/it relative flex items-center gap-2.5 px-2.5 ${small ? "py-1.5 min-h-[34px]" : "py-1.5 min-h-[36px]"} rounded-xl transition-colors ${on ? "bg-page font-bold shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-line before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-red" : "text-text/85 hover:bg-page/70 hover:text-text"}`;
+const fam = (on: boolean) => `flex items-center gap-2 px-2.5 py-1 min-h-[30px] rounded-lg text-[13px] ${on ? "text-red font-bold bg-red-soft" : "text-muted hover:text-text hover:bg-page/70"}`;
+function Mono({ label, on }: { label: string; on: boolean }) {
+  return <span aria-hidden className={`shrink-0 grid place-items-center size-6 rounded-lg text-[11px] font-extrabold ${on ? "bg-red text-white" : "bg-page border border-line text-muted group-hover/it:text-text"}`}>{label}</span>;
+}
+function Count({ n, on }: { n: number; on: boolean }) {
+  return <span className={`shrink-0 min-w-[1.75rem] text-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${on ? "bg-red-soft text-red" : "bg-page/80 text-muted"}`}>{n}</span>;
+}
+function Chevron() {
+  return <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="shrink-0 text-muted opacity-0 -translate-x-1 transition-all group-hover/it:opacity-100 group-hover/it:translate-x-0 group-aria-[current=true]/it:opacity-100 group-aria-[current=true]/it:translate-x-0"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
 
 /** Carte compacte : vignette, identité, prix par état (jamais un budget sans prix), deux faits clés. */
-function Card({ m, today }: { m: ModelSummary; today: Date }) {
-  const sec = deadline(m.security_end, m.security_end_precision, !!m.security_end_confirmed, today);
+/** « POCO » + « POCO F » : la gamme contient déjà le nom de la marque, inutile de le répéter. */
+const startsWithBrand = (family: string, brandName: string) => family.toLocaleLowerCase("fr").startsWith(brandName.toLocaleLowerCase("fr"));
+const SUB = "text-xs text-text/70";
+
+function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date; inRange?: boolean; pub?: PublicationSecurity }) {
+  // L'échéance affichée est celle qui a autorisé la publication, quand elle existe ; sinon celle de la table support.
+  const sec = pub ? deadline(pub.end, pub.precision, false, today) : deadline(m.security_end, m.security_end_precision, !!m.security_end_confirmed, today);
   const fam = placeModel(m).family;
   const seg = segmentOf(m.specs);
   const prices = [
@@ -255,43 +276,53 @@ function Card({ m, today }: { m: ModelSummary; today: Date }) {
     m.minRefurb !== null ? { l: "Reconditionné", p: m.minRefurb, k: m.refurbKind, cls: "border-ok/50" } : null,
   ].filter(Boolean) as { l: string; p: number; k: string | null; cls: string }[];
   const facts = keyFacts(m.reliable, m.storages);
-  const supported = (m.supportLevel === "officiel" || m.supportLevel === "autorise") && (sec.state === "en_cours" || sec.state === "dernier_jour");
+  const supported = (!!pub || m.supportLevel === "officiel" || m.supportLevel === "autorise") && (sec.state === "en_cours" || sec.state === "dernier_jour");
   return (
-    <li className="card-link group relative bg-page border border-line rounded-xl p-2 flex gap-3 hover:border-text/30 transition-colors">
-      <div className="rounded-lg overflow-hidden self-start">
-        <Thumb media={m.thumb} alt={m.name} size={76} form={m.form_factor} />
+    <li className="card-link group relative bg-page border border-line rounded-2xl p-2 flex gap-3 hover:border-text/30 transition-colors">
+      <div className="shrink-0 w-[100px] h-[136px] self-center rounded-xl overflow-hidden ring-1 ring-black/5">
+        <PhoneVisual visual={cardVisual(m.thumb, m.form_factor, m.brand_id)} alt={m.name} className="w-full h-full" caption={false} stage />
       </div>
       <div className="min-w-0 flex-1 flex flex-col gap-1">
-        <p className="text-[10px] text-muted uppercase tracking-wider font-semibold truncate">
-          {m.brand_name}{fam ? ` · ${fam.label}` : ""}
-        </p>
+        {/* Dans une section de gamme, marque et gamme sont déjà dans l'en-tête : pas de surtitre. */}
+        {!inRange && (
+          <p className="text-[11px] text-text/65 uppercase tracking-wider font-semibold truncate">
+            {fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : `${m.brand_name} · ${fam.label}`) : m.brand_name}
+          </p>
+        )}
         <h4 className="font-extrabold text-[15px] leading-tight -mt-0.5">
           <Link href={`/telephone/${m.id}`} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
         </h4>
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted">
+        <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 ${SUB}`}>
           <span>{shortRelease(m.release_date)}</span>
           {seg && <span>· {SEGMENT_LABELS[seg]}</span>}
           {m.net5g === "non" && <span className="font-semibold text-text">· 4G</span>}
           {m.form_factor && m.form_factor !== "classique" && <span>· {m.form_factor === "pliable" ? "Pliable" : m.form_factor === "clapet" ? "À clapet" : "Durci"}</span>}
         </p>
+        {supported && sec.end && (
+          <p title={`Correctifs de sécurité démontrés ${sec.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${sec.dateLabel}`} className="self-start inline-flex items-start gap-1 rounded-lg bg-ok/12 text-ok px-2 py-1 text-xs font-bold leading-tight">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden className="shrink-0 mt-px"><path d="M8 1.5 2.5 3.6v4.1c0 3.3 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.5 5.5-6.8V3.6L8 1.5Z" fill="currentColor" /><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <span>Correctifs garantis jusqu&apos;à {MONTHS_SHORT[Number(sec.end.slice(5, 7)) - 1]} {sec.end.slice(0, 4)}</span>
+          </p>
+        )}
         {prices.length ? (
           <ul className="flex flex-wrap gap-1.5 mt-0.5">
             {prices.map((b) => (
               <li key={b.l} className={`inline-flex items-baseline gap-1.5 border rounded-md px-1.5 py-0.5 ${b.cls}`} title={b.k === "total" ? "frais inclus" : b.k === "depart" ? "prix de départ" : "hors frais, livraison à vérifier"}>
-                <span className="text-[10px] uppercase tracking-wide text-muted font-semibold">{b.l}</span>
+                <span className="text-[11px] uppercase tracking-wide text-text/65 font-semibold">{b.l}</span>
                 <span className="text-sm font-extrabold tabular-nums">{euros(b.p)}</span>
-                {b.k !== "total" && <span className="text-[10px] text-warn font-semibold">{b.k === "depart" ? "dès" : "hors frais"}</span>}
+                {b.k !== "total" && <span className="text-[11px] text-warn font-semibold">{b.k === "depart" ? "dès" : "hors frais"}</span>}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-[11px] text-muted mt-0.5">{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote ? "Prix à actualiser" : "Prix non relevé"}</p>
+          <p className={`${SUB} mt-0.5`}>{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote ? "Prix à actualiser" : "Prix non relevé"}</p>
         )}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-          <p className="text-[11px] text-muted truncate">
-            {supported ? <>Correctifs {securityShort(sec)}</> : facts.join(" · ")}
+        {/* Caractéristiques en entier : le bouton Comparer passe à la ligne plutôt que de les tronquer. */}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-1">
+          <p className={`${SUB} min-w-0`}>
+            {facts.join(" · ")}
           </p>
-          <div className="relative z-10 shrink-0"><CompareToggle id={m.id} name={m.name} className="text-[11px] font-semibold px-2 py-1 min-h-[32px] border rounded-full" /></div>
+          <div className="relative z-10 shrink-0"><CompareToggle id={m.id} name={m.name} className="text-xs font-semibold px-2.5 py-1 min-h-[32px] border rounded-full" /></div>
         </div>
       </div>
     </li>
@@ -303,12 +334,6 @@ function shortRelease(d: string | null) {
   if (!d) return "Sortie non renseignée";
   if (/^\d{4}$/.test(d)) return d;
   return `${MONTHS_SHORT[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
-}
-function securityShort(d: Deadline) {
-  if (d.state === "inconnue") return "Fin non annoncée";
-  if (d.state === "periode_terminee") return "Période terminée";
-  if (d.state === "support_termine") return "Support terminé";
-  return `${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}`;
 }
 
 /** Deux caractéristiques issues d'une source officielle, sinon rien (le détail est sur la fiche). */

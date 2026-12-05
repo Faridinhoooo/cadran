@@ -157,7 +157,8 @@ CREATE TABLE IF NOT EXISTS catalog_audit (
 -- import (scripts/eligibility.ts) ; appliquées selon publicationRule de catalog-policy.json.
 CREATE TABLE IF NOT EXISTS catalog_eligibility (
   model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, support_status TEXT NOT NULL, reason TEXT NOT NULL, security_end TEXT, months_left INTEGER,
-  publish_until TEXT, decision_4g TEXT NOT NULL, reason_4g TEXT NOT NULL, publish_until_4g TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL
+  publish_until TEXT, decision_4g TEXT NOT NULL, reason_4g TEXT NOT NULL, publish_until_4g TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL,
+  end_4g TEXT, end_kind_4g TEXT, end_source_4g TEXT, end_url_4g TEXT
 );
 
 -- Statut éditorial calculé (src/lib/validation.ts) à chaque import : utilisé par le filtrage public (étape C).

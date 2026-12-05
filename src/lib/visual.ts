@@ -16,16 +16,32 @@ export type Visual =
   | { type: "photo"; src: string; fallback: string; cover?: boolean }
   | { type: "illustration"; src: string };
 
-export function illustrationFor(form: string | null | undefined): string {
-  if (form === "pliable") return "/illustrations/pliable.svg";
-  if (form === "clapet") return "/illustrations/clapet.svg";
-  return "/illustrations/smartphone.svg";
+/**
+ * Teinte d'écran de l'illustration générique, par marque : seulement une ambiance de couleur pour rythmer le catalogue,
+ * jamais une reproduction de l'écran ou du fond d'écran réel du modèle.
+ */
+const TONES = ["nuit", "sauge", "sable", "ardoise", "lagon", "prune", "aurore"] as const;
+const BRAND_TONE: Record<string, (typeof TONES)[number]> = {
+  apple: "ardoise", samsung: "nuit", google: "sauge", xiaomi: "sable", redmi: "sable", poco: "sable",
+  oneplus: "aurore", honor: "prune", oppo: "lagon", motorola: "prune", realme: "sable", vivo: "nuit",
+  nothing: "ardoise", cmf: "ardoise", asus: "aurore", fairphone: "sauge", sony: "ardoise",
+};
+export function screenTone(brandId: string): (typeof TONES)[number] {
+  if (BRAND_TONE[brandId]) return BRAND_TONE[brandId];
+  let h = 0;
+  for (const c of brandId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return TONES[h % TONES.length];
+}
+
+export function illustrationFor(form: string | null | undefined, brandId?: string | null): string {
+  const shape = form === "pliable" ? "pliable" : form === "clapet" ? "clapet" : "smartphone";
+  return brandId ? `/illustrations/${shape}-${screenTone(brandId)}.svg` : `/illustrations/${shape}.svg`;
 }
 
 /** Miniature (catalogue, résultats, comparateur) : un visuel officiel détouré autorisé, sinon l'illustration indicative. */
-export function cardVisual(media: VisualMedia[] | VisualMedia | null | undefined, form: string | null | undefined): Visual {
+export function cardVisual(media: VisualMedia[] | VisualMedia | null | undefined, form: string | null | undefined, brandId?: string | null): Visual {
   const list = Array.isArray(media) ? media : media ? [media] : [];
-  const fallback = illustrationFor(form);
+  const fallback = illustrationFor(form, brandId);
   const clean = list.find((m) => (m.kind ?? "photo") === "photo" && m.quality === "detoure");
   if (clean) return { type: "photo", src: clean.thumb_url ?? clean.url, fallback };
   // Les photos libres (prises en main, en magasin…) restent dans la galerie de la fiche : sur les cartes, elles

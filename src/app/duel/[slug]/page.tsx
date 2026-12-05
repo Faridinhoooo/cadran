@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { CompareView } from "@/components/CompareView";
 import { duelSlug, parseDuel } from "@/lib/insights";
 import { altPool } from "@/lib/alt-pool";
-import { getModel, supportFor } from "@/lib/queries";
+import { getModel, displaySupportFor } from "@/lib/queries";
 import { securityDeadline } from "@/lib/support";
 import { euros } from "@/lib/format";
 import { le } from "@/lib/explain";
@@ -65,7 +65,7 @@ export default async function Page({ params }: Params) {
     facts.push(`Batterie annoncée : ${ba > bb ? pa.name : pb.name} (${Math.max(ba, bb).toLocaleString("fr-FR")} mAh contre ${Math.min(ba, bb).toLocaleString("fr-FR")}), une capacité, pas une mesure d'autonomie.`);
   const sa = num(pa?.specs.screen_in), sb = num(pb?.specs.screen_in);
   if (sa !== null && sb !== null && sa !== sb) facts.push(`Format : ${Le(sa < sb ? pa.name : pb.name)} est le plus compact (${dec(Math.min(sa, sb))}″ contre ${dec(Math.max(sa, sb))}″).`);
-  const [da, db] = [d.a, d.b].map((m) => securityDeadline(supportFor(m.id), today));
+  const [da, db] = [d.a, d.b].map((m) => securityDeadline(displaySupportFor(m.id), today));
   if (da.monthsLeft !== null && db.monthsLeft !== null && Math.abs(da.monthsLeft - db.monthsLeft) >= 6) {
     const [win, w] = da.monthsLeft > db.monthsLeft ? [d.a, da] : [d.b, db];
     facts.push(`Mises à jour : ${Le(win.name)} est suivi plus longtemps (correctifs ${w.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${w.dateLabel}).`);

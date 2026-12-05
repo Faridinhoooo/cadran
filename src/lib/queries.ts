@@ -145,6 +145,28 @@ export function supportFor(id: string): SupportRow | null {
 }
 
 /**
+ * Échéance de sécurité qui a autorisé la publication (règle france_support24, table catalog_eligibility) : date,
+ * précision publiée, nature et source exactes. Sert uniquement à l'affichage (catalogue, fiche, comparateur) ;
+ * le moteur de recommandation garde ses propres données (supportFor).
+ */
+export interface PublicationSecurity { end: string; precision: "mois" | "jour"; kind: string | null; source: string | null; url: string | null }
+export function publicationSecurity(): Map<string, PublicationSecurity> {
+  let list: { model_id: string; end_4g: string; end_kind_4g: string | null; end_source_4g: string | null; end_url_4g: string | null }[] = [];
+  try { list = rows("SELECT model_id, end_4g, end_kind_4g, end_source_4g, end_url_4g FROM catalog_eligibility WHERE decision_4g='éligible' AND end_4g IS NOT NULL"); } catch { return new Map(); }
+  return new Map(list.map((r) => [r.model_id, { end: r.end_4g, precision: r.end_4g.length === 7 ? "mois" : "jour", kind: r.end_kind_4g, source: r.end_source_4g, url: r.end_url_4g }]));
+}
+
+/** Support affiché : celui de la table, avec l'échéance de sécurité alignée sur celle qui a autorisé la publication. */
+export function displaySupportFor(id: string, pub = publicationSecurity()): SupportRow | null {
+  const base = supportFor(id);
+  const p = pub.get(id);
+  if (!p) return base;
+  if (base && (base.level === "officiel" || base.level === "autorise") && base.security_end === p.end) return base;
+  const empty: SupportRow = { os_launch: null, os_latest_verified: null, upgrade_commitment: null, upgrade_count: null, upgrades_delivered: null, upgrade_end: null, upgrade_end_precision: null, security_years: null, security_end: null, security_end_precision: null, security_end_confirmed: 0, security_frequency: null, source_name: null, source_url: null, policy_url: null, checked_at: null };
+  return { ...(base ?? empty), security_end: p.end, security_end_precision: p.precision, security_end_confirmed: 0, security_years: null, security_level: "officiel", security_source_name: p.source, security_source_url: p.url };
+}
+
+/**
  * Photos signalées « incorrecte » au contrôle visuel (data/sources/validations.json : autre modèle, gamme entière,
  * présentoir). Gardées en base et dans la source, jamais affichées.
  */

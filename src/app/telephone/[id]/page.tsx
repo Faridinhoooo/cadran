@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
-import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, supportFor, type OfferRow, type SpecRow } from "@/lib/queries";
+import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, displaySupportFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
@@ -193,7 +193,8 @@ export default async function Page({ params, searchParams }: Params) {
   const mock3d = dimH > 0 && dimW > 0 && dimT > 0
     ? { name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
     : null;
-  const support = supportFor(id);
+  // Échéance de sécurité alignée sur celle qui a autorisé la publication (même date, même source).
+  const support = displaySupportFor(id);
   const audit = auditFor(id);
   const press = pressReviewsFor(id);
   const configs = configsFor(id);
@@ -277,7 +278,7 @@ export default async function Page({ params, searchParams }: Params) {
       value: sec.state === "inconnue" ? (sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés · date de départ non publiée, temps restant à vérifier` : "Fin non annoncée")
         : sec.state === "periode_terminee" ? "Terminés"
         : `${sec.precision === "mois" ? "Jusqu'en" : "Jusqu'au"} ${sec.dateLabel}`,
-      level: sec.state === "inconnue" && !sec.announcedYears ? null : support?.level ?? "communautaire", url: support?.source_url ?? null,
+      level: sec.state === "inconnue" && !sec.announcedYears ? null : support?.security_level ?? support?.level ?? "communautaire", url: support?.security_level ? support.security_source_url ?? null : support?.source_url ?? null,
     },
     { label: "Sortie", value: m.release_date ? rel.date : "Non communiquée", level: m.release_date ? m.release_level ?? "editorial" : null, url: null },
     // Deux preuves distinctes de la date de sortie : réseau 5G de la variante, proposition en France depuis 2023.
@@ -492,8 +493,11 @@ export default async function Page({ params, searchParams }: Params) {
         </Fold>
         <Fold id="suivi" title="Mises à jour, durabilité, sources et méthodologie">
           <SupportTimeline release={m.release_date} sec={sec} today={today} />
-          <div className="mt-6"><SpecSheet lines={followLines} legend={false} footer={support?.source_url ? (
-            <span>Source : <a href={support.source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.source_name}</a>{support.checked_at && <>, vérifiée le {dateFr(support.checked_at)}</>}</span>
+          <div className="mt-6"><SpecSheet lines={followLines} legend={false} footer={support?.source_url || support?.security_source_name ? (
+            <span className="grid gap-1">
+              {support.source_url && <span>Source{support.security_level ? " (mises à jour du système)" : ""} : <a href={support.source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.source_name}</a>{support.checked_at && <>, vérifiée le {dateFr(support.checked_at)}</>}</span>}
+              {support.security_source_name && <span>Source (correctifs de sécurité, minimum garanti) : {support.security_source_url ? <a href={support.security_source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.security_source_name}</a> : support.security_source_name}</span>}
+            </span>
           ) : <span>Aucune source publiée pour le suivi de ce modèle.</span>} /></div>
           <p className="text-sm text-muted mt-4"><Link href="/couverture" className="underline">Sources et méthode</Link> · <Link href="/classement" className="underline">Comment nous classons</Link></p>
         </Fold>

@@ -18,6 +18,10 @@ export interface SupportRow {
   policy_url: string | null;
   checked_at: string | null;
   level?: string;
+  /** Échéance de sécurité reprise de la règle de publication (displaySupportFor) : niveau et source propres. */
+  security_level?: string;
+  security_source_name?: string | null;
+  security_source_url?: string | null;
 }
 
 export type DeadlineState = "en_cours" | "dernier_jour" | "periode_terminee" | "support_termine" | "inconnue";

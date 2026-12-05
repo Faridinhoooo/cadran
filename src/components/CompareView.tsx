@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, supportFor } from "@/lib/queries";
+import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, displaySupportFor } from "@/lib/queries";
 import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, isFresh, offerTotal, type Priority } from "@/lib/engine";
 import { parseAnswers, toParams } from "@/lib/answers";
 import { priceStatus, priceText } from "@/lib/price";
@@ -46,7 +46,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     // Offre de référence : celle de l'état recommandé, sinon la moins chère des deux.
     const ref = cond === "neuf" ? neuf : cond === "reconditionne" ? reco
       : [neuf, reco].filter((o): o is NonNullable<typeof o> => !!o).sort((x, y) => priceStatus(x).amount - priceStatus(y).amount)[0] ?? null;
-    return { m, configs, sel, cond, specs: specMap(specsFor(id)), support: supportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref };
+    return { m, configs, sel, cond, specs: specMap(specsFor(id)), support: displaySupportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref };
   }).filter((x): x is NonNullable<typeof x> => !!x);
 
   const context = answers ? toParams(answers).toString() : "";

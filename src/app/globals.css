@@ -374,6 +374,9 @@ table.specs td {
 }
 
 /* Fond des visuels produit : reste clair en thème sombre (photos détourées sur blanc). */
+.bg-stage {
+  background: radial-gradient(ellipse 85% 70% at 50% 38%, #ffffff 0%, var(--visual-a) 55%, var(--visual-b) 100%);
+}
 .bg-visual {
   background: linear-gradient(160deg, var(--visual-a), var(--visual-b));
 }

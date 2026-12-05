@@ -70,7 +70,8 @@ export interface EligibilityInput {
   eprelBound: string | null;
 }
 
-export interface EligibilityResult { decision: Eligibility; supportStatus: SupportStatus; reason: string; end: string | null; monthsLeft: number | null; until: string | null }
+/** endKind / endSource / endUrl : nature et source de l'échéance retenue (celle qui décide), pour l'afficher telle quelle. */
+export interface EligibilityResult { decision: Eligibility; supportStatus: SupportStatus; reason: string; end: string | null; monthsLeft: number | null; until: string | null; endKind?: string | null; endSource?: string | null; endUrl?: string | null }
 
 /**
  * Décision pure, testable : aucune lecture de base. require5g = false : règle « france_support24 » (4G acceptée, la 5G
@@ -84,12 +85,12 @@ export function decideEligibility(i: EligibilityInput, today: string, require5g 
   if (!i.france?.url) return { decision: "indéterminé", reason: "preuve de commercialisation en France manquante", ...none };
 
   // Échéances candidates, de la plus fiable à la moins fiable ; la première qui laisse 24 mois rend éligible.
-  const firm: { end: string; kind: string; confirmed: boolean }[] = [];
-  if (i.support) firm.push({ end: i.support.end, kind: i.support.kind, confirmed: !!i.support.confirmed });
-  if (i.eprelBound) firm.push({ end: i.eprelBound, kind: "borne basse légale UE (EPREL)", confirmed: false });
+  const firm: { end: string; kind: string; confirmed: boolean; source: string | null; url: string | null }[] = [];
+  if (i.support) firm.push({ end: i.support.end, kind: i.support.kind, confirmed: !!i.support.confirmed, source: i.support.source, url: i.support.url });
+  if (i.eprelBound) firm.push({ end: i.eprelBound, kind: "borne basse légale UE (EPREL)", confirmed: false, source: "Fiche UE (EPREL) : durée de mises à jour déclarée", url: null });
   for (const c of firm) {
     const left = monthsBetween(today, c.end);
-    if (left >= MIN_MONTHS) return { decision: "éligible", supportStatus: "minimum garanti ≥ 24 mois", reason: `au moins ${left} mois de correctifs restants (${c.kind}, ${c.end})`, end: c.end, monthsLeft: left, until: publishUntil(c.end) };
+    if (left >= MIN_MONTHS) return { decision: "éligible", supportStatus: "minimum garanti ≥ 24 mois", reason: `au moins ${left} mois de correctifs restants (${c.kind}, ${c.end})`, end: c.end, monthsLeft: left, until: publishUntil(c.end), endKind: c.kind, endSource: c.source, endUrl: c.url };
   }
   const best = firm[0] ?? (i.minimumB ? { end: i.minimumB.end, kind: `minimum hors UE ou mondial, ${i.minimumB.source}`, confirmed: false } : null);
   if (!best) return { decision: "en attente de vérification", reason: "aucune échéance officielle établie", ...none, supportStatus: "aucune échéance" };
@@ -107,7 +108,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
   db.exec("DROP TABLE IF EXISTS catalog_eligibility");
   db.exec(`CREATE TABLE catalog_eligibility (
     model_id TEXT PRIMARY KEY, decision TEXT NOT NULL, support_status TEXT NOT NULL, reason TEXT NOT NULL, security_end TEXT, months_left INTEGER,
-    publish_until TEXT, decision_4g TEXT NOT NULL, reason_4g TEXT NOT NULL, publish_until_4g TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL)`);
+    publish_until TEXT, decision_4g TEXT NOT NULL, reason_4g TEXT NOT NULL, publish_until_4g TEXT, france_kind TEXT, france_url TEXT, support_source TEXT, support_url TEXT, computed_on TEXT NOT NULL,
+    end_4g TEXT, end_kind_4g TEXT, end_source_4g TEXT, end_url_4g TEXT)`);
   const proofs = readProofs().models;
   const byId = new Map<string, SupportReleve[]>();
   for (const r of releves) byId.set(r.id, [...(byId.get(r.id) ?? []), r]);
@@ -117,8 +119,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
   const eu = db.prepare("SELECT value, level FROM specs WHERE model_id=? AND key='eu_update_years' AND kind='annonce'");
   const anyOffer = db.prepare(`SELECT o.source, o.url, COALESCE(o.first_seen_at,o.checked_at) d FROM offers o JOIN configs c ON c.id=o.config_id
     WHERE c.model_id=? AND o.is_test=0 AND o.is_demo=0 ORDER BY d`);
-  const put = db.prepare(`INSERT INTO catalog_eligibility (model_id, decision, support_status, reason, security_end, months_left, publish_until, decision_4g, reason_4g, publish_until_4g, france_kind, france_url, support_source, support_url, computed_on)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const put = db.prepare(`INSERT INTO catalog_eligibility (model_id, decision, support_status, reason, security_end, months_left, publish_until, decision_4g, reason_4g, publish_until_4g, france_kind, france_url, support_source, support_url, computed_on, end_4g, end_kind_4g, end_source_4g, end_url_4g)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
   const tally: Record<string, number> = {};
   for (const m of models) {
     const manual = proofs[m.id] ?? {};
@@ -152,7 +154,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
     tally[d.decision] = (tally[d.decision] ?? 0) + 1;
     tally[`4G acceptée : ${d4.decision}`] = (tally[`4G acceptée : ${d4.decision}`] ?? 0) + 1;
     const src = support ?? (b ? { source: `${b.type} : ${b.source}`, url: b.url } : null);
-    put.run(m.id, d.decision, d.supportStatus, d.reason, d.end, d.monthsLeft, d.until, d4.decision, d4.reason, d4.until, france?.kind ?? null, france?.url ?? null, src?.source ?? null, src?.url ?? null, today);
+    put.run(m.id, d.decision, d.supportStatus, d.reason, d.end, d.monthsLeft, d.until, d4.decision, d4.reason, d4.until, france?.kind ?? null, france?.url ?? null, src?.source ?? null, src?.url ?? null, today,
+      d4.decision === "éligible" ? d4.end : null, d4.decision === "éligible" ? d4.endKind ?? null : null, d4.decision === "éligible" ? d4.endSource ?? null : null, d4.decision === "éligible" ? d4.endUrl ?? null : null);
   }
   return tally;
 }
