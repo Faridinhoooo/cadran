@@ -8,6 +8,7 @@ import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { deadline } from "@/lib/support";
 import { Crumbs } from "@/components/ui";
 import { PhoneVisual } from "@/components/PhoneVisual";
+import { ScrollToResults } from "@/components/ScrollToResults";
 import { cardVisual } from "@/lib/visual";
 import { CompareToggle, CompareTray } from "@/components/CompareTray";
 import { compareByRange, familiesOf, familyById, placeModel } from "@/lib/families";
@@ -150,18 +151,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
 
       {/* Marques sur mobile et tablette : rangée défilante. */}
       <nav aria-label="Marques" className="lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
-        <Link href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes</Link>
+        <Link scroll={false} href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes</Link>
         {navBrands.map((b) => (
-          <Link key={b.id} href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
+          <Link scroll={false} key={b.id} href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
             {b.name} <span className="text-muted font-normal">{brandCount.get(b.id) ?? 0}</span>
           </Link>
         ))}
       </nav>
       {brandFamilies.length > 1 && (
         <nav aria-label="Gammes" className="mt-2 lg:mt-3 -mx-4 px-4 lg:mx-0 lg:px-0 flex gap-2 overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible">
-          <Link href={href({ gamme: undefined })} className={chip(!sp.gamme, true)}>Toutes les gammes</Link>
+          <Link scroll={false} href={href({ gamme: undefined })} className={chip(!sp.gamme, true)}>Toutes les gammes</Link>
           {brandFamilies.map((f) => (
-            <Link key={f.id} href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={chip(sp.gamme === f.id, true)}>
+            <Link scroll={false} key={f.id} href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={chip(sp.gamme === f.id, true)}>
               {f.label} <span className="text-muted font-normal">{familyCount.get(f.id)}</span>
             </Link>
           ))}
@@ -174,7 +175,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           <nav aria-label="Marques" className="bg-panel/70 border border-line rounded-2xl p-2">
             <h2 className="px-2.5 pt-1.5 pb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Marques</h2>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
-              <li><Link href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
+              <li><Link scroll={false} href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
                 <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span><Count n={filteredTotal} on={!sp.marque} /><Chevron />
               </Link></li>
               {navBrands.map((b) => {
@@ -190,18 +191,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                           <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="shrink-0 text-muted transition-transform group-open/fam:rotate-90"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </summary>
                       <ul aria-label={`Gammes ${b.name}`} className="mt-1 mb-1.5 ml-[1.35rem] pl-2 border-l border-line grid grid-cols-[minmax(0,1fr)] gap-0.5">
-                        <li><Link href={href({ gamme: undefined })} aria-current={!sp.gamme ? "true" : undefined} className={fam(!sp.gamme)}>
+                        <li><Link scroll={false} href={href({ gamme: undefined })} aria-current={!sp.gamme ? "true" : undefined} className={fam(!sp.gamme)}>
                           <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandTotal}</span>
                         </Link></li>
                         {brandFamilies.map((f) => (
-                          <li key={f.id}><Link href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} title={f.label} className={fam(sp.gamme === f.id)}>
+                          <li key={f.id}><Link scroll={false} href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} title={f.label} className={fam(sp.gamme === f.id)}>
                             <span className="flex-1 min-w-0 truncate">{shortFamily(f.label, b.name)}</span><span className="tabular-nums text-[11px]">{familyCount.get(f.id) ?? 0}</span>
                           </Link></li>
                         ))}
                       </ul>
                       </details>
                     ) : (
-                      <Link href={href({ marque: b.id, gamme: undefined })} aria-current={on ? "true" : undefined} className={side(on, sub)}>
+                      <Link scroll={false} href={href({ marque: b.id, gamme: undefined })} aria-current={on ? "true" : undefined} className={side(on, sub)}>
                         {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} /><Chevron />
                       </Link>
                     )}
@@ -212,7 +213,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           </nav>
         </aside>
 
-        <section aria-label="Résultats">
+        <section id="resultats" aria-label="Résultats" className="lg:min-h-[calc(100vh-6rem)]">
+          <ScrollToResults selection={`${sp.marque ?? ""}|${sp.gamme ?? ""}`} />
           {(() => {
             // Une section repliable par gamme (et par marque si aucune marque n'est choisie) ; générations dans l'ordre, en grille continue.
             type Group = { key: string; brand: string; family: string; famId: string | null; count: number; gens: { label: string | null; items: ModelSummary[] }[] };
