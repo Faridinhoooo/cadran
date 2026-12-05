@@ -152,7 +152,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <nav aria-label="Marques" className="lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
         <Link href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes</Link>
         {navBrands.map((b) => (
-          <Link key={b.id} href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
+          <Link key={b.id} href={href({ marque: sp.marque === b.id ? undefined : b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
             {b.name} <span className="text-muted font-normal">{brandCount.get(b.id) ?? 0}</span>
           </Link>
         ))}
@@ -161,7 +161,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <nav aria-label="Gammes" className="mt-2 lg:mt-3 -mx-4 px-4 lg:mx-0 lg:px-0 flex gap-2 overflow-x-auto no-scrollbar lg:flex-wrap lg:overflow-visible">
           <Link href={href({ gamme: undefined })} className={chip(!sp.gamme, true)}>Toutes les gammes</Link>
           {brandFamilies.map((f) => (
-            <Link key={f.id} href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={chip(sp.gamme === f.id, true)}>
+            <Link key={f.id} href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={chip(sp.gamme === f.id, true)}>
               {f.label} <span className="text-muted font-normal">{familyCount.get(f.id)}</span>
             </Link>
           ))}
@@ -182,7 +182,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                 const sub = !!parentOf(b.id);
                 return (
                   <li key={b.id} className={sub ? "pl-5 relative before:absolute before:left-[1.35rem] before:top-0 before:bottom-0 before:w-px before:bg-line" : ""}>
-                    <Link href={href({ marque: b.id, gamme: undefined })} aria-current={on ? "true" : undefined} className={side(on, sub)}>
+                    <Link href={href({ marque: on ? undefined : b.id, gamme: undefined })} aria-current={on ? "true" : undefined} title={on ? "Retirer ce filtre" : undefined} className={side(on, sub)}>
                       {!sub && <Mono label={b.name[0]} on={on} />}<span className="flex-1 min-w-0 truncate">{b.name}</span><Count n={brandCount.get(b.id) ?? 0} on={on} /><Chevron />
                     </Link>
                     {on && brandFamilies.length > 0 && (
@@ -191,8 +191,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                           <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandTotal}</span>
                         </Link></li>
                         {brandFamilies.map((f) => (
-                          <li key={f.id}><Link href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={fam(sp.gamme === f.id)}>
-                            <span className="flex-1 min-w-0 truncate">{f.label}</span><span className="tabular-nums text-[11px]">{familyCount.get(f.id) ?? 0}</span>
+                          <li key={f.id}><Link href={href({ gamme: sp.gamme === f.id ? undefined : f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} title={f.label} className={fam(sp.gamme === f.id)}>
+                            <span className="flex-1 min-w-0 truncate">{shortFamily(f.label, b.name)}</span><span className="tabular-nums text-[11px]">{familyCount.get(f.id) ?? 0}</span>
                           </Link></li>
                         ))}
                       </ul>
@@ -275,6 +275,12 @@ function Chevron() {
 /** Carte compacte : vignette, identité, prix par état (jamais un budget sans prix), deux faits clés. */
 /** « POCO » + « POCO F » : la gamme contient déjà le nom de la marque, inutile de le répéter. */
 const startsWithBrand = (family: string, brandName: string) => family.toLocaleLowerCase("fr").startsWith(brandName.toLocaleLowerCase("fr"));
+/** Sous la marque dans le menu : « HONOR Magic V (pliables) » → « Magic V (pliables) ». */
+const shortFamily = (family: string, brandName: string) => {
+  let rest = startsWithBrand(family, brandName) ? family.slice(brandName.length).trim() : family;
+  if (/^\(.*\)$/.test(rest)) rest = rest.slice(1, -1);
+  return rest ? rest.charAt(0).toLocaleUpperCase("fr") + rest.slice(1) : family;
+};
 const SUB = "text-xs text-text/70";
 
 function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date; inRange?: boolean; pub?: PublicationSecurity }) {
