@@ -26,13 +26,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const allBrands = brands();
   const q = sp.q ?? "";
 
+  // Recherche et filtres d'abord, marque ensuite : tous les compteurs (marques, gammes, total) portent sur les mêmes fiches.
   let list = searchModels(all, q, brandAliases());
-  if (sp.marque) {
-    const ids = new Set([sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)]);
-    list = list.filter((m) => ids.has(m.brand_id));
-  }
-  // Les autres filtres d'abord : les compteurs de gammes portent sur les fiches réellement visibles.
-  const familyCount = new Map<string, number>();
   if (sp.os === "ios" || sp.os === "android") list = list.filter((m) => m.os === sp.os);
   if (sp.forme) list = list.filter((m) => m.form_factor === sp.forme);
   if (sp.segment === "entree" || sp.segment === "milieu" || sp.segment === "haut") list = list.filter((m) => segmentOf(m.specs) === sp.segment);
@@ -49,14 +44,30 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   // Prix min : le prix le plus bas affiché dépasse ce montant (même règle que les catégories de l'accueil).
   const min = Number(sp.min);
   if (min > 0) list = list.filter((m) => Math.min(m.minNew ?? Infinity, m.minRefurb ?? Infinity) > min && (m.minNew !== null || m.minRefurb !== null));
+  // Compteur d'une marque = ce qu'affiche sa sélection : la marque et ses sous-marques (Xiaomi = Xiaomi + REDMI + POCO).
+  const parentId = (id: string) => allBrands.find((b) => b.id === id)?.parent_id ?? null;
+  const brandCount = new Map<string, number>();
+  for (const m of list) {
+    brandCount.set(m.brand_id, (brandCount.get(m.brand_id) ?? 0) + 1);
+    const pa = parentId(m.brand_id);
+    if (pa) brandCount.set(pa, (brandCount.get(pa) ?? 0) + 1);
+  }
+  const filteredTotal = list.length;
+  if (sp.marque) {
+    const ids = new Set([sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)]);
+    list = list.filter((m) => ids.has(m.brand_id));
+  }
+  const brandTotal = list.length;
+  const familyCount = new Map<string, number>();
   for (const m of list) { const f = placeModel(m).family?.id; if (f) familyCount.set(f, (familyCount.get(f) ?? 0) + 1); }
   if (sp.gamme) list = list.filter((m) => placeModel(m).family?.id === sp.gamme);
   if (sp.tri === "prix") list = [...list].sort((a, b) => (Math.min(a.minNew ?? 1e9, a.minRefurb ?? 1e9) - Math.min(b.minNew ?? 1e9, b.minRefurb ?? 1e9)));
   if (sp.tri === "nom") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "fr"));
   if (sp.tri === "recent") list = [...list].sort((a, b) => (b.release_date ?? "").localeCompare(a.release_date ?? ""));
 
-  const brandCount = new Map<string, number>();
-  for (const m of all) brandCount.set(m.brand_id, (brandCount.get(m.brand_id) ?? 0) + 1);
+  // Présence dans le menu : sur le catalogue entier (une marque ne disparaît pas parce qu'un filtre la vide).
+  const publishedCount = new Map<string, number>();
+  for (const m of all) publishedCount.set(m.brand_id, (publishedCount.get(m.brand_id) ?? 0) + 1);
   const brand = allBrands.find((b) => b.id === sp.marque);
   // Gammes de la marque choisie (et de ses sous-marques : Xiaomi → REDMI, POCO), avec le nombre de fiches visibles.
   const brandIds = sp.marque ? [sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)] : [];
@@ -65,7 +76,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const parentOf = (id: string) => allBrands.find((b) => b.id === id)?.parent_id;
   // Sous-marques rangées sous leur marque mère (Xiaomi → Redmi, POCO ; Nothing → CMF)
   // Marques sans téléphone publié masquées (une marque mère reste si une sous-marque en a).
-  const has = (id: string) => (brandCount.get(id) ?? 0) > 0;
+  const has = (id: string) => (publishedCount.get(id) ?? 0) > 0;
   const navBrands = allBrands
     .filter((b) => !b.parent_id)
     .flatMap((b) => [b, ...allBrands.filter((c) => c.parent_id === b.id && has(c.id))])
@@ -164,7 +175,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             <h2 className="px-2.5 pt-1.5 pb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Marques</h2>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
               <li><Link href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
-                <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span><Count n={all.length} on={!sp.marque} /><Chevron />
+                <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span><Count n={filteredTotal} on={!sp.marque} /><Chevron />
               </Link></li>
               {navBrands.map((b) => {
                 const on = sp.marque === b.id;
@@ -177,7 +188,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                     {on && brandFamilies.length > 0 && (
                       <ul aria-label={`Gammes ${b.name}`} className="mt-1 mb-1.5 ml-[1.35rem] pl-2 border-l border-line grid grid-cols-[minmax(0,1fr)] gap-0.5">
                         <li><Link href={href({ gamme: undefined })} aria-current={!sp.gamme ? "true" : undefined} className={fam(!sp.gamme)}>
-                          <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandFamilies.reduce((t, f) => t + (familyCount.get(f.id) ?? 0), 0)}</span>
+                          <span className="flex-1 min-w-0 truncate">Toutes les gammes</span><span className="tabular-nums text-[11px]">{brandTotal}</span>
                         </Link></li>
                         {brandFamilies.map((f) => (
                           <li key={f.id}><Link href={href({ gamme: f.id })} aria-current={sp.gamme === f.id ? "true" : undefined} className={fam(sp.gamme === f.id)}>
