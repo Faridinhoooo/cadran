@@ -38,7 +38,7 @@ function Column({ lines }: { lines: SpecLine[] }) {
   return (
     <dl>
       {lines.map((l, i) => (
-        <div key={l.label} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] gap-x-4 items-baseline px-4 py-3 rounded-lg ${i % 2 === 0 ? "bg-panel" : ""}`}>
+        <div key={l.label} data-spec={l.label} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_auto] gap-x-4 items-baseline px-4 py-3 rounded-lg transition-shadow ${i % 2 === 0 ? "bg-panel" : ""}`}>
           <dt className="text-sm">{l.label}</dt>
           <dd className="text-sm text-muted break-words">
             {l.value}

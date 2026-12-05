@@ -1,5 +1,6 @@
 // Composants de la fiche smartphone (charte PICKJUST) : coup d'œil, performances, autonomie, avis, sections dépliables.
 // Ils n'affichent que des valeurs réelles transmises par la page ; une donnée absente est dite absente, jamais estimée.
+import { JumpTo } from "./JumpTo";
 import type { ReactNode } from "react";
 
 const PATHS = {
@@ -21,7 +22,8 @@ export function Icon({ name, size = 24, className = "" }: { name: IconName; size
   );
 }
 
-export interface GlanceItem { icon: IconName; label: string; value: string; note: string; muted?: boolean }
+/** target : id de la section (ou du bloc repliable) détaillant la carte ; row : ligne de caractéristique à viser. */
+export interface GlanceItem { icon: IconName; label: string; value: string; note: string; muted?: boolean; target?: string; row?: string }
 
 /** « L'essentiel en un coup d'œil » : six cartes, valeur lisible et courte explication. */
 export function Glance({ items }: { items: GlanceItem[] }) {
@@ -30,11 +32,23 @@ export function Glance({ items }: { items: GlanceItem[] }) {
       <h2 id="essentiel" className="display text-2xl sm:text-3xl">L&apos;essentiel en un coup d&apos;œil</h2>
       <ul className="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {items.map((it) => (
-          <li key={it.label} className="pj-card !transform-none p-4 sm:p-5">
-            <Icon name={it.icon} size={28} />
-            <p className="text-sm text-muted mt-3">{it.label}</p>
-            <p className={`mt-1 font-bold leading-snug ${it.muted ? "text-base text-muted" : "text-lg sm:text-xl"}`}>{it.value}</p>
-            <p className="text-xs sm:text-sm text-muted mt-1 leading-snug">{it.note}</p>
+          <li key={it.label} className="pj-card !transform-none !p-0 overflow-hidden">
+            {(() => {
+              const body = (
+                <>
+                  <span className="flex items-start justify-between gap-2">
+                    <Icon name={it.icon} size={28} />
+                    {it.target && <span aria-hidden className="text-muted text-sm transition-transform group-hover:translate-x-0.5 group-hover:text-text">→</span>}
+                  </span>
+                  <p className="text-sm text-muted mt-3">{it.label}</p>
+                  <p className={`mt-1 font-bold leading-snug ${it.muted ? "text-base text-muted" : "text-lg sm:text-xl"}`}>{it.value}</p>
+                  <p className="text-xs sm:text-sm text-muted mt-1 leading-snug">{it.note}</p>
+                </>
+              );
+              return it.target ? (
+                <JumpTo target={it.target} row={it.row} label={`${it.label} : voir le détail`} className="group block h-full p-4 sm:p-5 hover:bg-panel transition-colors">{body}</JumpTo>
+              ) : <div className="p-4 sm:p-5">{body}</div>;
+            })()}
           </li>
         ))}
       </ul>
@@ -62,7 +76,7 @@ export function Performance({ chip, tier, estimated, source, reference }: { chip
   const placed = tier !== null && !estimated;
   return (
     <section aria-labelledby="perf" className="mt-12">
-      <h2 id="perf" className="display text-2xl sm:text-3xl">Performances</h2>
+      <h2 id="perf" className="display text-2xl sm:text-3xl scroll-mt-24">Performances</h2>
       <div className="pj-card !transform-none mt-5 p-5 sm:p-8">
         <div className="flex items-center gap-3"><Icon name="chip" size={30} /><span className="font-semibold">Puissance du processeur</span></div>
         <p className="display text-3xl sm:text-5xl mt-4">{chip}</p>
@@ -104,7 +118,7 @@ export function Battery({ tests, testsListed, capacity, charge, cycles, energyCl
   const extras = ([["Capacité", capacity], ["Recharge", charge], ["Durabilité", cycles], ["Classe énergétique", energyClass]] as const).filter(([, v]) => v);
   return (
     <section aria-labelledby="autonomie" className="mt-12">
-      <h2 id="autonomie" className="display text-2xl sm:text-3xl">Combien de temps tient la batterie ?</h2>
+      <h2 id="autonomie" className="display text-2xl sm:text-3xl scroll-mt-24">Combien de temps tient la batterie ?</h2>
       {tests ? (
         <ul className="mt-5 space-y-3">
           {([["Usage léger", "Messages, appels et navigation occasionnelle", tests.light], ["Usage classique", "Vidéo, réseaux sociaux et photos", tests.classic], ["Usage intensif", "Jeux, GPS, vidéos et utilisation prolongée", tests.intense], ["Temps d'écran", tests.protocol, tests.screenTime]] as const)
