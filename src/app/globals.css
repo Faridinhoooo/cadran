@@ -498,12 +498,21 @@ html.theme-switching * {
 :root:has(.premium) .bg-red.text-white { color: var(--on-ink); }
 
 /* Halo diffus derrière les smartphones décoratifs de l'accueil (gris bleuté à gauche, lavande à droite). */
-.hero-halo { position: absolute; top: 40px; width: 560px; height: 640px; border-radius: 50%; filter: blur(60px); pointer-events: none; }
-.hero-halo-l { left: -180px; background: radial-gradient(closest-side, rgba(125,155,205,.6), rgba(125,155,205,0)); }
-.hero-halo-r { right: -180px; background: radial-gradient(closest-side, rgba(155,145,225,.6), rgba(155,145,225,0)); }
-:root[data-theme="dark"] .hero-halo-l { background: radial-gradient(closest-side, rgba(90,130,210,.5), rgba(90,130,210,0)); }
-:root[data-theme="dark"] .hero-halo-r { background: radial-gradient(closest-side, rgba(140,120,230,.5), rgba(140,120,230,0)); }
+.hero-halo { position: absolute; top: 90px; width: 440px; height: 520px; border-radius: 50%; filter: blur(46px); pointer-events: none; }
+.hero-halo-l { left: -169px; background: radial-gradient(closest-side, rgba(80,130,235,.45), rgba(150,120,235,.18) 60%, rgba(150,120,235,0)); }
+.hero-halo-r { right: -169px; background: radial-gradient(closest-side, rgba(140,115,235,.42), rgba(90,140,235,.16) 60%, rgba(90,140,235,0)); }
+@media (min-width: 1280px) { .hero-halo-l { left: -64px; } .hero-halo-r { right: -64px; } }
+:root[data-theme="dark"] .hero-halo-l { background: radial-gradient(closest-side, rgba(60,110,240,.5), rgba(130,100,240,.2) 60%, rgba(130,100,240,0)); }
+:root[data-theme="dark"] .hero-halo-r { background: radial-gradient(closest-side, rgba(130,100,240,.48), rgba(60,110,240,.18) 60%, rgba(60,110,240,0)); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-halo-l { background: radial-gradient(closest-side, rgba(90,130,210,.5), rgba(90,130,210,0)); }
-  :root:not([data-theme="light"]) .hero-halo-r { background: radial-gradient(closest-side, rgba(140,120,230,.5), rgba(140,120,230,0)); }
+  :root:not([data-theme="light"]) .hero-halo-l { background: radial-gradient(closest-side, rgba(60,110,240,.5), rgba(130,100,240,.2) 60%, rgba(130,100,240,0)); }
+  :root:not([data-theme="light"]) .hero-halo-r { background: radial-gradient(closest-side, rgba(130,100,240,.48), rgba(60,110,240,.18) 60%, rgba(60,110,240,0)); }
 }
+/* Écran verrouillé posé sur la vitre du téléphone de face : rectangle 500 × 1150 projeté sur les 4 coins de l'écran
+   (coordonnées de l'image d'origine 1085 × 1450), puis mis à l'échelle de l'image affichée (--k). Date et heure fixes. */
+.hero-lock { position: absolute; left: 0; top: 0; width: 500px; height: 1300px; transform-origin: 0 0;
+  transform: scale(var(--k)) matrix3d(1.625105,0.119346,0,0.00011,0,1.55,0,0,0,0,1,0,100,30,0,1);
+  display: flex; flex-direction: column; align-items: center; padding-top: 150px; color: #fff; pointer-events: none;
+  font-family: -apple-system, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.hero-lock-date { font-size: 34px; font-weight: 500; opacity: .88; letter-spacing: .2px; }
+.hero-lock-time { font-size: 150px; font-weight: 600; line-height: 1; letter-spacing: -5px; margin-top: 6px; opacity: .96; }

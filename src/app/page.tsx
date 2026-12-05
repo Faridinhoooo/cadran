@@ -84,10 +84,17 @@ export default function Home() {
         <div aria-hidden className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
           <div className="hero-halo hero-halo-l" />
           <div className="hero-halo hero-halo-r" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif local */}
-          <img src="/illustrations/accueil-gauche.svg" alt="" className="absolute top-36 -left-24 xl:-left-10 w-[230px] xl:w-[270px] -rotate-[14deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- SVG décoratif local */}
-          <img src="/illustrations/accueil-droite.svg" alt="" className="absolute top-28 -right-24 xl:-right-10 w-[230px] xl:w-[270px] rotate-[14deg] drop-shadow-[0_30px_40px_rgba(0,0,0,0.18)]" />
+          {/* Téléphone de face : l'écran verrouillé est du HTML posé en perspective sur la vitre (image d'origine 900 × 2073, agrandie par Real-ESRGAN → --k). */}
+          <div className="absolute top-28 -left-10 xl:left-12 w-[182px] xl:w-[217px] [--k:0.2022] xl:[--k:0.2411] drop-shadow-[0_30px_40px_rgba(0,0,0,0.2)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- visuel décoratif local, déjà optimisé en WebP */}
+            <img src="/illustrations/accueil-face.webp" alt="" width={900} height={2073} decoding="async" fetchPriority="low" className="w-full h-auto" />
+            <div className="hero-lock">
+              <span className="hero-lock-date">samedi 5 décembre</span>
+              <span className="hero-lock-time">12:30</span>
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- visuel décoratif local, déjà optimisé en WebP */}
+          <img src="/illustrations/accueil-dos.webp" alt="" width={900} height={2073} decoding="async" fetchPriority="low" className="absolute top-32 -right-10 xl:right-12 w-[182px] xl:w-[217px] h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.2)]" />
         </div>
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
           <p className="rise text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-muted">Comparateur indépendant de smartphones</p>
