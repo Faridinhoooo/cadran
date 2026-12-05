@@ -2,7 +2,20 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
-import type { Visual } from "@/lib/visual";
+import type { Crop, Visual } from "@/lib/visual";
+
+/**
+ * Vitrine (cadre 100 × 136 des cartes) : place la zone utile de la photo dans la même boîte pour tous les modèles
+ * (84 % de large, 82 % de haut), quelle que soit la marge blanche ou la proportion de l'image d'origine.
+ */
+function stageCropStyle(c: Crop): React.CSSProperties {
+  const FW = 100, FH = 136, TW = 84, TH = FH * 0.82, CX = 50, CY = FH * 0.06 + TH / 2;
+  const ca = (c.w * c.ar) / c.h;
+  const [cw, ch] = ca > TW / TH ? [TW, TW / ca] : [TH * ca, TH];
+  const iw = cw / c.w, ih = ch / c.h;
+  const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+  return { left: pct(CX - cw / 2 - c.x * iw, FW), top: pct(CY - ch / 2 - c.y * ih, FH), width: pct(iw, FW), height: pct(ih, FH) };
+}
 
 /**
  * Cadre visuel uniforme (même fond, même cadrage, image entière) pour toutes les cartes.
@@ -16,6 +29,7 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
   const showIllustration = visual.type === "illustration" || broken;
   const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
   const wide = src.includes("/pliable");
+  const cropped = stage && !showIllustration && visual.type === "photo" && !!visual.crop;
   return (
     <div style={{ containerType: "inline-size" }} className={`relative overflow-hidden ${stage ? "bg-stage" : "bg-visual"} ${className}`}>
       {/* Vitrine : ombre portée douce sous le téléphone. */}
@@ -26,7 +40,8 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
         loading="lazy"
         decoding="async"
         onError={() => setBroken(true)}
-        className={`absolute inset-0 w-full h-full ${stage && showIllustration ? "object-cover" : "object-contain"} ${stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
+        style={cropped ? stageCropStyle(visual.crop!) : undefined}
+        className={cropped ? "absolute max-w-none mix-blend-multiply" : `absolute inset-0 w-full h-full ${stage && showIllustration ? "object-cover" : "object-contain"} ${stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
       />
       {showIllustration && (
         <span className={`absolute ${stage ? "bottom-1.5" : "bottom-1"} inset-x-0 text-center leading-none font-semibold text-black/50 ${caption ? "text-[9px]" : "text-[7px] uppercase tracking-wide"}`}>

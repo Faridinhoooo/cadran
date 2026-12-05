@@ -12,8 +12,14 @@ export interface VisualMedia {
   view?: string | null;
 }
 
+import cadrage from "../../data/sources/photo-cadrage.json";
+
+/** Zone utile d'une photo détourée (fractions de l'image, sans les marges blanches) et proportions de l'image. */
+export interface Crop { x: number; y: number; w: number; h: number; ar: number }
+const CROPS = (cadrage as { cadrages: Record<string, Crop> }).cadrages;
+
 export type Visual =
-  | { type: "photo"; src: string; fallback: string; cover?: boolean }
+  | { type: "photo"; src: string; fallback: string; cover?: boolean; crop?: Crop }
   | { type: "illustration"; src: string };
 
 /**
@@ -43,7 +49,11 @@ export function cardVisual(media: VisualMedia[] | VisualMedia | null | undefined
   const list = Array.isArray(media) ? media : media ? [media] : [];
   const fallback = illustrationFor(form, brandId);
   const clean = list.find((m) => (m.kind ?? "photo") === "photo" && m.quality === "detoure");
-  if (clean) return { type: "photo", src: clean.thumb_url ?? clean.url, fallback };
+  if (clean) {
+    const src = clean.thumb_url ?? clean.url;
+    const crop = CROPS[src];
+    return { type: "photo", src, fallback, ...(crop?.ar ? { crop } : {}) };
+  }
   // Les photos libres (prises en main, en magasin…) restent dans la galerie de la fiche : sur les cartes, elles
   // rompraient l'homogénéité du catalogue. Option conservée pour une photo libre de qualité studio (cover).
   return { type: "illustration", src: fallback };

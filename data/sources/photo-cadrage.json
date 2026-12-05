@@ -1,0 +1,460 @@
+{
+ "_about": "Zone utile des photos détourées (fractions de l'image), mesurée par scripts/photo-cadrage.ts. Sert uniquement au cadrage d'affichage.",
+ "cadrages": {
+  "https://images.icecat.biz/img/gallery_mediums/a498232e046991e43cd1e2b98e6edf6225597575.jpg": {
+   "x": 0.05,
+   "y": 0.05,
+   "w": 0.778,
+   "h": 0.846,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/06cc5ce2fcc0f59aad4dbf6b2dbf59a514f23098.jpg": {
+   "x": 0.01,
+   "y": 0.0271,
+   "w": 0.984,
+   "h": 0.9518,
+   "ar": 1.506
+  },
+  "https://images.icecat.biz/img/gallery_mediums/29a5843af2db1125a75055d3974b1fcc9dc33111.jpg": {
+   "x": 0.014,
+   "y": 0.052,
+   "w": 0.954,
+   "h": 0.852,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/6a85c63d769420d86c6a55ed69a77e09665813f6.jpg": {
+   "x": 0.0101,
+   "y": 0.012,
+   "w": 0.9749,
+   "h": 0.972,
+   "ar": 0.796
+  },
+  "https://images.icecat.biz/img/gallery_mediums/9deae92169ab41f58ca37428ff23abc63462d69e.jpg": {
+   "x": 0.05,
+   "y": 0.05,
+   "w": 0.886,
+   "h": 0.894,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/02b1e062351c7f51f7127e4e4c92b4fb1059f5d5.jpg": {
+   "x": 0.05,
+   "y": 0.05,
+   "w": 0.784,
+   "h": 0.842,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/12d5bc69e2b277564aa79f2099ce6fa896a0442d.jpg": {
+   "x": 0.0431,
+   "y": 0.036,
+   "w": 0.9067,
+   "h": 0.918,
+   "ar": 0.836
+  },
+  "https://images.icecat.biz/img/gallery/b7d45bc3701ecbe6ce118985fb9ee2de5ccff017.jpg": {
+   "x": 0.0516,
+   "y": 0.0437,
+   "w": 0.8995,
+   "h": 0.9149,
+   "ar": 0.846
+  },
+  "https://images.icecat.biz/img/gallery_mediums/f7b1beff4b888fc4026e3c7e2f2e0ffc73c278d3.jpg": {
+   "x": 0.0539,
+   "y": 0.046,
+   "w": 0.8946,
+   "h": 0.91,
+   "ar": 0.854
+  },
+  "https://images.icecat.biz/img/gallery_mediums/70daa7edc570d343d537e3832d3321da3f8044a5.jpg": {
+   "x": 0.0523,
+   "y": 0.044,
+   "w": 0.8955,
+   "h": 0.912,
+   "ar": 0.842
+  },
+  "https://images.icecat.biz/img/gallery_mediums/a0d6d2af1273f1ccab720f16ff895eba93abcaa8.jpg": {
+   "x": 0.026,
+   "y": 0.05,
+   "w": 0.824,
+   "h": 0.874,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery/4a6f330afd2aeeda8a935f8d96a51e0f03f8b374.jpg": {
+   "x": 0.0536,
+   "y": 0.0454,
+   "w": 0.8954,
+   "h": 0.9116,
+   "ar": 0.8458
+  },
+  "https://images.icecat.biz/img/gallery_mediums/452662bf5cca48510468f15a1ee0a0fc8b28cab8.jpg": {
+   "x": 0.0524,
+   "y": 0.044,
+   "w": 0.8952,
+   "h": 0.912,
+   "ar": 0.84
+  },
+  "https://images.icecat.biz/img/gallery_mediums/a3d9003cffe22a89c01f72427e7e70dfa16189ea.jpg": {
+   "x": 0.055,
+   "y": 0.044,
+   "w": 0.8923,
+   "h": 0.912,
+   "ar": 0.836
+  },
+  "https://images.icecat.biz/img/gallery_mediums/cd076317feaf821f3a2ab830e434b47d6cf4324a.jpg": {
+   "x": 0.0547,
+   "y": 0.044,
+   "w": 0.8905,
+   "h": 0.912,
+   "ar": 0.804
+  },
+  "https://images.icecat.biz/img/gallery_mediums/7d16d309e443eb8f0ca1e00beec601915a249ed7.jpg": {
+   "x": 0.256,
+   "y": 0.1078,
+   "w": 0.488,
+   "h": 0.7845,
+   "ar": 1.2531
+  },
+  "https://images.icecat.biz/img/gallery/102af5f891a86f46e910f355bacfde29c6e5786b.jpg": {
+   "x": 0.2548,
+   "y": 0.1096,
+   "w": 0.4904,
+   "h": 0.7842,
+   "ar": 1.25
+  },
+  "https://images.icecat.biz/img/gallery_mediums/2049cc13f183fbdb5cd79348edbfb7aeefa14364.jpg": {
+   "x": 0.053,
+   "y": 0.044,
+   "w": 0.894,
+   "h": 0.912,
+   "ar": 0.83
+  },
+  "https://images.icecat.biz/img/gallery_mediums/1fcfbb4913e3b183c001afebc9421f509452bb8f.jpg": {
+   "x": 0.053,
+   "y": 0.044,
+   "w": 0.894,
+   "h": 0.912,
+   "ar": 0.83
+  },
+  "https://images.icecat.biz/img/gallery_mediums/efdee8ee474d266e8907b3f29c8a042697d12ca6.jpg": {
+   "x": 0.0551,
+   "y": 0.044,
+   "w": 0.8897,
+   "h": 0.912,
+   "ar": 0.798
+  },
+  "https://images.icecat.biz/img/gallery_mediums/955d89d83d73cc456d5d75851c32b8f77f3900d9.jpg": {
+   "x": 0.079,
+   "y": 0.064,
+   "w": 0.8444,
+   "h": 0.876,
+   "ar": 0.81
+  },
+  "https://images.icecat.biz/img/gallery/24ed681f1c45deb5ebc4e519e9710171ff030f0d.jpg": {
+   "x": 0.0535,
+   "y": 0.0449,
+   "w": 0.8957,
+   "h": 0.9124,
+   "ar": 0.8404
+  },
+  "https://images.icecat.biz/img/gallery_mediums/b626ba75cd77650a0ce55c1bc4167f495423133a.jpg": {
+   "x": 0.0535,
+   "y": 0.044,
+   "w": 0.8929,
+   "h": 0.912,
+   "ar": 0.822
+  },
+  "https://images.icecat.biz/img/gallery_mediums/50a9e8e96515cd3c4b7cb803510afb8916327731.jpg": {
+   "x": 0.0558,
+   "y": 0.044,
+   "w": 0.8883,
+   "h": 0.912,
+   "ar": 0.788
+  },
+  "https://images.icecat.biz/img/gallery/8293d33bbb4be8d9eefd398990a27f6beaf1f55e.jpg": {
+   "x": 0.055,
+   "y": 0.044,
+   "w": 0.895,
+   "h": 0.916,
+   "ar": 0.8
+  },
+  "https://images.icecat.biz/img/gallery_mediums/a00a70702c8c60785402ccf0a732dd7b8f37b30f.jpg": {
+   "x": 0.0547,
+   "y": 0.044,
+   "w": 0.8905,
+   "h": 0.912,
+   "ar": 0.804
+  },
+  "https://images.icecat.biz/img/gallery_mediums/ce3d5a3d3b36c85c37ad9d6bdc2039be1bf75b3c.jpg": {
+   "x": 0.0553,
+   "y": 0.044,
+   "w": 0.8894,
+   "h": 0.912,
+   "ar": 0.796
+  },
+  "https://images.icecat.biz/img/gallery/81162be5d21f8521bd345928dbfb05ac53815832.jpg": {
+   "x": 0.0565,
+   "y": 0.0481,
+   "w": 0.8911,
+   "h": 0.9071,
+   "ar": 0.7949
+  },
+  "https://images.icecat.biz/img/gallery_mediums/ca3c97c9e68448713448c4399d7512fa8db34d3d.jpg": {
+   "x": 0.055,
+   "y": 0.044,
+   "w": 0.89,
+   "h": 0.912,
+   "ar": 0.8
+  },
+  "https://images.icecat.biz/img/gallery_mediums/9d0d1777cabd2df642313e5816317421fbb7efc1.jpg": {
+   "x": 0.0553,
+   "y": 0.044,
+   "w": 0.8894,
+   "h": 0.912,
+   "ar": 0.796
+  },
+  "https://images.icecat.biz/img/gallery_mediums/91a3bef766f851cf5c9801c6c5b677713b28a5ec.jpg": {
+   "x": 0.0521,
+   "y": 0.046,
+   "w": 0.8957,
+   "h": 0.912,
+   "ar": 0.844
+  },
+  "https://images.icecat.biz/img/gallery/c41db97196ef397720f9f907a9c4a21aadba7aba.jpg": {
+   "x": 0.2685,
+   "y": 0.1507,
+   "w": 0.4658,
+   "h": 0.7021,
+   "ar": 1.25
+  },
+  "https://images.icecat.biz/img/gallery/1089d0a111095b607c6a493182062074db35ccd1.jpg": {
+   "x": 0.0446,
+   "y": 0.0438,
+   "w": 0.9131,
+   "h": 0.9147,
+   "ar": 0.9816
+  },
+  "https://images.icecat.biz/img/gallery/5310ff1f8d856c5c4b66e1112fc02acce42463b8.jpg": {
+   "x": 0.0574,
+   "y": 0.0438,
+   "w": 0.8907,
+   "h": 0.9147,
+   "ar": 0.8009
+  },
+  "https://images.icecat.biz/img/gallery_mediums/dbc60391acc0fa1139b16a2db117dad24e169e6b.jpg": {
+   "x": 0.282,
+   "y": 0.1021,
+   "w": 0.434,
+   "h": 0.7958,
+   "ar": 1.5015
+  },
+  "https://images.icecat.biz/img/gallery_mediums/b194d64aea793ffe918fc4ac5ae030377357668b.jpg": {
+   "x": 0.266,
+   "y": 0.14,
+   "w": 0.468,
+   "h": 0.7175,
+   "ar": 1.25
+  },
+  "https://images.icecat.biz/img/gallery_mediums/e0c9eadc8fa46f811219e9eac00e1d3e2f62b916.jpg": {
+   "x": 0.0636,
+   "y": 0.044,
+   "w": 0.8728,
+   "h": 0.912,
+   "ar": 0.692
+  },
+  "https://images.icecat.biz/img/gallery_mediums/583ca59d7f02bb004bf9e6c147f7fea97b16e6f1.jpg": {
+   "x": 0.0554,
+   "y": 0.046,
+   "w": 0.8916,
+   "h": 0.91,
+   "ar": 0.83
+  },
+  "https://images.icecat.biz/img/gallery_mediums/8db230fc188a07238dac10bcce139f7251cb8103.jpg": {
+   "x": 0.0528,
+   "y": 0.044,
+   "w": 0.8945,
+   "h": 0.912,
+   "ar": 0.834
+  },
+  "https://images.icecat.biz/img/gallery_mediums/27f20fda8e20953d8484588440fdcfea7a0a1245.jpg": {
+   "x": 0.05,
+   "y": 0.05,
+   "w": 0.886,
+   "h": 0.89,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/e9247577b5fa0372d639215362bbcd02bf84afe6.jpg": {
+   "x": 0.0524,
+   "y": 0.044,
+   "w": 0.8952,
+   "h": 0.912,
+   "ar": 0.84
+  },
+  "https://images.icecat.biz/img/gallery_mediums/30d4829d3159d7352a9a4ad9a62f10de6c0e0d2b.jpg": {
+   "x": 0.0833,
+   "y": 0.044,
+   "w": 0.8333,
+   "h": 0.912,
+   "ar": 0.528
+  },
+  "https://images.icecat.biz/img/gallery_mediums/a51a66865afea1a740fb4b1652f8e0328323d4e2.jpg": {
+   "x": 0.084,
+   "y": 0.044,
+   "w": 0.8321,
+   "h": 0.912,
+   "ar": 0.524
+  },
+  "https://images.icecat.biz/img/gallery/76858f94b257f687414492d1fa058acf39c9c508.jpg": {
+   "x": 0.0547,
+   "y": 0.0437,
+   "w": 0.8942,
+   "h": 0.9155,
+   "ar": 0.7988
+  },
+  "https://images.icecat.biz/img/gallery_mediums/666f01272dd8e8c3e820b3a5b87454be4efe8937.jpg": {
+   "x": 0.0575,
+   "y": 0.044,
+   "w": 0.8875,
+   "h": 0.912,
+   "ar": 0.8
+  },
+  "https://images.icecat.biz/img/gallery_mediums/5f4cb1852a69bc164371abd37b0a93214b4af57a.jpg": {
+   "x": 0.0539,
+   "y": 0.046,
+   "w": 0.8922,
+   "h": 0.91,
+   "ar": 0.816
+  },
+  "https://images.icecat.biz/img/gallery_mediums/ddbcb5488774c541a4aa4156b77ebb00e8efade4.jpg": {
+   "x": 0.0551,
+   "y": 0.044,
+   "w": 0.8897,
+   "h": 0.912,
+   "ar": 0.798
+  },
+  "https://images.icecat.biz/img/gallery/4d273145c175d4b0ab0d80261333423e7bd19900.jpg": {
+   "x": 0.061,
+   "y": 0.0448,
+   "w": 0.8821,
+   "h": 0.9134,
+   "ar": 0.7343
+  },
+  "https://images.icecat.biz/img/gallery_mediums/ae40dab7b6a8a3df6fca2fddc693582f611248a7.jpg": {
+   "x": 0.0587,
+   "y": 0.044,
+   "w": 0.8827,
+   "h": 0.912,
+   "ar": 0.75
+  },
+  "https://images.icecat.biz/img/gallery_mediums/ad0a0e916782273a1db06063a945be2c14bbed82.jpg": {
+   "x": 0.0576,
+   "y": 0.044,
+   "w": 0.8848,
+   "h": 0.912,
+   "ar": 0.764
+  },
+  "https://images.icecat.biz/img/gallery_mediums/829b5ef4ce209d0e01d35fadca2e3e9783dd9b9e.jpg": {
+   "x": 0.174,
+   "y": 0.108,
+   "w": 0.652,
+   "h": 0.784,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/bcfd130bc75b6f049af122d0356bdf95cdf75de0.jpg": {
+   "x": 0.15,
+   "y": 0.078,
+   "w": 0.7,
+   "h": 0.844,
+   "ar": 1
+  },
+  "https://images.icecat.biz/img/gallery_mediums/902e0f229c2dd7edfa894a5c3b036d662ee4c4d7.jpg": {
+   "x": 0.045,
+   "y": 0.044,
+   "w": 0.91,
+   "h": 0.912,
+   "ar": 0.978
+  },
+  "https://images.icecat.biz/img/gallery_mediums/18dd13982919fc28b891b37af19b82a074267bb6.jpg": {
+   "x": 0.0833,
+   "y": 0.044,
+   "w": 0.8333,
+   "h": 0.912,
+   "ar": 0.528
+  },
+  "https://images.icecat.biz/img/gallery_mediums/5411cf22231ea3e558386be0be9c57b61ad13177.jpg": {
+   "x": 0.0808,
+   "y": 0.042,
+   "w": 0.8462,
+   "h": 0.928,
+   "ar": 0.52
+  },
+  "https://images.icecat.biz/img/gallery_mediums/f63b7bc9a17cf0d00fda461edb88163675dcb9f8.jpg": {
+   "x": 0.0885,
+   "y": 0.044,
+   "w": 0.8269,
+   "h": 0.912,
+   "ar": 0.52
+  },
+  "https://images.icecat.biz/img/gallery_mediums/a7356a82d64ec0a0406e2700774dd011687b7385.jpg": {
+   "x": 0.0863,
+   "y": 0.044,
+   "w": 0.8275,
+   "h": 0.912,
+   "ar": 0.51
+  },
+  "https://images.icecat.biz/img/gallery/d8338a14fcc0d817ea95caeb6202ee919441380b.jpg": {
+   "x": 0.08,
+   "y": 0.0383,
+   "w": 0.84,
+   "h": 0.9282,
+   "ar": 0.9569
+  },
+  "https://images.icecat.biz/img/gallery_mediums/1f37f7d1dd4d8a14967b2d1c218ec0b90612000d.jpg": {
+   "x": 0.278,
+   "y": 0.1175,
+   "w": 0.438,
+   "h": 0.765,
+   "ar": 1.25
+  },
+  "https://images.icecat.biz/img/gallery_mediums/320bca621b2c1ca00fde37aa345dd694de07d434.jpg": {
+   "x": 0.0499,
+   "y": 0.044,
+   "w": 0.9002,
+   "h": 0.912,
+   "ar": 0.882
+  },
+  "https://images.icecat.biz/img/gallery_mediums/f40c61b0a14f88daa96ca8edd2d6f5868c7c05db.jpg": {
+   "x": 0.0507,
+   "y": 0.036,
+   "w": 0.8958,
+   "h": 0.926,
+   "ar": 0.71
+  },
+  "https://images.icecat.biz/img/gallery_mediums/9c8fbc53bd1b618250011c0b4e95fd5aa4e0a9b6.jpg": {
+   "x": 0.354,
+   "y": 0.039,
+   "w": 0.292,
+   "h": 0.9249,
+   "ar": 1.5015
+  },
+  "https://images.icecat.biz/img/gallery/6218574340d1297dc798ee9d89c81be1b0f80d51.jpg": {
+   "x": 0.0593,
+   "y": 0.0454,
+   "w": 0.8868,
+   "h": 0.9114,
+   "ar": 0.8013
+  },
+  "https://images.icecat.biz/img/gallery_mediums/eadfd088cd0447a29acda79c6f56789717e1028a.jpg": {
+   "x": 0.342,
+   "y": 0,
+   "w": 0.314,
+   "h": 1,
+   "ar": 1.5015
+  },
+  "https://images.icecat.biz/img/gallery_mediums/3a0ab49f5c45115fd6082d4bcce26111237ae7b9.jpg": {
+   "x": 0.252,
+   "y": 0.024,
+   "w": 0.496,
+   "h": 0.952,
+   "ar": 1.5015
+  }
+ }
+}
