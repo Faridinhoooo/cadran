@@ -90,7 +90,8 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   ];
   const specRows: DiffRow[] = KEYS.map(([group, k, label]) => ({
     group, label,
-    values: items.map((i) => (k === "ram_gb" && i.sel?.ram_gb ? specText(k, i.sel.ram_gb) : specText(k, i.specs[k]))),
+    values: items.map((i) => (k === "ram_gb" && i.sel?.ram_gb ? specText(k, i.sel.ram_gb)
+      : k === "ip" && i.specs.ip == null && i.specs.ip_aucun === true ? "Aucun indice IP déclaré" : specText(k, i.specs[k]))),
   }));
   // Prix d'abord, puis les lignes liées à la priorité (photo avant processeur, suivi en tête pour la longévité…).
   const focus = answers ? PRIORITY_GROUP[answers.priorities[0]] : undefined;

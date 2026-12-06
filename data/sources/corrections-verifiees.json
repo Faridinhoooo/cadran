@@ -3907,6 +3907,50 @@
       "relu_le": "2026-12-06",
       "niveau": "officiel",
       "motif": "Lot de recherches manuelles n°4 (2026-12-06) : champ vide complété ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "xiaomi-mix-flip",
+      "key": "ip",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": "IP54",
+      "citation": "Indice IP54 confirmé par la FAQ officielle Xiaomi France (correction ciblée du lot de recherches manuelles n°4).",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-378774/",
+      "relu_le": "2026-12-06",
+      "niveau": "officiel",
+      "motif": "Correction ciblée lot n°4 (2026-12-06) : champ vide complété depuis une source officielle ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "samsung-galaxy-a15",
+      "key": "ip_aucun",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Aucun indice IP déclaré pour le Galaxy A15 4G (source éditoriale, correction ciblée du lot de recherches manuelles n°4). Aucun indice n'est déduit : le champ ip reste vide.",
+      "source_url": "https://www.dxomark.com/smartphones/Samsung/Galaxy-A15-LTE",
+      "relu_le": "2026-12-06",
+      "niveau": "editorial",
+      "motif": "Correction ciblée lot n°4 (2026-12-06) : distingue « aucun indice IP déclaré » d'une information inconnue ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "samsung-galaxy-a15-5g",
+      "key": "ip_aucun",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Aucun indice IP déclaré pour le Galaxy A15 5G (source éditoriale, correction ciblée du lot de recherches manuelles n°4). Aucun indice n'est déduit : le champ ip reste vide.",
+      "source_url": "https://www.androidauthority.com/samsung-galaxy-a15-5g-review-3433779/",
+      "relu_le": "2026-12-06",
+      "niveau": "editorial",
+      "motif": "Correction ciblée lot n°4 (2026-12-06) : distingue « aucun indice IP déclaré » d'une information inconnue ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "samsung-galaxy-a25-5g",
+      "key": "ip_aucun",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Aucun indice IP déclaré pour le Galaxy A25 5G (source éditoriale, correction ciblée du lot de recherches manuelles n°4). Aucun indice n'est déduit : le champ ip reste vide.",
+      "source_url": "https://www.frandroid.com/marques/samsung/1969450_test-samsung-galaxy-a25",
+      "relu_le": "2026-12-06",
+      "niveau": "editorial",
+      "motif": "Correction ciblée lot n°4 (2026-12-06) : distingue « aucun indice IP déclaré » d'une information inconnue ; appliqué seulement si le champ est encore vide."
     }
   ]
 }

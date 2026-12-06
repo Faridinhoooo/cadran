@@ -238,6 +238,11 @@ export default async function Page({ params, searchParams }: Params) {
   type Row = { value: string; kind: SpecRow["kind"] | null; level: string | null; url: string | null; checked: string | null };
   const row = (key: string): Row => {
     const none: Row = { value: NR, kind: null, level: null, url: null, checked: null };
+    // « Aucun indice IP déclaré » (champ ip_aucun) se distingue d'un indice inconnu ; le champ ip reste vide.
+    if (key === "ip" && !specRow("ip", "annonce") && specs.ip_aucun === true) {
+      const n = specRow("ip_aucun", "annonce");
+      return { value: "Aucun indice IP déclaré", kind: "annonce", level: n?.level ?? "editorial", url: n?.source_url ?? null, checked: n?.checked_at ?? null };
+    }
     if (key === "storage") {
       if (!configs.length) return none;
       const off = specRow("height_mm", "annonce");
