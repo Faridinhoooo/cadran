@@ -11,6 +11,190 @@
       "source_url": "https://store.google.com/fr/product/pixel_10_pro_fold_specs?hl=fr",
       "relu_le": "2026-12-05",
       "citation": "Capacités listées sur Google Store France : 256 Go, 512 Go, 1 To (lot de preuves questionnaire n°1 ; « 1 To = 1000 Go » converti selon la convention interne 1024)."
+    },
+    {
+      "model_id": "google-pixel-9-pro-fold",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.01net.com/tests/google-pixel-9-pro-fold-fiche-technique-68670.html",
+      "relu_le": "2026-12-06",
+      "citation": "Deux capacités commercialisées : 256 et 512 Go. | Recoupement : https://www.frandroid.com/test/2325188_test-google-pixel-9-pro-fold (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "motorola-moto-g56-5g",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.boulanger.com/ref/1223808",
+      "relu_le": "2026-12-06",
+      "citation": "Modèle français 256 Go. | Recoupement : https://www.fnac.com/Motorola-Moto-G56-5G-smartphone-double-SIM-RAM-8-Go-Memoire-interne-256-Go-microSD-slot-Ecran-LCD-6-72-2400-x-1080-pixels-120-Hz-2x-cameras-arriere-50-MP-8-MP-front-camera-32-MP-pantone-aneth/a21672504/w-4 (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "motorola-moto-g75-5g",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://en-us.support.motorola.com/app/answers/detail/a_id/183642/~/moto-g75-5g---sp%C3%A9cifications",
+      "relu_le": "2026-12-06",
+      "citation": "Stockage interne 256 Go. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "motorola-edge-70",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.frandroid.com/marques/motorola/2859201_test-motorola-edge-70-de-trop-gros-sacrifices-pour-quelques-millimetres-et-quelques-grammes-de-moins",
+      "relu_le": "2026-12-06",
+      "citation": "Version française unique 512 Go. | Recoupement : https://www.01net.com/tests/test-motorola-edge-70-finesse-et-performance-mais-pas-a-nimporte-quel-prix.html (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "motorola-edge-70-fusion",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://www.01net.com/tests/motorola-edge-70-fusion-fiche-technique-69313.html",
+      "relu_le": "2026-12-06",
+      "citation": "Capacités listées ; disponibilité exacte à vérifier selon le vendeur français. (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "motorola-signature",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/190751",
+      "relu_le": "2026-12-06",
+      "citation": "Stockage 512 Go. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "motorola-signature-27",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/motorola-signature/motorola-signature-27/pmipmka46mm?pn=PBEB0003SE",
+      "relu_le": "2026-12-06",
+      "citation": "Configuration française 12/512 Go ; autres capacités non confirmées en France. | Recoupement : https://www.frandroid.com/marques/3337743_a-peine-lance-le-motorola-signature-27-est-deja-en-promotion-chez-orange (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "nothing-phone-3",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.01net.com/tests/test-nothing-phone-3-avis-smartphone.html",
+      "relu_le": "2026-12-06",
+      "citation": "Deux configurations 256 et 512 Go. | Recoupement : https://www.frandroid.com/produits/smartphones/nothing/2716719-nothing-phone-3 (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "oneplus-nord-4",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.oneplus.com/fr/nord-4/specs",
+      "relu_le": "2026-12-06",
+      "citation": "Configurations 256 et 512 Go. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "oneplus-nord-5",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.01net.com/tests/oneplus-nord-5-fiche-technique-68962.html",
+      "relu_le": "2026-12-06",
+      "citation": "Capacités 256 et 512 Go. (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "oneplus-nord-ce5",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://www.01net.com/tests/oneplus-nord-ce-5-fiche-technique-69178.html/",
+      "relu_le": "2026-12-06",
+      "citation": "Capacités 128 et 256 Go. (lot de recherches manuelles n°4, source éditoriale)"
+    },
+    {
+      "model_id": "realme-12-pro-plus-5g",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://www.realme.com/fr/realme-12-pro-plus/specs",
+      "relu_le": "2026-12-06",
+      "citation": "ROM 128 ou 256 Go selon fiche France. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "realme-14t-5g",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://www.realme.com/fr/realme-14t-5g/specs",
+      "relu_le": "2026-12-06",
+      "citation": "ROM 128 ou 256 Go selon fiche France. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "realme-16-pro-5g",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.realme.com/fr/realme-16-pro-5g/specs",
+      "relu_le": "2026-12-06",
+      "citation": "Configurations de stockage France : 256 et 512 Go. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "realme-16-pro-plus-5g",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.realme.com/fr/realme-16-pro-plus-5g/specs",
+      "relu_le": "2026-12-06",
+      "citation": "Configurations de stockage France : 256 et 512 Go. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "realme-gt-8-pro",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.realme.com/fr/realme-gt-8-pro/specs ; https://realmeshop.fr/realme-gt-8-pro/",
+      "relu_le": "2026-12-06",
+      "citation": "Version France jusqu’à 512 Go, boutique française et fiche constructeur. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "realme-note-50",
+      "stockage_go": [
+        64,
+        128
+      ],
+      "source_url": "https://www.realme.com/fr/realme-note50/specs",
+      "relu_le": "2026-12-06",
+      "citation": "ROM 64/128 Go, extension microSD jusqu’à 2 To. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "vivo-x300-pro",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.vivo.com/eu/products/param/x300-pro",
+      "relu_le": "2026-12-06",
+      "citation": "Configuration européenne 16 Go RAM + 512 Go ROM. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "vivo-x300-ultra",
+      "stockage_go": [
+        1024
+      ],
+      "source_url": "https://www.vivo.com/eu/products/param/x300-ultra",
+      "relu_le": "2026-12-06",
+      "citation": "Configuration européenne 16 Go RAM + 1 To ROM. (lot de recherches manuelles n°4)"
     }
   ],
   "en_attente": [
