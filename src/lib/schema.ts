@@ -81,6 +81,20 @@ CREATE TABLE IF NOT EXISTS support (
   checked_at TEXT
 );
 
+-- Provenance champ par champ des compléments de support (data/sources/support-complements.json) :
+-- source, niveau, périmètre (marché, programme, cadence observée) et justificatif de chaque valeur appliquée.
+CREATE TABLE IF NOT EXISTS support_complements (
+  model_id TEXT NOT NULL REFERENCES models(id),
+  field TEXT NOT NULL,               -- security_frequency | upgrade_count | upgrade_commitment | security_years
+  value TEXT NOT NULL,               -- JSON
+  level TEXT NOT NULL,               -- officiel | editorial
+  scope TEXT,
+  source_url TEXT NOT NULL,
+  citation TEXT NOT NULL,
+  checked_at TEXT NOT NULL,
+  PRIMARY KEY (model_id, field)
+);
+
 CREATE TABLE IF NOT EXISTS media (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   model_id TEXT NOT NULL REFERENCES models(id),

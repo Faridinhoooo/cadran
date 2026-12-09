@@ -195,6 +195,28 @@
       "source_url": "https://www.vivo.com/eu/products/param/x300-ultra",
       "relu_le": "2026-12-06",
       "citation": "Configuration européenne 16 Go RAM + 1 To ROM. (lot de recherches manuelles n°4)"
+    },
+    {
+      "model_id": "google-pixel-11-pro",
+      "stockage_go": [
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-06",
+      "citation": "Google Store France liste les trois couples RAM/stockage. [Ne pas créer EAN ou prix ; vérifier convention 1 To.] (lot de recherches n°24)"
+    },
+    {
+      "model_id": "google-pixel-11-pro-xl",
+      "stockage_go": [
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
+      "relu_le": "2026-12-06",
+      "citation": "Google Store France liste les trois couples RAM/stockage. [Ne pas créer EAN ou prix ; vérifier convention 1 To.] (lot de recherches n°24)"
     }
   ],
   "en_attente": [

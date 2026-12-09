@@ -27,6 +27,7 @@ import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
 import { importXiaomiArchive } from "./xiaomi-archive";
 import { suspectSpecs } from "./spec-guard";
 import { applyCorrections, readCorrections } from "./corrections";
+import { applySupportComplements, readSupportComplements } from "./support-complements";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { OFFER_ADAPTERS } from "./offer-adapters";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
@@ -1400,6 +1401,15 @@ async function main() {
     }
     run.finish();
     console.log(`[Capacités vérifiées] ${run.stats.added} capacité(s) ajoutée(s)${run.stats.notes.length ? " ; " + run.stats.notes.join(" ; ") : ""}`);
+  }
+  // Compléments de support logiciel (data/sources/support-complements.json) : champs vides seulement, provenance conservée.
+  {
+    const run = startRun(db, "Compléments de support (data/sources/support-complements.json)");
+    const r = applySupportComplements(db, readSupportComplements());
+    run.stats.updated = r.applied.length;
+    run.stats.notes.push(`${r.applied.length} appliqué(s), ${r.already.length} déjà appliqué(s), ${r.filled.length} champ(s) déjà renseigné(s), ${r.absent.length} pour un modèle absent, ${r.pending.length} en attente`);
+    run.finish();
+    console.log(`[Compléments de support] ${run.stats.notes.join(" ; ")}`);
   }
   if (want("media")) await importMedia(db);
   // Photos libres validées (liste versionnée) : importées à chaque build, y compris sans l'étape « media ».

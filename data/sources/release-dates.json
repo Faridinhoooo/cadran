@@ -358,6 +358,203 @@
       "level": "officiel",
       "quote": "Base EPREL de la Commission européenne, fiche n° 2284542 (Samsung, modèle SM-F761B, marque vérifiée) : début de mise sur le marché de l'UE déclaré le 11-07-2025, disponibilité dans tous les pays UE/EEE (« ALL ») ; consultée via l'API officielle le 03-12-2026 (mois retenu)",
       "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2284542"
+    },
+    "redmi-15-5g": {
+      "date": "2025-08-08",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Date de lancement déclarée par la FAQ France. [Date de lancement selon FAQ ; jour de première vente locale non établi.] (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/support/faq/details/KA-902252/)",
+      "url": "https://www.mi.com/fr/support/faq/details/KA-904535/",
+      "checked": "2026-12-07"
+    },
+    "redmi-15c-5g": {
+      "date": "2025-09",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Les deux FAQ s’accordent sur septembre 2025 mais divergent sur le jour (15/19). [Précision au mois uniquement.] (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/support/faq/details/KA-909795/)",
+      "url": "https://www.mi.com/fr/support/faq/details/KA-897024/",
+      "checked": "2026-12-07"
+    },
+    "xiaomi-17": {
+      "date": "2026-02-28",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Date de lancement annoncée, offre de lancement française le même jour. (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/support/terms/xiaomi-17-series/)",
+      "url": "https://www.mi.com/fr/support/faq/details/KA-1033571/",
+      "checked": "2026-12-07"
+    },
+    "xiaomi-17-ultra": {
+      "date": "2026-02-28",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Date de lancement annoncée, offre de lancement française le même jour. (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/support/terms/xiaomi-17-series/)",
+      "url": "https://www.mi.com/fr/support/faq/details/KA-1030139/",
+      "checked": "2026-12-07"
+    },
+    "honor-600": {
+      "date": "2026-04",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Le guide constructeur précise le lancement en France en avril 2026. [Précision au mois uniquement.] (lot de recherches n°24)",
+      "url": "https://www.honor.com/fr/shop/buying-guide/introducing-honor-600-series/",
+      "checked": "2026-12-07"
+    },
+    "honor-600-pro": {
+      "date": "2026-04",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Le guide constructeur précise le lancement en France en avril 2026. [Précision au mois uniquement.] (lot de recherches n°24)",
+      "url": "https://www.honor.com/fr/shop/buying-guide/introducing-honor-600-series/",
+      "checked": "2026-12-07"
+    },
+    "honor-magic8-lite": {
+      "date": "2026-01-15",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Date de lancement officielle française. (lot de recherches n°24 ; source complémentaire : https://www.honor.com/fr/phones/honor-magic8-lite/buy/)",
+      "url": "https://www.honor.com/fr/shop/buying-guide/introducing-honor-magic8-lite/",
+      "checked": "2026-12-07"
+    },
+    "honor-magic8-pro": {
+      "date": "2026-01-29",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Date de disponibilité française confirmée par HONOR. (lot de recherches n°24 ; source complémentaire : https://www.honor.com/fr/phones/honor-magic8-pro/buy/)",
+      "url": "https://www.honor.com/fr/shop/buying-guide/introducing-honor-magic8-pro/",
+      "checked": "2026-12-07"
+    },
+    "realme-14-pro-5g": {
+      "date": "2025-03-25",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "ecranmobile.fr",
+          "url": "https://www.ecranmobile.fr/realme-revele-son-plan-strategique-triennal-et-sa-serie-14-Pro-au-MWC-2025_a77716.html",
+          "says": "Disponibilité distributeurs annoncée pour le 25 mars, lancement français confirmé le 26 mars ; précommande le 3 mars. (lot de recherches n°24, relu le 2026-12-07)"
+        },
+        {
+          "name": "servicesmobiles.fr",
+          "url": "https://www.servicesmobiles.fr/realme-debarque-en-france-avec-la-serie-14-pro-des-32999-e-et-une-strategie-de-conquete-affirmee-104389",
+          "says": "Disponibilité distributeurs annoncée pour le 25 mars, lancement français confirmé le 26 mars ; précommande le 3 mars. (lot de recherches n°24, relu le 2026-12-07)"
+        }
+      ]
+    },
+    "redmi-note-15-pro": {
+      "date": "2026-01-15",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "FAQ française : date de sortie du modèle Redmi Note 15 Pro 4G le 15 janvier 2026. (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/product/redmi-note-15-pro/specs/)",
+      "url": "https://www.mi.com/fr/support/faq/details/KA-998267/",
+      "checked": "2026-12-07"
+    },
+    "oppo-find-x9-ultra": {
+      "date": "2026-05-05",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "clubic.com",
+          "url": "https://www.clubic.com/actualite-609904-oppo-find-x9-ultra-le-smartphone-de-tous-les-superlatifs-est-enfin-disponible-en-france.html",
+          "says": "Commercialisation effective le 5 mai 2026 ; précommande le 21 avril. (lot de recherches n°24, relu le 2026-12-07)"
+        },
+        {
+          "name": "ariase.com",
+          "url": "https://www.ariase.com/mobile/telephone/actualite/c-est-le-meilleur-smartphone-au-monde-d-apres-cet-expert",
+          "says": "Commercialisation effective le 5 mai 2026 ; précommande le 21 avril. (lot de recherches n°24, relu le 2026-12-07)"
+        }
+      ]
+    },
+    "oppo-a5-pro-5g": {
+      "date": "2025-05-07",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "lesmobiles.com",
+          "url": "https://www.lesmobiles.com/actualite/oppo-a5-pro-un-smartphone-robuste-et-polyvalent-pour-les-usages-intensifs",
+          "says": "Lancement français des variantes 4G et 5G le 7 mai selon LesMobiles ; disponibilité ultérieure confirmée. (lot de recherches n°24, relu le 2026-12-07)"
+        },
+        {
+          "name": "leparisien.fr",
+          "url": "https://www.leparisien.fr/guide-shopping/high-tech/smartphones/oppo-a5-pro-le-nouveau-smartphone-solide-et-endurant-doppo-est-disponible-pour-moins-de-200-euros-27-05-2025-CEMP43WFRRBQFMQD3JP3EWXWCU.php",
+          "says": "Lancement français des variantes 4G et 5G le 7 mai selon LesMobiles ; disponibilité ultérieure confirmée. (lot de recherches n°24, relu le 2026-12-07)"
+        }
+      ]
+    },
+    "realme-16-pro-5g": {
+      "date": "2026-03-17",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "justgeek.fr",
+          "url": "https://www.justgeek.fr/test-realme-16-pro-148050/",
+          "says": "Commercialisation française annoncée le 17 mars ; LesMobiles confirme la disponibilité de la finition violette. (lot de recherches n°24, relu le 2026-12-07)"
+        },
+        {
+          "name": "lesmobiles.com",
+          "url": "https://www.lesmobiles.com/actualite/realme-16-pro-5g-decouvrez-le-roi-du-rapport-qualite-prix-et-ou-l-acheter-au-meilleur-prix",
+          "says": "Commercialisation française annoncée le 17 mars ; LesMobiles confirme la disponibilité de la finition violette. (lot de recherches n°24, relu le 2026-12-07)"
+        }
+      ]
+    },
+    "redmi-note-17": {
+      "date": "2026-09-17",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Offre française de lancement accessible dès le 17 septembre pour la version 6/256 Go. [Date de première offre documentée, pas de généralisation à toutes les variantes.] (lot de recherches n°24 ; source complémentaire : https://www.mi.com/fr/product/redmi-note-17/specs/)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-17-series-launch/",
+      "checked": "2026-12-07"
+    },
+    "redmi-note-15": {
+      "date": "2026-01-15",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Promotion française de lancement débutant le 15 janvier, concordante avec la FAQ du modèle 4G. (lot de recherches n°24 ; source complémentaire : https://www.mi.com/uk/support/faq/details/KA-651617/)",
+      "url": "https://www.mi.com/fr/support/terms/redmi-note-15-series/",
+      "checked": "2026-12-07"
+    },
+    "samsung-galaxy-a18": {
+      "date": "2026-09-15",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Communiqué français daté du 15 septembre 2026 indiquant une disponibilité immédiate. [Date de disponibilité annoncée en France, pas la mise sur le marché réglementaire.] (lot de recherches n°24)",
+      "url": "https://news.samsung.com/fr/samsung-annonce-le-galaxy-a18-un-smartphone-dote-dia-qui-accompagne-les-usages-du-quotidien",
+      "checked": "2026-12-07"
+    },
+    "oppo-reno14-fs-5g": {
+      "date": "2025-10-09",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "journaldugeek.com",
+          "url": "https://www.journaldugeek.com/test/test-oppo-reno14-fs-5g-quelles-evolutions-si-tot-apres-son-predecesseur/",
+          "says": "Le test français indique le 9 octobre 2025 comme date de disponibilité du Reno14 FS 5G. (lot de recherches n°24, relu le 2026-12-07)"
+        },
+        {
+          "name": "oppo.com",
+          "url": "https://www.oppo.com/fr/store/events/launch/reno-14-series-launch-event-subscribe-tc",
+          "says": "Le test français indique le 9 octobre 2025 comme date de disponibilité du Reno14 FS 5G. (lot de recherches n°24, relu le 2026-12-07)"
+        }
+      ]
+    },
+    "xiaomi-17t-pro": {
+      "date": "2026-05-28",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "Conditions de lancement Xiaomi France : offre à partir du 28 mai 2026 à 14 h, modèle éligible. [Date de disponibilité commerciale via Xiaomi France, non date de mise sur le marché UE.] (lot de recherches n°24)",
+      "url": "https://www.mi.com/fr/support/terms/xiaomi-17t-series-launch/",
+      "checked": "2026-12-07"
+    },
+    "redmi-a7-pro": {
+      "date": "2026-04-01",
+      "scope": "monde",
+      "level": "officiel",
+      "quote": "La FAQ constructeur donne le 1er avril 2026 comme date de sortie. [Périmètre mondial. La première vente en France reste à confirmer.] (inventaire actualisé du 2026-12-07 ; source complémentaire : https://www.mi.com/fr/product/redmi-a7-pro/specs/)",
+      "url": "https://www.mi.com/global/support/faq/details/KA-686040/",
+      "checked": "2026-12-07"
     }
   },
   "sans_date": {

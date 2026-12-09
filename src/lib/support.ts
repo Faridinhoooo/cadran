@@ -190,6 +190,10 @@ export type SupportKind = "officiel" | "absence_verifiee" | "non_verifie";
 export function supportStatus(s: SupportRow | null): { kind: SupportKind; label: string; help: string } {
   if (s?.level === "officiel" && !s.security_end && s.security_years)
     return { kind: "officiel", label: `${yearsLabel(s.security_years)} annoncés par le fabricant`, help: "Durée publiée sur la page officielle, sans date de départ ni échéance : le temps restant reste à vérifier." };
+  if (s?.level === "officiel" && !s.security_end && !s.security_years && !s.upgrade_end)
+    return { kind: "officiel", label: "Engagement officiel publié, sans échéance", help: "Le fabricant publie un engagement de mises à jour, mais ni durée ni date de fin des correctifs de sécurité : le temps restant reste à vérifier." };
+  if (s?.level === "editorial")
+    return { kind: "non_verifie", label: "Engagement rapporté par la presse", help: "Engagement relevé dans un test ou un article de presse, pas encore confirmé sur une page officielle du constructeur." };
   if (s?.level === "officiel")
     return { kind: "officiel", label: "Engagement officiel vérifié", help: "Échéance calculée à partir d'une page officielle du constructeur, relevée à la date indiquée." };
   if (s?.level === "autorise")
