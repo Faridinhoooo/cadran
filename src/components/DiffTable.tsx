@@ -6,13 +6,15 @@ export interface DiffRow {
   group: string;
   label: string;
   values: string[];
+  /** Meilleure valeur de la ligne (mise en couleur du modèle). */
+  win?: boolean[];
 }
 
 /**
  * Tableau comparatif. Ordinateur : jusqu'à trois colonnes alignées. Mobile : deux modèles lisibles côte à côte,
  * le second remplaçable par le troisième ; les noms restent visibles en haut pendant la lecture.
  */
-export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] }) {
+export function DiffTable({ names, rows, colors = [] }: { names: string[]; rows: DiffRow[]; colors?: string[] }) {
   const [onlyDiff, setOnlyDiff] = useState(false);
   // Paire visible sur mobile : toujours le premier, puis le deuxième ou le troisième.
   const [second, setSecond] = useState(1);
@@ -24,7 +26,7 @@ export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] })
     <div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-3">
         <label className="flex items-center gap-3 min-h-[44px] font-semibold">
-          <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} className="w-5 h-5 accent-[var(--red)]" />
+          <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} className="w-5 h-5 accent-[#aa01ff]" />
           Afficher seulement les différences
         </label>
         {names.length > 2 && (
@@ -46,7 +48,11 @@ export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] })
           <thead className="sticky top-14 sm:static z-10">
             <tr>
               <th scope="col" className="w-[30%] sm:w-[28%] bg-panel">Caractéristique</th>
-              {names.map((n, i) => <th key={n} scope="col" className={`font-extrabold bg-panel ${cell(i)}`}>{n}</th>)}
+              {names.map((n, i) => (
+                <th key={n} scope="col" className={`font-extrabold bg-panel ${cell(i)}`}>
+                  <span className="inline-flex items-center gap-2">{colors[i] && <span aria-hidden className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: colors[i] }} />}{n}</span>
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -57,7 +63,7 @@ export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] })
               return [
                 head && (
                   <tr key={`g-${r.group}`}>
-                    <th colSpan={names.length + 1} scope="colgroup" className="text-red uppercase text-xs tracking-wider pt-4">{r.group}</th>
+                    <th colSpan={names.length + 1} scope="colgroup" className="text-text font-extrabold text-base pt-6 bg-panel-2/40">{r.group}</th>
                   </tr>
                 ),
                 <tr key={`${r.group}-${r.label}`}>
@@ -65,7 +71,14 @@ export function DiffTable({ names, rows }: { names: string[]; rows: DiffRow[] })
                     {r.label}
                     {differs && <span className="sr-only"> (diffère)</span>}
                   </th>
-                  {r.values.map((v, i) => <td key={i} className={`break-words ${cell(i)} ${/^(Information non vérifiée|Non renseigné|Non publié|Aucune offre)/.test(v) ? "text-muted" : ""}`}>{v}</td>)}
+                  {r.values.map((v, i) => {
+                    const win = r.win?.[i];
+                    return (
+                      <td key={i} className={`break-words ${cell(i)} ${win ? "font-bold" : ""} ${/^(Information non vérifiée|Non renseigné|Non publié|Aucune offre)/.test(v) ? "text-muted" : ""}`} style={win && colors[i] ? { color: colors[i] } : undefined}>
+                        {v}{win && <span className="sr-only"> (meilleure valeur)</span>}
+                      </td>
+                    );
+                  })}
                 </tr>,
               ];
             })}

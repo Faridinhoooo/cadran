@@ -203,7 +203,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                 </div>
 
                 <Link href={href} tabIndex={-1} aria-hidden className={`block mx-auto overflow-hidden rounded-2xl ring-1 ring-line ${first ? "w-[190px] sm:w-[210px]" : "w-[140px]"} aspect-[4/5]`}>
-                  <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor)} alt={c.model.name} stage caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
+                  <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
                 </Link>
 
                 <div className="text-center">

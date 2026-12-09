@@ -6,7 +6,10 @@ import { parseAnswers, toParams } from "@/lib/answers";
 import { priceStatus, priceText } from "@/lib/price";
 import { NR, euros, releaseLabel, specText, storageLabel } from "@/lib/format";
 import { securityDeadline, securityHeadline, upgradesDeadline } from "@/lib/support";
-import { Thumb } from "@/components/ui";
+import { PhoneVisual } from "@/components/PhoneVisual";
+import { cardVisual } from "@/lib/visual";
+import { catalogValues } from "@/lib/scales";
+import { Radar, type RadarAxis } from "@/components/Radar";
 import { DiffTable, type DiffRow } from "@/components/DiffTable";
 
 
@@ -23,6 +26,26 @@ const KEYS: [string, string, string][] = [
 const PRIORITY_GROUP: Partial<Record<Priority, string>> = {
   photo: "Photo et vidéo", longevite: "Suivi logiciel", jeux: "Performances", une_main: "Format", autonomie: "Batterie",
 };
+
+/** Couleur de chaque modèle comparé (en-tête, radar, tableau). */
+export const COMPARE_COLORS = ["#aa01ff", "#4f8cff", "#ff5fd2"];
+
+const toNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+/** Axes du radar : caractéristique, sens (plus haut = mieux ?), libellé, mise en forme. */
+const AXES: { key: string; up: boolean; label: string; fmt: (v: number) => string; best: string }[] = [
+  { key: "chip_score", up: true, label: "Puissance", fmt: (v) => `indice ${v}/100`, best: "Processeur le plus puissant" },
+  { key: "battery_mah", up: true, label: "Batterie", fmt: (v) => `${v.toLocaleString("fr-FR")} mAh`, best: "Plus grande batterie" },
+  { key: "charge_w", up: true, label: "Charge", fmt: (v) => `${v} W`, best: "Charge filaire la plus rapide" },
+  { key: "refresh_hz", up: true, label: "Fluidité écran", fmt: (v) => `${v} Hz`, best: "Écran le plus fluide" },
+  { key: "ram_gb", up: true, label: "Mémoire", fmt: (v) => `${v} Go de RAM`, best: "Plus de mémoire vive" },
+  { key: "weight_g", up: false, label: "Légèreté", fmt: (v) => `${v} g`, best: "Le plus léger" },
+];
+/** Rang dans le catalogue, 0–100 (égalités comptées pour moitié). */
+function rank(v: number, all: number[], up: boolean): number {
+  if (!all.length) return 50;
+  const below = all.filter((x) => (up ? x < v : x > v)).length, eq = all.filter((x) => x === v).length;
+  return Math.round(((below + eq / 2) / all.length) * 100);
+}
 
 /** Tableau comparatif (page /comparer et pages de duel /duel/a-vs-b). */
 export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<string, string | string[] | undefined>; heading?: string; intro?: ReactNode }) {
@@ -98,6 +121,34 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   const all = [...priceRows, ...followRows, ...specRows];
   const rows = focus ? [...priceRows, ...all.filter((r) => r.group === focus), ...all.filter((r) => r.group !== "Prix" && r.group !== focus)] : all;
 
+  // Valeurs numériques connues de chaque modèle, pour le radar, les points forts et les meilleures valeurs du tableau.
+  const valueOf = (i: (typeof items)[number], key: string) => key === "ram_gb" ? toNum(i.sel?.ram_gb) ?? toNum(i.specs.ram_gb) : toNum(i.specs[key]);
+  const known = AXES.map((a) => ({ a, vals: items.map((i) => valueOf(i, a.key)) })).filter((x) => x.vals.every((v) => v !== null)) as { a: (typeof AXES)[number]; vals: number[] }[];
+  const radar: RadarAxis[] = known.map(({ a, vals }) => ({ label: a.label, values: vals.map((v) => rank(v, catalogValues(a.key), a.up)), details: vals.map(a.fmt) }));
+  const winners = (vals: (number | null)[], up: boolean) => {
+    const ok = vals.filter((v): v is number => v !== null);
+    if (ok.length < 2 || new Set(ok).size === 1) return vals.map(() => false);
+    const best = up ? Math.max(...ok) : Math.min(...ok);
+    return vals.map((v) => v === best);
+  };
+  const strengths = items.map((_, k) => {
+    const out: string[] = [];
+    const prices = items.map((i) => (i.ref ? priceStatus(i.ref).amount : null));
+    if (winners(prices, false)[k] && items[k].ref) out.push(`Le moins cher : ${priceText(items[k].ref!)}`);
+    for (const { a, vals } of known) if (winners(vals, a.up)[k]) out.push(`${a.best} : ${a.fmt(vals[k])}`);
+    return out;
+  });
+  const directed: Record<string, boolean> = Object.fromEntries(AXES.filter((a) => a.key !== "chip_score").map((a) => [a.key, a.up]));
+  for (const r of specRows) {
+    const ax = KEYS.find(([g, , l]) => g === r.group && l === r.label)?.[1];
+    if (ax && ax in directed) r.win = winners(items.map((i) => valueOf(i, ax)), directed[ax]);
+  }
+  for (const r of priceRows) {
+    if (r.label === "Neuf") r.win = winners(items.map((i) => (i.neuf ? priceStatus(i.neuf).amount : null)), false);
+    if (r.label === "Reconditionné") r.win = winners(items.map((i) => (i.reco ? priceStatus(i.reco).amount : null)), false);
+  }
+  const names = items.map((i) => i.m.name);
+
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -110,38 +161,78 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           Tes {items.length} choix dans l&apos;ordre du classement · budget {euros(answers.budget)} · priorité : {PRIORITY_LABELS[answers.priorities[0]]}.
         </p>
       )}
-      <ol className={`grid gap-4 mt-6 ${items.length === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}>
-        {items.map((i, n) => (
-          <li key={i.m.id} className="bg-panel rounded-3xl p-4 flex gap-4 sm:flex-col">
-            <Thumb media={i.thumb} alt={i.m.name} form={i.m.form_factor} size={96} />
-            <div className="min-w-0">
-              {answers && <p className="text-xs font-bold text-red">N°{n + 1}</p>}
-              <h2 className="font-extrabold text-lg leading-tight"><Link href={ficheHref(i)} className="hover:text-red">{i.m.name}</Link></h2>
-              {i.ref && <p className="text-sm mt-1">{priceText(i.ref, budget)}</p>}
-              {i.configs.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-2" role="group" aria-label={`Capacité du ${i.m.name}`}>
-                  {i.configs.map((c) => (
-                    <Link key={c.id} href={href(param({ id: i.m.id, go: c.storage_gb }))} aria-current={c.id === i.sel?.id ? "true" : undefined}
-                      className={`px-3.5 py-1.5 min-h-[40px] grid place-items-center text-sm border-2 rounded-full font-semibold ${c.id === i.sel?.id ? "border-red" : "border-line"}`}>
-                      {storageLabel(c.storage_gb)}
-                    </Link>
-                  ))}
-                </div>
-              )}
-              <div className="flex flex-wrap gap-2 mt-3">
-                <Link href={ficheHref(i)} className="btn btn-ghost min-h-[40px] text-sm">Voir la fiche</Link>
-                {i.ref && (
-                  <a href={i.ref.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost min-h-[40px] text-sm">
-                    Chez {i.ref.seller} ↗<span className="sr-only"> (nouvel onglet)</span>
-                  </a>
-                )}
-              </div>
+      <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
+        {items.map((i, n) => [
+          n === 1 && items.length === 2 && (
+            <li key="vs" aria-hidden className="hidden sm:grid place-items-center">
+              <span className="display grid place-items-center w-14 h-14 rounded-full bg-panel border border-line text-lg">VS</span>
+            </li>
+          ),
+          <li key={i.m.id} className="relative bg-panel rounded-3xl border border-line p-5 grid gap-4 content-start text-center overflow-hidden">
+            <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: COMPARE_COLORS[n] }} />
+            <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="block mx-auto w-[150px] sm:w-[180px] aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-line">
+              <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage caption className="w-full h-full" />
+            </Link>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: COMPARE_COLORS[n] }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
+              <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
+              {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p> : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
-          </li>
-        ))}
+            {i.configs.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={`Capacité du ${i.m.name}`}>
+                {i.configs.map((c) => (
+                  <Link key={c.id} href={href(param({ id: i.m.id, go: c.storage_gb }))} aria-current={c.id === i.sel?.id ? "true" : undefined}
+                    className={`px-3 py-1 min-h-[36px] grid place-items-center text-sm border rounded-full font-semibold ${c.id === i.sel?.id ? "border-text/70 bg-panel-2" : "border-line text-muted"}`}>
+                    {storageLabel(c.storage_gb)}
+                  </Link>
+                ))}
+              </div>
+            )}
+            {strengths[n].length > 0 && (
+              <ul className="grid gap-1.5 text-sm text-left rounded-2xl bg-panel-2 p-3" aria-label={`Points forts du ${i.m.name}`}>
+                {strengths[n].map((t) => (
+                  <li key={t} className="flex gap-2 items-start">
+                    <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" className="shrink-0 mt-0.5"><circle cx="8" cy="8" r="8" fill={COMPARE_COLORS[n]} /><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="grid gap-2 mt-auto">
+              {i.ref && (
+                <a href={i.ref.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-[44px] text-sm !whitespace-normal">
+                  Voir l&apos;offre chez {i.ref.seller}<span className="sr-only"> (nouvel onglet)</span>
+                </a>
+              )}
+              <Link href={ficheHref(i)} className="btn btn-ghost min-h-[44px] text-sm">Voir la fiche</Link>
+            </div>
+          </li>,
+        ])}
       </ol>
-      <div className="mt-6">
-        <DiffTable names={items.map((i) => i.m.name)} rows={rows} />
+      {radar.length >= 3 && (
+        <section className="mt-8 bg-panel rounded-3xl border border-line p-5 sm:p-8 grid gap-6 lg:grid-cols-[1fr_1fr] items-center">
+          <div>
+            <h2 className="display text-2xl sm:text-3xl">En un coup d&apos;œil</h2>
+            <p className="text-sm text-muted mt-2 max-w-md">
+              Chaque axe situe le modèle parmi les smartphones du catalogue PickJust : au centre les plus faibles, au bord les meilleurs.
+              Seules les caractéristiques connues pour tous les modèles comparés sont tracées.
+            </p>
+            <dl className="mt-4 grid gap-2 text-sm">
+              {radar.map((a) => (
+                <div key={a.label} className="grid grid-cols-[110px_1fr] gap-2 border-t border-line pt-2">
+                  <dt className="text-muted">{a.label}</dt>
+                  <dd className="flex flex-wrap gap-x-4 gap-y-0.5">
+                    {a.details.map((d, k) => <span key={k} className="font-semibold tabular-nums" style={{ color: COMPARE_COLORS[k] }}>{d}</span>)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <Radar axes={radar} names={names} colors={COMPARE_COLORS} />
+        </section>
+      )}
+      <div className="mt-8">
+        <DiffTable names={names} rows={rows} colors={COMPARE_COLORS} />
       </div>
       <p className="text-xs text-muted mt-3">
         Caractéristiques annoncées par les fabricants. Prix pour la capacité choisie, offres relevées il y a moins de {OFFER_MAX_AGE_DAYS} jours.

@@ -1,11 +1,10 @@
 import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brandAliases, brands, catalogSummaries, publicationSecurity, type ModelSummary, type PublicationSecurity } from "@/lib/queries";
+import { brandAliases, brands, catalogSummaries, type ModelSummary } from "@/lib/queries";
 import { searchModels } from "@/lib/search";
 import { euros } from "@/lib/format";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
-import { deadline } from "@/lib/support";
 import { Crumbs } from "@/components/ui";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { ScrollToResults } from "@/components/ScrollToResults";
@@ -21,9 +20,7 @@ type SP = Record<string, string | undefined>;
 
 export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const today = new Date();
   const all = catalogSummaries();
-  const pubSec = publicationSecurity();
   const allBrands = brands();
   const q = sp.q ?? "";
 
@@ -233,7 +230,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères.</p>;
             const grid = (items: ModelSummary[], inRange = false) => (
               <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
-                {items.map((m) => <Card key={m.id} m={m} today={today} inRange={inRange} pub={pubSec.get(m.id)} />)}
+                {items.map((m) => <Card key={m.id} m={m} inRange={inRange} />)}
               </ul>
             );
             if (!byRange) return grid(groups.flatMap((g) => g.gens.flatMap((x) => x.items)));
@@ -293,21 +290,23 @@ const shortFamily = (family: string, brandName: string) => {
 };
 const SUB = "text-xs text-text/70";
 
-function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date; inRange?: boolean; pub?: PublicationSecurity }) {
-  // L'échéance affichée est celle qui a autorisé la publication, quand elle existe ; sinon celle de la table support.
-  const sec = pub ? deadline(pub.end, pub.precision, false, today) : deadline(m.security_end, m.security_end_precision, !!m.security_end_confirmed, today);
+function Card({ m, inRange = false }: { m: ModelSummary; inRange?: boolean }) {
   const fam = placeModel(m).family;
   const seg = segmentOf(m.specs);
   const prices = [
     m.minNew !== null ? { l: "Neuf", p: m.minNew, k: m.newKind, cls: "border-text/25" } : null,
     m.minRefurb !== null ? { l: "Reconditionné", p: m.minRefurb, k: m.refurbKind, cls: "border-ok/50" } : null,
   ].filter(Boolean) as { l: string; p: number; k: string | null; cls: string }[];
-  const facts = keyFacts(m.reliable, m.storages);
-  const supported = (!!pub || m.supportLevel === "officiel" || m.supportLevel === "autorise") && (sec.state === "en_cours" || sec.state === "dernier_jour");
+  const score = typeof m.specs.chip_score === "number" ? m.specs.chip_score : null;
+  const visual = cardVisual(m.thumb, m.form_factor, m.brand_id, m.id);
   return (
-    <li className="card-link group relative bg-page border border-line rounded-2xl p-2 flex gap-3 hover:border-text/30 transition-colors">
-      <div className="shrink-0 w-[100px] h-[136px] self-center rounded-xl overflow-hidden ring-1 ring-black/5">
-        <PhoneVisual visual={cardVisual(m.thumb, m.form_factor, m.brand_id)} alt={m.name} className="w-full h-full" caption={false} stage />
+    <li className="card-link group relative bg-panel border border-line rounded-2xl p-3 flex gap-3 hover:border-text/30 transition-colors">
+      <div className="absolute top-3 right-3 z-10"><CompareToggle round id={m.id} name={m.name} visual={visual} /></div>
+      <div className="relative shrink-0 w-[92px] self-center">
+        <div data-fly className={`w-[92px] h-[124px] ${visual.type === "photo" ? "rounded-xl overflow-hidden" : ""}`}>
+          <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare />
+        </div>
+        {score !== null && <ScoreRing value={score} />}
       </div>
       <div className="min-w-0 flex-1 flex flex-col gap-1">
         {/* Dans une section de gamme, marque et gamme sont déjà dans l'en-tête : pas de surtitre. */}
@@ -316,7 +315,7 @@ function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date
             {fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : `${m.brand_name} · ${fam.label}`) : m.brand_name}
           </p>
         )}
-        <h4 className="font-extrabold text-[15px] leading-tight -mt-0.5">
+        <h4 className="font-extrabold text-[15px] leading-tight -mt-0.5 pr-9">
           <Link href={`/telephone/${m.id}`} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
         </h4>
         <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 ${SUB}`}>
@@ -325,18 +324,12 @@ function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date
           {m.net5g === "non" && <span className="font-semibold text-text">· 4G</span>}
           {m.form_factor && m.form_factor !== "classique" && <span>· {m.form_factor === "pliable" ? "Pliable" : m.form_factor === "clapet" ? "À clapet" : "Durci"}</span>}
         </p>
-        {supported && sec.end && (
-          <p title={`Correctifs de sécurité démontrés ${sec.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${sec.dateLabel}`} className="self-start inline-flex items-start gap-1 rounded-lg bg-ok/12 text-ok px-2 py-1 text-xs font-bold leading-tight">
-            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden className="shrink-0 mt-px"><path d="M8 1.5 2.5 3.6v4.1c0 3.3 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.5 5.5-6.8V3.6L8 1.5Z" fill="currentColor" /><path d="m5.4 8 1.8 1.8 3.4-3.6" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span>Correctifs garantis jusqu&apos;à {MONTHS_SHORT[Number(sec.end.slice(5, 7)) - 1]} {sec.end.slice(0, 4)}</span>
-          </p>
-        )}
         {prices.length ? (
           <ul className="flex flex-wrap gap-1.5 mt-0.5">
             {prices.map((b) => (
               <li key={b.l} className={`inline-flex items-baseline gap-1.5 border rounded-md px-1.5 py-0.5 ${b.cls}`} title={b.k === "total" ? "frais inclus" : b.k === "depart" ? "prix de départ" : "hors frais, livraison à vérifier"}>
                 <span className="text-[11px] uppercase tracking-wide text-text/65 font-semibold">{b.l}</span>
-                <span className="text-sm font-extrabold tabular-nums">{euros(b.p)}</span>
+                <span className="text-sm font-extrabold tabular-nums text-[#4f8cff]">{euros(b.p)}</span>
                 {b.k !== "total" && <span className="text-[11px] text-warn font-semibold">{b.k === "depart" ? "dès" : "hors frais"}</span>}
               </li>
             ))}
@@ -344,13 +337,7 @@ function Card({ m, today, inRange = false, pub }: { m: ModelSummary; today: Date
         ) : (
           <p className={`${SUB} mt-0.5`}>{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote ? "Prix à actualiser" : "Prix non relevé"}</p>
         )}
-        {/* Caractéristiques en entier : le bouton Comparer passe à la ligne plutôt que de les tronquer. */}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-1 pt-1">
-          <p className={`${SUB} min-w-0`}>
-            {facts.join(" · ")}
-          </p>
-          <div className="relative z-10 shrink-0"><CompareToggle id={m.id} name={m.name} className="text-xs font-semibold px-2.5 py-1 min-h-[32px] border rounded-full" /></div>
-        </div>
+        <SpecGrid r={m.reliable} storages={m.storages} />
       </div>
     </li>
   );
@@ -363,12 +350,52 @@ function shortRelease(d: string | null) {
   return `${MONTHS_SHORT[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 }
 
-/** Deux caractéristiques issues d'une source officielle, sinon rien (le détail est sur la fiche). */
-function keyFacts(r: Record<string, unknown>, storages: number[]): string[] {
-  const out: string[] = [];
-  if (typeof r.screen_in === "number") out.push(`${String(r.screen_in).replace(".", ",")}″`);
-  if (typeof r.battery_mah === "number") out.push(`${r.battery_mah} mAh`);
+
+/** Pastille de score (versus) : indice de puissance PickJust du processeur, sur 100. Absente si l'indice est inconnu. */
+function ScoreRing({ value }: { value: number }) {
+  const r = 17, c = 2 * Math.PI * r;
+  return (
+    <span title={`Indice de puissance PickJust : ${value}/100`} className="absolute -top-1.5 -left-1.5 w-11 h-11 rounded-full bg-page grid place-items-center shadow-md">
+      <svg viewBox="0 0 40 40" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden>
+        <circle cx="20" cy="20" r={r} fill="none" stroke="var(--line)" strokeWidth="3.5" />
+        <circle cx="20" cy="20" r={r} fill="none" stroke="#4f8cff" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(value / 100) * c} ${c}`} />
+      </svg>
+      <span className="relative text-center leading-none">
+        <span className="block text-[13px] font-extrabold tabular-nums">{value}</span>
+        <span className="block text-[7px] font-bold uppercase tracking-wide text-muted mt-px">Puiss.</span>
+      </span>
+      <span className="sr-only">Indice de puissance {value} sur 100</span>
+    </span>
+  );
+}
+
+const ICONS: Record<string, React.ReactNode> = {
+  screen: <path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3" />,
+  ram: <><rect x="2" y="5" width="12" height="6" rx="1" /><path d="M5 11v2M8 11v2M11 11v2M5 5V3M8 5V3M11 5V3" /></>,
+  hz: <path d="M1.5 8h2l1.5-4 2 8 2-6 1.5 2h4" />,
+  battery: <><rect x="1.5" y="4.5" width="11" height="7" rx="1.5" /><path d="M14.5 7v2" /></>,
+  storage: <><ellipse cx="8" cy="4" rx="5.5" ry="2" /><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4" /></>,
+};
+
+/** Caractéristiques clés en grille avec icônes, uniquement si elles viennent d'une source officielle. */
+function SpecGrid({ r, storages }: { r: Record<string, unknown>; storages: number[] }) {
+  const n = (k: string) => (typeof r[k] === "number" ? (r[k] as number) : null);
   const st = storages.filter((g) => g > 0);
-  if (out.length < 2 && st.length) out.push(st.map((g) => (g >= 1024 ? `${g / 1024} To` : `${g} Go`)).join(" / "));
-  return out.slice(0, 2);
+  const items: [string, string][] = [];
+  if (n("screen_in") !== null) items.push(["screen", `${String(n("screen_in")).replace(".", ",")}″`]);
+  if (n("ram_gb") !== null) items.push(["ram", `${n("ram_gb")} Go RAM`]);
+  if (n("refresh_hz") !== null) items.push(["hz", `${n("refresh_hz")} Hz`]);
+  if (n("battery_mah") !== null) items.push(["battery", `${n("battery_mah")!.toLocaleString("fr-FR")} mAh`]);
+  if (items.length < 4 && st.length) items.push(["storage", st.map((g) => (g >= 1024 ? `${g / 1024} To` : `${g} Go`)).join(" / ")]);
+  if (!items.length) return null;
+  return (
+    <ul className="mt-auto pt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5">
+      {items.slice(0, 4).map(([k, v]) => (
+        <li key={k} className="flex items-center gap-1.5 text-xs text-text/75 min-w-0">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted" aria-hidden>{ICONS[k]}</svg>
+          <span className="truncate tabular-nums">{v}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }

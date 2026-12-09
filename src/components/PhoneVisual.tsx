@@ -24,16 +24,18 @@ function stageCropStyle(c: Crop): React.CSSProperties {
  * « Illustration » pour ne jamais passer pour une photo du produit.
  * Si l'image distante ne charge pas, l'illustration locale prend le relais.
  */
-export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean }) {
+export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false, bare = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean }) {
   const [broken, setBroken] = useState(false);
   const showIllustration = visual.type === "illustration" || broken;
   const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
   const wide = src.includes("/pliable");
   const cropped = stage && !showIllustration && visual.type === "photo" && !!visual.crop;
+  // `bare` : illustration posée directement sur la carte (sans vitrine ni légende visible, le texte reste dans alt).
+  const naked = bare && showIllustration;
   return (
-    <div style={{ containerType: "inline-size" }} className={`relative overflow-hidden ${stage ? "bg-stage" : "bg-visual"} ${className}`}>
+    <div style={{ containerType: "inline-size" }} className={`relative overflow-hidden ${naked ? "" : stage ? "bg-stage" : "bg-visual"} ${className}`}>
       {/* Vitrine : ombre portée douce sous le téléphone. */}
-      {stage && <span aria-hidden className="absolute left-[26%] right-[26%] bottom-[7%] h-[4%] rounded-[50%] bg-black/20 blur-[5px]" />}
+      {stage && !naked && <span aria-hidden className="absolute left-[26%] right-[26%] bottom-[7%] h-[4%] rounded-[50%] bg-black/20 blur-[5px]" />}
       <img
         src={src}
         alt={showIllustration ? `Illustration indicative (${alt})` : alt}
@@ -41,9 +43,9 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
         decoding="async"
         onError={() => setBroken(true)}
         style={cropped ? stageCropStyle(visual.crop!) : undefined}
-        className={cropped ? "absolute max-w-none mix-blend-multiply" : `absolute inset-0 w-full h-full ${stage && showIllustration ? "object-cover" : "object-contain"} ${stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
+        className={cropped ? "absolute max-w-none mix-blend-multiply" : `absolute inset-0 w-full h-full ${stage && showIllustration && !naked ? "object-cover" : "object-contain"} ${naked ? "scale-[1.35] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" : stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
       />
-      {showIllustration && (
+      {showIllustration && !naked && (
         <span className={`absolute ${stage ? "bottom-1.5" : "bottom-1"} inset-x-0 text-center leading-none font-semibold text-black/50 ${caption ? "text-[9px]" : "text-[7px] uppercase tracking-wide"}`}>
           {caption ? "Illustration indicative" : "Illustration"}
         </span>

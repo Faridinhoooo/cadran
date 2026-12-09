@@ -39,15 +39,24 @@ export function screenTone(brandId: string): (typeof TONES)[number] {
   return TONES[h % TONES.length];
 }
 
-export function illustrationFor(form: string | null | undefined, brandId?: string | null): string {
+/** Nombre de fonds d'écran générés par scripts/gen-fonds.mjs. */
+const WALLPAPERS = 12;
+
+export function illustrationFor(form: string | null | undefined, brandId?: string | null, seed?: string | null): string {
   const shape = form === "pliable" ? "pliable" : form === "clapet" ? "clapet" : "smartphone";
+  // Avec l'identifiant du modèle : un des fonds d'écran abstraits (scripts/gen-fonds.mjs), toujours le même pour un modèle.
+  if (seed) {
+    let h = 0;
+    for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return `/illustrations/fonds/${shape}-${h % WALLPAPERS}.svg`;
+  }
   return brandId ? `/illustrations/${shape}-${screenTone(brandId)}.svg` : `/illustrations/${shape}.svg`;
 }
 
 /** Miniature (catalogue, résultats, comparateur) : un visuel officiel détouré autorisé, sinon l'illustration indicative. */
-export function cardVisual(media: VisualMedia[] | VisualMedia | null | undefined, form: string | null | undefined, brandId?: string | null): Visual {
+export function cardVisual(media: VisualMedia[] | VisualMedia | null | undefined, form: string | null | undefined, brandId?: string | null, seed?: string | null): Visual {
   const list = Array.isArray(media) ? media : media ? [media] : [];
-  const fallback = illustrationFor(form, brandId);
+  const fallback = illustrationFor(form, brandId, seed);
   const clean = list.find((m) => (m.kind ?? "photo") === "photo" && m.quality === "detoure");
   if (clean) {
     const src = clean.thumb_url ?? clean.url;

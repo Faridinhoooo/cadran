@@ -38,3 +38,14 @@ export function percentileBelow(v: number, values: number[]): number {
 }
 
 export const CHIP_LEVELS = ["", "entrée de gamme", "milieu de gamme", "milieu de gamme supérieur", "haut de gamme", "très haut de gamme"];
+
+/** Valeurs triées du catalogue (hors téléphones gaming) pour une caractéristique numérique : base des axes du radar. */
+let dist: { at: number; d: Record<string, number[]> } | null = null;
+export function catalogValues(key: string): number[] {
+  if (!dist || Date.now() - dist.at > 10 * 60_000) dist = { at: Date.now(), d: {} };
+  if (!dist.d[key]) {
+    dist.d[key] = catalogSummaries().filter((m) => !GAMING.test(m.id))
+      .map((m) => num(m.specs[key])).filter((x): x is number => x !== null && x > 0).sort((a, b) => a - b);
+  }
+  return dist.d[key];
+}
