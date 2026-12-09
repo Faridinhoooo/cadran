@@ -26,11 +26,14 @@ const PRIO_SHORT: Record<Priority, string> = {
 
 function EditRow({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
   return (
-    <details className="bg-panel rounded-3xl group">
-      <summary className="cursor-pointer list-none px-4 py-3 min-h-[52px] flex flex-wrap items-center gap-x-3">
-        <span className="text-xs uppercase tracking-wider text-muted font-bold">{label}</span>
-        <span className="font-semibold">{value}</span>
-        <span className="ml-auto text-sm text-red underline">Modifier</span>
+    <details className="group">
+      <summary className="cursor-pointer list-none px-4 py-3 min-h-[56px] grid grid-cols-[1fr_auto] items-center gap-x-3 hover:bg-panel-2/60 transition-colors">
+        <span className="min-w-0">
+          <span className="block text-[11px] uppercase tracking-wider text-muted font-bold">{label}</span>
+          <span className="block font-semibold leading-snug">{value}</span>
+        </span>
+        <span aria-hidden className="text-muted text-sm group-open:rotate-180 transition-transform">▾</span>
+        <span className="sr-only">Modifier</span>
       </summary>
       <div className="px-4 pb-4 flex flex-wrap gap-2">{children}</div>
     </details>
@@ -39,7 +42,7 @@ function EditRow({ label, value, children }: { label: string; value: string; chi
 
 function Opt({ href, on, children }: { href: string; on: boolean; children: React.ReactNode }) {
   return (
-    <Link href={`/resultats?${href}`} aria-current={on ? "true" : undefined} className={`px-4 py-2.5 border rounded-full text-sm font-semibold ${on ? "border-red bg-red-soft" : "border-line hover:border-text/30"}`}>
+    <Link href={`/resultats?${href}`} aria-current={on ? "true" : undefined} className={`px-3.5 py-2 border rounded-full text-sm font-semibold ${on ? "border-text/60 bg-panel-2" : "border-line text-muted hover:text-text hover:border-text/30"}`}>
       {on && <span aria-hidden>✓ </span>}
       {children}
     </Link>
@@ -140,15 +143,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </div>
       {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} usedIphones={usedIphoneModels()} />}
     <div className="mt-12 grid lg:grid-cols-[340px_1fr] gap-8 items-start">
-      <aside id="reponses" aria-label="Tes réponses" className="grid gap-2 lg:sticky lg:top-20 order-2 lg:order-none scroll-mt-24">
-        <h2 className="display text-xl mb-2">Tes réponses</h2>
-        <form action="/resultats" method="get" className="bg-panel rounded-3xl px-4 py-3 flex flex-wrap items-end gap-2">
+      <aside id="reponses" aria-label="Tes réponses" className="bg-panel border border-line rounded-3xl overflow-hidden lg:sticky lg:top-20 order-2 lg:order-none scroll-mt-24 divide-y divide-line">
+        <div className="px-4 pt-4 pb-3 flex items-baseline justify-between gap-3">
+          <h2 className="display text-xl">Tes réponses</h2>
+          <Link href={`/trouver?${toParams(answers)}`} className="text-sm text-muted underline underline-offset-2 hover:text-text">Refaire le questionnaire</Link>
+        </div>
+        <form action="/resultats" method="get" className="px-4 py-3 flex flex-wrap items-end gap-2">
           {[...toParams(answers).entries()].filter(([k]) => k !== "budget").map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
           <label className="grid gap-1 flex-1">
             <span className="text-xs uppercase tracking-wider text-muted font-bold">Budget maximum (€)</span>
             <input name="budget" type="text" inputMode="decimal" autoComplete="off" required defaultValue={budgetInput(answers.budget)} className="bg-page border border-line rounded-xl px-3 py-2 font-bold tabular-nums w-full" />
           </label>
-          <button className="btn btn-ghost min-h-[42px] px-4 text-sm">Mettre à jour</button>
+          <button className="btn btn-ghost min-h-[42px] px-4 text-sm">Appliquer</button>
         </form>
         <EditRow label="État" value={condValue}>
           {(["neuf", "reconditionne", "occasion"] as Condition[]).map((c) => (
@@ -439,31 +445,33 @@ function ElsewhereSection({ answers }: { answers: Answers }) {
   const general = shopLinks("", `${os} moins de ${answers.budget} €`)[0].url;
   return (
     <section aria-labelledby="ailleurs-res" className="grid gap-4">
-      <h2 id="ailleurs-res" className="display text-2xl sm:text-3xl">À regarder aussi, <span className="text-red">prix à vérifier ailleurs</span></h2>
-      <p className="text-muted max-w-3xl">
+      <div>
+        <h2 id="ailleurs-res" className="display text-xl sm:text-2xl">À regarder aussi</h2>
+        <p className="text-sm text-muted mt-1 max-w-3xl">
         Ces modèles correspondent à ton système, mais PickJust n&apos;a pas de prix vérifié aujourd&apos;hui (rupture, prix « à partir de »,
         prix ancien). Leur dernier prix connu passe sous ton budget : vérifie-le chez les vendeurs.
-      </p>
+        </p>
+      </div>
       {models.length > 0 && (
         <ul className="grid md:grid-cols-2 gap-4">
           {models.map((m) => (
-            <li key={m.id} className="bg-panel rounded-3xl p-4 grid grid-cols-[88px_1fr] gap-4">
+            <li key={m.id} className="bg-panel/70 border border-line rounded-3xl p-4 grid grid-cols-[88px_1fr] gap-4">
               <Thumb media={thumbs.get(m.id) ?? null} alt={m.name} form={m.form_factor} size={88} />
               <div className="min-w-0">
                 <h3 className="font-extrabold text-lg leading-tight"><Link href={`/telephone/${m.id}`} className="hover:text-red">{m.name}</Link></h3>
-                <p className="text-sm text-warn font-semibold mt-1">
-                  {m.priceNote!.kind === "rupture" ? `En rupture chez ${m.priceNote!.seller}` : m.priceNote!.kind === "depart" ? "Prix « à partir de » seulement" : "Prix à actualiser"}
+                <p className="mt-1.5"><span className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold text-muted">
+                  {m.priceNote!.kind === "rupture" ? `En rupture chez ${m.priceNote!.seller}` : m.priceNote!.kind === "depart" ? "Prix « à partir de » seulement" : "Prix à actualiser"}</span>
                 </p>
-                <p className="text-xs text-muted">Dernier prix relevé : {euros(m.priceNote!.price)}</p>
+                <p className="text-xs text-muted mt-1.5">Dernier prix relevé : <span className="tabular-nums">{euros(m.priceNote!.price)}</span></p>
                 <div className="mt-2"><ShopLinks compact title="Voir les prix" brand={m.brand_name} name={m.name} /></div>
               </div>
             </li>
           ))}
         </ul>
       )}
-      <p className="text-sm">
+      <p className="text-sm text-muted rounded-2xl border border-line px-4 py-3">
         D&apos;autres marques (OPPO, vivo, HONOR, OnePlus…) n&apos;ont pas encore de prix sur PickJust :{" "}
-        <a href={general} target="_blank" rel="noopener noreferrer nofollow" className="underline font-semibold hover:text-red">
+        <a href={general} target="_blank" rel="noopener noreferrer nofollow" className="underline font-semibold text-text hover:opacity-80">
           voir les {os === "iPhone" ? "iPhone" : "smartphones"} à moins de {euros(answers.budget)} sur Google Shopping ↗
         </a>
         <span className="text-muted"> (lien neutre, sans affiliation).</span>

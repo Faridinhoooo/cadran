@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroPhones } from "@/components/HeroPhones";
 import { BudgetForm } from "@/components/BudgetForm";
 import { FrenchFlag } from "@/components/Logo";
 import { PhotoFrame } from "@/components/ui";
@@ -82,26 +83,14 @@ export default function Home() {
         <div className="pj-glow absolute left-1/2 -translate-x-1/2 -top-48 w-[56rem] h-[40rem] pointer-events-none" aria-hidden />
         {/* Décor : deux smartphones génériques (aucune marque), seulement sur grand écran pour laisser la place au formulaire. */}
         <div aria-hidden className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
-          <div className="hero-halo hero-halo-l" />
-          <div className="hero-halo hero-halo-r" />
-          {/* Téléphone de face : l'écran verrouillé est du HTML posé en perspective sur la vitre (image d'origine 900 × 2073, agrandie par Real-ESRGAN → --k). */}
-          <div className="absolute top-28 -left-10 xl:left-12 w-[182px] xl:w-[217px] [--k:0.2022] xl:[--k:0.2411] drop-shadow-[0_30px_40px_rgba(0,0,0,0.2)]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- visuel décoratif local, déjà optimisé en WebP */}
-            <img src="/illustrations/accueil-face.webp" alt="" width={900} height={2073} decoding="async" fetchPriority="low" className="w-full h-auto" />
-            <div className="hero-lock">
-              <span className="hero-lock-date">samedi 5 décembre</span>
-              <span className="hero-lock-time">12:30</span>
-            </div>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- visuel décoratif local, déjà optimisé en WebP */}
-          <img src="/illustrations/accueil-dos.webp" alt="" width={900} height={2073} decoding="async" fetchPriority="low" className="absolute top-32 -right-10 xl:right-12 w-[182px] xl:w-[217px] h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.2)]" />
+          <HeroPhones />
         </div>
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
           <p className="rise text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-muted">Comparateur indépendant de smartphones</p>
           <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem] mt-4">
-            Le bon smartphone.
+            Le bon smartphone,
             <br />
-            <span className="pj-fade-text">Au juste prix.</span>
+            <span className="pj-fade-text">au juste prix.</span>
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
             Ton budget, tes besoins : jusqu&apos;à 3 recommandations et des offres vérifiées sur le marché français.

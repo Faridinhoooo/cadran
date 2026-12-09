@@ -79,7 +79,6 @@ export function HeaderSearch() {
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           className="w-full h-10 rounded-full bg-panel border border-line pl-10 pr-9 text-sm placeholder:text-muted focus:outline-none focus:border-text/40 [&::-webkit-search-cancel-button]:hidden"
         />
-        <kbd aria-hidden className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-muted border border-line rounded-md px-1.5 leading-5">/</kbd>
       </form>
 
       {open && q.trim().length >= 2 && (

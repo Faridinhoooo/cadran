@@ -5,7 +5,8 @@ import { euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
 import { securityDeadline, keepYearsVerdict } from "@/lib/support";
-import { Thumb } from "@/components/ui";
+import { PhoneVisual } from "@/components/PhoneVisual";
+import { cardVisual } from "@/lib/visual";
 import { ShopLinks } from "@/components/ShopLinks";
 import { usedLinks } from "@/lib/shop-links";
 import type { MediaRow } from "@/lib/queries";
@@ -99,32 +100,59 @@ export function compareHref(choices: Choice[], answers: Answers): string {
   return `/comparer?ids=${ids}&${toParams(answers)}`;
 }
 
-/** Aucun iPhone vérifié dans le budget alors que la personne hésite : renvoi vers l'occasion, filtré sur le budget. */
+/** Aucun iPhone vérifié dans le budget : renvoi mis en avant vers le reconditionné et l'occasion, filtrés sur le budget. */
 function UsedIphoneOption({ budget, models }: { budget: number; models: string[] }) {
   return (
-    <aside aria-labelledby="option-iphone" className="bg-panel rounded-3xl p-5 sm:p-6">
-      <h3 id="option-iphone" className="display text-xl">Et en iPhone&nbsp;?</h3>
+    <aside aria-labelledby="option-iphone" className="rounded-3xl border border-line bg-panel p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 id="option-iphone" className="display text-xl sm:text-2xl">Un iPhone en reconditionné ou d&apos;occasion&nbsp;?</h3>
+        <span className="tag text-muted">Jusqu&apos;à {euros(budget)}</span>
+      </div>
       <p className="text-sm text-muted mt-1 max-w-3xl">
-        Aucun iPhone neuf ou reconditionné n&apos;a de prix vérifié sous {euros(budget)} chez les vendeurs suivis par PickJust.
-        En occasion, ces modèles peuvent entrer dans ton budget : les liens ci-dessous sont déjà filtrés jusqu&apos;à {euros(budget)}.
+        PickJust n&apos;a pas encore de prix vérifié pour un iPhone sous {euros(budget)}. En reconditionné (garanti) ou d&apos;occasion,
+        ces modèles entrent souvent dans ton budget : les recherches ci-dessous sont déjà filtrées.
       </p>
       <ul className="grid sm:grid-cols-3 gap-3 mt-4">
         {models.map((name) => (
-          <li key={name} className="bg-panel-2 rounded-2xl p-4">
-            <p className="font-extrabold">{name}</p>
-            <p className="text-sm mt-2 flex flex-wrap gap-x-3 gap-y-1">
-              {usedLinks("Apple", name, null, budget).map((l) => (
-                <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold underline underline-offset-2 hover:text-red">
-                  {l.label} ↗<span className="sr-only"> (nouvel onglet)</span>
-                </a>
-              ))}
-            </p>
+          <li key={name} className="bg-panel-2 rounded-2xl p-4 grid gap-2">
+            <p className="font-extrabold text-lg">{name}</p>
+            <UsedLinks brand="Apple" name={name} budget={budget} />
           </li>
         ))}
       </ul>
       <p className="text-xs text-muted mt-3">Prix non vérifiés par PickJust. Vérifie l&apos;état de la batterie, la garantie et que l&apos;iPhone n&apos;est pas bloqué (iCloud) avant d&apos;acheter.</p>
     </aside>
   );
+}
+
+/** Liens reconditionné (Back Market, mis en avant) puis occasion, filtrés jusqu'au budget. */
+function UsedLinks({ brand, name, storage, budget }: { brand: string; name: string; storage?: number | null; budget: number }) {
+  const [refurb, ...used] = usedLinks(brand, name, storage ?? null, budget);
+  return (
+    <div className="grid gap-1.5 text-sm">
+      <a href={refurb.url} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-ghost min-h-[40px] text-sm justify-center w-full !whitespace-normal !px-4 text-center">
+        Reconditionné sur Back Market ↗<span className="sr-only"> (nouvel onglet)</span>
+      </a>
+      <p className="text-muted">
+        Occasion :{" "}
+        {used.map((l, i) => (
+          <span key={l.id}>{i > 0 && " · "}<a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-text">{l.id === "ebay" ? "eBay" : "Leboncoin"} ↗</a></span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+/** Repères chiffrés courts, sans jugement : ce que la fiche publie. */
+function highlights(c: Choice, answers: Answers): string[] {
+  const sp = c.model.specs;
+  const game = num(sp.chip_gaming), score = num(sp.chip_score), hz = num(sp.refresh_hz), mah = num(sp.battery_mah), g = num(sp.weight_g), inch = num(sp.screen_in);
+  return [
+    answers.priorities[0] === "jeux" && game !== null ? `Jeux ${game}/100` : score !== null ? `Puissance ${score}/100` : null,
+    inch !== null ? `${dec(inch)}″${hz ? ` · ${hz} Hz` : ""}` : null,
+    mah !== null ? `${mah.toLocaleString("fr-FR")} mAh` : null,
+    g !== null ? `${g} g` : null,
+  ].filter((x): x is string => !!x);
 }
 
 export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIphones = [] }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; usedIphones?: string[] }) {
@@ -137,17 +165,18 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
             {choices.length > 1 ? <>Nos <span className="text-red">{choices.length} choix</span> pour toi</> : <>Notre choix pour toi</>}
           </h2>
           {choices.length > 1 ? (
-            <Link href={compareHref(choices, answers)} className="btn btn-primary min-h-[44px] text-sm">Comparer mes {choices.length} choix</Link>
+            <Link href={compareHref(choices, answers)} className="btn btn-ghost min-h-[44px] text-sm">Comparer mes {choices.length} choix</Link>
           ) : choices.length === 1 ? (
-            <Link href={ficheHref(choices[0])} className="btn btn-primary min-h-[44px] text-sm">Voir sa fiche</Link>
+            <Link href={ficheHref(choices[0])} className="btn btn-ghost min-h-[44px] text-sm">Voir sa fiche</Link>
           ) : null}
         </div>
-        <div className="mt-2"><ProfileSummary answers={answers} /></div>
-        {ex.shared && <p className="mt-2 text-sm"><span className="font-semibold">Point commun :</span> {ex.shared}</p>}
+        <div className="mt-2 text-muted"><ProfileSummary answers={answers} /></div>
+        {ex.shared && <p className="mt-2 text-sm text-muted"><span className="font-semibold text-text">Point commun :</span> {ex.shared}</p>}
       </div>
-      <ol className="grid gap-5 lg:grid-cols-[1.2fr_1fr_1fr] items-stretch">
+      <ol className={`grid gap-5 items-stretch ${choices.length === 3 ? "lg:grid-cols-[1fr_1.22fr_1fr]" : choices.length === 2 ? "lg:grid-cols-[1.15fr_1fr]" : "max-w-xl"}`}>
         {choices.map((c, i) => {
           const sp = c.model.specs;
+          const first = i === 0;
           const chip = normalizeChip(sp.chip) ?? (typeof sp.chip === "string" ? sp.chip : null);
           const tier = num(sp.chip_tier);
           const score = num(sp.chip_score);
@@ -155,61 +184,79 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
           const mah = num(sp.battery_mah);
           // Titre, « Voir la fiche » et lien vendeur mènent à la même configuration (capacité et état).
           const href = ficheHref(c);
+          const item = ex.items[i];
+          const chips = highlights(c, answers);
+          // Podium : N°2 à gauche, N°1 au centre (plus haut), N°3 à droite.
+          const order = choices.length === 3 ? (first ? "lg:order-2" : i === 1 ? "lg:order-1 lg:mt-12" : "lg:order-3 lg:mt-12") : first ? "" : "lg:mt-12";
           return (
-            <li key={c.model.id} className={`relative border cut flex flex-col ${i === 0 ? "border-red border-2 bg-page shadow-[0_24px_60px_-28px_rgba(224,34,44,0.45)]" : "bg-panel border-transparent"}`}>
-              {i === 0 && (
-                <p className="bg-red text-white text-center text-xs font-extrabold uppercase tracking-widest py-1.5">★ Notre meilleur choix pour toi</p>
-              )}
-              <div className="p-4 pb-0 flex items-center justify-between gap-2">
-                <span className={`display text-lg ${i === 0 ? "text-red" : "text-muted"}`}>
-                  {i === 0 ? "N°1" : `N°${i + 1}`}
-                  {c.diversity && <span className="ml-2 align-middle tag text-[10px] text-text">Option {c.diversity === "ios" ? "iPhone" : "Android"}</span>}
-                </span>
-                <span className="text-xs text-muted">Vendu par {c.offer.seller}</span>
-              </div>
-              <div className={`p-4 grid ${i === 0 ? "grid-cols-[112px_1fr]" : "grid-cols-[88px_1fr]"} gap-4 items-center`}>
-                <Thumb media={thumbs.get(c.model.id) ?? null} alt={c.model.name} form={c.model.form_factor} size={i === 0 ? 112 : 88} refurb={c.offer.condition === "reconditionne"} />
-                <div className="min-w-0">
-                  <h3 className={`font-extrabold leading-tight ${i === 0 ? "text-2xl" : "text-xl"}`}>
-                    <Link href={href} className="hover:text-red">{c.model.name}</Link>
-                  </h3>
-                  <p className="text-sm text-muted mt-0.5">
-                    {c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier"} · {CONDITION_LABELS[c.offer.condition]}
-                  </p>
-                  <div className="mt-1"><PriceTag offer={c.offer} budget={answers.budget} size={i === 0 ? "xl" : "lg"} /></div>
+            <li key={c.model.id} className={`relative rounded-3xl border flex flex-col ${order} ${first ? "border-[#fe9500]/50 bg-panel shadow-[0_0_32px_-14px_rgba(254,149,0,0.55)]" : "bg-panel/70 border-line"}`}>
+              <div className={`grid gap-4 ${first ? "p-5 sm:p-6" : "p-5"}`}>
+                <div className="flex items-center justify-between gap-2">
+                  {first ? (
+                    <p className="inline-flex items-center gap-2 rounded-full bg-[#fe9500]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fe9500]">
+                      <span aria-hidden>★</span> N°1 · Notre meilleur choix
+                    </p>
+                  ) : (
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted">N°{i + 1}{c.diversity && <> · Option {c.diversity === "ios" ? "iPhone" : "Android"}</>}</p>
+                  )}
+                  <span className="text-xs text-muted truncate">{c.offer.seller}</span>
+                </div>
+
+                <Link href={href} tabIndex={-1} aria-hidden className={`block mx-auto overflow-hidden rounded-2xl ring-1 ring-line ${first ? "w-[190px] sm:w-[210px]" : "w-[140px]"} aspect-[4/5]`}>
+                  <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor)} alt={c.model.name} stage caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
+                </Link>
+
+                <div className="text-center">
+                  <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
+                  <p className="text-sm text-muted mt-1">{c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier"} · {CONDITION_LABELS[c.offer.condition]}</p>
+                  <div className="mt-2 flex justify-center"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} /></div>
+                </div>
+
+                {chips.length > 0 && (
+                  <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Repères">
+                    {chips.map((x) => <li key={x} className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold text-muted tabular-nums">{x}</li>)}
+                  </ul>
+                )}
+
+                <div className="grid gap-2 min-w-0" aria-label="Pourquoi ce choix">
+                  {c.diversity && (
+                    <p className="text-xs text-muted">
+                      Tu hésites entre iPhone et Android : voici le meilleur {c.diversity === "ios" ? "iPhone" : "Android"} dans ton budget
+                      {c.otherCondition ? `, en ${c.offer.condition === "occasion" ? "occasion" : "reconditionné"} (un état que tu n'avais pas coché)` : ""}.
+                    </p>
+                  )}
+                  <p className={`font-semibold leading-snug ${first ? "text-[1.05rem]" : ""}`}>{item.lead}</p>
+                  <ul className="grid gap-1.5 text-sm text-muted leading-snug">
+                    {item.versus && <li><span className="font-semibold text-text/80">{first ? "Face au N°2" : "Face au N°1"} · </span>{item.versus}</li>}
+                    {item.press && <li><span className="font-semibold text-text/80">Tests publiés · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</li>}
+                    {item.tradeoff && <li><span className="font-semibold text-text/80">Compromis · </span>{item.tradeoff}</li>}
+                  </ul>
+                  {item.limit && <p className="text-xs text-muted leading-snug">{item.limit}</p>}
+                </div>
+
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
+                  <a href={c.offer.url} target="_blank" rel="noopener noreferrer" className={`btn ${first ? "btn-primary" : "btn-ghost"} min-h-[44px] text-sm !whitespace-normal text-center`}>
+                    {c.total !== null ? `Voir l'offre chez ${c.offer.seller}` : `Vérifier chez ${c.offer.seller}`}<span className="sr-only"> ({storageLabel(c.config.storage_gb)}, nouvel onglet)</span>
+                  </a>
+                  <Link href={href} className="btn btn-ghost min-h-[44px] text-sm">Voir la fiche</Link>
+                  {c.offer.condition === "neuf" && (
+                    <div className="rounded-2xl bg-panel-2 p-3 mt-1">
+                      <p className="text-xs font-bold uppercase tracking-wider text-muted mb-2">Moins cher en reconditionné ou d&apos;occasion</p>
+                      <UsedLinks brand={c.model.brand_name} name={c.model.name} storage={c.config.storage_gb || null} budget={answers.budget} />
+                    </div>
+                  )}
                 </div>
               </div>
 
-              <div className="px-4 pb-4 grid gap-1.5" aria-label="Pourquoi ce choix">
-                {c.diversity && (
-                  <p className="text-xs font-semibold text-muted">
-                    Tu hésites entre iPhone et Android : voici le meilleur {c.diversity === "ios" ? "iPhone" : "Android"} dans ton budget
-                    {c.otherCondition ? `, en ${c.offer.condition === "occasion" ? "occasion" : "reconditionné"} (un état que tu n'avais pas coché)` : ""}.
-                  </p>
-                )}
-                <p className={`font-semibold leading-snug ${i === 0 ? "text-[1.05rem]" : ""}`}>{ex.items[i].lead}</p>
-                {ex.items[i].versus && <p className="text-sm leading-snug">{ex.items[i].versus}</p>}
-                {ex.items[i].press && <p className="text-sm leading-snug">{ex.items[i].press}</p>}
-                {ex.items[i].tradeoff && <p className="text-sm leading-snug"><span className="font-semibold">Compromis :</span> {ex.items[i].tradeoff}</p>}
-                {ex.items[i].limit && <p className="text-xs text-muted leading-snug">{ex.items[i].limit}</p>}
-              </div>
-
-              <div className="px-4 mt-auto flex flex-wrap gap-2">
-                <a href={c.offer.url} target="_blank" rel="noopener noreferrer" className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"} min-h-[44px] text-sm`}>
-                  {c.total !== null ? `Voir l'offre chez ${c.offer.seller}` : `Vérifier chez ${c.offer.seller}`}<span className="sr-only"> ({storageLabel(c.config.storage_gb)}, nouvel onglet)</span>
-                </a>
-                <Link href={href} className="btn btn-ghost min-h-[44px] text-sm">Voir la fiche</Link>
-              </div>
-
-              <details className="group m-4 mb-4 border-t border-line pt-3">
-                <summary className="cursor-pointer list-none min-h-[44px] flex items-center justify-between text-sm font-semibold">
-                  Voir les détails <span aria-hidden className="text-red group-open:rotate-180 transition-transform">▾</span>
+              <details className="group mx-5 mb-4 mt-auto border-t border-line pt-3">
+                <summary className="cursor-pointer list-none min-h-[44px] flex items-center justify-between text-sm font-semibold text-muted hover:text-text">
+                  Voir les détails <span aria-hidden className="group-open:rotate-180 transition-transform">▾</span>
                 </summary>
                 {(() => {
                   const notes = profileNotes(c, answers, scales, today);
                   return notes.length ? (
-                    <div className="mt-2 border-l-2 border-red pl-3">
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-red">Pour ton profil</p>
+                    <div className="mt-2 border-l-2 border-line pl-3">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Pour ton profil</p>
                       <ul className="mt-1.5 grid gap-1 text-sm">
                         {notes.map((r) => <li key={r}>• {r}</li>)}
                       </ul>
@@ -226,7 +273,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                         from="Moins puissant" to="Plus puissant" />
                     )}
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3 content-start">
                     <div>
                       <dt className="text-[11px] uppercase tracking-wider text-muted font-bold">Mémoire vive</dt>
                       <dd className="font-semibold">{ram ? `${ram} Go` : "Non publiée"}</dd>
@@ -252,7 +299,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
           );
         })}
       </ol>
-      {answers.os === "any" && !choices.some((c) => c.model.os === "ios") && usedIphones.length > 0 && (
+      {answers.os !== "android" && !choices.some((c) => c.model.os === "ios") && usedIphones.length > 0 && (
         <UsedIphoneOption budget={answers.budget} models={usedIphones} />
       )}
       <p className="text-xs text-muted">
