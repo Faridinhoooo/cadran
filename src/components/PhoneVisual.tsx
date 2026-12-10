@@ -24,7 +24,7 @@ function stageCropStyle(c: Crop): React.CSSProperties {
  * « Illustration » pour ne jamais passer pour une photo du produit.
  * Si l'image distante ne charge pas, l'illustration locale prend le relais.
  */
-export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false, bare = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean }) {
+export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false, bare = false, eager = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean; eager?: boolean }) {
   const [broken, setBroken] = useState(false);
   const showIllustration = visual.type === "illustration" || broken;
   const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
@@ -39,7 +39,8 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
       <img
         src={src}
         alt={showIllustration ? `Illustration indicative (${alt})` : alt}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         decoding="async"
         onError={() => setBroken(true)}
         style={cropped ? stageCropStyle(visual.crop!) : undefined}

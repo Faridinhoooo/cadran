@@ -15270,6 +15270,17 @@
       "relu_le": "2026-12-07",
       "niveau": "editorial",
       "motif": "Inventaire actualisé (2026-12-07) : champ vide complété ; appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "samsung-galaxy-s24-fe",
+      "key": "chip",
+      "ancienne_valeur": "Exynos 2400",
+      "nouvelle_valeur": "Exynos 2400e",
+      "citation": "Samsung, comparaison officielle Galaxy S24 FE / S23 FE : « Processeur Exynos 2400e (4 nm) ». La fiche Open Icecat indique « Exynos 2400 », puce des Galaxy S24 et S24+.",
+      "source_url": "https://www.samsung.com/be_fr/support/mobile-devices/comparison-between-the-galaxy-s24-fe-and-s23-fe",
+      "relu_le": "2026-12-09",
+      "niveau": "officiel",
+      "motif": "Contrôle de cohérence des puces (2026-12-09) : libellé de puce corrigé selon la page officielle Samsung."
     }
   ]
 }

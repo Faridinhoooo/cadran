@@ -88,7 +88,7 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
             },
           })
         ) : cur && !broken.has(cur.id) ? (
-          <img src={large(cur)} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
+          <img src={large(cur)} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
             onError={() => setBroken((b) => new Set(b).add(cur.id))} />
         ) : (
           <>
@@ -103,7 +103,7 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
         <div className="flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
           {photos.map((p, i) => (
             <button key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-text" : "border-transparent"}`}>
-              <img src={p.thumb_url ?? p.url} alt="" className="w-full h-full object-contain" />
+              <img src={p.thumb_url ?? p.url} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               <span className="sr-only">Afficher la vue {VIEW[p.view ?? "autre"]} {i + 1}</span>
             </button>
           ))}

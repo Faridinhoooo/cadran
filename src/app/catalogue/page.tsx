@@ -227,10 +227,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
               if (!gen || gen.label !== p.genLabel) { gen = { label: p.genLabel, items: [] }; g.gens.push(gen); }
               gen.items.push(m);
             }
+            // Premières cartes visibles : photos chargées tout de suite et en priorité (pas de chargement différé).
+            const first = new Set(shown.slice(0, 6).map((m) => m.id));
             if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères.</p>;
             const grid = (items: ModelSummary[], inRange = false) => (
               <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
-                {items.map((m) => <Card key={m.id} m={m} inRange={inRange} />)}
+                {items.map((m) => <Card key={m.id} m={m} inRange={inRange} eager={first.has(m.id)} />)}
               </ul>
             );
             if (!byRange) return grid(groups.flatMap((g) => g.gens.flatMap((x) => x.items)));
@@ -290,7 +292,7 @@ const shortFamily = (family: string, brandName: string) => {
 };
 const SUB = "text-xs text-text/70";
 
-function Card({ m, inRange = false }: { m: ModelSummary; inRange?: boolean }) {
+function Card({ m, inRange = false, eager = false }: { m: ModelSummary; inRange?: boolean; eager?: boolean }) {
   const fam = placeModel(m).family;
   const seg = segmentOf(m.specs);
   const prices = [
@@ -304,7 +306,7 @@ function Card({ m, inRange = false }: { m: ModelSummary; inRange?: boolean }) {
       <div className="absolute top-3 right-3 z-10"><CompareToggle round id={m.id} name={m.name} visual={visual} /></div>
       <div className="relative shrink-0 w-[92px] self-center">
         <div data-fly className={`w-[92px] h-[124px] ${visual.type === "photo" ? "rounded-xl overflow-hidden" : ""}`}>
-          <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare />
+          <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare eager={eager} />
         </div>
         {score !== null && <ScoreRing value={score} />}
       </div>
