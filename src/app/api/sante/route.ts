@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { merchantSyncs } from "@/lib/queries";
 import { getDb } from "@/lib/db";
+import { publishedBrands } from "@/lib/published-brands";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export function GET() {
   const failing = syncs.filter((s) => s.lastFailed).map((s) => s.source);
   const healthy = ageHours !== null && ageHours <= 36 && active > 0;
   return NextResponse.json(
-    { status: healthy ? "ok" : "degrade", lastPriceImport: last, ageHours, activeOffers: active, failingSources: failing, sources: syncs },
+    { status: healthy ? "ok" : "degrade", lastPriceImport: last, ageHours, activeOffers: active, failingSources: failing, marques: publishedBrands(getDb()), sources: syncs },
     { status: healthy ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 }

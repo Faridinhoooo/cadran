@@ -28,6 +28,9 @@ import { importXiaomiArchive } from "./xiaomi-archive";
 import { suspectSpecs } from "./spec-guard";
 import { applyCorrections, readCorrections } from "./corrections";
 import { applySupportComplements, readSupportComplements } from "./support-complements";
+import { convertPhotos } from "./photos-webp";
+import { unexplainedBrandLosses } from "../src/lib/published-brands";
+import { OFFICIAL_URL } from "../src/lib/site-config";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { OFFER_ADAPTERS } from "./offer-adapters";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
@@ -1447,6 +1450,12 @@ async function main() {
     if (suspects.length) console.log(`[Valeurs suspectes] ${suspects.length} à vérifier : ${suspects.map((s) => `${s.model_id} ${s.key}=${s.value}`).join(" ; ")}`);
     else console.log("[Valeurs suspectes] aucune");
   }
+  // Photos Open Icecat converties en WebP et servies par le site (public/photos/) : fichiers déjà présents conservés.
+  {
+    const r = await convertPhotos(db);
+    const ko = (b: number) => `${Math.round(b / 1024)} Ko`;
+    console.log(`[Photos WebP] ${r.total} fichier(s) : ${r.converted} converti(s) (${ko(r.before)} → ${ko(r.after)}), ${r.kept} déjà présent(s), ${r.failed} en échec (adresse d'origine conservée)${r.failures.length ? " ; " + r.failures.join(" ; ") : ""}`);
+  }
   await reportProblems(db, startedAt);
   const n = (sql: string) => (db.prepare(sql).get() as { n: number }).n;
   console.log(`\nCatalogue : ${n("SELECT COUNT(*) n FROM models WHERE is_test=0")} modèles, ${n("SELECT COUNT(*) n FROM offers WHERE available=1 AND is_test=0")} offres actives, ${n("SELECT COUNT(DISTINCT model_id) n FROM media")} modèles illustrés.`);
@@ -1457,8 +1466,27 @@ async function main() {
     const cutoff = new Date(Date.now() - 7 * 864e5).toISOString();
     const offers = (db.prepare("SELECT COUNT(*) n FROM offers WHERE available=1 AND is_test=0 AND checked_at >= ?").get(cutoff) as { n: number }).n;
     const models = n("SELECT COUNT(*) n FROM models WHERE is_test=0");
+    // Marques : aucune ne doit disparaître du site en ligne sans raison réelle (fin de publication de tous ses modèles).
+    // Liste en ligne lue sur /api/sante ; si le site ne répond pas, le contrôle est sauté (signalé dans le journal).
+    // ALLOW_BRAND_LOSS=marque1,marque2 autorise un retrait volontaire.
+    let lostBrands: string[] = [];
+    try {
+      const res = await fetch(`${OFFICIAL_URL}/api/sante`, { headers: { "User-Agent": botUserAgent() }, signal: AbortSignal.timeout(15_000) });
+      const online = ((await res.json()) as { marques?: string[] }).marques;
+      if (Array.isArray(online)) {
+        const allowed = new Set((process.env.ALLOW_BRAND_LOSS ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+        lostBrands = unexplainedBrandLosses(db, online).filter((b) => !allowed.has(b));
+        console.log(`[Marques] ${online.length} en ligne ; disparition inexpliquée : ${lostBrands.length ? lostBrands.join(", ") : "aucune"}`);
+      } else console.log("[Marques] liste en ligne indisponible (première mise en ligne du contrôle) : contrôle sauté");
+    } catch (e) {
+      console.log(`[Marques] site en ligne injoignable (${(e as Error).message}) : contrôle sauté`);
+    }
     finalizeForDeploy(db);
     db.close();
+    if (lostBrands.length) {
+      console.error(`Contrôle qualité refusé : marque(s) ${lostBrands.join(", ")} sans aucun smartphone publié alors que leur période de publication n'est pas terminée (source ou preuve manquante ce jour-là ?). Déploiement annulé, la version en ligne est conservée. Retrait voulu : ALLOW_BRAND_LOSS=${lostBrands.join(",")}.`);
+      process.exit(1);
+    }
     if (offers < minOffers || models < minModels) {
       console.error(`Contrôle qualité refusé : ${offers} offres récentes (minimum ${minOffers}), ${models} modèles (minimum ${minModels}). Déploiement annulé, la version en ligne est conservée.`);
       process.exit(1);

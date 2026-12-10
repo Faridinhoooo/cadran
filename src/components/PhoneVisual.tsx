@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import type { Crop, Visual } from "@/lib/visual";
+import { failedBeforeHydration, localPhoto } from "@/lib/photo-path";
 
 /**
  * Vitrine (cadre 100 × 136 des cartes) : place la zone utile de la photo dans la même boîte pour tous les modèles
@@ -26,8 +27,11 @@ function stageCropStyle(c: Crop): React.CSSProperties {
  */
 export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false, bare = false, eager = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean; eager?: boolean }) {
   const [broken, setBroken] = useState(false);
+  // WebP servi par le site (src/lib/photo-path.ts) ; s'il manque, l'adresse d'origine, puis l'illustration.
+  const [noLocal, setNoLocal] = useState(false);
+  const local = visual.type === "photo" && !noLocal ? localPhoto(visual.src, "s") : null;
   const showIllustration = visual.type === "illustration" || broken;
-  const src = visual.type === "photo" && !broken ? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
+  const src = visual.type === "photo" && !broken ? local ?? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
   const wide = src.includes("/pliable");
   const cropped = stage && !showIllustration && visual.type === "photo" && !!visual.crop;
   // `bare` : illustration posée directement sur la carte (sans vitrine ni légende visible, le texte reste dans alt).
@@ -42,7 +46,8 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         decoding="async"
-        onError={() => setBroken(true)}
+        ref={(el) => failedBeforeHydration(el, () => setNoLocal(true))}
+        onError={() => (local ? setNoLocal(true) : setBroken(true))}
         style={cropped ? stageCropStyle(visual.crop!) : undefined}
         className={cropped ? "absolute max-w-none mix-blend-multiply" : `absolute inset-0 w-full h-full ${stage && showIllustration && !naked ? "object-cover" : "object-contain"} ${naked ? "scale-[1.35] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" : stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
       />

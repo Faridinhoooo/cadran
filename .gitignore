@@ -47,3 +47,6 @@ data/*.log
 data/flux-a-verifier/
 data/flux-propositions/
 data/icecat-index/
+
+# photos WebP produites à l'import (scripts/photos-webp.ts)
+/public/photos/

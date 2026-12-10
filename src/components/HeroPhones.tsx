@@ -9,8 +9,25 @@ export function HeroPhones() {
   const face = useRef<HTMLImageElement>(null), dos = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(0);
   // Affichage après décodage complet des deux images (pas seulement leur téléchargement), y compris depuis le cache.
+  // decode() peut échouer sur une image encore en cours de téléchargement (Safari notamment) : on attend alors la fin
+  // réelle du chargement, puis un nouveau décodage. Une image en erreur n'est jamais comptée (le décor reste masqué).
+  // Deux images prêtes : on laisse passer deux rafraîchissements d'écran pour que les photos soient peintes avant le texte.
   useEffect(() => {
-    for (const img of [face.current, dos.current]) img?.decode().then(() => setReady((n) => n + 1), () => setReady((n) => n + 1));
+    let alive = true;
+    const loaded = (img: HTMLImageElement) =>
+      img.complete && img.naturalWidth > 0
+        ? Promise.resolve()
+        : new Promise<void>((ok, ko) => {
+            img.addEventListener("load", () => ok(), { once: true });
+            img.addEventListener("error", () => ko(new Error("image indisponible")), { once: true });
+          });
+    const ready = (img: HTMLImageElement) => img.decode().catch(() => loaded(img).then(() => img.decode().catch(() => undefined)));
+    const imgs = [face.current, dos.current].filter((i): i is HTMLImageElement => !!i);
+    Promise.all(imgs.map(ready)).then(
+      () => requestAnimationFrame(() => requestAnimationFrame(() => alive && setReady(imgs.length))),
+      () => undefined,
+    );
+    return () => { alive = false; };
   }, []);
   const show = ready >= 2;
   return (

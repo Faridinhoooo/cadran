@@ -70,7 +70,8 @@ export default function Home() {
   const stats: [string, string][] = [
     [String(all.length), "smartphones référencés"],
     [String(priced.length), "avec un prix vérifié récent"],
-    [String(brandTiles.length), "marques comparées"],
+    // Marques au sens du catalogue : REDMI et POCO comptent avec Xiaomi, comme dans le menu des marques.
+    [String(new Set(brandTiles.map((b) => b.parent_id ?? b.id)).size), "marques comparées"],
     ["0 €", "payé par un vendeur pour être classé"],
   ];
 
