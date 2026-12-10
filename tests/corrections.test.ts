@@ -1,4 +1,5 @@
 // Corrections vérifiées : comparaison stricte, jamais d'écrasement à l'aveugle.
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { openDb } from "../src/lib/db";
 import { applyCorrections, readCorrections, type VerifiedCorrection } from "../scripts/corrections";
@@ -57,9 +58,18 @@ describe("Corrections vérifiées", () => {
     expect(r.skipped[0]).toMatch(/t-1 ip .*à examiner/);
     expect(value(d, "ip")?.value).toBe('"IP68"');
   });
-  it("les 18 types d'écran vidés dans l'archive mi.com et les 2 contradictions non tranchées sont des inconnues vérifiées", () => {
+  it("types d'écran vidés dans l'archive mi.com : 11 inconnues vérifiées, 7 levées avec trace par une FAQ officielle (lot n°27)", () => {
     const unknown = readCorrections().filter((c) => c.nouvelle_valeur === null).map((c) => `${c.model_id} ${c.key}`);
-    expect(unknown.filter((u) => u.endsWith("screen_tech"))).toHaveLength(18);
-    expect(unknown).toEqual(expect.arrayContaining(["nothing-phone-2a-plus resolution", "xiaomi-13-lite ip", "redmi-15-5g screen_tech", "xiaomi-18-pro screen_tech"]));
+    expect(unknown.filter((u) => u.endsWith("screen_tech"))).toHaveLength(11);
+    expect(unknown).toEqual(expect.arrayContaining(["nothing-phone-2a-plus resolution", "xiaomi-13-lite ip", "xiaomi-18-pro screen_tech"]));
+    const journal = JSON.parse(fs.readFileSync("data/sources/xiaomi-archive-corrections.json", "utf8")).corrections as VerifiedCorrection[];
+    const lifted = journal.filter((c) => c.levee);
+    expect(lifted.map((c) => c.model_id).sort()).toEqual(["poco-c85", "redmi-15", "redmi-15-5g", "redmi-15c", "redmi-15c-5g", "redmi-17", "xiaomi-mix-flip"]);
+    for (const c of lifted) {
+      expect(c.nouvelle_valeur).toBeNull(); // la décision d'origine reste journalisée
+      const fix = readCorrections().find((x) => x.model_id === c.model_id && x.key === c.key && x.nouvelle_valeur !== null);
+      expect(fix?.nouvelle_valeur).toEqual(c.levee!.valeur);
+      expect(fix?.ancienne_valeur).toBeNull();
+    }
   });
 });

@@ -555,6 +555,40 @@
       "quote": "La FAQ constructeur donne le 1er avril 2026 comme date de sortie. [Périmètre mondial. La première vente en France reste à confirmer.] (inventaire actualisé du 2026-12-07 ; source complémentaire : https://www.mi.com/fr/product/redmi-a7-pro/specs/)",
       "url": "https://www.mi.com/global/support/faq/details/KA-686040/",
       "checked": "2026-12-07"
+    },
+    "realme-14-5g": {
+      "date": "2025-05-06",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Services Mobiles",
+          "url": "https://www.servicesmobiles.fr/realme-lance-sa-serie-14-disponible-en-france-des-aujourdhui-un-tournant-pour-le-milieu-de-gamme-105007",
+          "says": "« disponible en France dès aujourd’hui », article du 6 mai 2025 (realme 14 et 14T)"
+        },
+        {
+          "name": "Phonandroid",
+          "url": "https://www.phonandroid.com/voici-les-realme-14-et-14t-ils-sont-tres-abordables-mais-noffrent-pas-que-lessentiel.html",
+          "says": "« disponibles en France le 6 mai 2025 », article du 29 avril 2025"
+        }
+      ]
+    },
+    "realme-14t-5g": {
+      "date": "2025-05-06",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Services Mobiles",
+          "url": "https://www.servicesmobiles.fr/realme-lance-sa-serie-14-disponible-en-france-des-aujourdhui-un-tournant-pour-le-milieu-de-gamme-105007",
+          "says": "« disponible en France dès aujourd’hui », article du 6 mai 2025 (realme 14 et 14T)"
+        },
+        {
+          "name": "Phonandroid",
+          "url": "https://www.phonandroid.com/voici-les-realme-14-et-14t-ils-sont-tres-abordables-mais-noffrent-pas-que-lessentiel.html",
+          "says": "« disponibles en France le 6 mai 2025 », article du 29 avril 2025"
+        }
+      ]
     }
   },
   "sans_date": {

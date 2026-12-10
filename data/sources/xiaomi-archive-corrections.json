@@ -259,7 +259,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-15-5g/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-902252/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "redmi-15c-5g",
@@ -272,7 +279,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-15c-5g/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-897024/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "redmi-17c-5g",
@@ -324,7 +338,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/xiaomi-mix-flip/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "AMOLED LTPO (écran intérieur)",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-378774/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ distingue l’écran intérieur AMOLED LTPO de l’écran extérieur AMOLED 120 Hz.)."
+      }
     },
     {
       "model_id": "poco-c75",
@@ -350,7 +371,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/poco-c85/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-909671/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "poco-c95-pro",
@@ -441,7 +469,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-15/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-901500/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "redmi-15c",
@@ -454,7 +489,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-15c/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-901554/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "redmi-17",
@@ -467,7 +509,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-17/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-10",
+        "par": "corrections-verifiees.json (lot de recherches n°27, classeur par marque du 2026-12-10)",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/fr/support/faq/details/KA-1140504/",
+        "motif": "La page produit relue le 2026-12-04 n'indiquait aucune technologie d'écran (statut conservé ci-dessus) ; la FAQ officielle Xiaomi France du modèle exact l'indique (La FAQ identifie explicitement la dalle LCD.)."
+      }
     },
     {
       "model_id": "redmi-a3",

@@ -1295,11 +1295,12 @@ async function main() {
       ["Apple — absence d'échéance vérifiée", verifyAppleNoDeadline],
       ["Samsung France — fiches officielles", importSamsungSpecs],
       ["Xiaomi Security Center — échéances de sécurité", importXiaomiSecurity],
-      ["Communiqués officiels — dates de commercialisation", importOfficialReleaseDates],
       ["OPPO — inventaire et fiches officielles", importOppo],
       ["HONOR — inventaire et fiches officielles", importHonor],
       ["realme — inventaire et fiches officielles", importRealme],
       ["ASUS — fiches officielles", importAsus],
+      // Après les inventaires : les fiches OPPO, HONOR et realme créées ci-dessus reçoivent aussi leur date (release-dates.json).
+      ["Communiqués officiels — dates de commercialisation", importOfficialReleaseDates],
       // Après les inventaires : les fiches OPPO créées ci-dessus reçoivent aussi leur échéance.
       ["OPPO et OnePlus — échéances de sécurité (PSTI)", importPstiSecurity],
       ["Open Icecat", importIcecat],
@@ -1334,20 +1335,7 @@ async function main() {
       run.finish();
       console.log(`[Relevés consolidés] ${run.stats.notes.join(" ; ")}`);
     }
-    // Classe de puce recalculée pour toute puce connue (y compris relevée sur une page officielle).
-    // Indice PickJust de puissance (0–100) et niveau 1–5 qui en découle, d'après le nom de puce normalisé.
-    const { general: scores, gaming } = chipIndexes(readJson("chip-scores.json") as { mesures: ChipMeasures });
-    const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, ?, ?, 'annonce', 'Indice PickJust de puissance des puces (indicatif)', NULL, NULL, 'editorial')
-        ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name`);
-    // Niveau du libellé officiel en priorité (plus précis qu'une saisie éditoriale ancienne).
-    for (const r of db.prepare("SELECT model_id, value FROM specs WHERE key='chip' AND kind='annonce' ORDER BY CASE level WHEN 'officiel' THEN 0 WHEN 'autorise' THEN 1 ELSE 2 END").all() as { model_id: string; value: string }[]) {
-      const sc = chipScore(JSON.parse(r.value), scores);
-      if (sc === null) continue;
-      put.run(r.model_id, "chip_score", JSON.stringify(sc));
-      put.run(r.model_id, "chip_tier", JSON.stringify(tierFromScore(sc)));
-      const gm = chipScore(JSON.parse(r.value), gaming);
-      if (gm !== null) put.run(r.model_id, "chip_gaming", JSON.stringify(gm));
-    }
+    recomputeChipIndexes(db);
   }
   // Adaptateurs de sources d'offres (scripts/offer-adapters.ts) : eBay aujourd'hui, réseaux d'affiliation ensuite.
   // Après les sources officielles : sur une base neuve (build Vercel), les EAN et références Open Icecat et les codes
@@ -1390,6 +1378,8 @@ async function main() {
     run.stats.notes.push(`${r.applied.length} appliquée(s), ${r.emptied.length} champ(s) inconnu(s) vérifié(s) vidé(s) d'une source non officielle` + (r.emptied.length ? ` (${r.emptied.join(" ; ")})` : "") + (r.skipped.length ? ` ; ignorée(s) : ${r.skipped.join(" ; ")}` : ""));
     run.finish();
     console.log(`[Corrections vérifiées] ${run.stats.notes.join(" ; ")}`);
+    // Une puce ajoutée ou corrigée ici doit recevoir ses indices, calculés plus haut avant les corrections.
+    if (r.applied.length) recomputeChipIndexes(db);
   }
   // Capacités vérifiées (data/sources/capacites-verifiees.json) : seulement pour un modèle qui n'a encore aucune capacité.
   // Ni mémoire vive, ni prix, ni EAN : seule la capacité est créée (identifiant « modèle-Go », même convention que les offres).
@@ -1503,4 +1493,23 @@ if (/import\.ts$/.test(process.argv[1] ?? "")) {
     console.error(e);
     process.exit(1);
   });
+}
+
+/**
+ * Classe de puce recalculée pour toute puce connue (y compris relevée sur une page officielle ou ajoutée par une
+ * correction vérifiée) : indice PickJust de puissance (0–100), niveau 1–5 qui en découle et indice jeu, d'après le nom
+ * de puce normalisé. Appelée après les relevés, puis de nouveau après les corrections vérifiées.
+ */
+function recomputeChipIndexes(db: DatabaseSync) {
+  const { general: scores, gaming } = chipIndexes(readJson("chip-scores.json") as { mesures: ChipMeasures });
+  const put = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, ?, ?, 'annonce', 'Indice PickJust de puissance des puces (indicatif)', NULL, NULL, 'editorial')
+      ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name`);
+  for (const r of db.prepare("SELECT model_id, value FROM specs WHERE key='chip' AND kind='annonce'").all() as { model_id: string; value: string }[]) {
+    const sc = chipScore(JSON.parse(r.value), scores);
+    if (sc === null) continue;
+    put.run(r.model_id, "chip_score", JSON.stringify(sc));
+    put.run(r.model_id, "chip_tier", JSON.stringify(tierFromScore(sc)));
+    const gm = chipScore(JSON.parse(r.value), gaming);
+    if (gm !== null) put.run(r.model_id, "chip_gaming", JSON.stringify(gm));
+  }
 }

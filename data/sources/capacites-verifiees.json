@@ -217,6 +217,33 @@
       "source_url": "https://store.google.com/fr/product/pixel_11_pro_specs?hl=fr",
       "relu_le": "2026-12-06",
       "citation": "Google Store France liste les trois couples RAM/stockage. [Ne pas créer EAN ou prix ; vérifier convention 1 To.] (lot de recherches n°24)"
+    },
+    {
+      "model_id": "samsung-galaxy-xcover7",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.samsung.com/fr/business/smartphones/xcover/galaxy-xcover7-enterprise-edition-sm-g556bzkdeeb/",
+      "relu_le": "2026-12-10",
+      "citation": "Galaxy XCover7 : stockage (configurations) = 128 Go (France · Enterprise Edition SM-G556B). Fiche professionnelle France SM-G556B. Capacité interne et enregistrement vidéo. (statut « Vérifié » ; lot de recherches n°26, classeur par marque du 2026-12-10)"
+    },
+    {
+      "model_id": "samsung-galaxy-a15",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.samsung.com/fr/business/smartphones/galaxy-a/galaxy-a15-blue-128gb-sm-a155fzbdeub/",
+      "relu_le": "2026-12-10",
+      "citation": "Galaxy A15 : stockage (configurations) = 128 Go (France · configuration 4G constatée). Configuration française confirmée pour le modèle 4G SM-A155F. (statut « Vérifié avec périmètre » ; lot de recherches n°26, classeur par marque du 2026-12-10)"
+    },
+    {
+      "model_id": "samsung-galaxy-a16",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a16-light-gray-128gb-sm-a165fzabeub/",
+      "relu_le": "2026-12-10",
+      "citation": "Galaxy A16 : stockage (configurations) = 128 Go (France · configuration 4G constatée). Configuration française confirmée pour le modèle 4G SM-A165F. (statut « Vérifié avec périmètre » ; lot de recherches n°26, classeur par marque du 2026-12-10)"
     }
   ],
   "en_attente": [

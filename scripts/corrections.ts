@@ -7,7 +7,9 @@
  * nouvelle_valeur = null : « inconnue vérifiée ». La page officielle relue ne permet pas d'établir la valeur ; le champ doit
  * rester vide. Une valeur venue d'une source non officielle (tableau, saisie éditoriale, communautaire) qui viendrait le
  * remplir est retirée ; une valeur officielle ou autorisée n'est jamais retirée sans comparaison stricte, elle est signalée.
- * Les valeurs vidées dans l'archive mi.com (xiaomi-archive-corrections.json) sont traitées de la même façon.
+ * Les valeurs vidées dans l'archive mi.com (xiaomi-archive-corrections.json) sont traitées de la même façon, sauf si l'entrée
+ * porte « levee » : la décision d'origine reste journalisée, mais une source officielle plus précise (correction vérifiée)
+ * a établi la valeur depuis.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,13 +20,15 @@ export interface VerifiedCorrection {
   citation: string; source_url: string; relu_le: string; motif?: string;
   /** Niveau de la source : « officiel » (défaut, page constructeur) ou « editorial » (presse, revendeur, base tierce). */
   niveau?: "officiel" | "editorial";
+  /** Archive mi.com : « inconnue vérifiée » levée par une source officielle postérieure (trace conservée). */
+  levee?: { le: string; par: string; valeur: unknown; source_url: string; motif: string };
 }
 
 export function readCorrections(root = process.cwd()): VerifiedCorrection[] {
   const dir = path.join(root, "data", "sources");
   const read = (f: string) => (fs.existsSync(path.join(dir, f)) ? (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).corrections as VerifiedCorrection[]) : []);
   // Archive mi.com : seules les valeurs vidées (inconnues vérifiées) ; les valeurs corrigées sont déjà dans l'archive.
-  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null)];
+  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null && !c.levee)];
 }
 
 const TRUSTED = new Set(["officiel", "autorise"]);
