@@ -16183,6 +16183,17 @@
       "relu_le": "2026-12-10",
       "motif": "Champ vide complété ; « inconnue vérifiée » de l'archive mi.com levée avec trace (xiaomi-archive-corrections.json, champ levee).",
       "niveau": "officiel"
+    },
+    {
+      "model_id": "motorola-signature",
+      "key": "video",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": "8K à 30 i/s, 4K à 60 i/s (Dolby Vision), ralenti 4K à 120 i/s",
+      "citation": "motorola signature, fiche de caractéristiques du support Motorola Royaume-Uni : « 8K Dolby Vision® (30fps) », « 4K Dolby Vision® (60fps/30fps) », ralenti « 4K (120fps) ». La fiche support France du même modèle confirme la capture 8K selon le lot (page non lisible automatiquement, accès refusé). Fréquences d’images de provenance britannique ; « Certain specifications may vary by market ». (lot de recherches n°29, classeur par marque du 2026-12-10)",
+      "source_url": "https://motorola-global-en-uk--moli.custhelp.com/app/answers/detail/a_id/190597",
+      "relu_le": "2026-12-10",
+      "motif": "Champ vide complété. Périmètre : fiche Motorola Royaume-Uni (fréquences), fiche France (8K) https://fr-fr.support.motorola.com/app/answers/detail/a_id/190751.",
+      "niveau": "officiel"
     }
   ]
 }

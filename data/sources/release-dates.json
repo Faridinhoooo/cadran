@@ -589,6 +589,103 @@
           "says": "« disponibles en France le 6 mai 2025 », article du 29 avril 2025"
         }
       ]
+    },
+    "asus-zenfone-12-ultra": {
+      "date": "2025-02-06",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Phonandroid",
+          "url": "https://www.phonandroid.com/test-asus-zenfone-12-ultra.html",
+          "says": "« disponible depuis le jour de son officialisation, le 6 février 2025 », test du 13 février 2025"
+        },
+        {
+          "name": "LesMobiles",
+          "url": "https://www.lesmobiles.com/actualite/asus-devoile-le-zenfone-12-ultra-l-intelligence-artificielle-au-c-ur-d-un-smartphone-premium",
+          "says": "« sera commercialisé en France », offre de lancement à l’achat du 6 au 28 février 2025 (article du 6 février 2025)"
+        }
+      ]
+    },
+    "nothing-phone-4a": {
+      "date": "2026-03-13",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "L’Éclaireur Fnac",
+          "url": "https://leclaireur.fnac.com/article/659577-mwc-2026-quand-sortiront-les-nothing-phone-4a-et-4a-pro/",
+          "says": "« sera commercialisé le 13 mars prochain », article du 5 mars 2026, prix en euros"
+        },
+        {
+          "name": "Comparatel",
+          "url": "https://www.comparatel.fr/actualites-et-conseils/les-nothing-phone-4a-sont-officiels-et-visent-egalement-a-faire-du-premium-milieu-de-gamme/",
+          "says": "« les ventes effectives étant prévues pour le 13 mars 2026 » (marché italien), article du 14 mars 2026"
+        }
+      ]
+    },
+    "nothing-phone-4a-pro": {
+      "date": "2026-03-27",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "L’Éclaireur Fnac",
+          "url": "https://leclaireur.fnac.com/article/659577-mwc-2026-quand-sortiront-les-nothing-phone-4a-et-4a-pro/",
+          "says": "« il faudra patienter jusqu’au 27 mars pour découvrir le Phone (4a) Pro », article du 5 mars 2026"
+        },
+        {
+          "name": "Clubic",
+          "url": "https://www.clubic.com/test-produit-603949-test-nothing-phone-4a-pro.html",
+          "says": "« sortira officiellement le 27 mars prochain », test du 19 mars 2026"
+        }
+      ]
+    },
+    "realme-16-5g": {
+      "date": "2026-05-12",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Écran Mobile",
+          "url": "https://www.ecranmobile.fr/realme-16-5G-et-C100-5G-deux-nouveaux-smartphones-5G-et-une-fonction-antivol-sur-realme-UI-7-0_a78823.html",
+          "says": "« seront disponibles en France à partir du 12 mai 2026 », article du 29 avril 2026"
+        },
+        {
+          "name": "France Mobiles",
+          "url": "https://www.francemobiles.com/actualites/realme-lance-les-16-5g-et-c100-5g-en-france-avec-une-nouvelle-fonction-antivol-21164.html",
+          "says": "« Disponibles à partir du 12 mai 2026 », article du 4 mai 2026"
+        }
+      ]
+    },
+    "oppo-reno13-fs-5g": {
+      "date": "2025-03-14",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Clubic",
+          "url": "https://www.clubic.com/actualite-554637-oppo-reno13.html",
+          "says": "« disponible en France […] à partir du 14 mars pour le Reno13 F 5G et sa version FS 5G », article du 24 février 2025"
+        },
+        {
+          "name": "LesMobiles",
+          "url": "https://www.lesmobiles.com/actualite/oppo-reno13-des-smartphones-de-milieu-de-gamme-qui-se-la-joue-premium",
+          "says": "offre « du 14 mars au 15 avril, pour tout achat d’un Reno13 F 5G ou Reno13 FS 5G », article du 25 février 2025"
+        }
+      ]
+    },
+    "oppo-reno15": {
+      "date": "2026-01-27",
+      "scope": "fr",
+      "quote": "Conditions OPPO France : coupon utilisable pour l’achat d’un OPPO Reno15 Pro ou d’un OPPO Reno15 « du 27 janvier 2026 à 8h00 (CET) au 28 février 2026 » (première date d’achat du OPPO Reno15 sur la boutique OPPO France ; la réservation à 9,9 € du 15 au 26 janvier n’est pas une vente)",
+      "url": "https://www.oppo.com/fr/store/events/launch/reno15series-exclusive-early-access-discount-tc"
+    },
+    "oppo-reno15-pro": {
+      "date": "2026-01-27",
+      "scope": "fr",
+      "quote": "Conditions OPPO France : coupon utilisable pour l’achat d’un OPPO Reno15 Pro ou d’un OPPO Reno15 « du 27 janvier 2026 à 8h00 (CET) au 28 février 2026 » (première date d’achat du OPPO Reno15 Pro sur la boutique OPPO France ; la réservation à 9,9 € du 15 au 26 janvier n’est pas une vente)",
+      "url": "https://www.oppo.com/fr/store/events/launch/reno15series-exclusive-early-access-discount-tc"
     }
   },
   "sans_date": {

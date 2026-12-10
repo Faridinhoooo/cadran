@@ -1,5 +1,5 @@
 {
- "_about": "Compléments de support logiciel (lot n°24, inventaire actualisé du 2026-12-07 lots n°25, n°26, n°27 et n°28 du 2026-12-10), importés par scripts/support-complements.ts : un champ par entrée, appliqué seulement s'il est vide. security_frequency = fréquence des correctifs (cadence observée ou annoncée, périmètre conservé) ; upgrade_count = nombre de mises à niveau majeures ; upgrade_commitment = texte de l'engagement (durée en années, version finale) ; security_years = durée annoncée des correctifs, sans date de départ ni échéance. Aucune date n'est calculée. Les entrées « en_attente » ne sont pas appliquées : le schéma ne permet pas de les représenter fidèlement.",
+ "_about": "Compléments de support logiciel (lot n°24, inventaire actualisé du 2026-12-07 lots n°25, n°26, n°27, n°28 et n°29 du 2026-12-10), importés par scripts/support-complements.ts : un champ par entrée, appliqué seulement s'il est vide. security_frequency = fréquence des correctifs (cadence observée ou annoncée, périmètre conservé) ; upgrade_count = nombre de mises à niveau majeures ; upgrade_commitment = texte de l'engagement (durée en années, version finale) ; security_years = durée annoncée des correctifs, sans date de départ ni échéance. Aucune date n'est calculée. Les entrées « en_attente » ne sont pas appliquées : le schéma ne permet pas de les représenter fidèlement.",
  "complements": [
   {
    "model_id": "asus-rog-phone-8",
@@ -3825,6 +3825,18 @@
    "perimetre": "SM-A576B · journaux Samsung · EUX attesté pour novembre. Observation bornée à septembre-novembre 2026, pas un engagement ; distincte de la promesse Samsung Enterprise.",
    "statut": "a_appliquer",
    "valeur_relevee": "Mensuelle observée de septembre à novembre 2026"
+  },
+  {
+   "model_id": "nothing-phone-4a-pro",
+   "niveau": "officiel",
+   "source_url": "https://nothing.community/d/57882",
+   "relu_le": "2026-12-10",
+   "citation": "Nothing Phone (4a) Pro : journaux officiels Nothing OS B4.1-260522-1414 (mai), B4.1-260723-1820 (juillet) et B4.1-260907-1153 (septembre 2026) ; https://nothing.community/d/60797 et https://nothing.community/d/63014/7. Correctifs de mai, juillet et septembre selon le lot (corps des journaux non lisibles automatiquement ; mois des builds relus dans les titres). (lot de recherches n°29, classeur par marque du 2026-12-10)",
+   "champ": "security_frequency",
+   "valeur": "Environ tous les deux mois (observée de mai à septembre 2026)",
+   "perimetre": "Journaux Nothing du Phone (4a) Pro, mai à septembre 2026 ; observation, pas un engagement.",
+   "statut": "a_appliquer",
+   "valeur_relevee": "Environ tous les deux mois, observé de mai à septembre 2026"
   }
  ]
 }
