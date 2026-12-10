@@ -111,6 +111,9 @@ describe("Puces : noms normalisés, indice et gamme", () => {
     expect(normalizeChip("Puissant")).toBeNull();
     const scores = { "Snapdragon 6s Gen 4": 33, "Helio G85": 15, "Snapdragon 8 Elite": 92 };
     expect(chipScore("Snapdragon 6s Gen 4", scores)).toBe(33);
+    // Nom commercial Samsung : même indice que la clé canonique, libellé affiché inchangé.
+    expect(chipScore("Snapdragon 8 Elite for Galaxy", scores)).toBe(92);
+    expect(normalizeChip("Snapdragon 8 Elite for Galaxy")).toBe("Snapdragon 8 Elite for Galaxy");
     expect(segmentOf({ chip_score: 15 })).toBe("entree");
     expect(segmentOf({ chip_score: 33 })).toBe("milieu");
     expect(segmentOf({ chip_score: 92 })).toBe("haut");

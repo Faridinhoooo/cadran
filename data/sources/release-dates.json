@@ -686,6 +686,41 @@
       "scope": "fr",
       "quote": "Conditions OPPO France : coupon utilisable pour l’achat d’un OPPO Reno15 Pro ou d’un OPPO Reno15 « du 27 janvier 2026 à 8h00 (CET) au 28 février 2026 » (première date d’achat du OPPO Reno15 Pro sur la boutique OPPO France ; la réservation à 9,9 € du 15 au 26 janvier n’est pas une vente)",
       "url": "https://www.oppo.com/fr/store/events/launch/reno15series-exclusive-early-access-discount-tc"
+    },
+    "realme-gt-6t": {
+      "date": "2024-06-21",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "L'Éclaireur Fnac",
+          "url": "https://leclaireur.fnac.com/article/494058-realme-gt-6-et-gt-6t-un-retour-en-france-sous-le-signe-de-la-performance/",
+          "says": "« La série realme GT 6 est disponible à partir du 21 juin 2024 », GT 6T à 549,99 €, article du 20 juin 2024 (lot de recherches n°30, classeur consolidé OPPO-AER du 2026-12-10)"
+        },
+        {
+          "name": "Journal du Geek",
+          "url": "https://www.journaldugeek.com/2024/06/20/realme-gt-6-un-nouveau-flagship-killer-sous-la-barre-des-800-euros/",
+          "says": "Tableau comparatif, « Date de Disponibilité » du GT 6T : « 21 juin 2024 », offre de lancement du 21 juin au 4 juillet 2024, article du 20 juin 2024"
+        }
+      ]
+    },
+    "realme-gt-8-pro": {
+      "date": "2025-12-02",
+      "scope": "fr",
+      "quote": "Communiqué realme (PR Newswire, Paris, 13 novembre 2025) : « Le realme GT 8 Pro sera disponible en France à partir du 2 décembre 2025. »",
+      "url": "https://www.prnewswire.com/fr/communiques-de-presse/realme-gt-8-pro--puissance-ultime-et-design-modulable-le-vrai-flagship-arrive-le-2-decembre-302614550.html"
+    },
+    "poco-f9-pro": {
+      "date": "2026-09-01",
+      "scope": "fr",
+      "quote": "Conditions Xiaomi France de l'offre de lancement POCO F9 (relues par PickJust le 2026-12-10, page non relue automatiquement) : la promotion de lancement « débutera le 01 septembre 2026 à 14h00 » ; le tableau de l'offre Early Bird nomme le POCO F9 Pro ; offre valable en France métropolitaine (ouverture de la vente au prix de lancement).",
+      "url": "https://www.mi.com/fr/support/terms/poco-f9-series-launch/"
+    },
+    "poco-f9-ultra": {
+      "date": "2026-09-01",
+      "scope": "fr",
+      "quote": "Conditions Xiaomi France de l'offre de lancement POCO F9 (relues par PickJust le 2026-12-10, page non relue automatiquement) : la promotion de lancement « débutera le 01 septembre 2026 à 14h00 » ; le tableau de l'offre Early Bird nomme le POCO F9 Ultra ; offre valable en France métropolitaine (ouverture de la vente au prix de lancement).",
+      "url": "https://www.mi.com/fr/support/terms/poco-f9-series-launch/"
     }
   },
   "sans_date": {

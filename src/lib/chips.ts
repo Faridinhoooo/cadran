@@ -53,9 +53,13 @@ export function chipIndexes(file: { mesures: ChipMeasures }): { general: ChipSco
 export function chipScore(raw: unknown, scores: ChipScores): number | null {
   const n = normalizeChip(raw);
   if (!n) return null;
-  if (scores[n] !== undefined) return scores[n];
-  const lower = Object.entries(scores).find(([k]) => k.toLowerCase() === n.toLowerCase());
-  return lower ? lower[1] : null;
+  // « Snapdragon 8 Elite for Galaxy » : nom commercial Samsung, même puce que la clé canonique du barème (affichage inchangé).
+  for (const k of [n, n.replace(/ for Galaxy$/i, "")]) {
+    if (scores[k] !== undefined) return scores[k];
+    const lower = Object.entries(scores).find(([s]) => s.toLowerCase() === k.toLowerCase());
+    if (lower) return lower[1];
+  }
+  return null;
 }
 
 /** Niveau 1–5 déduit de l'indice (utilisé par le classement « jeux » et « usage intensif »). */

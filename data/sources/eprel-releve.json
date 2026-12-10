@@ -693,15 +693,15 @@
       }
     },
     "realme-14-pro-5g": {
-      "registration": "2259375",
-      "checked_at": "2026-12-04",
-      "code": "RMX5051",
+      "registration": "2275651",
+      "checked_at": "2026-12-10",
+      "code": "RMX5056",
       "values": {
-        "autonomy_h": 77.98,
+        "autonomy_h": 84.42,
         "battery_mah": 5860,
         "eu_battery_cycles": 1000,
         "eu_repairability": "B",
-        "eu_drop_class": "B",
+        "eu_drop_class": "A",
         "eu_update_years": 5,
         "eu_energy_class": "A",
         "ip": "IP68"

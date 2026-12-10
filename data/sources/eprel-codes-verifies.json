@@ -127,6 +127,13 @@
    ],
    "eprel": "2558400",
    "proof": "fiche EPREL 2558400 : nom commercial « g77 (XT2621-4) » déclaré par Motorola dans la fiche elle-même"
+  },
+  "realme-14-pro-5g": {
+   "codes": [
+    "RMX5056"
+   ],
+   "eprel": "2275651",
+   "proof": "realme, bulletin de sécurité Android et liste AER (realme.com/global/security) : RMX5056 = realme 14 Pro 5G ; RMX5051/RMX5054 = realme 14 Pro+ 5G. Fiche EPREL 2275651 (RMX5056, marque realme, disponible dans toute l'UE) lue par l'API officielle le 2026-12-10. Le contrôle ANFR étiqueté « REALME 14 pro 5G (RMX5051) » est contredit par realme et n'est pas retenu pour ce code. (lot n°33, onglet « Actions » du classeur d'audit global du 2026-12-10)"
   }
  }
 }

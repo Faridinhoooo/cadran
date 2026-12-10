@@ -16194,6 +16194,28 @@
       "relu_le": "2026-12-10",
       "motif": "Champ vide complété. Périmètre : fiche Motorola Royaume-Uni (fréquences), fiche France (8K) https://fr-fr.support.motorola.com/app/answers/detail/a_id/190751.",
       "niveau": "officiel"
+    },
+    {
+      "model_id": "realme-14-5g",
+      "key": "nfc",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "realme 14 5G (RMX5070) : le dossier radio FCC du RMX5070 contient un rapport d'essai NFC à 13,56 MHz ; la déclaration de conformité émise par realme pour la France porte le même code RMX5070. La fiche realme France ne mentionne pas le NFC. (lot de recherches n°30, classeur consolidé OPPO-AER du 2026-12-10)",
+      "source_url": "https://fccid.io/2AUYFRMX5070/Test-Report/NFC-Test-Report-8021454",
+      "relu_le": "2026-12-10",
+      "motif": "Champ vide complété. Périmètre : test réglementaire FCC du code RMX5070, rapproché de la déclaration realme France https://image01.realme.net/general/20250605/1749113278906e93f7ec854bd4383bc2059e314087c68.pdf.",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-z-fold7",
+      "key": "chip",
+      "ancienne_valeur": "Snapdragon 8 Gen 3",
+      "nouvelle_valeur": "Snapdragon 8 Elite for Galaxy",
+      "citation": "Samsung Newsroom, annonce du Galaxy Z Fold7 : processeur Snapdragon 8 Elite for Galaxy. La valeur Open Icecat (Snapdragon 8 Gen 3) est celle du Galaxy Z Fold6. Indices de puce recalculés depuis le barème existant (clé canonique Snapdragon 8 Elite). (lot n°33, onglet « Actions » du classeur d'audit global du 2026-12-10)",
+      "source_url": "https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones",
+      "relu_le": "2026-12-10",
+      "motif": "Valeur Icecat erronée remplacée (comparaison stricte avec l'ancienne valeur).",
+      "niveau": "officiel"
     }
   ]
 }
