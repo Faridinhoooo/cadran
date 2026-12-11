@@ -1,5 +1,5 @@
 {
-  "_about": "Couples mémoire vive / stockage réellement commercialisés, relevés sur la page Caractéristiques Xiaomi France de chaque modèle (relevé assisté, mi.com n’est pas consulté automatiquement). Appliqué par scripts/configurations.ts : une capacité vendue avec une seule mémoire vive la reçoit ; une capacité vendue avec plusieurs mémoires vives garde une mémoire vive inconnue, et les couples exacts sont publiés dans « Mémoire vive / stockage ». Aucune capacité créée ni supprimée.",
+  "_about": "Couples mémoire vive / stockage réellement commercialisés, relevés sur la page officielle de chaque modèle (Xiaomi France par relevé assisté, mi.com n’est pas consulté automatiquement ; OnePlus France). Appliqué par scripts/configurations.ts : une capacité vendue avec une seule mémoire vive la reçoit ; une capacité vendue avec plusieurs mémoires vives garde une mémoire vive inconnue, et les couples exacts sont publiés dans « Mémoire vive / stockage ». Aucune capacité créée ni supprimée.",
   "configurations": [
     {
       "model_id": "redmi-note-17",
@@ -392,6 +392,106 @@
       "source_url": "https://www.mi.com/fr/product/redmi-17/specs/",
       "relu_le": "2026-12-11",
       "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "oneplus-13",
+      "couples": [
+        [
+          12,
+          256
+        ],
+        [
+          16,
+          512
+        ]
+      ],
+      "source_url": "https://www.oneplus.com/fr/13/specs",
+      "relu_le": "2026-12-11",
+      "citation": "OnePlus France, page Specs du OnePlus 13 : « Available configurations: 12GB+256GB / 16GB+512GB »."
+    },
+    {
+      "model_id": "sony-xperia-1-vii",
+      "couples": [
+        [
+          12,
+          256
+        ]
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-1m7/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 12 Go », « MÉMOIRE INTERNE 256 Go UFS » (modèle unique « Xperia 1 VII 256GB »)."
+    },
+    {
+      "model_id": "sony-xperia-10-vii",
+      "couples": [
+        [
+          8,
+          128
+        ]
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-10m7/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 8 Go », « MÉMOIRE INTERNE UFS 128 Go »."
+    },
+    {
+      "model_id": "sony-xperia-1-viii",
+      "couples": [
+        [
+          12,
+          256
+        ],
+        [
+          16,
+          1024
+        ]
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-1m8/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : deux modèles « Xperia 1 VIII 256GB » et « Xperia 1 VIII 1TB » : « RAM 12 Go 16 Go », « MÉMOIRE INTERNE 256 Go UFS, Stockage UFS de 1 To »."
+    },
+    {
+      "model_id": "sony-xperia-10-viii",
+      "couples": [
+        [
+          8,
+          128
+        ]
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-10m8/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 8 Go + RAM virtuelle 6 Go », « MÉMOIRE INTERNE UFS 128 Go »."
+    },
+    {
+      "model_id": "oneplus-15",
+      "couples": [
+        [
+          12,
+          256
+        ],
+        [
+          16,
+          512
+        ]
+      ],
+      "source_url": "https://www.oneplus.com/global/15/specs",
+      "relu_le": "2026-12-11",
+      "citation": "OnePlus, page Specs officielle du OnePlus 15 (variante européenne CPH2747) : « Available configurations: 12GB+256GB / 16GB+512GB ». La version 512 Go est aussi citée par les conditions de la campagne de lancement OnePlus France (https://www.oneplus.com/fr/launch/oneplus-15/early-bird-campaign-tc)."
+    },
+    {
+      "model_id": "oneplus-15r",
+      "couples": [
+        [
+          12,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.oneplus.com/global/15r/specs",
+      "relu_le": "2026-12-11",
+      "citation": "OnePlus, page Specs officielle du OnePlus 15R (variante européenne CPH2769) : configurations 12GB+256GB / 12GB+512GB. La version 12 Go/512 Go CPH2769 est la preuve France (E.Leclerc)."
     }
   ]
 }

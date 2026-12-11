@@ -33,9 +33,9 @@ describe("configurations vérifiées (mémoire vive par capacité)", () => {
     expect(couplesText([[12, 512], [8, 256], [8, 512]])).toBe("8 Go + 256 Go · 8 Go + 512 Go · 12 Go + 512 Go");
   });
 
-  it("le relevé Redmi couvre 23 fiches sans doublon", () => {
+  it("le relevé couvre les 23 fiches Redmi, sans doublon", () => {
     const list = readVerifiedConfigs();
     expect(new Set(list.map((c) => c.model_id)).size).toBe(list.length);
-    expect(list.length).toBe(23);
+    expect(list.filter((c) => c.model_id.startsWith("redmi-")).length).toBe(23);
   });
 });

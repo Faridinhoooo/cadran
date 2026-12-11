@@ -58,13 +58,13 @@ describe("Corrections vérifiées", () => {
     expect(r.skipped[0]).toMatch(/t-1 ip .*à examiner/);
     expect(value(d, "ip")?.value).toBe('"IP68"');
   });
-  it("types d'écran vidés dans l'archive mi.com : 11 inconnues vérifiées, 7 levées avec trace par une FAQ officielle (lot n°27)", () => {
+  it("types d'écran vidés dans l'archive mi.com : 10 inconnues vérifiées, 8 levées avec trace (7 par une FAQ officielle au lot n°27, REDMI 17C 5G par décision éditoriale du 11-12-2026)", () => {
     const unknown = readCorrections().filter((c) => c.nouvelle_valeur === null).map((c) => `${c.model_id} ${c.key}`);
-    expect(unknown.filter((u) => u.endsWith("screen_tech"))).toHaveLength(11);
+    expect(unknown.filter((u) => u.endsWith("screen_tech"))).toHaveLength(10);
     expect(unknown).toEqual(expect.arrayContaining(["nothing-phone-2a-plus resolution", "xiaomi-13-lite ip", "xiaomi-18-pro screen_tech"]));
     const journal = JSON.parse(fs.readFileSync("data/sources/xiaomi-archive-corrections.json", "utf8")).corrections as VerifiedCorrection[];
     const lifted = journal.filter((c) => c.levee);
-    expect(lifted.map((c) => c.model_id).sort()).toEqual(["poco-c85", "redmi-15", "redmi-15-5g", "redmi-15c", "redmi-15c-5g", "redmi-17", "xiaomi-mix-flip"]);
+    expect(lifted.map((c) => c.model_id).sort()).toEqual(["poco-c85", "redmi-15", "redmi-15-5g", "redmi-15c", "redmi-15c-5g", "redmi-17", "redmi-17c-5g", "xiaomi-mix-flip"]);
     for (const c of lifted) {
       expect(c.nouvelle_valeur).toBeNull(); // la décision d'origine reste journalisée
       const fix = readCorrections().find((x) => x.model_id === c.model_id && x.key === c.key && x.nouvelle_valeur !== null);

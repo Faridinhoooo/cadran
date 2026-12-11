@@ -721,6 +721,40 @@
       "scope": "fr",
       "quote": "Conditions Xiaomi France de l'offre de lancement POCO F9 (relues par PickJust le 2026-12-10, page non relue automatiquement) : la promotion de lancement « débutera le 01 septembre 2026 à 14h00 » ; le tableau de l'offre Early Bird nomme le POCO F9 Ultra ; offre valable en France métropolitaine (ouverture de la vente au prix de lancement).",
       "url": "https://www.mi.com/fr/support/terms/poco-f9-series-launch/"
+    },
+    "redmi-15": {
+      "date": "2025-09-01",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Clubic",
+          "url": "https://www.clubic.com/actualite-577242-xiaomi-lance-les-redmi-15-et-15c-deux-nouveaux-smartphones-pas-chers-a-la-batterie-xxl.html",
+          "says": "« Prix et disponibilité », Redmi 15 : « Version 4G (noir, gris) : 8+256 Go à 199€ (disponible à partir du 1er septembre) » (article du 30-08-2025, relu le 2026-12-11)"
+        },
+        {
+          "name": "FranceMobiles",
+          "url": "https://www.francemobiles.com/actualites/xiaomi-mise-sur-l-endurance-et-l-ia-avec-les-redmi-15-et-15c-des-149-euros-20839.html",
+          "says": "« Le Redmi 15 est proposé en version 4G à 199 euros […] la commercialisation débutera le 1er septembre » (article du 02-09-2025, relu le 2026-12-11)"
+        }
+      ]
+    },
+    "redmi-17": {
+      "date": "2026-08",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "ITdaily",
+          "url": "https://itdaily.com/news/workplace/xiaomi-redmi-17/",
+          "says": "« The Redmi 17 is available starting at 219,90 », Helio G91-Ultra, marché Benelux (article du 07-08-2026, relu le 2026-12-11)"
+        },
+        {
+          "name": "Fnac",
+          "url": "https://www.fnac.com/Smartphone-Xiaomi-Redmi-17-6-9-Double-nano-SIM-128-Go-Vert/a23363189/w-4",
+          "says": "achat vérifié du 13-08-2026 relevé par Farid (page renvoyant 403 au navigateur automatisé, non contournée) ; mois retenu à la demande de Farid"
+        }
+      ]
     }
   },
   "sans_date": {

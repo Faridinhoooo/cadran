@@ -299,7 +299,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/redmi-17c-5g/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-11",
+        "par": "corrections-verifiees.json (lot de complétion du 2026-12-11, décision explicite de Farid pour ce lot)",
+        "valeur": "IPS LCD",
+        "source_url": "https://www.gsmchoice.com/fr/catalogue/redmi/17c-5g/",
+        "motif": "La page produit Xiaomi France n'indique aucune technologie d'écran (statut conservé ci-dessus). Levée par décision de Farid, sur une source éditoriale : GSMchoice indique « IPS TFT » pour le modèle exact (Dimensity 6300), concordant avec Mobile Mag (« écran LCD ») et la pièce d'origine Xiaomi « Display (LCD + Touch) » (service4handys.de)."
+      }
     },
     {
       "model_id": "xiaomi-18-pro",

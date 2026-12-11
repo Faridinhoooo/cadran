@@ -244,6 +244,63 @@
       "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a16-light-gray-128gb-sm-a165fzabeub/",
       "relu_le": "2026-12-10",
       "citation": "Galaxy A16 : stockage (configurations) = 128 Go (France · configuration 4G constatée). Configuration française confirmée pour le modèle 4G SM-A165F. (statut « Vérifié avec périmètre » ; lot de recherches n°26, classeur par marque du 2026-12-10)"
+    },
+    {
+      "model_id": "sony-xperia-1-vii",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-1m7/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 12 Go », « MÉMOIRE INTERNE 256 Go UFS » (modèle unique « Xperia 1 VII 256GB »)."
+    },
+    {
+      "model_id": "sony-xperia-10-vii",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-10m7/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 8 Go », « MÉMOIRE INTERNE UFS 128 Go »."
+    },
+    {
+      "model_id": "sony-xperia-1-viii",
+      "stockage_go": [
+        256,
+        1024
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-1m8/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : deux modèles « Xperia 1 VIII 256GB » et « Xperia 1 VIII 1TB » : « RAM 12 Go 16 Go », « MÉMOIRE INTERNE 256 Go UFS, Stockage UFS de 1 To »."
+    },
+    {
+      "model_id": "sony-xperia-10-viii",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.sony.fr/smartphones/products/xperia-10m8/spec",
+      "relu_le": "2026-12-11",
+      "citation": "Sony France, page Caractéristiques techniques (relue le 11-12-2026) : « RAM 8 Go + RAM virtuelle 6 Go », « MÉMOIRE INTERNE UFS 128 Go »."
+    },
+    {
+      "model_id": "oneplus-15",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.oneplus.com/global/15/specs",
+      "relu_le": "2026-12-11",
+      "citation": "OnePlus, page Specs officielle du OnePlus 15 (variante européenne CPH2747) : « Available configurations: 12GB+256GB / 16GB+512GB ». La version 512 Go est aussi citée par les conditions de la campagne de lancement OnePlus France (https://www.oneplus.com/fr/launch/oneplus-15/early-bird-campaign-tc). (relu le 11-12-2026)"
+    },
+    {
+      "model_id": "oneplus-15r",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.oneplus.com/global/15r/specs",
+      "relu_le": "2026-12-11",
+      "citation": "OnePlus, page Specs officielle du OnePlus 15R (variante européenne CPH2769) : configurations 12GB+256GB / 12GB+512GB. La version 12 Go/512 Go CPH2769 est la preuve France (E.Leclerc). (relu le 11-12-2026)"
     }
   ],
   "en_attente": [
