@@ -2674,6 +2674,192 @@
         "source": "Le constructeur confirme uniquement 4G, 3G et 2G. (lot de recherches manuelles n°4)",
         "checked": "2026-12-06"
       }
+    },
+    "sony-xperia-1-vii": {
+      "france": {
+        "kind": "site officiel France (communiqué Sony France)",
+        "url": "https://www.sony.fr/presscentre/sony-presente-son-dernier-smartphone-phare-le-xperia-1-vii",
+        "source": "Sony France, communiqué du 13 mai 2025 : « Le Xperia 1 VII sera disponible à la commande à partir du 13 mai en noir, vert et violet au prix public conseillé de 1499 € » (renvoi sony.fr/store). Relu dans le navigateur le 11-12-2026. Ne vaut ni disponibilité actuelle ni prix.",
+        "checked": "2026-12-11",
+        "date": "2025-05-13"
+      }
+    },
+    "sony-xperia-10-vii": {
+      "france": {
+        "kind": "site officiel France (communiqué Sony France)",
+        "url": "https://www.sony.fr/presscentre/sony-reinvente-sa-serie-10-avec-le-xperia-10-vii",
+        "source": "Sony France, communiqué du 12 septembre 2025 : « Le Xperia 10 VII sera disponible à l'achat en blanc, bleu et noir à partir de septembre directement sur le site Sony.fr et au prix public conseillé de 449€ ». Relu dans le navigateur le 11-12-2026. Ne vaut ni disponibilité actuelle ni prix.",
+        "checked": "2026-12-11",
+        "date": "2025-09-12"
+      }
+    },
+    "poco-m8": {
+      "france": {
+        "kind": "site officiel France (conditions de vente Xiaomi France)",
+        "url": "https://www.mi.com/fr/support/terms/series-poco-m8-first-sale/",
+        "source": "Xiaomi France, conditions de l'offre de lancement : lancement en France métropolitaine le 8 janvier 2026, « POCO M8 5G » dans le tableau des produits (relevé fourni par l'utilisateur ; mi.com non interrogé automatiquement). Variante 5G cohérente avec la fiche mi.com/fr/product/poco-m8-5g et l'échéance Xiaomi « POCO M8 5G ».",
+        "checked": "2026-12-11",
+        "date": "2026-01-08"
+      }
+    },
+    "poco-m8-pro": {
+      "france": {
+        "kind": "site officiel France (conditions de vente Xiaomi France)",
+        "url": "https://www.mi.com/fr/support/terms/series-poco-m8-first-sale/",
+        "source": "Xiaomi France, conditions de l'offre de lancement : lancement en France métropolitaine le 8 janvier 2026, « POCO M8 Pro 5G » dans le tableau des produits (relevé fourni par l'utilisateur ; mi.com non interrogé automatiquement). Variante 5G cohérente avec la fiche mi.com/fr/product/poco-m8-pro-5g et l'échéance Xiaomi « POCO M8 Pro 5G ».",
+        "checked": "2026-12-11",
+        "date": "2026-01-08"
+      }
+    },
+    "sony-xperia-1-viii": {
+      "france": {
+        "kind": "site officiel France (assistance Sony France)",
+        "url": "https://www.sony.fr/electronics/support/mobile-phones-tablets-mobile-phones/xperia-1-viii-256gb/articles/00355917",
+        "code": "XQ-GE54",
+        "source": "Sony France, article d'assistance « Où puis-je acheter le nouveau Xperia 1 VIII ? » (dernière modification 10/06/2026) : « Actuellement, vous pouvez acheter les Xperia 1 VIII directement sur la boutique en ligne officielle de Sony » ; « France » figure dans la liste « Disponibilité sur la boutique en ligne Sony ». Référence XQGE54R.GC sur la fiche de la boutique Sony France. Relu dans le navigateur le 11-12-2026. Ne vaut ni disponibilité actuelle ni prix.",
+        "checked": "2026-12-11",
+        "date": "2026-06-10"
+      }
+    },
+    "sony-xperia-10-viii": {
+      "france": {
+        "kind": "boutique officielle (Sony France)",
+        "url": "https://www.sony.fr/smartphones/products/xperia-10m8",
+        "code": "XQ-GH54",
+        "source": "Sony France, boutique officielle : fiche « Xperia 10 VIII », modèle sélectionné XQGH54W.GC (coloris XQGH54W/H/V), 599,00 €, bouton « Ajouter au panier ». Relu dans le navigateur le 11-12-2026. Ne vaut ni disponibilité durable ni prix.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-edge-70-pro": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/motorola-edge-70-pro/pmipmjp44mp",
+        "code": "XT2607-1",
+        "source": "Motorola France, boutique officielle : fiche « motorola edge 70 pro », 699,00 € (références PBC20003SE et suivantes, coloris affiché en « Préviens-moi »). Relu dans le navigateur le 11-12-2026. Prouve la commercialisation en France, pas la disponibilité actuelle ni le prix. Code européen XT2607-1 : dépôt EPREL 2648502 déjà rattaché.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "nothing-phone-3a-lite": {
+      "france": {
+        "kind": "enseigne (Boulanger)",
+        "url": "https://www.boulanger.com/ref/1231557",
+        "code": "A001T",
+        "source": "Boulanger, fiche « Smartphone NOTHING Phone 3A Lite 5G 128Go Noir » (réf. 1231557) : « Produit neuf vendu et expédié par Boulanger », 249,99 €, affichée « Indisponible » le 11-12-2026 (relue dans le navigateur). Preuve de commercialisation en France seulement, aucune offre active. Code européen A001T : dépôt EPREL 2436916, France dans la liste des pays.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "realme-gt-7t": {
+      "france": {
+        "kind": "revendeur français (realmeshop.fr, société Webstore GT)",
+        "url": "https://realmeshop.fr/produit/realme-gt-7t/",
+        "code": "RMX5085",
+        "source": "realmeshop.fr (vendeur : Webstore GT, Colombes, d'après ses conditions générales de vente), fiche « realme GT 7T » : « Ce produit est actuellement en rupture et indisponible. » (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen RMX5085 : realme Europe « realme GT 7T(RMX5085) », dépôt EPREL 2304601 (tous pays UE/EEE).",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-razr-70-ultra": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70-ultra/pmipmjk44m2",
+        "code": "XT2655-1",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 1 499 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2631202 « razr 70 ultra (XT2655-1) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-edge-70-max": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/motorola-edge-70-max/pmipmjt45mc",
+        "code": "XT2611-3",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 599 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2725834 « edge 70 max (XT2611-3) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g87": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/87/pmipmjh44mo",
+        "code": "XT2621-6",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 399 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2650792 « g87 (XT2621-6) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-razr-70-plus": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70-plus/pmipmjq45m3",
+        "code": "XT2659-3",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 1 199 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2627933 « razr 70 plus (XT2659-3) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-razr-70": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70/pmipmjl44m6",
+        "code": "XT2657-1",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 799 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2606359 « razr 70 (XT2657-1) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g77": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/77/pmipmjh43mw",
+        "code": "XT2621-4",
+        "source": "Motorola France, boutique officielle : fiche du modèle (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2558400 « g77 (XT2621-4) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g67": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/67/pmipmjh43mu",
+        "code": "XT2621-2",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 299 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2564902 « g67 (XT2621-2) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g57-power": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/57-power/pmipmjf43ml",
+        "code": "XT2537-5",
+        "source": "Motorola France, boutique officielle : fiche du modèle (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2499219 « g57 power (XT2537-5) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-e15": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/moto-e/15/pmipmhk40mb",
+        "code": "XT2523-6",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 119 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2208427 « e15 (XT2523-6) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-razr-fold": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-fold/pmipmjj43mx",
+        "code": "XT2651-1",
+        "source": "Motorola France, boutique officielle : fiche du modèle, prix affiché 1 599 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2647691 « razr fold (XT2651-1) ».",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
     }
   },
   "additions": [
