@@ -1357,6 +1357,102 @@
    "preuve": "Correspondance code ↔ modèle : fiche PC21 « Motorola Moto G37 » indiquant « Numéro de modèle du fabricant : XT2625-4 » et le QR EPREL 2667468 ; dépôt EPREL « g37 (XT2625-4) », seul dépôt pour ce nom",
    "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
    "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-60",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-04-21",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2264838 — edge 60 (XT2505-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 21/04/2025 » ; borne minimale 2031-04-21",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2264838",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2505-1, identique à l’identifiant EPREL déposé par le fournisseur « edge 60 (XT2505-1) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-60-pro",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-05-24",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2266111 — edge 60 pro (XT2507-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 24/05/2025 » ; borne minimale 2031-05-24",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2266111",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2507-1, identique à l’identifiant EPREL déposé par le fournisseur « edge 60 pro (XT2507-1) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-60-fusion",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-03-29",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2264664 — edge 60 fusion (XT2503-4) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 29/03/2025 » ; borne minimale 2031-03-29",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2264664",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2503-4, identique à l’identifiant EPREL déposé par le fournisseur « edge 60 fusion (XT2503-4) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-60-neo",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2032-11-01",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2453313 — edge 60 neo (XT2509-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 01/11/2025 » ; borne minimale 2032-11-01",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2453313",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2509-1, identique à l’identifiant EPREL déposé par le fournisseur « edge 60 neo (XT2509-1) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-50-fusion",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-10-09",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2445477 — edge 50 fusion (XT2429-2) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 09/10/2025 » ; borne minimale 2031-10-09",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2445477",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2429-2, identique à l’identifiant EPREL déposé par le fournisseur « edge 50 fusion (XT2429-2) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g86-5g",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-06-17",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2304402 — g86 5G (XT2527-2) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 17/06/2025 » ; borne minimale 2031-06-17",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2304402",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2527-2, identique à l’identifiant EPREL déposé par le fournisseur « g86 5G (XT2527-2) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g86-power-5g",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-07-22",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2304407 — g86 power 5G (XT2527-7) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 22/07/2025 » ; borne minimale 2031-07-22",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2304407",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2527-7, identique à l’identifiant EPREL déposé par le fournisseur « g86 power 5G (XT2527-7) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-razr-60",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-05-23",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2270815 — razr 60 (XT2553-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 23/05/2025 » ; borne minimale 2031-05-23",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2270815",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2553-1, identique à l’identifiant EPREL déposé par le fournisseur « razr 60 (XT2553-1) »",
+   "note": "Données EPREL relues le 11-12-2026. Autre dépôt « razr 60 » (XT2553-9, 2348180) non utilisé : la preuve France vise le XT2553-1.",
+   "releve_le": "2026-12-11"
   }
  ]
 }
