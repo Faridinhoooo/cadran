@@ -7,7 +7,7 @@ import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engin
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
 import { NR, dateFr, dateTimeFr, euros, releaseLabel, sourceLabel, specText, storageLabel } from "@/lib/format";
-import { securityDeadline, upgradesDeadline } from "@/lib/support";
+import { securityDeadline, untilPhrase, upgradesDeadline } from "@/lib/support";
 import { Gallery } from "@/components/Gallery";
 import { ShopLinks, UsedLinks } from "@/components/ShopLinks";
 import { swatches } from "@/lib/colors";
@@ -278,15 +278,18 @@ export default async function Page({ params, searchParams }: Params) {
   const followLines: SpecLine[] = [
     {
       label: "Mises à jour Android / iOS",
-      value: upg.state === "inconnue" ? "Fin non annoncée" : upg.state === "periode_terminee" ? "Terminées"
+      value: upg.state === "inconnue"
+        ? (sec.atLeast && sec.state === "en_cours" ? `Nombre de versions non publié par le fabricant · mises à jour de fonctionnalités du système dues ${untilPhrase(sec)} (durée UE, EPREL)` : "Fin non annoncée")
+        : upg.state === "periode_terminee" ? "Terminées"
         : `${upg.precision === "mois" ? "Jusqu'en" : "Jusqu'au"} ${upg.dateLabel}`,
-      level: upg.state === "inconnue" ? null : support?.level ?? "communautaire", url: support?.source_url ?? null,
+      level: upg.state === "inconnue" ? (sec.atLeast && sec.state === "en_cours" ? "officiel" : null) : support?.level ?? "communautaire",
+      url: upg.state === "inconnue" && sec.atLeast ? support?.security_source_url ?? null : support?.source_url ?? null,
     },
     {
       label: "Correctifs de sécurité",
       value: sec.state === "inconnue" ? (sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés · date de départ non publiée, temps restant à vérifier` : "Fin non annoncée")
         : sec.state === "periode_terminee" ? "Terminés"
-        : `${sec.precision === "mois" ? "Jusqu'en" : "Jusqu'au"} ${sec.dateLabel}`,
+        : untilPhrase(sec, true),
       level: sec.state === "inconnue" && !sec.announcedYears ? null : support?.security_level ?? support?.level ?? "communautaire", url: support?.security_level ? support.security_source_url ?? null : support?.source_url ?? null,
     },
     { label: "Sortie", value: m.release_date ? rel.date : "Non communiquée", level: m.release_date ? m.release_level ?? "editorial" : null, url: null },
@@ -415,7 +418,7 @@ export default async function Page({ params, searchParams }: Params) {
   const testsListed = !!press.autonomie;
   const eprelH = num(measured.autonomy_h);
   const screen = num(specs.screen_in), hz = num(specs.refresh_hz);
-  const secValue = sec.state === "en_cours" ? `Jusqu'${sec.precision === "mois" ? "en" : "au"} ${sec.dateLabel}` : sec.state === "periode_terminee" ? "Terminés" : "Date à confirmer";
+  const secValue = sec.state === "en_cours" ? untilPhrase(sec, true) : sec.state === "periode_terminee" ? "Terminés" : "Date à confirmer";
   const glance: GlanceItem[] = [
     { icon: "chip", target: "perf", label: "Performances", value: typeof specs.chip === "string" ? specs.chip : "Non communiquée", note: tier ? tierWord(tier, !!cm?.estimated) : "Niveau non évalué", muted: typeof specs.chip !== "string" },
     { icon: "battery", target: "autonomie", label: "Autonomie", value: "Non documentée", note: testsListed ? "Tests référencés, sans mesure quotidienne détaillée" : "Autonomie au quotidien non mesurée", muted: true },
@@ -506,6 +509,7 @@ export default async function Page({ params, searchParams }: Params) {
             <span className="grid gap-1">
               {support.source_url && <span>Source{support.security_level ? " (mises à jour du système)" : ""} : <a href={support.source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.source_name}</a>{support.checked_at && <>, vérifiée le {dateFr(support.checked_at)}</>}</span>}
               {support.security_source_name && <span>Source (correctifs de sécurité, minimum garanti) : {support.security_source_url ? <a href={support.security_source_url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.security_source_name}</a> : support.security_source_name}</span>}
+              {support.security_other && <span>Autre périmètre, non retenu pour l&apos;Union européenne : correctifs jusqu&apos;au {dateFr(support.security_other.end)} selon {support.security_other.url ? <a href={support.security_other.url} className="underline underline-offset-2 hover:text-text" target="_blank" rel="noopener noreferrer">{support.security_other.source}</a> : support.security_other.source}</span>}
             </span>
           ) : <span>Aucune source publiée pour le suivi de ce modèle.</span>} /></div>
           <p className="text-sm text-muted mt-4"><Link href="/couverture" className="underline">Sources et méthode</Link> · <Link href="/classement" className="underline">Comment nous classons</Link></p>

@@ -7,7 +7,7 @@
 //  - les avis de la presse ne comptent qu'à partir de deux tests concordants (src/lib/reviews.ts).
 
 import { segmentOf } from "./chips";
-import type { Deadline } from "./support";
+import { untilPhrase, type Deadline } from "./support";
 import type { PressReviews } from "./reviews";
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -46,7 +46,7 @@ function strengths(i: VerdictInput): Point[] {
   const out: Point[] = [];
   const months = i.security.monthsLeft;
   if (months !== null && months >= 60 && i.security.state === "en_cours")
-    out.push({ w: 9, theme: "suivi", short: "un suivi logiciel long", long: `tu veux le garder longtemps : correctifs de sécurité annoncés ${i.security.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${i.security.dateLabel}` });
+    out.push({ w: 9, theme: "suivi", short: "un suivi logiciel long", long: `tu veux le garder longtemps : correctifs de sécurité annoncés ${untilPhrase(i.security)}` });
   else if (i.security.state === "inconnue" && (i.security.announcedYears ?? 0) >= 6)
     out.push({ w: 7, theme: "suivi", short: "un suivi logiciel long annoncé", long: `tu veux le garder longtemps : ${dec(i.security.announcedYears!)} ans de correctifs annoncés par le fabricant` });
 

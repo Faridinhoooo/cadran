@@ -26,7 +26,9 @@ import { classifyFrance, readProofs } from "./audit";
 import { eprelSecurityLowerBound } from "../src/lib/validation";
 
 export type Tier = "A" | "B" | "R" | "C";
-export interface SupportReleve { id: string; tier: Tier; fin: string | null; type: string; source: string; url: string; nature?: string; preuve?: string; note?: string | null }
+export interface SupportReleve { id: string; tier: Tier; fin: string | null; type: string; source: string; url: string; nature?: string; preuve?: string; note?: string | null;
+  /** Relevé UE retenu de préférence à l'échéance officielle d'un autre périmètre présente dans la table support (ex. PSTI britannique). */
+  prioritaire?: boolean }
 export type Eligibility = "éligible" | "en attente de vérification" | "exclu" | "indéterminé";
 
 const OFFICIAL_STORES: Record<string, string> = {
@@ -139,7 +141,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
     const a = rs.find((r) => r.tier === "A" && r.fin);
     const b = rs.find((r) => r.tier === "B" && r.fin);
     let support: EligibilityInput["support"] = null;
-    if (s && (s.level === "officiel" || s.level === "autorise") && s.security_end)
+    if (a?.prioritaire) support = { end: a.fin!, kind: `minimum officiel (${a.type})`, source: a.source, url: a.url };
+    else if (s && (s.level === "officiel" || s.level === "autorise") && s.security_end)
       support = { end: s.security_end, kind: s.security_end_confirmed ? "fin confirmée" : "minimum officiel", source: s.source_name, url: s.source_url, confirmed: !!s.security_end_confirmed };
     else if (a) support = { end: a.fin!, kind: `minimum officiel (${a.type})`, source: a.source, url: a.url };
     const e = eu.get(m.id) as { value: string; level: string } | undefined;

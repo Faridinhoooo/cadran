@@ -1,7 +1,7 @@
 // Blocs d'aide à la décision de la fiche : verdict, durée de suivi logiciel, alternatives.
 import Link from "next/link";
 import type { Alternative, Verdict } from "@/lib/insights";
-import type { Deadline } from "@/lib/support";
+import { untilPhrase, type Deadline } from "@/lib/support";
 import { euros } from "@/lib/format";
 import { duelSlug } from "@/lib/insights";
 import type { MediaRow } from "@/lib/queries";
@@ -49,7 +49,7 @@ export function SupportTimeline({ release, sec, today }: { release: string | nul
       <>
         <p className="mt-1 text-lg font-bold">
           {ended ? "Période de correctifs terminée" : `Encore ${sec.remainingLabel}`}
-          <span className="text-sm text-muted font-normal"> · correctifs {sec.precision === "mois" ? "jusqu'en" : "jusqu'au"} {sec.dateLabel}</span>
+          <span className="text-sm text-muted font-normal"> · correctifs {untilPhrase(sec)}</span>
         </p>
         <div className="relative h-2.5 bg-panel-2 rounded-full overflow-hidden mt-2" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={100 - pct} aria-label="Part du suivi de sécurité restante">
           <div className={`absolute inset-y-0 left-0 ${ended ? "bg-warn" : "bg-ok"}`} style={{ width: `${100 - pct}%`, left: `${pct}%` }} />

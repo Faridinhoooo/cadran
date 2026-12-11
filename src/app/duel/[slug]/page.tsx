@@ -6,7 +6,7 @@ import { CompareView } from "@/components/CompareView";
 import { duelSlug, parseDuel } from "@/lib/insights";
 import { altPool } from "@/lib/alt-pool";
 import { getModel, displaySupportFor } from "@/lib/queries";
-import { securityDeadline } from "@/lib/support";
+import { securityDeadline, untilPhrase } from "@/lib/support";
 import { euros } from "@/lib/format";
 import { le } from "@/lib/explain";
 
@@ -68,7 +68,7 @@ export default async function Page({ params }: Params) {
   const [da, db] = [d.a, d.b].map((m) => securityDeadline(displaySupportFor(m.id), today));
   if (da.monthsLeft !== null && db.monthsLeft !== null && Math.abs(da.monthsLeft - db.monthsLeft) >= 6) {
     const [win, w] = da.monthsLeft > db.monthsLeft ? [d.a, da] : [d.b, db];
-    facts.push(`Mises à jour : ${Le(win.name)} est suivi plus longtemps (correctifs ${w.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${w.dateLabel}).`);
+    facts.push(`Mises à jour : ${Le(win.name)} est suivi plus longtemps (correctifs ${untilPhrase(w)}).`);
   }
 
   return (

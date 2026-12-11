@@ -7,7 +7,7 @@
 //  - quand les données ne permettent pas de trancher, on le dit en une phrase.
 
 import { photoKnown, video4k60, type Answers, type Choice, type PhotoKey, type Priority } from "./engine";
-import { keepYearsVerdict, securityDeadline, type Deadline } from "./support";
+import { keepYearsVerdict, securityDeadline, untilPhrase, type Deadline } from "./support";
 import { aspectPhrase, type Aspect, type Level } from "./reviews";
 
 export interface ChoiceExplanation {
@@ -90,7 +90,7 @@ const sec = (c: Choice, today: Date) => securityDeadline(c.model.support, today)
 /** Formulation du suivi restant : échéance connue, durée seule annoncée, ou rien de publié. */
 export function securityPhrase(d: Deadline, brand: string): string {
   if (d.state === "en_cours" || d.state === "dernier_jour")
-    return `correctifs de sécurité annoncés ${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel} (encore ${d.remainingLabel})`;
+    return `correctifs de sécurité annoncés ${untilPhrase(d)} (encore ${d.remainingLabel})`;
   if (d.state === "inconnue" && d.announcedYears)
     return `${dec(d.announcedYears)} ans de correctifs de sécurité annoncés par ${brand}, sans date de départ publiée : temps restant à vérifier`;
   if (d.state === "inconnue") return "aucune durée de correctifs de sécurité publiée";
@@ -106,7 +106,7 @@ function securityEdge(a: Choice, b: Choice, today: Date): string | null {
     return diff >= 12 ? `${diff} mois de correctifs de sécurité en plus` : null;
   }
   if (da.monthsLeft !== null && da.monthsLeft > 0 && db.monthsLeft === null && !db.announcedYears)
-    return `des correctifs annoncés ${da.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${da.dateLabel} (aucune durée publiée pour ${le(b.model.name)})`;
+    return `des correctifs annoncés ${untilPhrase(da)} (aucune durée publiée pour ${le(b.model.name)})`;
   if (da.announcedYears && db.monthsLeft === null && !db.announcedYears)
     return `${dec(da.announcedYears)} ans de correctifs de sécurité annoncés par ${maker(a)} (aucune durée publiée pour ${le(b.model.name)})`;
   if (da.announcedYears && db.announcedYears && da.announcedYears - db.announcedYears >= 1)

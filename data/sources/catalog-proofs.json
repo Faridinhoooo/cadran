@@ -3046,6 +3046,46 @@
         "checked": "2026-12-11",
         "date": "2026-12-11"
       }
+    },
+    "motorola-moto-g05": {
+      "france": {
+        "kind": "opérateur (Bouygues Telecom)",
+        "url": "https://www.bouyguestelecom.fr/telephones-mobiles/motorola-moto-g05",
+        "code": "XT2523-3",
+        "source": "Bouygues Telecom, fiche « Motorola Moto G05 » (Bleu, 64 Go) : prix du téléphone à partir de 1 € avec forfait ou 99 €, « Rupture de stock en ligne », « Disponible en Boutique », relue le 11-12-2026. La fiche d’information européenne liée par Bouygues Telecom (bouyguestelecom.fr/static/rapports-ee/detail_energetique_motorola_moto_g05.pdf) porte la référence « g05 (XT2523-3) » et le QR EPREL 2208423. Autre dépôt « g05 (XT2523-11) » (EPREL 2348186) non utilisé. Preuve de commercialisation en France, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g35-5g": {
+      "france": {
+        "kind": "opérateur (SFR) et grossiste (Spectrum International)",
+        "url": "https://static.s-sfr.fr/media/EtiquettesEnergetiques/FicheProduits/motorola/g35_5G_XT2433-5/Fiche_2266112_FR.pdf",
+        "code": "XT2433-5",
+        "source": "SFR : guide d’achat SFR Actus « Quel smartphone acheter à moins de 300 euros en 2026 ? » présentant le « Motorola moto g35 5G » avec renvoi aux offres de la boutique SFR, et fiche d’information européenne hébergée par SFR (static.s-sfr.fr, FicheProduits/motorola/g35_5G_XT2433-5/Fiche_2266112_FR.pdf) : « g35 5G (XT2433-5) », EPREL 2266112. Spectrum International (grossiste, Gonesse, France), fiche « MOTOROLA MOTO G35 5G 4/128GB MIDNIGHT BLACK » : « EAN: 8033779077913 | XT2433-5 », 0 pièce disponible, prix réservés aux clients professionnels. Relues le 11-12-2026. Dépôt EPREL unique pour le g35 5G. Preuve de commercialisation en France, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g06": {
+      "france": {
+        "kind": "enseigne (E.Leclerc)",
+        "url": "https://www.e.leclerc/fp/moto-g06-4-128-tapestry-bleu-0840493608112",
+        "code": "XT2535-3",
+        "source": "E.Leclerc, fiche « Moto G06 4 128 Tapestry bleu » : « Neuf », « En stock », « Vendu par E.Leclerc », 149,20 €, livraison à partir de 4,90 €, EAN 0840493608112, « Identifiant EPREL 2348184 », relue le 11-12-2026. EPREL 2348184 = « g06 (XT2535-3) ». Autre dépôt « g06 (XT2535-14) » (2429444) non utilisé. Preuve de commercialisation en France, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g06-power": {
+      "france": {
+        "kind": "enseigne (Auchan)",
+        "url": "https://www.auchan.fr/motorola-g06-power-256go-bleu/pr-C1858629",
+        "code": "XT2535-9",
+        "source": "Auchan, fiche « MOTOROLA G06 Power 256Go - Bleu » : « Vendu par Auchan », 179,99 €, « Livr. ou retrait dès 4/5 jours », lien « Fiche d’information Européenne » (cdn.auchan.fr/media/A0220251212000330206EUFICHE0_0x0/B2CD/) portant « g06 power (XT2535-9) » et le QR EPREL 2348185, relue le 11-12-2026. MonsieurPlus (EAN 0840493601885, « Non disponible ») et cw-mobile.de (XT2535-9, QR 2348185, mais aussi « EPREL ID: 2445066 », dépôt du XT2535-13) ne sont pas retenus comme preuve du code, la page allemande étant contradictoire. Autre dépôt « g06 power (XT2535-13) » (2445066) non utilisé. Preuve de commercialisation en France, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
     }
   },
   "additions": [

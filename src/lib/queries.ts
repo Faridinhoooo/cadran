@@ -163,7 +163,11 @@ export function displaySupportFor(id: string, pub = publicationSecurity()): Supp
   if (!p) return base;
   if (base && (base.level === "officiel" || base.level === "autorise") && base.security_end === p.end) return base;
   const empty: SupportRow = { os_launch: null, os_latest_verified: null, upgrade_commitment: null, upgrade_count: null, upgrades_delivered: null, upgrade_end: null, upgrade_end_precision: null, security_years: null, security_end: null, security_end_precision: null, security_end_confirmed: 0, security_frequency: null, source_name: null, source_url: null, policy_url: null, checked_at: null };
-  return { ...(base ?? empty), security_end: p.end, security_end_precision: p.precision, security_end_confirmed: 0, security_years: null, security_level: "officiel", security_source_name: p.source, security_source_url: p.url };
+  // Échéance officielle d'un autre périmètre (relevé UE déclaré prioritaire) : gardée comme source, hors du suivi affiché.
+  const other = base && (base.level === "officiel" || base.level === "autorise") && base.security_end && base.security_end !== p.end
+    ? { end: base.security_end, source: base.source_name, url: base.source_url } : null;
+  return { ...(base ?? empty), ...(other ? { source_name: null, source_url: null } : {}), security_end: p.end, security_end_precision: p.precision, security_end_confirmed: 0, security_years: null,
+    security_level: "officiel", security_source_name: p.source, security_source_url: p.url, security_minimum: /EPREL/.test(p.kind ?? ""), security_other: other };
 }
 
 /**
@@ -226,13 +230,15 @@ export function candidates(): CandidateModel[] {
   const policy = catalogPolicy();
   const thumbs = thumbnails();
   const net = new Map(rows<{ model_id: string; net5g: string }>("SELECT model_id, net5g FROM catalog_audit").map((r) => [r.model_id, r.net5g]));
+  // Même échéance de sécurité que la fiche et le comparateur : celle qui s'applique en France (règle de publication).
+  const pub = publicationSecurity();
   return ids.map(({ id }) => {
     const m = getModel(id)!;
     const sp = specsFor(id);
     return {
       id, name: m.name, brand_id: m.brand_id, brand_name: m.brand_name, os: m.os, form_factor: m.form_factor,
       image: thumbs.get(id)?.thumb_url ?? null, specs: specMap(sp), measured: specMap(sp, "mesure"),
-      support: supportFor(id),
+      support: displaySupportFor(id, pub),
       net5g: net.get(id) === "oui" ? "oui" : net.get(id) === "non" ? "non" : null,
       reviews: pressReviewsFor(id),
       // Un prix « à partir de » n'est pas rattaché à une capacité : écarté si la règle de publication l'exige.

@@ -5,7 +5,7 @@
 // 2. Classement selon une priorité principale (65 %) et éventuellement une seconde (35 %).
 // 3. L'explication est générée à partir des mêmes métriques que le classement.
 
-import { securityDeadline, keepYearsVerdict, type SupportRow, type Deadline } from "./support";
+import { securityDeadline, keepYearsVerdict, untilPhrase, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
 import { reviewSign, type PressReviews } from "./reviews";
 import { BUDGET_USE_WEIGHT, OS_PREFERENCE_BONUS, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
@@ -578,7 +578,7 @@ export function decisiveSentence(p: Priority, e: Entry, answers: Answers, today:
       if (answers.keepYears) return keepYearsVerdict(answers.keepYears, d).text;
       if (d.state === "inconnue") return "Aucune date de fin des correctifs de sécurité n'est publiée pour ce modèle.";
       if (d.state !== "en_cours" && d.state !== "dernier_jour") return "Sa période garantie de correctifs de sécurité est terminée.";
-      return `Ses correctifs de sécurité sont annoncés ${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}, soit encore ${d.remainingLabel} : le suivi le plus long des modèles admissibles.`;
+      return `Ses correctifs de sécurité sont annoncés ${untilPhrase(d)}, soit encore ${d.remainingLabel} : le suivi le plus long des modèles admissibles.`;
     }
     case "video":
     case "fluidite":
@@ -726,7 +726,7 @@ export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today
     case "longevite": {
       const d = securityDeadline(e.model.support, today);
       return d.state === "en_cours"
-        ? `Il ressort pour la durée de suivi : correctifs annoncés ${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}.`
+        ? `Il ressort pour la durée de suivi : correctifs annoncés ${untilPhrase(d)}.`
         : `Aucune échéance de correctifs n'est confirmée pour ce modèle : il ressort ici surtout pour son prix (${price}).`;
     }
     default:

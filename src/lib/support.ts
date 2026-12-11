@@ -22,6 +22,10 @@ export interface SupportRow {
   security_level?: string;
   security_source_name?: string | null;
   security_source_url?: string | null;
+  /** L'échéance affichée est une borne basse (durée UE EPREL comptée depuis la mise sur le marché), jamais une date de fin. */
+  security_minimum?: boolean;
+  /** Échéance officielle publiée pour un autre périmètre (ex. Royaume-Uni, loi PSTI), conservée en source mais non retenue. */
+  security_other?: { end: string; source: string | null; url: string | null } | null;
 }
 
 export type DeadlineState = "en_cours" | "dernier_jour" | "periode_terminee" | "support_termine" | "inconnue";
@@ -42,6 +46,8 @@ export interface Deadline {
    * ne sont publiées : on affiche « 6 ans annoncés », jamais un temps restant calculé.
    */
   announcedYears?: number | null;
+  /** Borne basse : affichée « au moins jusqu'au … ». */
+  atLeast?: boolean;
 }
 
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -132,7 +138,14 @@ export function deadline(end: string | null, precision: string | null, confirmed
 
 export function securityDeadline(s: SupportRow | null, today: Date): Deadline {
   const d = deadline(s?.security_end ?? null, s?.security_end_precision ?? null, !!s?.security_end_confirmed, today);
-  return d.state === "inconnue" && s?.security_years ? { ...d, announcedYears: s.security_years } : d;
+  if (d.state === "inconnue") return s?.security_years ? { ...d, announcedYears: s.security_years } : d;
+  return s?.security_minimum ? { ...d, atLeast: true } : d;
+}
+
+/** « jusqu'au 12 mars 2031 », « jusqu'en août 2033 », « au moins jusqu'au 13 novembre 2030 » (borne basse). */
+export function untilPhrase(d: Deadline, capital = false): string {
+  const s = `${d.atLeast ? "au moins " : ""}${d.precision === "mois" ? "jusqu'en" : "jusqu'au"} ${d.dateLabel}`;
+  return capital ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
 const yearsLabel = (y: number) => `${String(y).replace(".", ",")} an${y >= 2 ? "s" : ""}`;
@@ -156,11 +169,9 @@ export function securityHeadline(d: Deadline): string {
     case "support_termine":
       return "Support terminé";
     case "dernier_jour":
-      return `Correctifs garantis jusqu'au ${d.dateLabel} · dernier jour`;
+      return `Correctifs garantis ${untilPhrase(d)} · dernier jour`;
     default:
-      return d.precision === "mois"
-        ? `Correctifs garantis jusqu'en ${d.dateLabel} · Encore ${d.remainingLabel}`
-        : `Correctifs garantis jusqu'au ${d.dateLabel} · Encore ${d.remainingLabel}`;
+      return `Correctifs garantis ${untilPhrase(d)} · Encore ${d.remainingLabel}`;
   }
 }
 
@@ -175,7 +186,10 @@ export function keepYearsVerdict(years: number, d: Deadline): { ok: boolean | nu
     return { ok: null, text: `Garder ce téléphone ${years} ans avec des correctifs de sécurité ne peut pas être confirmé : aucune date de fin n'est publiée.` };
   const need = years * 12;
   if (d.monthsLeft >= need)
-    return { ok: true, text: `Les correctifs de sécurité sont annoncés pour encore ${d.remainingLabel ?? "—"} : tes ${years} ans sont couverts.` };
+    return { ok: true, text: `Les correctifs de sécurité sont ${d.atLeast ? "garantis pour encore au moins" : "annoncés pour encore"} ${d.remainingLabel ?? "—"} : tes ${years} ans sont couverts.` };
+  // Borne minimale UE : au-delà, rien n'est confirmé ni exclu.
+  if (d.atLeast && d.monthsLeft > 0)
+    return { ok: null, text: `Les correctifs de sécurité sont garantis pour encore au moins ${d.remainingLabel} (durée minimale UE) : au-delà, tes ${years} ans ne peuvent pas être confirmés.` };
   return {
     ok: false,
     text: d.monthsLeft === 0

@@ -1475,8 +1475,9 @@
    "source": "EPREL 2479569 — CPH2747 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 13/11/2025 » ; borne minimale 2030-11-13",
    "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2479569",
    "preuve": "Correspondance code ↔ modèle : page officielle OnePlus des déclarations de conformité PSTI (https://www.oneplus.com/uk/pstisoc) « OnePlus 15(CPH2747) » ; identifiant EPREL CPH2747 (dépôt 2479569), durée retenue pour l’UE",
-   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027.",
-   "releve_le": "2026-12-11"
+   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027. Retenu pour l’affichage public de préférence à l’échéance britannique (OnePlus Royaume-Uni, loi PSTI : correctifs jusqu’au 2031-11-13, https://www.oneplus.com/uk/psti), conservée en source avec ce périmètre.",
+   "releve_le": "2026-12-11",
+   "prioritaire": true
   },
   {
    "id": "motorola-edge-50",
@@ -1499,7 +1500,56 @@
    "source": "EPREL 2514208 — CPH2769 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 17/12/2025 » ; borne minimale 2030-12-17",
    "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2514208",
    "preuve": "Correspondance code ↔ modèle : page officielle OnePlus des déclarations de conformité PSTI (https://www.oneplus.com/uk/pstisoc) « OnePlus 15R(CPH2769) » ; référence fabricant CPH2769 affichée sur l’offre E.Leclerc, identique à l’identifiant EPREL",
-   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027.",
+   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027. Retenu pour l’affichage public de préférence à l’échéance britannique (OnePlus Royaume-Uni, loi PSTI : correctifs jusqu’au 2031-12-31, https://www.oneplus.com/uk/psti), conservée en source avec ce périmètre.",
+   "releve_le": "2026-12-11",
+   "prioritaire": true
+  },
+  {
+   "id": "motorola-moto-g05",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2029-12-22",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2208423 — g05 (XT2523-3) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 22/12/2024 » ; borne minimale 2029-12-22",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2208423",
+   "preuve": "Correspondance code ↔ modèle : fiche d’information européenne publiée par Bouygues Telecom pour son Moto G05, référence « g05 (XT2523-3) », EPREL 2208423",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g35-5g",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-10-08",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2266112 — g35 5G (XT2433-5) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 08/10/2024 » ; borne minimale 2031-10-08",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2266112",
+   "preuve": "Correspondance code ↔ modèle : fiche UE hébergée par SFR et fiche Spectrum International portant le code XT2433-5, identique à l’identifiant EPREL « g35 5G (XT2433-5) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g06",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2032-09-10",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2348184 — g06 (XT2535-3) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 10/09/2025 » ; borne minimale 2032-09-10",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2348184",
+   "preuve": "Correspondance code ↔ modèle : identifiant EPREL 2348184 affiché par E.Leclerc sur la fiche du Moto G06, dépôt « g06 (XT2535-3) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g06-power",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2032-09-07",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2348185 — g06 power   (XT2535-9) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 07/09/2025 » ; borne minimale 2032-09-07",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2348185",
+   "preuve": "Correspondance code ↔ modèle : fiche d’information européenne liée par Auchan à son G06 Power, référence « g06 power (XT2535-9) », EPREL 2348185",
+   "note": "Données EPREL relues le 11-12-2026.",
    "releve_le": "2026-12-11"
   }
  ]
