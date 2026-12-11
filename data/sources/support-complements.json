@@ -4708,6 +4708,286 @@
       "perimetre": "Engagement Sony sans date de départ : aucune échéance n’est calculée ; la borne de sécurité reste celle d’EPREL.",
       "statut": "a_appliquer",
       "valeur_relevee": "Android™ 16 / Jusqu'à quatre mises à niveau du système d'exploitation / Jusqu'à six ans de mises à jour de sécurité"
+    },
+    {
+      "model_id": "poco-c85",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2379226_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2379226 (référence 25078PC3EE, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-x8",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2765968_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2765968 (référence 2607DPC18G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f7",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2328834_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2328834 (référence 25053PC47G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f7-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2302998_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2302998 (référence 24117RK2CG, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f7-ultra",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2302982_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2302982 (référence 24122RKC7G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f8-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2482030_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2482030 (référence 2510DPC44G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f9-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2772802_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2772802 (référence 26077PC53G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-f9-ultra",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2771364_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2771364 (référence 2607APCA5G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-x7",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2314708_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2314708 (référence 24095PCADG, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-x7-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2303014_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2303014 (référence 2412DPC0AG, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même référence que celle déjà rattachée à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 12, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; ne remplace pas l'échéance de correctifs Xiaomi déjà affichée.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-x8-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2542846_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2542846 (référence 2511FPC34G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "poco-x8-pro-max",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2594635_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2594635 (référence 2602BPC18G, marque POCO), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5"
+    },
+    {
+      "model_id": "realme-14-pro-5g",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2275651_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2275651 (référence RMX5056, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Seconde référence de la même fiche, RMX5057 (EPREL 2285792) : également 5 ans. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-14-pro-plus-5g",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2259375_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2259375 (référence RMX5051, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Seconde référence de la même fiche, RMX5054 (EPREL 2269879) : également 5 ans. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-14t-5g",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2296338_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2296338 (référence RMX5078, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Seconde référence de la même fiche, RMX5074 (EPREL 2301485) : également 5 ans. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-16-5g",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2579173_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2579173 (référence RMX5171, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-16-pro-5g",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2529556_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2529556 (référence RMX5120, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-gt-7",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2309651_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2309651 (référence RMX5061, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-gt-7-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2304603_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2304603 (référence RMX5011, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
+    },
+    {
+      "model_id": "realme-gt-8-pro",
+      "niveau": "officiel",
+      "source_url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2459171_EN.pdf",
+      "relu_le": "2026-12-11",
+      "citation": "EPREL, enregistrement 2459171 (référence RMX5210, marque realme), rubrique 19 / API publique : minYearsSoftwareUpdates = 5 (relu le 11-12-2026). Même enregistrement que celui déjà rattaché à la fiche PickJust. Durée minimale réglementaire, sans date de départ publiée : aucune échéance n'est calculée. (Lot 13, transmis par Farid)",
+      "champ": "upgrade_commitment",
+      "valeur": "5 ans minimum de mises à jour de sécurité, correctives et de fonctionnalité du système après la fin de la mise sur le marché du modèle dans l'UE (EPREL)",
+      "perimetre": "Durée minimale réglementaire UE comptée à partir de la fin de mise sur le marché ; aucune échéance datée n'en est déduite.",
+      "statut": "a_appliquer",
+      "valeur_relevee": "minYearsSoftwareUpdates: 5",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Lot 13 : durée EPREL (rubrique 19) demandée pour la ligne « Politique de mises à jour », affichée telle quelle malgré la fiche « consultée » (realme ne publie aucune échéance datée)."
+      }
     }
   ]
 }

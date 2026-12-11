@@ -691,7 +691,8 @@ export interface ReleaseEntry {
   /** Sources secondaires concordantes (niveau « corrobore ») : au moins deux, aucune source exclue. */
   sources?: { name: string; url: string; says: string }[];
 }
-const EXCLUDED_SOURCES = /lesnumeriques|01net|frandroid|numerama/i;
+// Les Numériques et Frandroid sont de nouveau admis (décision de Farid, 11-12-2026) ; 01net et Numerama restent exclus.
+const EXCLUDED_SOURCES = /01net|numerama/i;
 
 /** Contrôle d'une entrée : format de date, nombre et nature des sources. Renvoie la raison du refus, ou null. */
 export function releaseEntryProblem(r: ReleaseEntry): string | null {
@@ -706,7 +707,7 @@ export function releaseEntryProblem(r: ReleaseEntry): string | null {
   return null;
 }
 
-/** data/sources/release-dates.json : remplace une date communautaire ou éditoriale, jamais une date officielle. */
+/** data/sources/release-dates.json : remplace une date communautaire ou éditoriale, ou complète une date vide ; jamais une date officielle. */
 export function importOfficialReleaseDates(db: DatabaseSync, stats: Stats, root = process.cwd()) {
   const f = path.join(root, "data", "sources", "release-dates.json");
   if (!fs.existsSync(f)) return;
@@ -717,7 +718,8 @@ export function importOfficialReleaseDates(db: DatabaseSync, stats: Stats, root 
     const level = r.level ?? "officiel";
     const text = level === "officiel" ? `${r.quote} — ${r.url}`
       : `Période de lancement ${r.scope === "fr" ? "en France" : "en Europe"} concordante selon ${r.sources!.map((x) => `${x.name} (${x.says}, ${x.url})`).join(" ; ")}`;
-    const guard = level === "officiel" ? "release_level <> 'officiel'" : "release_level NOT IN ('officiel', 'autorise')";
+    // Une date vide se complète toujours, même si la fiche porte déjà le niveau « officiel » (année seule, sans date).
+    const guard = level === "officiel" ? "(release_date IS NULL OR release_level <> 'officiel')" : "(release_date IS NULL OR release_level NOT IN ('officiel', 'autorise'))";
     const res = db.prepare(`UPDATE models SET release_date=?, release_scope=?, release_source=?, release_level=? WHERE id=? AND ${guard}`).run(r.date, r.scope, text, level, id);
     stats.updated += Number(res.changes);
   }

@@ -145,7 +145,7 @@ describe("RAM des iPhone", () => {
 describe("sources exclues", () => {
   it("une date tirée d'une source exclue met la fiche en révision", () => {
     const m = complete();
-    m.release_source = "Année de sortie indiquée par https://www.frandroid.com/produits/x";
+    m.release_source = "Année de sortie indiquée par https://www.01net.com/produits/x";
     const e = evaluate(m, { validated_at: "x" }, TODAY);
     expect(e.status).toBe("REVIEW");
     expect(e.issues.some((i) => i.code === "source_exclue")).toBe(true);

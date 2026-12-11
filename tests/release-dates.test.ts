@@ -13,7 +13,7 @@ describe("dates de lancement documentées", () => {
     expect(releaseEntryProblem({ date: "2026-09", scope: "ue", level: "corrobore", sources: [two[0]] })).toMatch(/deux/);
     expect(releaseEntryProblem({ date: "2026-09", scope: "ue", level: "corrobore", sources: [two[0], { ...two[0], url: "https://www.a.example/z" }] })).toMatch(/deux/);
     expect(releaseEntryProblem({ date: "2026-09", scope: "monde", level: "corrobore", sources: two })).toMatch(/européenne/);
-    expect(releaseEntryProblem({ date: "2026-09", scope: "fr", level: "corrobore", sources: [two[0], { name: "F", url: "https://www.frandroid.com/x", says: "" }] })).toMatch(/exclue/);
+    expect(releaseEntryProblem({ date: "2026-09", scope: "fr", level: "corrobore", sources: [two[0], { name: "F", url: "https://www.01net.com/x", says: "" }] })).toMatch(/exclue/);
   });
   it("refuse une date mal formée et une date officielle sans citation", () => {
     expect(releaseEntryProblem({ date: "sept. 2026", scope: "fr", quote: "q", url: "https://x" })).toMatch(/mal formée/);
@@ -36,5 +36,14 @@ describe("règle de date de la validation", () => {
   });
   it("une date communautaire reste à confirmer", () => {
     expect(evaluate({ ...base(), release_level: "communautaire" } as never, undefined, "2026-12-03").issues.find((i) => i.code === "date")?.nature).toBe("non_verifie");
+  });
+});
+
+describe("Sources de presse admises de nouveau", () => {
+  it("Frandroid et Les Numériques ne sont plus refusés, 01net et Numerama le restent", () => {
+    const two = (u: string) => [{ name: "A", url: "https://www.a.example/x", says: "" }, { name: "B", url: u, says: "" }];
+    expect(releaseEntryProblem({ date: "2026-09", scope: "fr", level: "corrobore", sources: two("https://www.frandroid.com/x") })).toBeNull();
+    expect(releaseEntryProblem({ date: "2026-09", scope: "fr", level: "corrobore", sources: two("https://www.lesnumeriques.com/x") })).toBeNull();
+    expect(releaseEntryProblem({ date: "2026-09", scope: "fr", level: "corrobore", sources: two("https://www.numerama.com/x") })).toMatch(/exclue/);
   });
 });
