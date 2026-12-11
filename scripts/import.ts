@@ -27,6 +27,7 @@ import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
 import { importXiaomiArchive } from "./xiaomi-archive";
 import { suspectSpecs } from "./spec-guard";
 import { applyCorrections, readCorrections } from "./corrections";
+import { applyVerifiedConfigs, readVerifiedConfigs } from "./configurations";
 import { applySupportComplements, readSupportComplements } from "./support-complements";
 import { convertPhotos } from "./photos-webp";
 import { unexplainedBrandLosses } from "../src/lib/published-brands";
@@ -1404,6 +1405,15 @@ async function main() {
     }
     run.finish();
     console.log(`[Capacités vérifiées] ${run.stats.added} capacité(s) ajoutée(s)${run.stats.notes.length ? " ; " + run.stats.notes.join(" ; ") : ""}`);
+  }
+  // Configurations vérifiées (data/sources/configurations-verifiees.json) : mémoire vive par capacité, sans produit cartésien.
+  {
+    const run = startRun(db, "Configurations vérifiées (data/sources/configurations-verifiees.json)");
+    const r = applyVerifiedConfigs(db, readVerifiedConfigs());
+    run.stats.updated = r.applied.length;
+    run.stats.notes.push(`${r.applied.length} modèle(s) rattaché(s)` + (r.skipped.length ? ` ; ignoré(s) : ${r.skipped.join(" ; ")}` : ""));
+    run.finish();
+    console.log(`[Configurations vérifiées] ${run.stats.notes.join(" ; ")}`);
   }
   // Compléments de support logiciel (data/sources/support-complements.json) : champs vides seulement, provenance conservée.
   {

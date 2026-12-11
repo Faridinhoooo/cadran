@@ -1,0 +1,397 @@
+{
+  "_about": "Couples mémoire vive / stockage réellement commercialisés, relevés sur la page Caractéristiques Xiaomi France de chaque modèle (relevé assisté, mi.com n’est pas consulté automatiquement). Appliqué par scripts/configurations.ts : une capacité vendue avec une seule mémoire vive la reçoit ; une capacité vendue avec plusieurs mémoires vives garde une mémoire vive inconnue, et les couples exacts sont publiés dans « Mémoire vive / stockage ». Aucune capacité créée ni supprimée.",
+  "configurations": [
+    {
+      "model_id": "redmi-note-17",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          6,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-17/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-17-5g",
+      "couples": [
+        [
+          6,
+          128
+        ],
+        [
+          6,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-17-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-17-pro-5g",
+      "couples": [
+        [
+          6,
+          256
+        ],
+        [
+          8,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-17-pro-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-17-pro-max-5g",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          8,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-17-pro-max-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-17-5g",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          4,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-17-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-17c-5g",
+      "couples": [
+        [
+          4,
+          128
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-17c-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-a7-pro",
+      "couples": [
+        [
+          4,
+          64
+        ],
+        [
+          4,
+          128
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-a7-pro/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-15",
+      "couples": [
+        [
+          6,
+          128
+        ],
+        [
+          8,
+          128
+        ],
+        [
+          8,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-15/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-15-pro",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-15-pro/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-15-5g",
+      "couples": [
+        [
+          6,
+          128
+        ],
+        [
+          8,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-15-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-15-pro-5g",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          8,
+          512
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-15-pro-plus-5g",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-15-pro-plus-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-15c-5g",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          4,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-15c-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-15-5g",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          8,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-15-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-15c",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          4,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-15c/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-a5",
+      "couples": [
+        [
+          3,
+          64
+        ],
+        [
+          4,
+          128
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-a5/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-14",
+      "couples": [
+        [
+          6,
+          128
+        ],
+        [
+          8,
+          128
+        ],
+        [
+          8,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-14/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-14-5g",
+      "couples": [
+        [
+          6,
+          128
+        ],
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-14-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-14-pro",
+      "couples": [
+        [
+          8,
+          128
+        ],
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-14-pro/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-14-pro-5g",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-note-14-pro-plus-5g",
+      "couples": [
+        [
+          8,
+          256
+        ],
+        [
+          12,
+          256
+        ],
+        [
+          12,
+          512
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-note-14-pro-plus-5g/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-15",
+      "couples": [
+        [
+          8,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-15/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    },
+    {
+      "model_id": "redmi-17",
+      "couples": [
+        [
+          4,
+          128
+        ],
+        [
+          4,
+          256
+        ]
+      ],
+      "source_url": "https://www.mi.com/fr/product/redmi-17/specs/",
+      "relu_le": "2026-12-11",
+      "citation": "Audit technique Redmi du 11-12-2026, tableau « Configurations RAM/stockage », d’après la fiche Xiaomi France."
+    }
+  ]
+}
