@@ -1453,6 +1453,54 @@
    "preuve": "Correspondance code ↔ modèle : fiche PC21 portant le code fabricant XT2553-1, identique à l’identifiant EPREL déposé par le fournisseur « razr 60 (XT2553-1) »",
    "note": "Données EPREL relues le 11-12-2026. Autre dépôt « razr 60 » (XT2553-9, 2348180) non utilisé : la preuve France vise le XT2553-1.",
    "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g17-power",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-02-22",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2563001 — g17 power  (XT2623-4) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 22/02/2026 » ; borne minimale 2031-02-22",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2563001",
+   "preuve": "Correspondance code ↔ modèle : référence PBBM0000PL et EAN 0840493614496 de la fiche CSmobiles rattachés par DCS au code XT2623-4 et au dépôt EPREL 2563001",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "oneplus-15",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2030-11-13",
+   "nature": "borne minimale prudente calculée depuis la date de début de mise sur le marché (la fin déclarée, plus tardive, n’est pas retenue), pas une date de fin",
+   "source": "EPREL 2479569 — CPH2747 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 13/11/2025 » ; borne minimale 2030-11-13",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2479569",
+   "preuve": "Correspondance code ↔ modèle : page officielle OnePlus des déclarations de conformité PSTI (https://www.oneplus.com/uk/pstisoc) « OnePlus 15(CPH2747) » ; identifiant EPREL CPH2747 (dépôt 2479569), durée retenue pour l’UE",
+   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-50",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-09-23",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2047948 — Moto Edge 50 (XT2407-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 23/09/2024 » ; borne minimale 2031-09-23",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2047948",
+   "preuve": "Correspondance code ↔ modèle : EAN 0840023265440 et P/N PB2U0000SE de la fiche Topbiz identiques à l’étiquette XT2407-1 photographiée dans le rapport ANFR, identifiant EPREL « Moto Edge 50 (XT2407-1) »",
+   "note": "Données EPREL relues le 11-12-2026.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "oneplus-15r",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2030-12-17",
+   "nature": "borne minimale prudente calculée depuis la date de début de mise sur le marché (la fin déclarée, plus tardive, n’est pas retenue), pas une date de fin",
+   "source": "EPREL 2514208 — CPH2769 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 17/12/2025 » ; borne minimale 2030-12-17",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2514208",
+   "preuve": "Correspondance code ↔ modèle : page officielle OnePlus des déclarations de conformité PSTI (https://www.oneplus.com/uk/pstisoc) « OnePlus 15R(CPH2769) » ; référence fabricant CPH2769 affichée sur l’offre E.Leclerc, identique à l’identifiant EPREL",
+   "note": "Données EPREL relues le 11-12-2026. Fin de mise sur le marché déclarée : 30/06/2027.",
+   "releve_le": "2026-12-11"
   }
  ]
 }

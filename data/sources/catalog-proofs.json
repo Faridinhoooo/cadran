@@ -2314,6 +2314,14 @@
         "url": "https://www.oneplus.com/uk/15/specs",
         "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
         "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "fabricant (boutique OnePlus France)",
+        "url": "https://www.oneplus.com/fr/launch/oneplus-15/early-bird-campaign-tc",
+        "code": "CPH2747",
+        "source": "OnePlus France, « Conditions générales de la campagne Early Bird OnePlus 15 » (oneplus.com/fr) : phase d’acompte du 29 octobre au 13 novembre 2025, prix révélé le 13 novembre 2025, paiement final du 13 au 18 novembre 2025, conditions de vente OnePlus applicables, relues le 11-12-2026. Code européen CPH2747 = dépôt EPREL 2479569 (OnePlus, mise sur le marché de l’Union le 13/11/2025, date de l’ouverture des ventes), seul dépôt OnePlus de cette période ; Correspondance nom ↔ code confirmée par OnePlus : page officielle des déclarations de conformité PSTI (oneplus.com/uk/pstisoc) « OnePlus 15(CPH2747) », relue le 11-12-2026. Preuve de commercialisation passée en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
       }
     },
     "oneplus-15r": {
@@ -2322,6 +2330,14 @@
         "url": "https://www.oneplus.com/uk/15r/specs",
         "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
         "checked": "2026-12-02"
+      },
+      "france": {
+        "kind": "marketplace (E.Leclerc, vendeur Techstarkshop)",
+        "url": "https://www.e.leclerc/fp/oneplus-15r-5g-12-go-512-go-noir-charcoal-black-double-sim-6921815631231?offerId=202760050",
+        "code": "CPH2769",
+        "source": "E.Leclerc (e.leclerc), fiche « OnePlus 15R 5G 12 Go/512 Go Noir (Charcoal Black) Double SIM », offre 202760050 : « Neuf », 689,99 €, « En stock », « Vendu par Techstarkshop », « Pays d’expédition : France », livraison standard, mention vendeur « Version internationale, Garantie 2 ans » ; « Modèle ou Référence fabricant : CPH2769 », EAN 6921815631231, relue le 11-12-2026. Code exact CPH2769 = dépôt EPREL 2514208 ; nom confirmé par OnePlus (oneplus.com/uk/pstisoc : « OnePlus 15R(CPH2769) »). Preuve de commercialisation en France par un vendeur tiers, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
       }
     },
     "oneplus-nord-ce4-lite-5g": {
@@ -3007,6 +3023,26 @@
         "url": "https://www.pc21.fr/fiche/motorola-xt2553-1-razr-60-5g-dual-sim-8gb-ram-256gb-buds-loop-bundle-swarovski-edtition-i6084675.html",
         "code": "XT2553-1",
         "source": "PC21 (SARL française, TVA FR), fiche « Motorola XT2553-1 Razr 60 5G Dual Sim 8GB RAM 256GB + Buds Loop Bundle Swarovski Edition » (réf. PC21 MOA10503, EAN 840493600666), vendue par PC21 : « Ce produit n’est plus disponible à la vente » (mise à jour du 26/11/2026) ; coffret téléphone + écouteurs, relue le 11-12-2026. Code fabricant XT2553-1 = dépôt EPREL 2270815 « razr 60 (XT2553-1) ». Preuve de commercialisation passée en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g17-power": {
+      "france": {
+        "kind": "vendeur en ligne livrant en France (CSmobiles)",
+        "url": "https://csmobiles.com/fr/portable/223688-smartphone-motorola-moto-g17-power-8-go-256-go-ecran-lcd-full-hd-672-ips-6000-mah-bleu-soir-0840493614496.html",
+        "code": "XT2623-4",
+        "source": "CSmobiles (site en français ; Newstri Corporate Solutions SL, Espagne ; factures émises par NorwayTec Limited, Norvège), fiche « Smartphone Motorola Moto G17 Power 8/256 Go » : « Neuf », 177,00 €, « En stock », « à partir de 9,90 € de livraison pour la France », référence PBBM0000PL, EAN 0840493614496, relue le 11-12-2026. Le distributeur DCS (dcs.dk, produit 1004184136) rattache PBBM0000PL / EAN 0840493614496 au code XT2623-4 et au QR EPREL 2563001. Code fabricant XT2623-4 = dépôt EPREL 2563001 « g17 power (XT2623-4) ». Preuve de commercialisation en France par un vendeur établi hors de France, aucune offre active enregistrée.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-edge-50": {
+      "france": {
+        "kind": "enseigne (Topbiz) et prélèvement ANFR",
+        "url": "https://www.topbiz.fr/smartphones/375332-motorola-edge-50-16-9-cm-6-67-do-0840023265440.html",
+        "code": "XT2407-1",
+        "source": "Topbiz (topbiz.fr), fiche « Motorola edge 50 6.67\" 512 Go Gris » : « Neuf », 308,36 € TTC, « Rupture de stock », référence PB2U0000SE, EAN 0840023265440, relue le 11-12-2026. Rapport d’essai DAS 1-7502-24-71-02_TR1-R01 réalisé pour l’ANFR (surveillance du marché, prélèvement COM077240015-02) : « MOTOROLA EDGE 50 (XT2407-1 / MC430) » ; étiquette photographiée page 55 : XT2407-1, P/N PB2U0000SE, EAN 0840023265440, 12+512GB, « Gris acier ». Code fabricant XT2407-1 = dépôt EPREL 2047948 « Moto Edge 50 (XT2407-1) ». Preuve de commercialisation passée en France seulement, aucune offre active.",
         "checked": "2026-12-11",
         "date": "2026-12-11"
       }
