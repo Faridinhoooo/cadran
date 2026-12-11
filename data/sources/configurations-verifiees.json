@@ -492,6 +492,22 @@
       "source_url": "https://www.oneplus.com/global/15r/specs",
       "relu_le": "2026-12-11",
       "citation": "OnePlus, page Specs officielle du OnePlus 15R (variante européenne CPH2769) : configurations 12GB+256GB / 12GB+512GB. La version 12 Go/512 Go CPH2769 est la preuve France (E.Leclerc)."
+    },
+    {
+      "model_id": "nothing-phone-3a",
+      "couples": [
+        [
+          8,
+          128
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "source_url": "https://intl.nothing.tech/products/phone-3a",
+      "relu_le": "2026-12-11",
+      "citation": "Boutique officielle Nothing (intl.nothing.tech), sélecteur de capacité du Phone (3a) : « 8+128GB » et « 12+256GB ». Les pages Nothing France et Europe citées par le lot 10 renvoient désormais vers une erreur 404 ; capacités 128 et 256 Go déjà relevées pour la France."
     }
   ]
 }

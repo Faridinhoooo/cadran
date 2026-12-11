@@ -1358,7 +1358,12 @@
       "valeur": "6 ans de mises à jour Android",
       "perimetre": "Durée, pas nécessairement nombre de versions.",
       "statut": "a_appliquer",
-      "valeur_relevee": "6 ans de mises à jour Android"
+      "valeur_relevee": "6 ans de mises à jour Android",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Durée publiée par HONOR France sur la page d’achat (« Mises à jour Android & de sécurité garanties pendant N ans ») : affichée telle quelle, sans date de fin calculée, malgré la fiche « consultée » (aucune échéance datée)."
+      }
     },
     {
       "model_id": "honor-magic8-pro",
@@ -1370,7 +1375,12 @@
       "valeur": "7 ans de mises à jour Android",
       "perimetre": "Durée, pas nécessairement nombre de versions.",
       "statut": "a_appliquer",
-      "valeur_relevee": "7 ans de mises à jour Android"
+      "valeur_relevee": "7 ans de mises à jour Android",
+      "arbitrage": {
+        "le": "2026-12-11",
+        "par": "Farid",
+        "motif": "Durée publiée par HONOR France sur la page d’achat (« Mises à jour Android & de sécurité garanties pendant N ans ») : affichée telle quelle, sans date de fin calculée, malgré la fiche « consultée » (aucune échéance datée)."
+      }
     },
     {
       "model_id": "poco-f7",

@@ -95,12 +95,12 @@ const GROUPS: { title: string; keys: [string, string][] }[] = [
   { title: "Format", keys: [["height_mm", "Hauteur"], ["width_mm", "Largeur"], ["thickness_mm", "Épaisseur"], ["weight_g", "Poids"]] },
   { title: "Performances", keys: [["chip", "Processeur"], ["ram_gb", "Mémoire vive (RAM)"], ["storage", "Stockage"], ["ram_configs", "Mémoire vive / stockage"], ["expandable", "Extension microSD"]] },
   { title: "Photo et vidéo", keys: [["cameras", "Appareils photo arrière"], ["ois", "Stabilisation optique"], ["optical_zoom", "Zoom optique"], ["video", "Principaux modes vidéo"], ["front_camera", "Caméra avant"], ["front_video", "Vidéo avant"]] },
-  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["wireless", "Recharge sans fil"]] },
+  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["charge_measured", "Charge filaire mesurée (essai indépendant)"], ["wireless", "Recharge sans fil"]] },
   { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["nfc", "NFC"], ["ip", "Indice de protection"], ["eu_repairability", "Réparabilité (étiquette UE)"], ["eu_drop_class", "Résistance aux chutes (étiquette UE)"], ["eu_update_years", "Mises à jour logicielles (engagement UE)"], ["policy", "Politique de mises à jour"]] },
 ];
 
 /** Lignes affichées seulement si renseignées (relevés récents, pas encore couverts pour tous les modèles). */
-const OPTIONAL_KEYS = new Set(["ram_configs", "front_camera", "front_video", "fast_charge"]);
+const OPTIONAL_KEYS = new Set(["ram_configs", "front_camera", "front_video", "fast_charge", "charge_measured"]);
 
 function bestBy(offers: OfferRow[], cond: string, today: Date) {
   const fresh = offers.filter((o) => o.condition === cond && isFresh(o, today));
@@ -251,8 +251,10 @@ export default async function Page({ params, searchParams }: Params) {
       const off = specRow("height_mm", "annonce");
       return { value: configs.map((c) => storageLabel(c.storage_gb)).join(" / "), kind: "annonce", level: off?.level ?? "editorial", url: off?.source_url ?? null, checked: off?.checked_at ?? null };
     }
+    // Sur une fiche « consulte » (aucune échéance datée), un engagement n'arrive que par un complément officiel arbitré
+    // (scripts/support-complements.ts) : il s'affiche donc comme source officielle.
     if (key === "policy")
-      return support?.upgrade_commitment ? { value: support.upgrade_commitment, kind: "annonce", level: support.level ?? "communautaire", url: support.policy_url, checked: support.checked_at } : none;
+      return support?.upgrade_commitment ? { value: support.upgrade_commitment, kind: "annonce", level: support.level === "consulte" ? "officiel" : support.level ?? "communautaire", url: support.policy_url, checked: support.checked_at } : none;
     if (key in measured) {
       const r = specRow(key, "mesure")!;
       return { value: specText(key, measured[key]), kind: "mesure", level: r.level, url: r.source_url, checked: r.checked_at };

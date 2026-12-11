@@ -755,6 +755,46 @@
           "says": "achat vérifié du 13-08-2026 relevé par Farid (page renvoyant 403 au navigateur automatisé, non contournée) ; mois retenu à la demande de Farid"
         }
       ]
+    },
+    "oppo-a6-5g": {
+      "date": "2026-03",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Communiqué OPPO Belgique du 13 mars 2026 : « Les OPPO A6 5G, A6x 5G et A6x 4G sont dès à présent disponibles sur la boutique en ligne d’OPPO et d’autres canaux » (OPPO A6 5G ; disponibilité dans un marché de l’UE, mois retenu ; lot 10).",
+      "url": "https://www.oppo.com/befr/newsroom/press/oppo-a6-smartphones-disponibles/",
+      "checked": "2026-12-11"
+    },
+    "oppo-a6x": {
+      "date": "2026-03",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Communiqué OPPO Belgique du 13 mars 2026 : « Les OPPO A6 5G, A6x 5G et A6x 4G sont dès à présent disponibles sur la boutique en ligne d’OPPO et d’autres canaux » (OPPO A6x (4G) ; disponibilité dans un marché de l’UE, mois retenu ; lot 10).",
+      "url": "https://www.oppo.com/befr/newsroom/press/oppo-a6-smartphones-disponibles/",
+      "checked": "2026-12-11"
+    },
+    "oppo-a6x-5g": {
+      "date": "2026-03",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Communiqué OPPO Belgique du 13 mars 2026 : « Les OPPO A6 5G, A6x 5G et A6x 4G sont dès à présent disponibles sur la boutique en ligne d’OPPO et d’autres canaux » (OPPO A6x 5G ; disponibilité dans un marché de l’UE, mois retenu ; lot 10).",
+      "url": "https://www.oppo.com/befr/newsroom/press/oppo-a6-smartphones-disponibles/",
+      "checked": "2026-12-11"
+    },
+    "oppo-a6-pro-5g": {
+      "date": "2025-09",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "Base EPREL de la Commission européenne, fiche n° 2424043 (OPPO, modèle CPH2781) : début de mise sur le marché de l’UE déclaré le 19-09-2025 ; consultée via l’API officielle le 11-12-2026 (mois retenu ; lot 10).",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2424043",
+      "checked": "2026-12-11"
+    },
+    "nothing-phone-4b": {
+      "date": "2026-07-17",
+      "scope": "monde",
+      "level": "officiel",
+      "quote": "Annonce Nothing « Phone (4b) Out Now » : « global open sale on 17 July » (ouverture mondiale des ventes ; lot 10).",
+      "url": "https://nothing.community/d/59495/6",
+      "checked": "2026-12-11"
     }
   },
   "sans_date": {

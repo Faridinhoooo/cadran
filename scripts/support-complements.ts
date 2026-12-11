@@ -6,7 +6,8 @@
  *  - upgrade_commitment : texte exact de l'engagement (durée en années, version finale annoncée…) ;
  *  - security_years : durée annoncée des correctifs, sans date de départ ni échéance (aucune date n'est calculée).
  * La table support ne porte qu'un niveau par fiche : un relevé éditorial n'est jamais ajouté à une fiche officielle,
- * et rien n'est ajouté à une fiche « aucune durée publiée » (consulte, absence_verifiee) sans arbitrage. Ces cas, et
+ * et rien n'est ajouté à une fiche « aucune durée publiée » (consulte, absence_verifiee) sans arbitrage : une entrée officielle
+ * portant « arbitrage » {le, par, motif} (décision explicite du responsable éditorial) y est appliquée. Ces cas, et
  * les entrées « en_attente » du fichier, restent en attente avec leur raison. La provenance de chaque valeur appliquée
  * est conservée dans support_complements (une ligne par modèle et par champ : pas de doublon à la reconstruction).
  */
@@ -19,6 +20,8 @@ export interface SupportComplement {
   model_id: string; champ: SupportField | null; valeur: string | number | null; niveau: "officiel" | "editorial";
   perimetre: string | null; source_url: string; citation: string; relu_le: string;
   statut: "a_appliquer" | "en_attente"; raison?: string;
+  /** Décision explicite autorisant l'ajout sur une fiche « consulte » / « absence_verifiee » (entrée officielle seulement). */
+  arbitrage?: { le: string; par: string; motif: string };
 }
 
 const FIELDS = new Set<SupportField>(["security_frequency", "upgrade_count", "upgrade_commitment", "security_years"]);
@@ -49,7 +52,8 @@ export function applySupportComplements(db: DatabaseSync, list: SupportComplemen
     if (p && p.value === value && s && JSON.stringify(s[c.champ]) === value) { r.already.push(label); continue; } // déjà appliqué (reconstruction)
     if (s && s[c.champ] !== null && s[c.champ] !== undefined) { r.filled.push(`${label} (déjà ${JSON.stringify(s[c.champ])})`); continue; }
     if (s && OFFICIAL_ROW.has(String(s.level)) && c.niveau !== "officiel") { r.pending.push(`${label} (fiche de support officielle : relevé éditorial non mélangé)`); continue; }
-    if (s && NO_POLICY_ROW.has(String(s.level)) && !(c.champ === "security_frequency" && c.niveau === "officiel")) { r.pending.push(`${label} (fiche « ${s.level} » : constat officiel sans durée publiée, à arbitrer)`); continue; }
+    const arbitrated = c.niveau === "officiel" && !!c.arbitrage?.le && !!c.arbitrage?.par;
+    if (s && NO_POLICY_ROW.has(String(s.level)) && !arbitrated && !(c.champ === "security_frequency" && c.niveau === "officiel")) { r.pending.push(`${label} (fiche « ${s.level} » : constat officiel sans durée publiée, à arbitrer)`); continue; }
     if (!s) {
       create.run(c.model_id, c.niveau === "officiel" ? `Relevé vérifié sur page officielle (relu le ${c.relu_le})` : `Relevé vérifié, source éditoriale (relu le ${c.relu_le})`,
         c.source_url, c.source_url, c.relu_le, c.niveau === "officiel" ? "officiel" : "editorial");
