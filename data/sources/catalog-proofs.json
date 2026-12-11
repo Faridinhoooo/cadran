@@ -2860,6 +2860,76 @@
         "checked": "2026-12-11",
         "date": "2026-12-11"
       }
+    },
+    "samsung-galaxy-a17": {
+      "france": {
+        "kind": "enseigne (LDLC)",
+        "url": "https://www.ldlc.com/fiche/PB00703242.html",
+        "code": "SM-A175FZKBEUB",
+        "source": "LDLC, fiche « Samsung Galaxy A17 4G Noir (4 Go / 128 Go) » (PB00703242), vendue par LDLC, 249,95 €, « En stock », livraison en France (relue le 11-12-2026). Référence fabricant SM-A175FZKBEUB. Samsung France (assistance SM-A175FZABEUB) rattache la gamme au code SM-A175F/DSB = dépôt EPREL 2365700. Preuve de commercialisation en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "oppo-a7-pro-5g": {
+      "france": {
+        "kind": "enseigne (LDLC)",
+        "url": "https://www.ldlc.com/fiche/PB00760774.html",
+        "code": "CPH2931",
+        "source": "LDLC, fiche « OPPO A7 Pro 5G Bleu Ciel (6 Go / 256 Go) » (PB00760774), vendue par LDLC, 499,95 €, « En stock », livraison en France (relue le 11-12-2026). Code fabricant CPH2931 = dépôt EPREL 2733918. Preuve de commercialisation en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-razr-60-ultra": {
+      "france": {
+        "kind": "enseigne (LDLC)",
+        "url": "https://www.ldlc.com/fiche/PB00686835.html",
+        "code": "XT2551-6",
+        "source": "LDLC, fiche « Motorola Razr 60 Ultra Rio Red » (PB00686835), vendue par LDLC, 1 299,95 €, « En stock », livraison en France (relue le 11-12-2026). Référence européenne Motorola PB8R0005SE. Code européen : EPREL 2250774 « razr 60 ultra (XT2551-6) », dépôt unique pour ce nom. Preuve de commercialisation en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g15": {
+      "france": {
+        "kind": "enseigne (LDLC)",
+        "url": "https://www.ldlc.com/fiche/PB00668330.html",
+        "code": "XT2521-3",
+        "source": "LDLC, fiche « Motorola Moto G15 Marine (4 Go / 128 Go) » (PB00668330), vendue par LDLC, affichée « Ce produit n’est plus en vente », dernier prix 159,95 € (relue le 11-12-2026). Référence Motorola PB6E0039FR. Code européen : EPREL 2208419 « g15 (XT2521-3) », dépôt unique pour ce nom. Preuve de commercialisation passée en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g15-power": {
+      "france": {
+        "kind": "enseigne (LDLC)",
+        "url": "https://www.ldlc.com/fiche/PB00668335.html",
+        "code": "XT2521-5",
+        "source": "LDLC, fiche « Motorola Moto G15 Power Gris Souris (8 Go / 256 Go) » (PB00668335), vendue par LDLC, affichée « Ce produit n’est plus en vente », dernier prix 199,95 € (relue le 11-12-2026). Référence européenne Motorola PB6G0005SE. Code européen : EPREL 2208426 « g15 power (XT2521-5) », dépôt unique pour ce nom. Preuve de commercialisation passée en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-edge-50-neo": {
+      "france": {
+        "kind": "boutique officielle (Motorola France)",
+        "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/50-neo/pmipmgz38mq?pn=PB310029SE",
+        "code": "XT2409-1",
+        "source": "Motorola France, boutique officielle : fiche du modèle (PB310029SE), prix affiché 479,00 € (relue le 11-12-2026). Preuve de commercialisation en France seulement, aucune offre active. Code européen : EPREL 2264840 « edge 50 neo (XT2409-1) », France dans la liste des pays.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
+    },
+    "motorola-moto-g37": {
+      "france": {
+        "kind": "enseigne (PC21)",
+        "url": "https://www.pc21.fr/fiche/pbce0003se-motorola-moto-g37-5g-smartphone-double-sim-ram-4-go-memoire-interne-128-go-microsd-slot-ecran-lcd-6-67-1604-x-720-pixels-120-hz-2x-cam--i6089547.html",
+        "code": "XT2625-4",
+        "source": "PC21 (SARL française, TVA FR), fiche « Motorola Moto G37 » (réf. PC21 MOA10533, référence Motorola PBCE0003SE, EAN 0840493620640), vendue et expédiée par PC21 : « EN STOCK » (146 pièces), « EXPEDIE EN 24/48 H », 232,54 € TTC, relue le 11-12-2026. La fiche technique indique « Numéro de modèle du fabricant : XT2625-4 » et le QR EPREL 2667468. Autre preuve : Orange vend le « moto g37 5G+ » (159 €, livrable en France). Preuve de commercialisation en France seulement, aucune offre active.",
+        "checked": "2026-12-11",
+        "date": "2026-12-11"
+      }
     }
   },
   "additions": [

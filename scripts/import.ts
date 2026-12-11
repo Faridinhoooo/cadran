@@ -37,7 +37,7 @@ import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
 import { importFreePhotos } from "./free-photos";
 import { configuredFeeds, downloadFeed, feedToOffers, loadAdvertiserRules, parseFeed, saveFeedImages, setAsideCsv, type SetAside } from "./feeds";
 import { importValidatedMatches, recordProposals } from "./feed-matching";
-import { fetchOppoOverview, fetchOppoSpecs, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
+import { fetchOppoOverview, fetchOppoSpecs, oppoConfigMerges, oppoInventory, parseOppoSpecs, parseSupervoocW } from "./oppo";
 import { honorInventory, parseHonorSpecs, refreshHonorCache } from "./honor";
 import { fetchRealmeSpecs, parseRealmeSpecs, realmeInventory } from "./realme";
 import { ASUS_MODELS, fetchAsusSpecs, parseAsusSpecs } from "./asus";
@@ -867,6 +867,7 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
   const cache = pageCache<Kept>("oppo", now().slice(0, 10));
   let ok = 0, kept = 0;
   const missing: string[] = [];
+  const pages = new Map<string, Kept>();
   for (const e of inv.models) {
     // Page lue : résultat enregistré (imports locaux) ; page muette : dernier relevé valide, pour qu'aucune fiche
     // vérifiée ne disparaisse sur un échec temporaire du site OPPO.
@@ -882,6 +883,7 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
       missing.push(e.name);
       continue;
     }
+    pages.set(e.slug, page);
     if (!live) kept++;
     const keptNote = live ? "" : ` — dernier relevé valide du ${page.releve_le}`;
     const before = db.prepare("SELECT 1 FROM models WHERE id=?").get(modelSlug("OPPO", e.name));
@@ -918,6 +920,14 @@ async function importOppo(db: DatabaseSync, stats: { added: number; updated: num
     if (live) await new Promise((r) => setTimeout(r, 300));
   }
   cache.save();
+  // Même modèle CPH vendu sous deux noms : configurations ajoutées à la fiche retenue, sans modifier celles qu'elle a déjà.
+  const cm = oppoConfigMerges(inv, pages);
+  stats.notes.push(...cm.notes);
+  for (const m of cm.merges) {
+    const into = modelSlug("OPPO", m.intoName);
+    for (const c of m.configs)
+      db.prepare("INSERT INTO configs (id, model_id, storage_gb, ram_gb) VALUES (?,?,?,?) ON CONFLICT(id) DO NOTHING").run(`${into}-${c.storage}`, into, c.storage, c.ram);
+  }
   stats.notes.push(`${ok}/${inv.models.length} fiches OPPO relevées` + (kept ? ` (dont ${kept} reprise(s) du dernier relevé valide, page indisponible)` : "") + (missing.length ? ` ; page introuvable : ${missing.join(", ")}` : ""));
 }
 

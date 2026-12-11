@@ -132,8 +132,33 @@ export function parseOppoSpecs(text: string, modelName: string) {
 
 export interface OppoEntry { slug: string; name: string; series: string }
 
+/**
+ * Deux noms commerciaux d'un même modèle réglementaire (même code CPH sur les deux pages France) : les configurations
+ * de la page « from » sont rattachées à la fiche « into », qui reste la seule fiche publiée.
+ */
+export interface OppoConfigMerge { from: string; into: string; cph: string }
+
+type MergePage = { cph: string[]; configs: { storage: number; ram: number | null }[] };
+
+/** Configurations à rattacher : seulement si les deux pages portent exactement le même code CPH, et lui seul. */
+export function oppoConfigMerges(inv: { models: OppoEntry[]; config_merges?: OppoConfigMerge[] }, pages: Map<string, MergePage>) {
+  const out: { intoName: string; configs: { storage: number; ram: number | null }[] }[] = [];
+  const notes: string[] = [];
+  for (const m of inv.config_merges ?? []) {
+    const from = pages.get(m.from), into = pages.get(m.into);
+    const target = inv.models.find((e) => e.slug === m.into);
+    const same = (p?: MergePage) => !!p && p.cph.length === 1 && p.cph[0] === m.cph;
+    if (!target || !same(from) || !same(into)) {
+      notes.push(`rattachement ${m.from} → ${m.into} ignoré : code ${m.cph} non confirmé sur les deux pages`);
+      continue;
+    }
+    out.push({ intoName: target.name, configs: from!.configs });
+  }
+  return { merges: out, notes };
+}
+
 /** Inventaire OPPO (data/sources/oppo-fr.json) : page officielle → modèle du catalogue. */
-export function oppoInventory(root = process.cwd()): { models: OppoEntry[] } {
+export function oppoInventory(root = process.cwd()): { models: OppoEntry[]; config_merges?: OppoConfigMerge[] } {
   return JSON.parse(fs.readFileSync(path.join(root, "data", "sources", "oppo-fr.json"), "utf8"));
 }
 

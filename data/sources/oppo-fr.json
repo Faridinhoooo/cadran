@@ -71,5 +71,8 @@
   "not_found": {
     "_motif": "Modèles du catalogue sans page « Caractéristiques » sur les éditions francophones d'OPPO : fiche à compléter.",
     "ids": ["oppo-find-n2-flip", "oppo-find-n5", "oppo-find-x8", "oppo-reno11-f", "oppo-reno14-pro"]
-  }
+  },
+  "config_merges": [
+    {"_motif": "Pages OPPO France « Reno14 F 5G » et « Reno14 FS 5G » : même code CPH2743, caractéristiques identiques hormis la mémoire (8 Go + 256 Go / 12 Go + 512 Go), relues le 11-12-2026. Une seule fiche publiée : celle du Reno14 FS 5G, dont l’URL est déjà publique.", "from": "series-reno/reno14-f-5g", "into": "series-reno/reno14-fs-5g", "cph": "CPH2743"}
+  ]
 }

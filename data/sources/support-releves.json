@@ -1273,6 +1273,90 @@
    "preuve": "Correspondance code ↔ modèle : page Caractéristiques OPPO France (CPH2891), déjà enregistrée dans les références du modèle",
    "note": "Fiche EPREL FR relue le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
    "releve_le": "2026-12-11"
+  },
+  {
+   "id": "samsung-galaxy-a17",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2030-08-29",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2365700 — SM-A175F/DSB : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 29/08/2025 » ; borne minimale 2030-08-29",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2365700",
+   "preuve": "Correspondance code ↔ modèle : Samsung France, page d’assistance SM-A175FZABEUB « Galaxy A17 — SM-A175F/DSB » ; LDLC vend la référence SM-A175FZKBEUB (Galaxy A17 4G)",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "oppo-a7-pro-5g",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-10-01",
+   "nature": "borne minimale prudente calculée depuis la date de début de mise sur le marché (la fin déclarée, plus tardive, n’est pas retenue), pas une date de fin",
+   "source": "EPREL 2733918 — CPH2931 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 01/10/2026 » ; borne minimale 2031-10-01",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2733918",
+   "preuve": "Correspondance code ↔ modèle : fiche LDLC « OPPO A7 Pro 5G » portant le code CPH2931 ; dépôt EPREL unique pour ce code",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE. Fin de mise sur le marché déclarée : 01/03/2028.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-razr-60-ultra",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-03-22",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2250774 — razr 60 ultra (XT2551-6) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 6 ; « Modèle mis sur le marché de l’Union du 22/03/2025 » ; borne minimale 2031-03-22",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2250774",
+   "preuve": "Correspondance code ↔ modèle : identifiant EPREL déposé par le fournisseur « razr 60 ultra (XT2551-6) », dépôt unique pour ce nom",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g15",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2029-12-26",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2208419 — g15 (XT2521-3) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 26/12/2024 » ; borne minimale 2029-12-26",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2208419",
+   "preuve": "Correspondance code ↔ modèle : identifiant EPREL déposé par le fournisseur « g15 (XT2521-3) », dépôt unique pour ce nom",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g15-power",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2030-01-05",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2208426 — g15 power (XT2521-5) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 05/01/2025 » ; borne minimale 2030-01-05",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2208426",
+   "preuve": "Correspondance code ↔ modèle : identifiant EPREL déposé par le fournisseur « g15 power (XT2521-5) », dépôt unique pour ce nom",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-edge-50-neo",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-08-12",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2264840 — edge 50 neo (XT2409-1) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 7 ; « Modèle mis sur le marché de l’Union du 12/08/2024 » ; borne minimale 2031-08-12",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2264840",
+   "preuve": "Correspondance code ↔ modèle : identifiant EPREL déposé par le fournisseur « edge 50 neo (XT2409-1) », dépôt unique pour ce nom",
+   "note": "Données EPREL relues le 11-12-2026 ; France dans la liste des pays.",
+   "releve_le": "2026-12-11"
+  },
+  {
+   "id": "motorola-moto-g37",
+   "tier": "A",
+   "type": "EPREL (règlement UE 2023/1670)",
+   "fin": "2031-04-29",
+   "nature": "borne minimale calculée depuis la date de début de mise sur le marché (fin de mise sur le marché non indiquée sur la fiche), pas une date de fin",
+   "source": "EPREL 2667468 — g37 (XT2625-4) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 29/04/2026 » ; borne minimale 2031-04-29",
+   "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2667468",
+   "preuve": "Correspondance code ↔ modèle : fiche PC21 « Motorola Moto G37 » indiquant « Numéro de modèle du fabricant : XT2625-4 » et le QR EPREL 2667468 ; dépôt EPREL « g37 (XT2625-4) », seul dépôt pour ce nom",
+   "note": "Données EPREL relues le 11-12-2026 ; disponibilité déclarée dans tous les pays UE/EEE.",
+   "releve_le": "2026-12-11"
   }
  ]
 }
