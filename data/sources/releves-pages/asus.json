@@ -37,7 +37,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://rog.asus.com/fr/phones/rog-phone-8/spec/": {
    "specs": {
@@ -72,7 +72,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://rog.asus.com/fr/phones/rog-phone-9-pro/spec/": {
    "specs": {
@@ -110,7 +110,7 @@
      "storage": 1024
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://rog.asus.com/fr/phones/rog-phone-9/spec/": {
    "specs": {
@@ -149,7 +149,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-10/techspec/": {
    "specs": {
@@ -186,7 +186,7 @@
      "storage": 128
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/": {
    "specs": {
@@ -220,7 +220,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/": {
    "specs": {
@@ -251,7 +251,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   }
  }
 }

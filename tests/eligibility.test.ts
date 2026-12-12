@@ -110,3 +110,55 @@ describe("règle préparée : réglage et filtrage", () => {
     expect((db.prepare("SELECT COUNT(*) n FROM catalog_audit WHERE public=1").get() as { n: number }).n).toBe(3);
   });
 });
+
+describe("correctifs en cours (fabricant sans date de fin publiée)", () => {
+  const patch = { maker: "Apple", label: "dernier correctif reçu : iOS 27.2.1", short: "Dernier : iOS 27.2.1", date: "2026-11-09", listRead: false, maxAgeDays: 120, url: "https://support.apple.com/fr-fr/100100" };
+  it("dernier correctif récent : éligible, sans échéance calculée, preuve à renouveler", () => {
+    const d = decideEligibility({ ...base, patch }, TODAY);
+    expect(d).toMatchObject({ decision: "éligible", supportStatus: "correctifs en cours, sans date de fin", end: null, monthsLeft: null, until: "2027-03-09" });
+    expect(d.reason).toMatch(/aucune date de fin/);
+  });
+  it("même avec un minimum britannique échu, le correctif récent prime", () => {
+    expect(decideEligibility({ ...base, support: sup("2025-10-23"), patch }, TODAY).decision).toBe("éligible");
+  });
+  it("correctif trop ancien : retour en attente", () => {
+    expect(decideEligibility({ ...base, patch: { ...patch, date: "2026-06-01" } }, TODAY).decision).toBe("en attente de vérification");
+  });
+  it("une fin confirmée par la source exclut toujours", () => {
+    expect(decideEligibility({ ...base, support: { ...sup("2027-01-01"), confirmed: true }, patch }, TODAY).decision).toBe("exclu");
+  });
+  it("sans preuve de commercialisation en France : indéterminé", () => {
+    expect(decideEligibility({ ...base, france: null, patch }, TODAY).decision).toBe("indéterminé");
+  });
+});
+
+describe("listes officielles et Pixel", () => {
+  it("liste Samsung relue récemment : éligible, motif lisible", () => {
+    const patch = { maker: "Samsung", label: "listé par Samsung parmi les modèles à correctifs trimestriels", short: "Correctifs trimestriels (liste Samsung)", date: "2026-12-01", listRead: true, maxAgeDays: 120, url: "https://security.samsungmobile.com/workScope.smsb" };
+    const d = decideEligibility({ ...base, patch }, TODAY);
+    expect(d).toMatchObject({ decision: "éligible", end: null, until: "2027-03-31" });
+    expect(d.reason).toMatch(/liste relue le 2026-12-01/);
+    // Une échéance officielle encore à venir reste celle affichée.
+    expect(decideEligibility({ ...base, support: sup("2027-06-01"), patch }, TODAY)).toMatchObject({ decision: "éligible", end: "2027-06-01", monthsLeft: 5, until: "2027-03-31" });
+  });
+  it("une échéance officielle ≥ 24 mois reste prioritaire sur la liste", () => {
+    const patch = { maker: "Samsung", label: "l", short: "s", date: "2026-12-01", listRead: true, maxAgeDays: 120, url: "u" };
+    expect(decideEligibility({ ...base, support: sup("2030-01-01"), patch }, TODAY)).toMatchObject({ until: "2028-01-01", end: "2030-01-01" });
+  });
+  it("Pixel : date officielle à venir mais < 24 mois → publié jusqu'à l'échéance", () => {
+    expect(decideEligibility({ ...base, support: sup("2027-10-01"), shortOfficialOk: true }, TODAY)).toMatchObject({ decision: "éligible", until: "2027-10-01", monthsLeft: 9 });
+  });
+  it("Pixel : échéance passée → toujours en attente", () => {
+    expect(decideEligibility({ ...base, support: sup("2026-10-01"), shortOfficialOk: true }, TODAY).decision).toBe("en attente de vérification");
+  });
+  it("sans l'autorisation fabricant, < 24 mois reste en attente", () => {
+    expect(decideEligibility({ ...base, support: sup("2027-10-01") }, TODAY).decision).toBe("en attente de vérification");
+  });
+  it("fichier des listes : aucun modèle dans deux groupes", async () => {
+    const { readOngoingPatches } = await import("../src/lib/ongoing-patches");
+    const j = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "sources", "correctifs-en-cours.json"), "utf8"));
+    const ids = j.fabricants.flatMap((f: { groupes: { modeles: string[] }[] }) => f.groupes.flatMap((g) => g.modeles));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(readOngoingPatches().size).toBe(ids.length);
+  });
+});

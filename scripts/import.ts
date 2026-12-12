@@ -15,7 +15,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { finalizeForDeploy, openDb } from "../src/lib/db";
 import { importEprel } from "./eprel";
 import { auditCatalog } from "./audit";
-import { evaluateEligibility } from "./eligibility";
+import { evaluateEligibility, readPatchProofs } from "./eligibility";
 import { mergeAcquiredProofs, mergeAcquiredSupport, pageCache, restoreAcquiredSupport, readOfferSnapshot, readSourceSnapshot, writeOfferSnapshot, writeSourceSnapshot, PROTECTED_OFFER_SOURCES } from "./last-valid";
 import { writePublicationStatus } from "../src/lib/validation-data";
 import { importReleves, importTableau, TABLEAU_SOURCE } from "./tableau";
@@ -1288,8 +1288,10 @@ async function main() {
     else {
       const run = startRun(db, "Occasion eBay");
       try {
+        // Modèles confirmés en France, plus ceux que la règle « correctifs en cours » peut publier (anciens iPhone).
+        const ongoing = JSON.stringify([...readPatchProofs().keys()]);
         const configs = (db.prepare(`SELECT c.id configId, m.name modelName, c.storage_gb storageGb FROM configs c JOIN models m ON m.id=c.model_id
-          WHERE c.storage_gb > 0 AND m.is_test=0 AND m.fr_status='confirme'`).all() as { configId: string; modelName: string; storageGb: number }[]);
+          WHERE c.storage_gb > 0 AND m.is_test=0 AND (m.fr_status='confirme' OR m.id IN (SELECT value FROM json_each(?)))`).all(ongoing) as { configId: string; modelName: string; storageGb: number }[]);
         await importEbayUsed(db, run.stats, configs);
         run.finish();
       } catch (e) {

@@ -1,6 +1,6 @@
 {
- "_about": "Correspondances référence réglementaire → fiche du catalogue, pour les marques sans fichier de codes dédié. Chaque code est retenu seulement si (1) la fiche EPREL correspondante a été lue par l'API officielle (référence identique, marque identique) et (2) le rattachement du code au modèle commercial est établi par une source officielle distincte : tableau PSTI du fabricant (data/sources/psti-security-eol.json), jeu de données ouvert ANFR « DAS des téléphones mobiles », ou nom commercial déclaré par le fabricant dans la fiche EPREL elle-même. Un code attribué à plusieurs modèles par une source n'est pas retenu ici (OPPO CPH2801 et CPH2859 : chacun associé au F et au FS dans le tableau PSTI britannique) ; leur rattachement provient seulement de la page officielle OPPO France lue par l'import (Reno15 FS, Reno16 FS). Une fiche EPREL dont la mise sur le marché UE est terminée n'apparaît plus dans la liste de l'API et n'est donc pas rattachée (HONOR 400, Xiaomi 15, Nothing Phone (3a)…). Les pistes du dossier de recherche (réponses d'IA) ne suffisent jamais seules.",
- "checked_at": "2026-12-04",
+ "_about": "Correspondances référence réglementaire → fiche du catalogue, pour les marques sans fichier de codes dédié. Chaque code est retenu seulement si (1) la fiche EPREL correspondante a été lue via l’API officielle ou le PDF officiel (référence et marque identiques) et (2) le rattachement du code au modèle commercial est établi par une source officielle distincte : tableau PSTI du fabricant (data/sources/psti-security-eol.json), jeu de données ouvert ANFR « DAS des téléphones mobiles », ou nom commercial déclaré par le fabricant dans la fiche EPREL elle-même. Un code attribué à plusieurs modèles par une source n'est pas retenu ici (OPPO CPH2801 et CPH2859 : chacun associé au F et au FS dans le tableau PSTI britannique) ; leur rattachement provient seulement de la page officielle OPPO France lue par l'import (Reno15 FS, Reno16 FS). Une fiche absente de la liste de l’API n’est rattachée que si son PDF officiel et son identifiant de variante restent vérifiables. Les pistes du dossier de recherche (réponses d'IA) ne suffisent jamais seules.",
+ "checked_at": "2026-12-12",
  "models": {
   "oppo-a6-pro-5g": {
    "codes": [
@@ -134,6 +134,195 @@
    ],
    "eprel": "2275651",
    "proof": "realme, bulletin de sécurité Android et liste AER (realme.com/global/security) : RMX5056 = realme 14 Pro 5G ; RMX5051/RMX5054 = realme 14 Pro+ 5G. Fiche EPREL 2275651 (RMX5056, marque realme, disponible dans toute l'UE) lue par l'API officielle le 2026-12-10. Le contrôle ANFR étiqueté « REALME 14 pro 5G (RMX5051) » est contredit par realme et n'est pas retenu pour ce code. (lot n°33, onglet « Actions » du classeur d'audit global du 2026-12-10)"
+  },
+  "oppo-a6k": {
+   "codes": [
+    "CPH2891"
+   ],
+   "eprel": "2582692",
+   "proof": "Fiche produit EPREL 2582692 : identifiant « CPH2891 » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-e15": {
+   "codes": [
+    "XT2523-6"
+   ],
+   "eprel": "2208427",
+   "proof": "Fiche produit EPREL 2208427 : identifiant « e15 (XT2523-6) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g05": {
+   "codes": [
+    "XT2523-3"
+   ],
+   "eprel": "2208423",
+   "proof": "Fiche produit EPREL 2208423 : identifiant « g05 (XT2523-3) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g15": {
+   "codes": [
+    "XT2521-3"
+   ],
+   "eprel": "2208419",
+   "proof": "Fiche produit EPREL 2208419 : identifiant « g15 (XT2521-3) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g15-power": {
+   "codes": [
+    "XT2521-5"
+   ],
+   "eprel": "2208426",
+   "proof": "Fiche produit EPREL 2208426 : identifiant « g15 power (XT2521-5) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g17-power": {
+   "codes": [
+    "XT2623-4"
+   ],
+   "eprel": "2563001",
+   "proof": "Fiche produit EPREL 2563001 : identifiant « g17 power (XT2623-4) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g35-5g": {
+   "codes": [
+    "XT2433-5"
+   ],
+   "eprel": "2266112",
+   "proof": "Fiche produit EPREL 2266112 : identifiant « g35 5G (XT2433-5) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g37": {
+   "codes": [
+    "XT2625-4"
+   ],
+   "eprel": "2667468",
+   "proof": "Fiche produit EPREL 2667468 : identifiant « g37 (XT2625-4) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g67": {
+   "codes": [
+    "XT2621-2"
+   ],
+   "eprel": "2564902",
+   "proof": "Fiche produit EPREL 2564902 : identifiant « g67 (XT2621-2) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g86-5g": {
+   "codes": [
+    "XT2527-2"
+   ],
+   "eprel": "2304402",
+   "proof": "Fiche produit EPREL 2304402 : identifiant « g86 5G (XT2527-2) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g86-power-5g": {
+   "codes": [
+    "XT2527-7"
+   ],
+   "eprel": "2304407",
+   "proof": "Fiche produit EPREL 2304407 : identifiant « g86 power 5G (XT2527-7) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g87": {
+   "codes": [
+    "XT2621-6"
+   ],
+   "eprel": "2650792",
+   "proof": "Fiche produit EPREL 2650792 : identifiant « g87 (XT2621-6) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g06": {
+   "codes": [
+    "XT2535-3"
+   ],
+   "eprel": "2348184",
+   "proof": "Fiche produit EPREL 2348184 : identifiant « g06 (XT2535-3) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-moto-g06-power": {
+   "codes": [
+    "XT2535-9"
+   ],
+   "eprel": "2348185",
+   "proof": "Fiche produit EPREL 2348185 : identifiant « g06 power (XT2535-9) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-50": {
+   "codes": [
+    "XT2407-1"
+   ],
+   "eprel": "2047948",
+   "proof": "Fiche produit EPREL 2047948 : identifiant « Moto Edge 50 (XT2407-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-50-fusion": {
+   "codes": [
+    "XT2429-2"
+   ],
+   "eprel": "2445477",
+   "proof": "Fiche produit EPREL 2445477 : identifiant « edge 50 fusion (XT2429-2) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-50-neo": {
+   "codes": [
+    "XT2409-1"
+   ],
+   "eprel": "2264840",
+   "proof": "Fiche produit EPREL 2264840 : identifiant « edge 50 neo (XT2409-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-60": {
+   "codes": [
+    "XT2505-1"
+   ],
+   "eprel": "2264838",
+   "proof": "Fiche produit EPREL 2264838 : identifiant « edge 60 (XT2505-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-60": {
+   "codes": [
+    "XT2553-1"
+   ],
+   "eprel": "2270815",
+   "proof": "Fiche produit EPREL 2270815 : identifiant « razr 60 (XT2553-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-60-ultra": {
+   "codes": [
+    "XT2551-6"
+   ],
+   "eprel": "2250774",
+   "proof": "Fiche produit EPREL 2250774 : identifiant « razr 60 ultra (XT2551-6) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-60-neo": {
+   "codes": [
+    "XT2509-1"
+   ],
+   "eprel": "2453313",
+   "proof": "Fiche produit EPREL 2453313 : identifiant « edge 60 neo (XT2509-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-edge-70-max": {
+   "codes": [
+    "XT2611-3"
+   ],
+   "eprel": "2725834",
+   "proof": "Fiche produit EPREL 2725834 : identifiant « edge 70 max (XT2611-3) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-70": {
+   "codes": [
+    "XT2657-1"
+   ],
+   "eprel": "2606359",
+   "proof": "Fiche produit EPREL 2606359 : identifiant « razr 70 (XT2657-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-70-plus": {
+   "codes": [
+    "XT2659-3"
+   ],
+   "eprel": "2627933",
+   "proof": "Fiche produit EPREL 2627933 : identifiant « razr 70 plus (XT2659-3) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-70-ultra": {
+   "codes": [
+    "XT2655-1"
+   ],
+   "eprel": "2631202",
+   "proof": "Fiche produit EPREL 2631202 : identifiant « razr 70 ultra (XT2655-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "motorola-razr-fold": {
+   "codes": [
+    "XT2651-1"
+   ],
+   "eprel": "2647691",
+   "proof": "Fiche produit EPREL 2647691 : identifiant « razr fold (XT2651-1) » ; correspondance commerciale documentée dans support-releves.json."
+  },
+  "nothing-phone-3a-lite": {
+   "codes": [
+    "A001T"
+   ],
+   "eprel": "2436916",
+   "proof": "Fiche produit EPREL 2436916 : identifiant « A001T » ; correspondance commerciale documentée dans support-releves.json."
   }
  }
 }

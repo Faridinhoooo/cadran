@@ -3,13 +3,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { parseAnswers, toParams, withPatch } from "@/lib/answers";
 import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type VerifyCard } from "@/lib/engine";
-import { brands, candidates, catalogSummaries, marketFor, merchantSyncs, thumbnails } from "@/lib/queries";
+import { brands, candidates, catalogSummaries, marketFor, merchantSyncs, thumbnails, usedMarketOptions } from "@/lib/queries";
 import { dateTimeFr, euros, sourceLabel, storageLabel } from "@/lib/format";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
 import { SecurityLine, Thumb, BudgetGauge } from "@/components/ui";
 import { ShopLinks } from "@/components/ShopLinks";
 import { offerRel } from "@/lib/site-config";
-import { ChoicesSection } from "@/components/Choices";
+import { ChoicesSection, UsedMarketSection } from "@/components/Choices";
 import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
@@ -117,6 +117,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const result = recommend(answers, models, today);
   const choices = topChoices(answers, models, today);
   const brandNames = new Map(brands().map((b) => [b.id, b.name]));
+  // Cote d'occasion : seulement si l'occasion ou le reconditionné est accepté, ou si aucune offre vérifiée ne convient.
+  const chosen = new Set(choices.map((c) => c.model.id));
+  const used = answers.conditions.some((c) => c !== "neuf") || choices.length === 0
+    ? usedMarketOptions(answers.budget, today, (o) =>
+        !chosen.has(o.modelId) && (answers.os === "ios" ? o.os === "ios" : answers.os === "android" ? o.os !== "ios" : true)
+        && (!answers.minStorage || o.storageGb >= answers.minStorage)
+        && (!answers.includeBrands?.length || answers.includeBrands.some((b) => brandNames.get(b) === o.brand))
+        && !answers.excludeBrands?.some((b) => brandNames.get(b) === o.brand)).slice(0, 6)
+    : [];
   const q = (patch: Partial<Answers>) => withPatch(answers, patch);
 
   const condValue = answers.conditions.length === 3 ? "Comparer les trois" : answers.conditions.map((c) => CONDITION_LABELS[c]).join(" + ");
@@ -141,7 +150,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
         </div>
       </div>
-      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} usedIphones={usedIphoneModels()} />}
+      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} usedIphones={used.some((o) => o.os === "ios") ? [] : usedIphoneModels()} />}
+      <UsedMarketSection budget={answers.budget} options={used} />
     <div className="mt-12 grid lg:grid-cols-[340px_1fr] gap-8 items-start">
       <aside id="reponses" aria-label="Tes réponses" className="bg-panel border border-line rounded-3xl overflow-hidden lg:sticky lg:top-20 order-2 lg:order-none scroll-mt-24 divide-y divide-line">
         <div className="px-4 pt-4 pb-3 flex items-baseline justify-between gap-3">

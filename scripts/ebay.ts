@@ -90,7 +90,7 @@ export async function importEbayUsed(db: DatabaseSync, stats: { added: number; u
   for (const c of configs) {
     const q = `${c.modelName} ${c.storageGb >= 1024 ? `${c.storageGb / 1024}To` : `${c.storageGb}Go`}`;
     const params = new URLSearchParams({
-      q, category_ids: "9355", limit: "100",
+      q, category_ids: "9355", limit: "200",
       filter: "conditionIds:{3000},buyingOptions:{FIXED_PRICE},itemLocationCountry:FR,priceCurrency:EUR",
     });
     const res = await fetch(`https://api.ebay.com/buy/browse/v1/item_summary/search?${params}`, {

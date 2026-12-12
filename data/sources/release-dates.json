@@ -803,6 +803,152 @@
       "quote": "vivo Autriche, communiqué « vivo X300-Serie feiert Europa-Debüt » (31 octobre 2025) : « Im vivo Online-Shop sind die Modelle bereits ab 30.10. verfügbar » ; distribution autrichienne plus large à partir du 3 novembre. Première disponibilité attestée dans l'UE (Autriche), pas une date française. (Lot 13, transmis par Farid)",
       "url": "https://www.vivo.com/at/about-vivo/news-detail?id=801",
       "checked": "2026-12-11"
+    },
+    "honor-400-smart-5g": {
+      "date": "2025-08-18",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2426185 — LGN-NX1 : 5 ans de mises à jour après la fin de mise sur le marché ; sur le marché depuis 2025-08-18, fin déclarée 2026-08-18",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2426185"
+    },
+    "honor-magic-v6": {
+      "date": "2026-07-01",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2689028 — PNM-N49 : 5 ans de mises à jour après la fin de mise sur le marché ; sur le marché depuis 2026-07-01, fin déclarée 2027-07-01",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2689028"
+    },
+    "realme-16-pro-plus-5g": {
+      "date": "2026-02-11",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2541390 — RMX5131 : 5 ans de mises à jour après la fin de mise sur le marché ; sur le marché depuis 2026-02-11",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2541390"
+    },
+    "oppo-a7-pro-5g": {
+      "date": "2026-10-01",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2733918 — CPH2931 : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 01/10/2026 » ; borne minimale 2031-10-01",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2733918"
+    },
+    "realme-12-plus-5g": {
+      "date": "2025-06-25",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2398255 — RMX3867 : 5 ans de mises à jour après la fin de mise sur le marché ; sur le marché depuis 2025-06-25, fin déclarée 2030-06-25",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2398255"
+    },
+    "oppo-a6k": {
+      "date": "2026-03-01",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2582692 — CPH2891 (OPPO) : rubrique 19 « Disponibilité garantie minimale des mises à jour de sécurité, des mises à jour correctives et des mises à jour de la fonctionnalité du système d’exploitation (années) » : 5 ; « Modèle mis sur le marché de l’Union du 01/03/2026 » ; borne minimale 2031-03-01",
+      "url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2582692"
+    },
+    "oppo-find-x10": {
+      "date": "2026-10-21",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2752326, CPH2911, date déclarée de mise sur le marché de l’Union : 2026-10-21.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2752326_EN.pdf"
+    },
+    "oppo-find-x10-pro-max": {
+      "date": "2026-10-21",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2748152, CPH2913, date déclarée de mise sur le marché de l’Union : 2026-10-21.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2748152_EN.pdf"
+    },
+    "oppo-reno15-fs": {
+      "date": "2026-01-15",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2544717, CPH2801, date déclarée de mise sur le marché de l’Union : 2026-01-15.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2544717_EN.pdf"
+    },
+    "oppo-reno16": {
+      "date": "2026-06-15",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2649586, CPH2865, date déclarée de mise sur le marché de l’Union : 2026-06-15.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2649586_EN.pdf"
+    },
+    "oppo-reno16-fs": {
+      "date": "2026-06-15",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2605647, CPH2859, date déclarée de mise sur le marché de l’Union : 2026-06-15.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2605647_EN.pdf"
+    },
+    "oppo-reno16-pro": {
+      "date": "2026-06-15",
+      "scope": "ue",
+      "level": "officiel",
+      "quote": "EPREL 2588501, CPH2863, date déclarée de mise sur le marché de l’Union : 2026-06-15.",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2588501_EN.pdf"
+    },
+    "oppo-reno15-f": {
+      "date": "2026-01-23",
+      "scope": "ue",
+      "url": "https://www.oppo.com/befr/newsroom/press/oppo-reno15-series-lancement/",
+      "quote": "Annonce européenne de la série Reno15, incluant le Reno15 F 5G, le 23 janvier 2026",
+      "level": "officiel"
+    },
+    "oppo-reno16-f": {
+      "date": "2026-06-15",
+      "scope": "ue",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2605647_EN.pdf",
+      "quote": "Mise sur le marché UE de la référence CPH2859 à compter du 15 juin 2026 selon EPREL",
+      "level": "officiel"
+    },
+    "poco-c95-pro": {
+      "date": "2026-10-01",
+      "scope": "ue",
+      "url": "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2779678_EN.pdf",
+      "quote": "Mise sur le marché UE de la référence 2606FPC72Y à compter du 1er octobre 2026 selon EPREL",
+      "level": "officiel"
+    },
+    "realme-note-50": {
+      "date": "2024-04",
+      "scope": "fr",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "Frandroid",
+          "says": "sortie du Note 50 en avril 2024",
+          "url": "https://www.frandroid.com/produits/smartphones/realme/1994690-realme-note-50"
+        },
+        {
+          "name": "LesMobiles",
+          "says": "disponibilité en France confirmée le 17 avril 2024",
+          "url": "https://www.lesmobiles.com/actualite/44284-realme-lance-le-note-50-un-nouveau-smartphone-d-entree-de-gamme-qui-se-veut-robuste-et-d-une-grande-autonomie-a-moins-de-130.html"
+        }
+      ]
+    },
+    "poco-x8s": {
+      "date": "2026-11",
+      "scope": "ue",
+      "level": "corrobore",
+      "sources": [
+        {
+          "name": "GSMArena",
+          "says": "disponibilité européenne le 10 novembre, dès l’Allemagne",
+          "url": "https://www.gsmarena.com/poco_x8s_is_now_available_in_europe_heres_how_much_it_costs-news-75427.php"
+        },
+        {
+          "name": "Android MT",
+          "says": "commercialisation européenne confirmée en novembre",
+          "url": "https://android-mt.ouest-france.fr/news/le-poco-x8s-debarque-en-europe-avec-un-teleobjectif-et-un-prix-de-lancement/230308/"
+        }
+      ]
+    },
+    "vivo-x300-ultra": {
+      "date": "2026-04-15",
+      "scope": "monde",
+      "level": "officiel",
+      "url": "https://www.prnewswire.com/news-releases/vivo-launches-x300-ultra-globally-a-professional-creative-powerhouse-featuring-zeiss-master-lenses-collection-302743389.html",
+      "quote": "vivo annonce le lancement international du X300 Ultra le 15 avril 2026"
     }
   },
   "sans_date": {

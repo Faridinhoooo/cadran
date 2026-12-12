@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
-import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, displaySupportFor, type OfferRow, type SpecRow } from "@/lib/queries";
+import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, displaySupportFor, supportCommitmentSourceFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
 import { PriceTag } from "@/components/PriceTag";
@@ -198,6 +198,7 @@ export default async function Page({ params, searchParams }: Params) {
     : null;
   // Échéance de sécurité alignée sur celle qui a autorisé la publication (même date, même source).
   const support = displaySupportFor(id);
+  const policySource = support?.upgrade_commitment ? supportCommitmentSourceFor(id, support.upgrade_commitment) : undefined;
   const audit = auditFor(id);
   const press = pressReviewsFor(id);
   const configs = configsFor(id);
@@ -208,6 +209,7 @@ export default async function Page({ params, searchParams }: Params) {
   const sec = securityDeadline(support, today);
   const upg = upgradesDeadline(support, today);
   const rel = releaseLabel(m);
+  const releaseUrl = m.release_source?.match(/ — (https?:\/\/[^\s]+)$/)?.[1] ?? null;
   const officialSources = [...new Map(specRows.filter((r) => r.level === "officiel" && r.source_url).map((r) => [r.source_url!, { url: r.source_url!, name: r.source_name, checked: r.checked_at ?? "" }])).values()];
   // Tuile de prix : coût total confirmé, sinon prix affiché hors frais, sinon « Prix à actualiser ».
   const tile = (cond: "neuf" | "reconditionne"): [string | null, string | null] => {
@@ -248,18 +250,19 @@ export default async function Page({ params, searchParams }: Params) {
     }
     if (key === "storage") {
       if (!configs.length) return none;
-      const off = specRow("height_mm", "annonce");
+      const off = specRow("storage", "annonce") ?? specRow("ram_configs", "annonce") ?? specRow("height_mm", "annonce");
       return { value: configs.map((c) => storageLabel(c.storage_gb)).join(" / "), kind: "annonce", level: off?.level ?? "editorial", url: off?.source_url ?? null, checked: off?.checked_at ?? null };
     }
-    // Sur une fiche « consulte » (aucune échéance datée), un engagement n'arrive que par un complément officiel arbitré
-    // (scripts/support-complements.ts) : il s'affiche donc comme source officielle.
     if (key === "policy")
-      return support?.upgrade_commitment ? { value: support.upgrade_commitment, kind: "annonce", level: support.level === "consulte" ? "officiel" : support.level ?? "communautaire", url: support.policy_url, checked: support.checked_at } : none;
+      return support?.upgrade_commitment ? { value: support.upgrade_commitment, kind: "annonce", level: policySource?.level ?? support.level ?? "communautaire", url: policySource?.source_url ?? support.policy_url, checked: policySource?.checked_at ?? support.checked_at } : none;
     if (key in measured) {
       const r = specRow(key, "mesure")!;
       return { value: specText(key, measured[key]), kind: "mesure", level: r.level, url: r.source_url, checked: r.checked_at };
     }
-    if (key === "ram_gb" && sel?.ram_gb && !(key in specs)) return { value: specText("ram_gb", sel.ram_gb), kind: "annonce", level: "editorial", url: null, checked: null };
+    if (key === "ram_gb" && sel?.ram_gb && !(key in specs)) {
+      const configSource = specRow("ram_configs", "annonce");
+      return { value: specText("ram_gb", sel.ram_gb), kind: "annonce", level: configSource?.level ?? "editorial", url: configSource?.source_url ?? null, checked: configSource?.checked_at ?? null };
+    }
     const r = specRow(key, "annonce");
     // Fréquence : maximum des réglages, et celui d'un mode jeu dédié quand le fabricant le publie à part.
     const extra = key === "refresh_hz" && specs.refresh_game_hz ? ` (${specText(key, specs.refresh_game_hz)} en mode jeu)` : "";
@@ -272,7 +275,7 @@ export default async function Page({ params, searchParams }: Params) {
   const specLines: SpecLine[] = [
     { label: "Marque", value: m.brand_name, level: null, url: null },
     ...(m.series_name ? [{ label: "Gamme", value: m.series_name, level: null, url: null }] : []),
-    ...(m.release_date ? [{ label: "Sortie", value: rel.date, level: m.release_level ?? "editorial", url: null }] : []),
+    ...(m.release_date ? [{ label: "Sortie", value: rel.date, level: m.release_level ?? "editorial", url: releaseUrl }] : []),
     ...(support?.os_launch ? [{ label: "Système au lancement", value: support.os_launch, level: support.level ?? "communautaire", url: support.source_url ?? null }] : []),
     ...specValues.filter((x) => x.r.kind).map((x) => ({ label: x.label, value: String(x.r.value), level: x.r.level ?? "editorial", url: x.r.url, measured: x.r.kind === "mesure" })),
   ];
@@ -289,12 +292,12 @@ export default async function Page({ params, searchParams }: Params) {
     },
     {
       label: "Correctifs de sécurité",
-      value: sec.state === "inconnue" ? (sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés · date de départ non publiée, temps restant à vérifier` : "Fin non annoncée")
+      value: sec.state === "inconnue" ? (sec.ongoing ? `En cours · ${sec.ongoing.label} (${sec.ongoing.when}) · ${sec.ongoing.maker} ne publie pas de date de fin` : sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés · date de départ non publiée, temps restant à vérifier` : "Fin non annoncée")
         : sec.state === "periode_terminee" ? "Terminés"
         : untilPhrase(sec, true),
-      level: sec.state === "inconnue" && !sec.announcedYears ? null : support?.security_level ?? support?.level ?? "communautaire", url: support?.security_level ? support.security_source_url ?? null : support?.source_url ?? null,
+      level: sec.state === "inconnue" && !sec.announcedYears && !sec.ongoing ? null : support?.security_level ?? support?.level ?? "communautaire", url: support?.security_level ? support.security_source_url ?? null : support?.source_url ?? null,
     },
-    { label: "Sortie", value: m.release_date ? rel.date : "Non communiquée", level: m.release_date ? m.release_level ?? "editorial" : null, url: null },
+    { label: "Sortie", value: m.release_date ? rel.date : "Non communiquée", level: m.release_date ? m.release_level ?? "editorial" : null, url: releaseUrl },
     // Deux preuves distinctes de la date de sortie : réseau 5G de la variante, proposition en France depuis 2023.
     { label: "Réseau mobile", value: audit?.net5g === "oui" ? `5G (vérifié le ${audit.net5g_checked ? dateFr(audit.net5g_checked) : "—"})` : audit?.net5g === "non" ? "4G uniquement" : NR, level: audit?.net5g === "oui" ? "officiel" : null, url: audit?.net5g_url ?? null },
     { label: "Proposé en France", value: audit?.fr_kind ? `${audit.fr_kind}${audit.fr_date ? `, preuve du ${dateFr(audit.fr_date)}` : ""}` : NR, level: /^boutique officielle|ANFR/.test(audit?.fr_kind ?? "") ? "officiel" : null, url: audit?.fr_url ?? null },
@@ -420,14 +423,14 @@ export default async function Page({ params, searchParams }: Params) {
   const testsListed = !!press.autonomie;
   const eprelH = num(measured.autonomy_h);
   const screen = num(specs.screen_in), hz = num(specs.refresh_hz);
-  const secValue = sec.state === "en_cours" ? untilPhrase(sec, true) : sec.state === "periode_terminee" ? "Terminés" : "Date à confirmer";
+  const secValue = sec.state === "en_cours" ? untilPhrase(sec, true) : sec.state === "periode_terminee" ? "Terminés" : sec.ongoing ? "En cours" : "Date à confirmer";
   const glance: GlanceItem[] = [
     { icon: "chip", target: "perf", label: "Performances", value: typeof specs.chip === "string" ? specs.chip : "Non communiquée", note: tier ? tierWord(tier, !!cm?.estimated) : "Niveau non évalué", muted: typeof specs.chip !== "string" },
     { icon: "battery", target: "autonomie", label: "Autonomie", value: "Non documentée", note: testsListed ? "Tests référencés, sans mesure quotidienne détaillée" : "Autonomie au quotidien non mesurée", muted: true },
     { icon: "screen", target: "tout", row: "Diagonale", label: "Écran", value: screen ? `${String(screen).replace(".", ",")}″${hz ? ` · ${hz} Hz` : ""}` : "Non communiqué", note: typeof specs.screen_tech === "string" ? specs.screen_tech : "Taille et fluidité", muted: !screen },
     { icon: "camera", target: "tout", row: "Appareils photo arrière", label: "Photographie", value: typeof specs.cameras === "string" ? specs.cameras.replace(/ \+ /g, " + ") : "Non communiquée", note: specs.ois === true ? "Stabilisation optique" : "Configuration des capteurs", muted: typeof specs.cameras !== "string" },
     { icon: "memory", target: "tout", row: "Mémoire vive (RAM)", label: "Mémoire", value: [ram ? `${ram} Go` : null, configs.length ? configs.map((c) => storageLabel(c.storage_gb)).join(" / ") : null].filter(Boolean).join(" / ") || "Non communiquée", note: "RAM et stockage" },
-    { icon: "shield", target: "suivi", row: "Correctifs de sécurité", label: "Sécurité", value: secValue, note: sec.state === "en_cours" && sec.remainingLabel ? `Correctifs encore ${sec.remainingLabel}` : sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés` : "Fin de support à documenter", muted: sec.state !== "en_cours" },
+    { icon: "shield", target: "suivi", row: "Correctifs de sécurité", label: "Sécurité", value: secValue, note: sec.state === "en_cours" && sec.remainingLabel ? `Correctifs encore ${sec.remainingLabel}` : sec.ongoing ? sec.ongoing.short : sec.announcedYears ? `${String(sec.announcedYears).replace(".", ",")} ans annoncés` : "Fin de support à documenter", muted: sec.state !== "en_cours" && !sec.ongoing },
   ];
   const bestCond: "neuf" | "reconditionne" | null = priceNew !== null && (priceRefurb === null || priceNew <= priceRefurb) ? "neuf" : priceRefurb !== null ? "reconditionne" : null;
   const lead = describe({ name: m.name, brand: m.brand_name, form: m.form_factor, segment: segmentOf(specs), releaseLabel: m.release_date ? rel.date : null, specs, storages: configs.map((c) => c.storage_gb), ram }).split(/(?<=\.)\s/)[0];

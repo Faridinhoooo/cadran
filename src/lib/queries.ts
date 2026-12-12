@@ -11,6 +11,7 @@ import type { CandidateModel, ConfigLite, OfferLite } from "./engine";
 import type { SupportRow } from "./support";
 import type { BrandAliasInfo } from "./text";
 import { estimateMarket, type MarketEstimate } from "./market";
+import { readOngoingPatches, type OngoingPatch } from "./ongoing-patches";
 import { summarize, type Level, type PressReviews } from "./reviews";
 
 export interface BrandRow {
@@ -144,6 +145,17 @@ export function supportFor(id: string): SupportRow | null {
   return row<SupportRow>("SELECT * FROM support WHERE model_id=?", id) ?? null;
 }
 
+export function supportCommitmentSourceFor(id: string, value: string) {
+  try {
+    return row<{ source_url: string; checked_at: string; level: string }>(
+      "SELECT source_url, checked_at, level FROM support_complements WHERE model_id=? AND field='upgrade_commitment' AND value=?",
+      id, JSON.stringify(value),
+    );
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Échéance de sécurité qui a autorisé la publication (règle france_support24, table catalog_eligibility) : date,
  * précision publiée, nature et source exactes. Sert uniquement à l'affichage (catalogue, fiche, comparateur) ;
@@ -156,9 +168,31 @@ export function publicationSecurity(): Map<string, PublicationSecurity> {
   return new Map(list.map((r) => [r.model_id, { end: r.end_4g, precision: r.end_4g.length === 7 ? "mois" : "jour", kind: r.end_kind_4g, source: r.end_source_4g, url: r.end_url_4g }]));
 }
 
+/**
+ * Modèles publiés par la règle « correctifs en cours » (fabricant sans date de fin publiée) : preuve lue dans
+ * data/sources/correctifs-en-cours.json, la même que la règle de publication.
+ */
+let patches: Map<string, OngoingPatch> | null = null;
+export function ongoingPatches(): Map<string, OngoingPatch> {
+  if (patches) return patches;
+  const all = readOngoingPatches();
+  patches = new Map();
+  let ids: { model_id: string }[] = [];
+  try { ids = rows("SELECT model_id FROM catalog_eligibility WHERE decision_4g='éligible' AND end_kind_4g='correctifs en cours (sans date de fin)'"); } catch { return patches; }
+  for (const { model_id } of ids) { const p = all.get(model_id); if (p) patches.set(model_id, p); }
+  return patches;
+}
+
 /** Support affiché : celui de la table, avec l'échéance de sécurité alignée sur celle qui a autorisé la publication. */
 export function displaySupportFor(id: string, pub = publicationSecurity()): SupportRow | null {
   const base = supportFor(id);
+  const patch = ongoingPatches().get(id);
+  if (patch) {
+    // Aucune échéance affichée : un minimum d'un autre périmètre (PSTI britannique) reste en source, hors du suivi.
+    const empty: SupportRow = { os_launch: null, os_latest_verified: null, upgrade_commitment: null, upgrade_count: null, upgrades_delivered: null, upgrade_end: null, upgrade_end_precision: null, security_years: null, security_end: null, security_end_precision: null, security_end_confirmed: 0, security_frequency: null, source_name: null, source_url: null, policy_url: null, checked_at: null };
+    return { ...(base ?? empty), security_end: null, security_end_precision: null, security_end_confirmed: 0, security_years: null, security_minimum: false,
+      security_level: "officiel", security_source_name: `${patch.maker} — liste officielle des correctifs de sécurité`, security_source_url: patch.url, security_patch: patch };
+  }
   const p = pub.get(id);
   if (!p) return base;
   if (base && (base.level === "officiel" || base.level === "autorise") && base.security_end === p.end) return base;
@@ -221,6 +255,32 @@ export function marketFor(configId: string, today: Date): MarketEstimate {
     configId,
   );
   return estimateMarket(obs, today);
+}
+
+export interface UsedMarketOption { modelId: string; name: string; brand: string; os: string | null; storageGb: number; release: string | null; market: Extract<MarketEstimate, { ok: true }> }
+
+/**
+ * Cote d'occasion des modèles publiés : une estimation par modèle (la capacité la moins chère dont la fourchette centrale
+ * commence sous le budget). Ce n'est jamais une offre : affichée à part, jamais classée avec les offres vérifiées.
+ */
+export function usedMarketOptions(budget: number, today: Date, filter: (o: UsedMarketOption) => boolean = () => true): UsedMarketOption[] {
+  let cfg: { id: string; model_id: string; storage_gb: number }[] = [];
+  try {
+    cfg = rows(`SELECT c.id, c.model_id, c.storage_gb FROM configs c JOIN models m ON m.id=c.model_id
+      WHERE c.storage_gb > 0 AND m.is_test=0 AND ${excludedSql("m.brand_id")} AND ${publishedModelSql()}
+        AND c.id IN (SELECT config_id FROM market_observations WHERE excluded_reason IS NULL AND is_test=0)`);
+  } catch { return []; }
+  const best = new Map<string, UsedMarketOption>();
+  for (const c of cfg) {
+    const est = marketFor(c.id, today);
+    if (!est.ok || est.p25 > budget) continue;
+    const prev = best.get(c.model_id);
+    if (prev && prev.market.median <= est.median) continue;
+    const m = getModel(c.model_id)!;
+    const o: UsedMarketOption = { modelId: c.model_id, name: m.name, brand: m.brand_name, os: m.os, storageGb: c.storage_gb, release: m.release_date ?? null, market: est };
+    if (filter(o)) best.set(c.model_id, o);
+  }
+  return [...best.values()].sort((a, b) => (b.release ?? "").localeCompare(a.release ?? "") || a.market.median - b.market.median);
 }
 
 /** Tous les modèles qui ont au moins une offre (les seuls recommandables), prêts pour le moteur. */

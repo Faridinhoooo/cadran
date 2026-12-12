@@ -20,7 +20,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-12-plus": {
    "url": "https://www.realme.com/fr/realme-12-plus/specs",
@@ -46,7 +46,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-12-pro-plus": {
    "url": "https://www.realme.com/fr/realme-12-pro-plus/specs",
@@ -68,7 +68,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-12x": {
    "url": "https://www.realme.com/fr/realme-12x/specs",
@@ -94,7 +94,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-14-5g": {
    "url": "https://www.realme.com/fr/realme-14-5g/specs",
@@ -126,7 +126,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-14-pro-5g": {
    "url": "https://www.realme.com/fr/realme-14-pro-5g/specs",
@@ -169,7 +169,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-14-pro-plus-5g": {
    "url": "https://www.realme.com/fr/realme-14-pro-plus-5g/specs",
@@ -211,7 +211,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-14t-5g": {
    "url": "https://www.realme.com/fr/realme-14t-5g/specs",
@@ -232,7 +232,7 @@
     "ip": "IP69"
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-14x-5g": {
    "url": "https://www.realme.com/fr/realme-14x-5g/specs",
@@ -255,7 +255,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-16-5g": {
    "url": "https://www.realme.com/fr/realme-16-5g/specs",
@@ -283,7 +283,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-16-pro-5g": {
    "url": "https://www.realme.com/fr/realme-16-pro-5g/specs",
@@ -308,7 +308,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-16-pro-plus-5g": {
    "url": "https://www.realme.com/fr/realme-16-pro-plus-5g/specs",
@@ -331,7 +331,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-c55": {
    "url": "https://www.realme.com/fr/realme-c55/specs",
@@ -355,7 +355,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-c61": {
    "url": "https://www.realme.com/fr/realme-c61/specs",
@@ -381,7 +381,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-c67": {
    "url": "https://www.realme.com/fr/realme-c67/specs",
@@ -406,7 +406,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-c71": {
    "url": "https://www.realme.com/fr/realme-c71/specs",
@@ -447,7 +447,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-c75": {
    "url": "https://www.realme.com/fr/realme-c75/specs",
@@ -469,7 +469,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-gt-6": {
    "url": "https://www.realme.com/fr/realme-gt-6/specs",
@@ -502,7 +502,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-gt-6t": {
    "url": "https://www.realme.com/fr/realme-gt-6t/specs",
@@ -535,7 +535,7 @@
      "storage": 128
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-gt-7-5g": {
    "url": "https://www.realme.com/fr/realme-gt-7-5g/specs",
@@ -572,7 +572,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-gt-7-pro": {
    "url": "https://www.realme.com/fr/realme-gt-7-pro/specs",
@@ -607,7 +607,7 @@
      "storage": 512
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-gt-8-pro": {
    "url": "https://www.realme.com/fr/realme-gt-8-pro/specs",
@@ -635,7 +635,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-note-70t": {
    "url": "https://www.realme.com/fr/realme-note-70t/specs",
@@ -673,7 +673,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-note50": {
    "url": "https://www.realme.com/fr/realme-note50/specs",
@@ -691,7 +691,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-note60": {
    "url": "https://www.realme.com/fr/realme-note60/specs",
@@ -716,7 +716,7 @@
     ]
    },
    "configs": [],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "realme-p3-lite": {
    "url": "https://www.realme.com/fr/realme-p3-lite/specs",
@@ -757,7 +757,7 @@
      "storage": 256
     }
    ],
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   }
  }
 }

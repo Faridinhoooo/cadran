@@ -301,6 +301,455 @@
       "source_url": "https://www.oneplus.com/global/15r/specs",
       "relu_le": "2026-12-11",
       "citation": "OnePlus, page Specs officielle du OnePlus 15R (variante européenne CPH2769) : configurations 12GB+256GB / 12GB+512GB. La version 12 Go/512 Go CPH2769 est la preuve France (E.Leclerc). (relu le 11-12-2026)"
+    },
+    {
+      "model_id": "apple-iphone-12",
+      "stockage_go": [
+        64,
+        128,
+        256
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 12 » : « Capacité : 64, 128, 256 Go »."
+    },
+    {
+      "model_id": "apple-iphone-12-mini",
+      "stockage_go": [
+        64,
+        128,
+        256
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 12 mini » : « Capacité : 64, 128, 256 Go »."
+    },
+    {
+      "model_id": "apple-iphone-12-pro",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 12 Pro » : « Capacité : 128, 256, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-12-pro-max",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 12 Pro Max » : « Capacité : 128, 256, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-13",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 13 » : « Capacité : 128 Go, 256 Go, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-13-mini",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 13 mini » : « Capacité : 128 Go, 256 Go, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-13-pro",
+      "stockage_go": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 13 Pro » : « Capacité : 128 Go, 256 Go, 512 Go, 1 To »."
+    },
+    {
+      "model_id": "apple-iphone-13-pro-max",
+      "stockage_go": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 13 Pro Max » : « Capacité : 128 Go, 256 Go, 512 Go, 1 To »."
+    },
+    {
+      "model_id": "apple-iphone-14",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 14 » : « Capacité : 128 Go, 256 Go, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-14-plus",
+      "stockage_go": [
+        128,
+        256,
+        512
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 14 Plus » : « Capacité : 128 Go, 256 Go, 512 Go »."
+    },
+    {
+      "model_id": "apple-iphone-14-pro",
+      "stockage_go": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 14 Pro » : « Capacité : 128 Go, 256 Go, 512 Go, 1 To »."
+    },
+    {
+      "model_id": "apple-iphone-14-pro-max",
+      "stockage_go": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone 14 Pro Max » : « Capacité : 128 Go, 256 Go, 512 Go, 1 To »."
+    },
+    {
+      "model_id": "apple-iphone-se-2022",
+      "stockage_go": [
+        64,
+        128,
+        256
+      ],
+      "source_url": "https://support.apple.com/fr-fr/108044",
+      "relu_le": "2026-12-12",
+      "citation": "Apple, « Identification de votre modèle d’iPhone » (support.apple.com/fr-fr/108044), rubrique « iPhone SE (3e génération) » : « Capacité : 64 Go, 128 Go, 256 Go »."
+    },
+    {
+      "model_id": "motorola-moto-g35-5g",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/182466",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola Support France, caractéristiques de g35 5G (XT2433-5). La page détaille les deux seuls modules arrière et l’extension microSD jusqu’à 1 To. Configuration France documentée : 4 Go + 128 Go."
+    },
+    {
+      "model_id": "motorola-moto-g86-5g",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/187119",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola Support France, caractéristiques de g86 5G (XT2527-2). Configuration France documentée : 8 Go + 256 Go."
+    },
+    {
+      "model_id": "motorola-razr-60",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/187116",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola Support France, caractéristiques de razr 60 (XT2553-1). Les valeurs écran concernent l’écran principal. Dimensions en position fermée. Configuration France documentée : 8 Go + 256 Go."
+    },
+    {
+      "model_id": "motorola-razr-fold",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/191989",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola Support France, caractéristiques de razr fold (XT2651-1). Écran principal EMEA ; dimensions en position fermée. Configuration France documentée : 16 Go + 512 Go."
+    },
+    {
+      "model_id": "motorola-moto-g15",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.ldlc.com/fiche/PB00668330.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. LDLC, fiche « Motorola Moto G15 Marine (4 Go / 128 Go) » (PB00668330), vendue par LDLC, affichée « Ce produit n’est plus en vente », dernier prix 159,95 € (relue le 11-12-2026). Référence Motorola PB6E0039FR. Code européen : EPREL 2208419 « g15 (XT2521-3) », dépôt unique pour ce nom. Preuve de commercialisation passée en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-moto-g15-power",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.ldlc.com/fiche/PB00668335.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. LDLC, fiche « Motorola Moto G15 Power Gris Souris (8 Go / 256 Go) » (PB00668335), vendue par LDLC, affichée « Ce produit n’est plus en vente », dernier prix 199,95 € (relue le 11-12-2026). Référence européenne Motorola PB6G0005SE. Code européen : EPREL 2208426 « g15 power (XT2521-5) », dépôt unique pour ce nom. Preuve de commercialisation passée en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-edge-60-fusion",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.pc21.fr/fiche/motorola-xt2503-4-moto-edge-60-fusion-5g-12gb-ram-256gb-slipstream-i6130346.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. PC21 (SARL française, TVA FR), fiche « Motorola XT2503-4 Moto Edge 60 Fusion 5G 12GB RAM 256GB Slipstream » (réf. PC21 MOA10689, EAN 8033779086960), vendue par PC21 : « Ce produit n’est plus disponible à la vente » (mise à jour du 03/11/2026), relue le 11-12-2026. Code fabricant XT2503-4 = dépôt EPREL 2264664 « edge 60 fusion (XT2503-4) ». Preuve de commercialisation passée en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-edge-60-neo",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.pc21.fr/fiche/motorola-xt2509-1-moto-edge-60-neo-5g-8gb-ram-256gb-grey-i6158635.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. PC21 (SARL française, TVA FR), fiche « Motorola XT2509-1 Moto Edge 60 Neo 5G 8GB RAM 256GB Grey » (réf. PC21 MOA10757, EAN 8033779083259), vendue par PC21 : « Ce produit n’est plus disponible à la vente » (mise à jour du 02/12/2026) ; même EAN que l’offre Cdiscount relevée au lot 36, relue le 11-12-2026. Code fabricant XT2509-1 = dépôt EPREL 2453313 « edge 60 neo (XT2509-1) ». Preuve de commercialisation passée en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-edge-60",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.pc21.fr/fiche/motorola-xt2505-1-moto-edge-60-5g-8gb-ram-512gb-pantone-shamrock-i6238846.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. PC21 (SARL française, TVA FR), fiche « Motorola XT2505-1 Moto Edge 60 5G 8GB RAM 512GB Pantone Shamrock » (réf. PC21 MOA10871, EAN 840023298196), vendue par PC21 : « EN STOCK » (3 pièces), « EXPEDIE EN 24/48 H », 445,05 € TTC, relue le 11-12-2026. Code fabricant XT2505-1 = dépôt EPREL 2264838 « edge 60 (XT2505-1) ». Preuve de commercialisation en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-edge-50-fusion",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.pc21.fr/fiche/pb3t0027fr-motorola-xt2429-2-moto-edge-50-fusion-5g-8gb-ram-256gb-hot-pink-i5483998.html",
+      "relu_le": "2026-12-11",
+      "citation": "Configuration vendue en France confirmée dans la preuve locale datée du 2026-12-11. PC21 (SARL française, TVA FR), fiche « Motorola XT2429-2 Moto Edge 50 Fusion 5G 8GB RAM 256GB Hot Pink (référence PB3T0027FR) » (réf. PC21 MOA9935, EAN 840023271113), vendue par PC21 : « Ce produit n’est plus disponible à la vente » (mise à jour du 21/07/2026), relue le 11-12-2026. Code fabricant XT2429-2 = dépôt EPREL 2445477 « edge 50 fusion (XT2429-2) ». Preuve de commercialisation passée en France seulement, aucune offre active."
+    },
+    {
+      "model_id": "motorola-moto-g37",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.pc21.fr/fiche/motorola-moto-g37-5g-smartphone-double-sim-ram-4-go-memoire-interne-128-go-microsd-slot-ecran-lcd-6-67-1604-x-720-pixels-120-hz-2x-cam--i6089547.html",
+      "relu_le": "2026-12-12",
+      "citation": "PC21 France, G37 5G XT2625-4, offre 4 Go / 128 Go."
+    },
+    {
+      "model_id": "motorola-moto-g17-power",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/moto-g/17-power/pmipmjn44ml?pn=PBBM0002SE",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France, PBBM0002SE ; 8 Go physiques selon la note 4 et configuration française 256 Go."
+    },
+    {
+      "model_id": "motorola-razr-70",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.frandroid.com/marques/motorola/3102267_test-motorola-razr-70-ce-smartphone-pliant-seduit-davantage-par-sa-richesse-fonctionnelle-que-par-sa-fiche-technique",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid, configuration commercialisée en France du Razr 70 XT2657-1."
+    },
+    {
+      "model_id": "motorola-moto-g77",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/moto-g/77/pmipmjh43mw?pn=PBAW0034ES",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France, référence PBAW0034ES, configuration 8 Go / 512 Go."
+    },
+    {
+      "model_id": "motorola-moto-g67",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/family/moto-g",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France : moto g67 avec Dimensity 6300, 4 Go / 128 Go."
+    },
+    {
+      "model_id": "motorola-razr-60-ultra",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-60-ultra/pmipmhn42m1?pn=PB8R0060SE",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France : sélecteur 12/256 Go et 16/512 Go."
+    },
+    {
+      "model_id": "motorola-moto-g06-power",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/moto-g/moto-g06-power/pmipmhy43m4",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France : sélecteur G06 Power 4/256 Go."
+    },
+    {
+      "model_id": "motorola-moto-e15",
+      "stockage_go": [
+        64
+      ],
+      "source_url": "https://en-emea.support.motorola.com/app/answers/detail/a_id/184469",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola EMEA : 2 Go de RAM physique et 64 Go de stockage du Moto E15."
+    },
+    {
+      "model_id": "motorola-moto-g57-power",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/190288",
+      "relu_le": "2026-12-12",
+      "citation": "Assistance Motorola France, G57 Power : 8 Go physiques et 256 Go de stockage."
+    },
+    {
+      "model_id": "motorola-razr-70-plus",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.frandroid.com/marques/motorola/3082653_razr-70-plus-et-ultra-motorola-fait-flamber-les-prix-des-smartphones-pliables",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid, annonce France : 12/512 Go pour le Razr 70 Plus."
+    },
+    {
+      "model_id": "motorola-razr-70-ultra",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.frandroid.com/marques/motorola/3082653_razr-70-plus-et-ultra-motorola-fait-flamber-les-prix-des-smartphones-pliables",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid, annonce France : 16/512 Go pour le Razr 70 Ultra."
+    },
+    {
+      "model_id": "motorola-moto-g87",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.frandroid.com/marques/motorola/3082963_voici-les-motorola-moto-g37-g37-power-g47-et-g87-quatre-smartphones-quatre-fois-plus-de-plaisir",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid : configuration française Moto G87, 8/256 Go."
+    },
+    {
+      "model_id": "motorola-edge-50-neo",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/182105",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France : Edge 50 Neo, 12 Go de RAM et 512 Go de stockage."
+    },
+    {
+      "model_id": "motorola-edge-70-max",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.frandroid.com/produits/smartphones/motorola/3217627-motorola-edge-70-max",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid : Edge 70 Max européen, configuration 8/256 Go."
+    },
+    {
+      "model_id": "motorola-edge-70-pro",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.motorola.com/fr/fr/family/moto-edge.html",
+      "relu_le": "2026-12-12",
+      "citation": "Motorola France : sélecteur Edge 70 Pro, 12 Go de RAM et 512 Go de stockage."
+    },
+    {
+      "model_id": "motorola-edge-60-pro",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.frandroid.com/produits/smartphones/motorola/2593467-motorola-edge-60-pro",
+      "relu_le": "2026-12-12",
+      "citation": "Frandroid, Edge 60 Pro français : 12 Go de RAM et 512 Go de stockage."
+    },
+    {
+      "model_id": "motorola-edge-50",
+      "stockage_go": [
+        512
+      ],
+      "source_url": "https://www.anfr.fr/das/COM077240015/LYO-COM077240015-02%20%201-7502-24-71-02_TR1-R01.pdf#page=55",
+      "relu_le": "2026-12-12",
+      "citation": "ANFR, photo de l’emballage de la référence française PB2U0000SE (XT2407-1), configuration 12/512 Go."
+    },
+    {
+      "model_id": "motorola-moto-g86-power-5g",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.replacebase.co.uk/media/wysiwyg/pdf/G86-5G-power-nice-power/Moto_g86_5G_Power_Service_and_Repair_Manual_V1.0.pdf#page=113",
+      "relu_le": "2026-12-12",
+      "citation": "Manuel technique Motorola : XT2527-7 EMEA, cartes 12/256 et 8/512 Go. Configurations également relevées chez Idealo France."
+    },
+    {
+      "model_id": "motorola-moto-g06",
+      "stockage_go": [
+        64,
+        128
+      ],
+      "source_url": "https://www.ldlc.com/fiche/PB00731030.html",
+      "relu_le": "2026-12-12",
+      "citation": "LDLC France, sélecteur Moto G06 64 et 128 Go."
+    },
+    {
+      "model_id": "motorola-moto-g05",
+      "stockage_go": [
+        64
+      ],
+      "source_url": "https://www.ocu.org/tecnologia/telefono/comparador/motorola-moto-g05-64gb-4gb/14/115089",
+      "relu_le": "2026-12-12",
+      "citation": "Test européen OCU de la configuration 4 Go / 64 Go, capacité française confirmée chez Bouygues."
+    },
+    {
+      "model_id": "nothing-phone-3a-lite",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://www.idealo.fr/prix/208198277/nothing-phone-3a-lite-256-go-noir.html",
+      "relu_le": "2026-12-12",
+      "citation": "Idealo France, variantes commerciales du Phone (3a) Lite 128 et 256 Go."
+    },
+    {
+      "model_id": "oppo-a7-pro-5g",
+      "stockage_go": [
+        256
+      ],
+      "source_url": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/specs/",
+      "relu_le": "2026-12-12",
+      "citation": "OPPO Belgique, variante UE CPH2931, configuration 6 Go de RAM et 256 Go de stockage."
+    },
+    {
+      "model_id": "realme-gt-7t",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://www.phonandroid.com/test-realme-gt-7t.html",
+      "relu_le": "2026-12-12",
+      "citation": "Phonandroid, configurations GT 7T RMX5085 commercialisées en France : 8/256 et 12/512 Go."
     }
   ],
   "en_attente": [

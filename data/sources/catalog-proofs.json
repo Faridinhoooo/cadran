@@ -3086,6 +3086,114 @@
         "checked": "2026-12-11",
         "date": "2026-12-11"
       }
+    },
+    "samsung-galaxy-a14": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM095240003/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile » (https://data.anfr.fr/visualisation/information/?id=das-telephonie-mobile), qui recense « les mesures réalisées sur les appareils disponibles sur le marché français ». Ligne : dossier COM095240003, marque SAMSUNG, modèle « GALAXY A14 4G  (SM-A145R) », date de prélèvement 2024-03-27. Rapport DON-COM095240003-01 présent à l'adresse indiquée. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2024-03-27"
+      }
+    },
+    "samsung-galaxy-a06": {
+      "france": {
+        "kind": "Reconditionneur ou place de marché FR (Back Market FR)",
+        "url": "https://www.backmarket.fr/fr-fr/p/samsung-galaxy-a06-64-go-bleu-debloque-tout-operateur/7a3890d6-d154-4517-a401-fddf0285b66c",
+        "source": "Fiche Back Market France « Galaxy A06 64 Go - Bleu - Débloqué », en stock à 158,00 € le 12-12-2026. Spécifications techniques de la fiche : « Réseau 4G », « Année de sortie 2024 », « Modèle Galaxy A06 ». Code modèle non affiché sur cette fiche (SM-A065 cité sur une autre fiche A06 du même site).",
+        "checked": "2026-12-12",
+        "date": "2026-12-12"
+      }
+    },
+    "samsung-galaxy-a07": {
+      "france": {
+        "kind": "Reconditionneur ou place de marché FR (Back Market FR)",
+        "url": "https://www.backmarket.fr/fr-fr/p/samsung-go/3fbf5c08-e4e8-4291-8c74-da8ff87d1ea0",
+        "source": "Fiche Back Market France « Galaxy A07 128 Go - Noir - Débloqué », en stock à 220,00 € le 12-12-2026. Spécifications techniques de la fiche : « Réseau 4G », « Année de sortie 2025 », « Modèle Galaxy A07 » (donc la version 4G, pas l'A07 5G). Code modèle non affiché.",
+        "checked": "2026-12-12",
+        "date": "2026-12-12"
+      }
+    },
+    "asus-rog-phone-7": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM077230013/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM077230013, marque ASUS, modèle « ROG PHONE 07  (ASUS-AI2205-C) », date de prélèvement 2023-09-19. Rapport LYO-COM077230013-01 présent. Consulté le 12-12-2026. Ne couvre pas le ROG Phone 7 Ultimate.",
+        "checked": "2026-12-12",
+        "date": "2023-09-19"
+      }
+    },
+    "motorola-moto-e13": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM004230002/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM004230002, marque MOTOROLA, modèle « E13  (XT2345-3) », date de prélèvement 2023-08-02. Rapport AM-COM004230002-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2023-08-02"
+      }
+    },
+    "motorola-moto-g13": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM077230016/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM077230016, marque MOTOROLA, modèle « MOTO G13  (XT2331-2) », date de prélèvement 2023-09-19. Rapport LYO-COM077230016-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2023-09-19"
+      }
+    },
+    "motorola-moto-g53-5g": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM091230006/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM091230006, marque MOTOROLA, modèle « MOTO G53 (XT2335-2) », date de prélèvement 2023-10-10. Rapport DON-COM091230006-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2023-10-10"
+      }
+    },
+    "motorola-moto-g84-5g": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED091250008/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier RED091250008, marque MOTOROLA, modèle « MOTO G84 5G  (XT2347-2) », date de prélèvement 2025-06-26. Rapport VIL-RED091250008-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2025-06-26"
+      }
+    },
+    "motorola-thinkphone-by-motorola": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM095240002/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM095240002, marque MOTOROLA, modèle « THINKPHONE  (XT2309-2) », date de prélèvement 2024-03-27. Rapport DON-COM095240002-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2024-03-27"
+      }
+    },
+    "motorola-razr-40-ultra": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/COM077240004/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier COM077240004, marque MOTOROLA, modèle « RAZR 40 ULTRA  (XT2321-1) », date de prélèvement 2024-04-03. Rapport NAN-COM077240004-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2024-04-03"
+      }
+    },
+    "motorola-edge-40-neo": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED077250006/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier RED077250006, marque MOTOROLA, modèle « EDGE 40 NEO  (XT2307-1) », date de prélèvement 2025-06-12. Rapport LYO-RED077250006-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2025-06-12"
+      }
+    },
+    "motorola-moto-e14": {
+      "france": {
+        "kind": "Contrôle ANFR (prélèvement sur le marché français)",
+        "url": "https://www.anfr.fr/das/RED085250006/",
+        "source": "Jeu de données ANFR « DAS téléphonie mobile ». Ligne : dossier RED085250006, marque MOTOROLA, modèle « E14  (MC41D) », date de prélèvement 2025-07-02. Rapport DON-RED085250006-01 présent. Consulté le 12-12-2026.",
+        "checked": "2026-12-12",
+        "date": "2025-07-02"
+      }
     }
   },
   "additions": [

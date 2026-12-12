@@ -34,7 +34,7 @@
    ],
    "sv": null,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a18/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a38": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a38/specs/",
@@ -67,7 +67,7 @@
    ],
    "sv": 33,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a38/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a40": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a40/specs/",
@@ -105,9 +105,9 @@
    "cph": [
     "CPH2669"
    ],
-   "sv": 45,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a40/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a40m": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a40m/specs/",
@@ -140,7 +140,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a40m/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a5/specs/",
@@ -180,7 +180,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/specs/",
@@ -214,7 +214,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/specs/",
@@ -251,7 +251,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5-pro-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/",
@@ -288,7 +288,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a58": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a58/specs/",
@@ -318,7 +318,7 @@
    ],
    "sv": 33,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a58/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5m": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a5m/specs/",
@@ -354,7 +354,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5m/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a5x": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a5x/specs/",
@@ -390,7 +390,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a5x/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a6-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/",
@@ -429,9 +429,9 @@
    "cph": [
     "CPH2831"
    ],
-   "sv": 45,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a6-pro-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/",
@@ -473,7 +473,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a60": {
    "url": "https://www.oppo.com/tn/smartphones/series-a/a60/specs/",
@@ -507,7 +507,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/tn/smartphones/series-a/a60/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a60-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/specs/",
@@ -540,7 +540,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a6k": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a6k/specs/",
@@ -578,9 +578,9 @@
    "cph": [
     "CPH2891"
    ],
-   "sv": null,
+   "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6k/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a6x": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a6x/specs/",
@@ -618,9 +618,9 @@
    "cph": [
     "CPH2819"
    ],
-   "sv": null,
+   "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6x/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a6x-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/",
@@ -658,9 +658,9 @@
    "cph": [
     "CPH2783"
    ],
-   "sv": null,
+   "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a7-pro-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/specs/",
@@ -692,7 +692,7 @@
    ],
    "sv": null,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a78": {
    "url": "https://www.oppo.com/ma/smartphones/series-a/a78/specs/",
@@ -734,7 +734,7 @@
    ],
    "sv": 67,
    "svUrl": "https://www.oppo.com/ma/smartphones/series-a/a78/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a78-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/specs/",
@@ -767,7 +767,7 @@
    ],
    "sv": 33,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a79-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/specs/",
@@ -793,7 +793,7 @@
    ],
    "sv": 33,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a80-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/specs/",
@@ -826,7 +826,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-a/a98-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/specs/",
@@ -852,7 +852,7 @@
    ],
    "sv": 67,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-n/find-n3": {
    "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/specs/",
@@ -892,7 +892,7 @@
    ],
    "sv": 67,
    "svUrl": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-n/find-n3-flip": {
    "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/specs/",
@@ -932,7 +932,7 @@
    ],
    "sv": null,
    "svUrl": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x10": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/",
@@ -974,9 +974,9 @@
    "cph": [
     "CPH2911"
    ],
-   "sv": 50,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x10-pro-max": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
@@ -1017,9 +1017,9 @@
    "cph": [
     "CPH2913"
    ],
-   "sv": 50,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x8-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/",
@@ -1059,7 +1059,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x9": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/",
@@ -1100,9 +1100,9 @@
    "cph": [
     "CPH2797"
    ],
-   "sv": 50,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x9-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/",
@@ -1143,9 +1143,9 @@
    "cph": [
     "CPH2791"
    ],
-   "sv": 50,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-find-x/find-x9-ultra": {
    "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/",
@@ -1185,9 +1185,9 @@
    "cph": [
     "CPH2841"
    ],
-   "sv": 100,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno10": {
    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10/specs/",
@@ -1219,7 +1219,7 @@
    ],
    "sv": 67,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno10/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno10-pro": {
    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/specs/",
@@ -1251,7 +1251,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno11": {
    "url": "https://www.oppo.com/ma/smartphones/series-reno/reno11/specs/",
@@ -1278,7 +1278,7 @@
    ],
    "sv": 67,
    "svUrl": "https://www.oppo.com/ma/smartphones/series-reno/reno11/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno12": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/",
@@ -1311,7 +1311,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno12-f-4g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-f-4g/specs/",
@@ -1351,9 +1351,9 @@
    "cph": [
     "CPH2687"
    ],
-   "sv": 45,
+   "sv": null,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-f-4g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno12-f-5g": {
    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/specs/",
@@ -1385,7 +1385,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno12-fs-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
@@ -1419,7 +1419,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno12-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
@@ -1451,7 +1451,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno13": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/",
@@ -1488,7 +1488,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno13-f-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/",
@@ -1525,7 +1525,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno13-fs-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/",
@@ -1562,7 +1562,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno13-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/specs/",
@@ -1599,7 +1599,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno14": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14/specs/",
@@ -1644,7 +1644,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno14-f-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/specs/",
@@ -1686,7 +1686,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno14-fs-5g": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/specs/",
@@ -1728,7 +1728,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno15": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
@@ -1769,7 +1769,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno15-f": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
@@ -1810,7 +1810,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno15-fs": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/",
@@ -1851,7 +1851,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno15-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/specs/",
@@ -1893,7 +1893,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno16": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/",
@@ -1934,7 +1934,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno16-f": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/",
@@ -1975,7 +1975,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno16-fs": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/",
@@ -2016,7 +2016,7 @@
    ],
    "sv": 45,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno16-pro": {
    "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/",
@@ -2057,7 +2057,7 @@
    ],
    "sv": 80,
    "svUrl": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   },
   "series-reno/reno8-t": {
    "url": "https://www.oppo.com/befr/smartphones/series-reno/reno8-t/specs/",
@@ -2090,7 +2090,7 @@
    ],
    "sv": 33,
    "svUrl": "https://www.oppo.com/befr/smartphones/series-reno/reno8-t/",
-   "releve_le": "2026-12-04"
+   "releve_le": "2026-12-12"
   }
  }
 }

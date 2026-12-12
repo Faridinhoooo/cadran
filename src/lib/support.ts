@@ -26,6 +26,11 @@ export interface SupportRow {
   security_minimum?: boolean;
   /** Échéance officielle publiée pour un autre périmètre (ex. Royaume-Uni, loi PSTI), conservée en source mais non retenue. */
   security_other?: { end: string; source: string | null; url: string | null } | null;
+  /**
+   * Correctifs en cours, sans date de fin publiée par le fabricant (Apple) : dernière mise à jour de sécurité officielle
+   * qui couvre le modèle. Aucune échéance n'en est déduite.
+   */
+  security_patch?: { maker: string; label: string; short: string; date: string; listRead: boolean; url: string } | null;
 }
 
 export type DeadlineState = "en_cours" | "dernier_jour" | "periode_terminee" | "support_termine" | "inconnue";
@@ -48,6 +53,8 @@ export interface Deadline {
   announcedYears?: number | null;
   /** Borne basse : affichée « au moins jusqu'au … ». */
   atLeast?: boolean;
+  /** Correctifs en cours sans date de fin publiée : dernière mise à jour reçue (« iOS 27.2.1 », « 9 novembre 2026 »). */
+  ongoing?: { maker: string; label: string; short: string; when: string } | null;
 }
 
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -138,6 +145,7 @@ export function deadline(end: string | null, precision: string | null, confirmed
 
 export function securityDeadline(s: SupportRow | null, today: Date): Deadline {
   const d = deadline(s?.security_end ?? null, s?.security_end_precision ?? null, !!s?.security_end_confirmed, today);
+  if (d.state === "inconnue" && s?.security_patch) return { ...d, ongoing: { maker: s.security_patch.maker, label: s.security_patch.label, short: s.security_patch.short, when: `${s.security_patch.listRead ? "liste relue le " : ""}${frenchDate(s.security_patch.date)}` } };
   if (d.state === "inconnue") return s?.security_years ? { ...d, announcedYears: s.security_years } : d;
   return s?.security_minimum ? { ...d, atLeast: true } : d;
 }
@@ -163,6 +171,7 @@ export function upgradesDeadline(s: SupportRow | null, today: Date): Deadline {
 export function securityHeadline(d: Deadline): string {
   switch (d.state) {
     case "inconnue":
+      if (d.ongoing) return `Correctifs en cours · ${d.ongoing.short} · fin non annoncée`;
       return d.announcedYears ? `${yearsLabel(d.announcedYears)} annoncés · temps restant à vérifier` : "Date de fin non annoncée";
     case "periode_terminee":
       return "Période garantie terminée";
@@ -182,6 +191,8 @@ export function keepYearsVerdict(years: number, d: Deadline): { ok: boolean | nu
       ok: null,
       text: `${yearsLabel(d.announcedYears)} de correctifs de sécurité annoncés, mais sans date de départ publiée : le temps restant pour tes ${years} ans reste à vérifier.`,
     };
+  if (d.state === "inconnue" && d.ongoing)
+    return { ok: null, text: `Ce téléphone reçoit encore les correctifs de sécurité (${d.ongoing.label}, ${d.ongoing.when}), mais le fabricant ne publie aucune date de fin : tes ${years} ans ne peuvent pas être confirmés.` };
   if (d.state === "inconnue" || d.monthsLeft === null)
     return { ok: null, text: `Garder ce téléphone ${years} ans avec des correctifs de sécurité ne peut pas être confirmé : aucune date de fin n'est publiée.` };
   const need = years * 12;

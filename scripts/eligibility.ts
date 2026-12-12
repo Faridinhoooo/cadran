@@ -24,6 +24,10 @@ import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { classifyFrance, readProofs } from "./audit";
 import { eprelSecurityLowerBound } from "../src/lib/validation";
+import { patchValidUntil, readOngoingPatches, type OngoingPatch } from "../src/lib/ongoing-patches";
+
+/** Lecture des listes officielles « correctifs en cours » (réexportée pour l'import eBay). */
+export const readPatchProofs = readOngoingPatches;
 
 export type Tier = "A" | "B" | "R" | "C";
 export interface SupportReleve { id: string; tier: Tier; fin: string | null; type: string; source: string; url: string; nature?: string; preuve?: string; note?: string | null;
@@ -58,7 +62,7 @@ export function publishUntil(end: string): string {
   return `${Number(y) - MIN_MONTHS / 12}${m ? "-" + m : "-01"}${d ? "-" + d : "-01"}`;
 }
 
-export type SupportStatus = "minimum garanti ≥ 24 mois" | "minimum garanti < 24 mois" | "minimum garanti échu" | "fin confirmée < 24 mois" | "aucune échéance" | "non examiné";
+export type SupportStatus = "minimum garanti ≥ 24 mois" | "correctifs en cours, sans date de fin" | "minimum garanti < 24 mois" | "minimum garanti échu" | "fin confirmée < 24 mois" | "aucune échéance" | "non examiné";
 
 export interface EligibilityInput {
   net5g: "oui" | "non" | "inconnu" | null;
@@ -70,6 +74,16 @@ export interface EligibilityInput {
   minimumB: { end: string; source: string; url: string } | null;
   /** Borne basse légale UE (EPREL). */
   eprelBound: string | null;
+  /**
+   * Correctifs en cours (fabricant sans date de fin publiée, ex. Apple) : dernière mise à jour de sécurité officielle
+   * qui couvre le modèle. Rend publiable tant qu'elle date de moins de maxAgeDays jours ; aucune échéance n'en est déduite.
+   */
+  patch?: OngoingPatch | null;
+  /**
+   * Fabricant dont la date de fin officielle est fiable et publiée (Google Pixel) : publiable jusqu'à cette date même
+   * s'il reste moins de 24 mois (publication arrêtée à l'échéance).
+   */
+  shortOfficialOk?: boolean;
 }
 
 /** endKind / endSource / endUrl : nature et source de l'échéance retenue (celle qui décide), pour l'afficher telle quelle. */
@@ -94,6 +108,30 @@ export function decideEligibility(i: EligibilityInput, today: string, require5g 
     const left = monthsBetween(today, c.end);
     if (left >= MIN_MONTHS) return { decision: "éligible", supportStatus: "minimum garanti ≥ 24 mois", reason: `au moins ${left} mois de correctifs restants (${c.kind}, ${c.end})`, end: c.end, monthsLeft: left, until: publishUntil(c.end), endKind: c.kind, endSource: c.source, endUrl: c.url };
   }
+  // Correctifs en cours : seulement si aucune fin n'est confirmée par la source.
+  if (i.patch && !firm.some((c) => c.confirmed)) {
+    const age = Math.floor((Date.parse(today) - Date.parse(i.patch.date)) / 864e5);
+    if (age >= 0 && age <= i.patch.maxAgeDays) {
+      const until = patchValidUntil(i.patch);
+      // Échéance officielle connue et encore à venir : elle reste affichée (borne basse), la liste ne fait que prolonger la publication.
+      const known = firm.find((c) => !c.confirmed && monthsBetween(today, c.end) >= 1);
+      if (known) {
+        const left = monthsBetween(today, known.end);
+        return { decision: "éligible", supportStatus: "minimum garanti < 24 mois", end: known.end, monthsLeft: left, until,
+          reason: `${left} mois de correctifs garantis (${known.kind}, ${known.end}) et ${i.patch.label} (${i.patch.listRead ? "liste relue le " : ""}${i.patch.date}) ; preuve à renouveler avant le ${until}`,
+          endKind: known.kind, endSource: known.source, endUrl: known.url };
+      }
+      return { decision: "éligible", supportStatus: "correctifs en cours, sans date de fin", end: null, monthsLeft: null, until,
+        reason: `${i.patch.label} (${i.patch.listRead ? "liste relue le " : ""}${i.patch.date}) ; aucune date de fin publiée par le fabricant, preuve à renouveler avant le ${until}`,
+        endKind: "correctifs en cours (sans date de fin)", endSource: `${i.patch.maker} — liste officielle des correctifs de sécurité`, endUrl: i.patch.url };
+    }
+  }
+  // Date de fin officielle encore à venir, fabricant admis (Pixel) : publiable jusqu'à l'échéance, durée restante affichée.
+  if (i.shortOfficialOk && i.support && !i.support.confirmed) {
+    const left = monthsBetween(today, i.support.end);
+    if (left >= 1) return { decision: "éligible", supportStatus: "minimum garanti < 24 mois", reason: `${left} mois de correctifs restants (${i.support.kind}, ${i.support.end}) : publié jusqu'à l'échéance officielle`,
+      end: i.support.end, monthsLeft: left, until: i.support.end, endKind: i.support.kind, endSource: i.support.source, endUrl: i.support.url };
+  }
   const best = firm[0] ?? (i.minimumB ? { end: i.minimumB.end, kind: `minimum hors UE ou mondial, ${i.minimumB.source}`, confirmed: false } : null);
   if (!best) return { decision: "en attente de vérification", reason: "aucune échéance officielle établie", ...none, supportStatus: "aucune échéance" };
   const left = monthsBetween(today, best.end);
@@ -105,7 +143,7 @@ export function decideEligibility(i: EligibilityInput, today: string, require5g 
   };
 }
 
-export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOString().slice(0, 10), releves = readSupportReleves()) {
+export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOString().slice(0, 10), releves = readSupportReleves(), patches = readOngoingPatches()) {
   // Table dérivée, recalculée entièrement : recréée pour suivre les évolutions de colonnes.
   db.exec("DROP TABLE IF EXISTS catalog_eligibility");
   db.exec(`CREATE TABLE catalog_eligibility (
@@ -115,8 +153,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
   const proofs = readProofs().models;
   const byId = new Map<string, SupportReleve[]>();
   for (const r of releves) byId.set(r.id, [...(byId.get(r.id) ?? []), r]);
-  const models = db.prepare(`SELECT m.id, m.fr_status, COALESCE(m.fr_source,'') fr_source, a.net5g, a.fr_kind, a.fr_url, a.fr_date FROM models m
-    LEFT JOIN catalog_audit a ON a.model_id=m.id WHERE m.is_test=0`).all() as { id: string; fr_status: string; fr_source: string; net5g: string | null; fr_kind: string | null; fr_url: string | null; fr_date: string | null }[];
+  const models = db.prepare(`SELECT m.id, m.brand_id, m.fr_status, COALESCE(m.fr_source,'') fr_source, a.net5g, a.fr_kind, a.fr_url, a.fr_date FROM models m
+    LEFT JOIN catalog_audit a ON a.model_id=m.id WHERE m.is_test=0`).all() as { id: string; brand_id: string; fr_status: string; fr_source: string; net5g: string | null; fr_kind: string | null; fr_url: string | null; fr_date: string | null }[];
   const sup = db.prepare("SELECT level, security_end, security_end_confirmed, source_name, source_url FROM support WHERE model_id=?");
   const eu = db.prepare("SELECT value, level FROM specs WHERE model_id=? AND key='eu_update_years' AND kind='annonce'");
   const anyOffer = db.prepare(`SELECT o.source, o.url, COALESCE(o.first_seen_at,o.checked_at) d FROM offers o JOIN configs c ON c.id=o.config_id
@@ -151,6 +189,8 @@ export function evaluateEligibility(db: DatabaseSync, today = new Date().toISOSt
       net5g: (m.net5g as EligibilityInput["net5g"]) ?? null, manualDecision: manual.decision, france, support,
       minimumB: b ? { end: b.fin!, source: b.type, url: b.url } : null,
       eprelBound: years > 0 ? eprelSecurityLowerBound(years) : null,
+      patch: patches.get(m.id) ?? null,
+      shortOfficialOk: m.brand_id === "google" && !!s && s.level === "officiel",
     };
     const d = decideEligibility(input, today);
     const d4 = decideEligibility(input, today, false);

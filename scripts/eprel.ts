@@ -224,13 +224,14 @@ export async function importEprel(db: DatabaseSync, stats: Stats, root = process
   for (const [id, r] of [...chosen]) {
     const known = db.prepare("SELECT value FROM specs WHERE model_id=? AND key='battery_mah' AND kind='annonce'").get(id) as { value: string } | undefined;
     const typical = known ? Number(JSON.parse(known.value)) : null;
-    const ratio = typical && r.ratedBatteryCapacity ? r.ratedBatteryCapacity / typical : 1;
+    const nominal = nominalBatteryCapacity(r);
+    const ratio = typical && nominal ? nominal / typical : 1;
     const copied = (sigCount.get(sig(r))?.size ?? 0) > 1;
     if (ratio < 0.88 || ratio > 1.05 || copied) {
       chosen.delete(id);
       rejectedIds.add(id);
       rejected++;
-      stats.notes.push(`fiche EPREL écartée pour ${id} (${r.modelIdentifier}) : ${copied ? "valeurs identiques à d'autres modèles" : `capacité ${r.ratedBatteryCapacity} mAh incohérente avec ${typical} mAh publiés`}`);
+      stats.notes.push(`fiche EPREL écartée pour ${id} (${r.modelIdentifier}) : ${copied ? "valeurs identiques à d'autres modèles" : `capacité ${nominal} mAh incohérente avec ${typical} mAh publiés`}`);
     }
   }
 
@@ -298,10 +299,22 @@ export interface EprelReleve { _about: string; checked_at: string; models: Recor
 const relevePath = (root: string) => path.join(root, "data", "sources", "eprel-releve.json");
 const ABOUT = "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, chaque valeur seulement si elle a été relevée il y a moins de 60 jours. « conserves » : valeurs absentes d'une réponse ultérieure (réponse incomplète), gardées avec leur date ; une nouvelle valeur officielle les remplace. Source : Commission européenne, base EPREL.";
 
+// Guide UE du RMX5085 : 3 425 mAh à 7,66 V = 6 850 mAh à 3,83 V (26,24 Wh).
+// https://image01.realme.net/general/20251022/176110100189537a1d79fe01f449fbd8358a4d228e604.pdf
+function nominalBatteryCapacity(r: EprelRecord): number | null {
+  if (
+    String(r.eprelRegistrationNumber) === "2304601" &&
+    codeKey(r.modelIdentifier) === "RMX5085" &&
+    r.supplierOrTrademark?.trim().toLowerCase() === "realme" &&
+    r.ratedBatteryCapacity === 3425
+  ) return 6850;
+  return r.ratedBatteryCapacity;
+}
+
 /** Valeurs d'une fiche EPREL, sous les clés du catalogue (valeurs absentes omises : jamais de zéro ni de « non »). */
 export function eprelValues(r: EprelRecord): Record<string, unknown> {
   const v: Record<string, unknown> = {
-    autonomy_h: r.batteryEndurancePerCycleInHours, battery_mah: r.ratedBatteryCapacity,
+    autonomy_h: r.batteryEndurancePerCycleInHours, battery_mah: nominalBatteryCapacity(r),
     eu_battery_cycles: r.batteryEnduranceInCycles ? r.batteryEnduranceInCycles * 100 : null, eu_repairability: r.repairabilityClass,
     eu_drop_class: r.repeatedFreeFallReliabilityClass, eu_update_years: r.minYearsSoftwareUpdates, eu_energy_class: r.energyClass, ip: r.ingressProtectionRating,
   };

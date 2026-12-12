@@ -319,7 +319,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/xiaomi-18-pro/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-12",
+        "par": "Audit de complétion PickJust",
+        "valeur": "OLED LTPO",
+        "source_url": "https://www.fonearena.com/blog/497152/xiaomi-18-pro-price-specifications-global.html",
+        "motif": "FoneArena, versions globales : écran principal AMOLED LTPO ; fréquence et dimensions concordantes avec Xiaomi France. Valeur publiée pour screen_tech : \"OLED LTPO\"."
+      }
     },
     {
       "model_id": "xiaomi-18-pro-max",
@@ -332,7 +339,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-12",
+        "par": "Audit de complétion PickJust",
+        "valeur": "OLED LTPO",
+        "source_url": "https://www.fonearena.com/blog/497152/xiaomi-18-pro-price-specifications-global.html",
+        "motif": "FoneArena, versions globales : écran principal AMOLED LTPO ; fréquence et dimensions concordantes avec Xiaomi France. Valeur publiée pour screen_tech : \"OLED LTPO\"."
+      }
     },
     {
       "model_id": "xiaomi-mix-flip",
@@ -398,7 +412,14 @@
       "ancienne_source_url": "https://www.mi.com/fr/product/poco-c95-pro/specs/",
       "ancien_releve": "2026-12-01",
       "relu_le": "2026-12-04",
-      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement"
+      "methode": "lecture visiteur dans le navigateur intégré, faible cadence, sans contournement",
+      "levee": {
+        "le": "2026-12-12",
+        "par": "Audit de complétion PickJust",
+        "valeur": "LCD",
+        "source_url": "https://www.mi.com/sg/support/faq/details/KA-732590/",
+        "motif": "Assistance Xiaomi, écran LCD 6,9 pouces du POCO C95 Pro. Valeur publiée pour screen_tech : \"LCD\"."
+      }
     },
     {
       "model_id": "redmi-12-5g",

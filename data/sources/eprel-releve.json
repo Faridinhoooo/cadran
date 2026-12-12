@@ -1,10 +1,10 @@
 {
   "_about": "Valeurs de l'étiquette énergie UE (EPREL) déjà relevées, par fiche du catalogue, avec le numéro d'enregistrement EPREL. Appliquées au build sans appel réseau tant qu'aucune clé API n'est configurée, chaque valeur seulement si elle a été relevée il y a moins de 60 jours. « conserves » : valeurs absentes d'une réponse ultérieure (réponse incomplète), gardées avec leur date ; une nouvelle valeur officielle les remplace. Source : Commission européenne, base EPREL.",
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-12",
   "models": {
     "apple-iphone-16": {
       "registration": "2251146",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3287",
       "values": {
         "autonomy_h": 37,
@@ -19,7 +19,7 @@
     },
     "apple-iphone-16-plus": {
       "registration": "2251147",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3290",
       "values": {
         "autonomy_h": 48,
@@ -34,7 +34,7 @@
     },
     "apple-iphone-16-pro": {
       "registration": "2251148",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3293",
       "values": {
         "autonomy_h": 37,
@@ -49,7 +49,7 @@
     },
     "apple-iphone-16-pro-max": {
       "registration": "2251149",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3296",
       "values": {
         "autonomy_h": 48,
@@ -64,7 +64,7 @@
     },
     "apple-iphone-16e": {
       "registration": "2261239",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3409",
       "values": {
         "autonomy_h": 41,
@@ -79,7 +79,7 @@
     },
     "apple-iphone-17": {
       "registration": "2402623",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3520",
       "values": {
         "autonomy_h": 41,
@@ -94,7 +94,7 @@
     },
     "apple-iphone-17-air": {
       "registration": "2402612",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3517",
       "values": {
         "autonomy_h": 40,
@@ -109,7 +109,7 @@
     },
     "apple-iphone-17-pro": {
       "registration": "2402615",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3523",
       "values": {
         "autonomy_h": 47,
@@ -124,7 +124,7 @@
     },
     "apple-iphone-17-pro-max": {
       "registration": "2402618",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3526",
       "values": {
         "autonomy_h": 53,
@@ -139,7 +139,7 @@
     },
     "apple-iphone-17e": {
       "registration": "2556297",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3634",
       "values": {
         "autonomy_h": 45,
@@ -154,7 +154,7 @@
     },
     "apple-iphone-18-pro": {
       "registration": "2774822",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3714",
       "values": {
         "autonomy_h": 52,
@@ -169,7 +169,7 @@
     },
     "apple-iphone-18-pro-max": {
       "registration": "2774823",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3717",
       "values": {
         "autonomy_h": 62,
@@ -184,7 +184,7 @@
     },
     "apple-iphone-duo": {
       "registration": "2774825",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "A3720",
       "values": {
         "autonomy_h": 51.5,
@@ -199,7 +199,7 @@
     },
     "google-pixel-10": {
       "registration": "2347994",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GK2MP",
       "values": {
         "autonomy_h": 49.38,
@@ -214,7 +214,7 @@
     },
     "google-pixel-10-pro": {
       "registration": "2347995",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GEHN3",
       "values": {
         "autonomy_h": 51.15,
@@ -229,7 +229,7 @@
     },
     "google-pixel-10-pro-fold": {
       "registration": "2347997",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GU0NP",
       "values": {
         "autonomy_h": 47.92,
@@ -244,7 +244,7 @@
     },
     "google-pixel-10-pro-xl": {
       "registration": "2347996",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "G45RY",
       "values": {
         "autonomy_h": 48.65,
@@ -259,7 +259,7 @@
     },
     "google-pixel-10a": {
       "registration": "2347998",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "G4H7L",
       "values": {
         "autonomy_h": 53.23,
@@ -274,7 +274,7 @@
     },
     "google-pixel-11": {
       "registration": "2647668",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GUJ0N",
       "values": {
         "autonomy_h": 48.83,
@@ -289,7 +289,7 @@
     },
     "google-pixel-11-pro": {
       "registration": "2647669",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GM45K",
       "values": {
         "autonomy_h": 47.6,
@@ -304,7 +304,7 @@
     },
     "google-pixel-11-pro-fold": {
       "registration": "2647671",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GZDQ6",
       "values": {
         "autonomy_h": 45.08,
@@ -319,7 +319,7 @@
     },
     "google-pixel-11-pro-xl": {
       "registration": "2647670",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "G4HCD",
       "values": {
         "autonomy_h": 50.17,
@@ -334,7 +334,7 @@
     },
     "google-pixel-9a": {
       "registration": "2191510",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "GTF7P",
       "values": {
         "autonomy_h": 52.32,
@@ -349,7 +349,7 @@
     },
     "motorola-edge-60-fusion": {
       "registration": "2264664",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "edge 60 fusion (XT2503-4)",
       "values": {
         "autonomy_h": 58.9,
@@ -364,7 +364,7 @@
     },
     "motorola-edge-60-pro": {
       "registration": "2266111",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "edge 60 pro (XT2507-1)",
       "values": {
         "autonomy_h": 67.78,
@@ -379,7 +379,7 @@
     },
     "motorola-edge-70": {
       "registration": "2464250",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "edge 70 (XT2601-2)",
       "values": {
         "autonomy_h": 50.23,
@@ -394,7 +394,7 @@
     },
     "motorola-edge-70-fusion": {
       "registration": "2582967",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "edge 70 fusion (XT2605-2)",
       "values": {
         "autonomy_h": 70.88,
@@ -409,7 +409,7 @@
     },
     "motorola-edge-70-pro": {
       "registration": "2648502",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "edge 70 pro (XT2607-1)",
       "values": {
         "autonomy_h": 67.88,
@@ -424,7 +424,7 @@
     },
     "motorola-moto-g56-5g": {
       "registration": "2266109",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "g56 5G (XT2529-2)",
       "values": {
         "autonomy_h": 49,
@@ -439,7 +439,7 @@
     },
     "motorola-moto-g57-power": {
       "registration": "2499219",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "g57 power  (XT2537-5)",
       "values": {
         "autonomy_h": 63.93,
@@ -454,7 +454,7 @@
     },
     "motorola-moto-g77": {
       "registration": "2558400",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "g77 (XT2621-4)",
       "values": {
         "autonomy_h": 60.9,
@@ -469,7 +469,7 @@
     },
     "oppo-a6-5g": {
       "registration": "2552365",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2831",
       "values": {
         "autonomy_h": 68,
@@ -484,7 +484,7 @@
     },
     "oppo-a6-pro-5g": {
       "registration": "2424043",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2781",
       "values": {
         "autonomy_h": 69.25,
@@ -499,7 +499,7 @@
     },
     "oppo-a6x-5g": {
       "registration": "2522993",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2783",
       "values": {
         "autonomy_h": 63.3,
@@ -514,7 +514,7 @@
     },
     "oppo-a7-pro-5g": {
       "registration": "2733918",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2931",
       "values": {
         "autonomy_h": 79.1,
@@ -529,7 +529,7 @@
     },
     "oppo-find-x10": {
       "registration": "2752326",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2911",
       "values": {
         "autonomy_h": 70.9,
@@ -544,7 +544,7 @@
     },
     "oppo-find-x10-pro-max": {
       "registration": "2748152",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2913",
       "values": {
         "autonomy_h": 73.2,
@@ -559,7 +559,7 @@
     },
     "oppo-find-x9-ultra": {
       "registration": "2595467",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2841",
       "values": {
         "autonomy_h": 72.12,
@@ -574,7 +574,7 @@
     },
     "oppo-reno15": {
       "registration": "2544729",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2825",
       "values": {
         "autonomy_h": 71.28,
@@ -589,7 +589,7 @@
     },
     "oppo-reno15-fs": {
       "registration": "2544717",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2801",
       "values": {
         "autonomy_h": 67.7,
@@ -604,7 +604,7 @@
     },
     "oppo-reno15-pro": {
       "registration": "2544722",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2813",
       "values": {
         "autonomy_h": 66.25,
@@ -619,7 +619,7 @@
     },
     "oppo-reno16": {
       "registration": "2649586",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2865",
       "values": {
         "autonomy_h": 63.15,
@@ -634,7 +634,7 @@
     },
     "oppo-reno16-fs": {
       "registration": "2605647",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2859",
       "values": {
         "autonomy_h": 75,
@@ -649,7 +649,7 @@
     },
     "oppo-reno16-pro": {
       "registration": "2588501",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "CPH2863",
       "values": {
         "autonomy_h": 62,
@@ -664,7 +664,7 @@
     },
     "poco-x8": {
       "registration": "2765968",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2607DPC18G",
       "values": {
         "autonomy_h": 72.02,
@@ -679,7 +679,7 @@
     },
     "poco-x8-pro": {
       "registration": "2542846",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2511FPC34G",
       "values": {
         "autonomy_h": 66.42,
@@ -694,7 +694,7 @@
     },
     "realme-14-pro-5g": {
       "registration": "2275651",
-      "checked_at": "2026-12-10",
+      "checked_at": "2026-12-12",
       "code": "RMX5056",
       "values": {
         "autonomy_h": 84.42,
@@ -709,7 +709,7 @@
     },
     "realme-note-50": {
       "registration": "2398210",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "RMX3834",
       "values": {
         "autonomy_h": 55.72,
@@ -724,7 +724,7 @@
     },
     "redmi-17-5g": {
       "registration": "2751236",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "26062RN92G",
       "values": {
         "autonomy_h": 78.33,
@@ -739,7 +739,7 @@
     },
     "redmi-17c-5g": {
       "registration": "2756248",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2607FRNEAG",
       "values": {
         "autonomy_h": 69.63,
@@ -799,7 +799,7 @@
     },
     "redmi-note-17-5g": {
       "registration": "2759229",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "26081RA18G",
       "values": {
         "autonomy_h": 68.52,
@@ -814,7 +814,7 @@
     },
     "redmi-note-17-pro-5g": {
       "registration": "2753032",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2607DRA18G",
       "values": {
         "autonomy_h": 72.02,
@@ -829,7 +829,7 @@
     },
     "redmi-note-17-pro-max-5g": {
       "registration": "2753015",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2609FRA74G",
       "values": {
         "autonomy_h": 79.27,
@@ -844,7 +844,7 @@
     },
     "samsung-galaxy-a17-5g": {
       "registration": "2364744",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A176B/DS",
       "values": {
         "autonomy_h": 43.87,
@@ -859,7 +859,7 @@
     },
     "samsung-galaxy-a18": {
       "registration": "2759851",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A185F/DS",
       "values": {
         "autonomy_h": 51.08,
@@ -874,7 +874,7 @@
     },
     "samsung-galaxy-a26-5g": {
       "registration": "2298014",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A266B/DS",
       "values": {
         "autonomy_h": 37.08,
@@ -889,7 +889,7 @@
     },
     "samsung-galaxy-a27-5g": {
       "registration": "2680724",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A276B/DS",
       "values": {
         "autonomy_h": 51.17,
@@ -904,7 +904,7 @@
     },
     "samsung-galaxy-a36-5g": {
       "registration": "2301641",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A366B/DS",
       "values": {
         "autonomy_h": 41.47,
@@ -919,7 +919,7 @@
     },
     "samsung-galaxy-a37-5g": {
       "registration": "2533371",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A376B/DS",
       "values": {
         "autonomy_h": 53,
@@ -934,7 +934,7 @@
     },
     "samsung-galaxy-a56-5g": {
       "registration": "2339787",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A566B/DS",
       "values": {
         "autonomy_h": 44.57,
@@ -949,7 +949,7 @@
     },
     "samsung-galaxy-a57-5g": {
       "registration": "2526633",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-A576B/DS",
       "values": {
         "autonomy_h": 52,
@@ -964,7 +964,7 @@
     },
     "samsung-galaxy-s25": {
       "registration": "2339790",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S931B/DS",
       "values": {
         "autonomy_h": 37.27,
@@ -979,7 +979,7 @@
     },
     "samsung-galaxy-s25-edge": {
       "registration": "2284553",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S937B/DS",
       "values": {
         "autonomy_h": 40.08,
@@ -994,7 +994,7 @@
     },
     "samsung-galaxy-s25-fe": {
       "registration": "2409885",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S731B/DS",
       "values": {
         "autonomy_h": 42.62,
@@ -1009,7 +1009,7 @@
     },
     "samsung-galaxy-s25-plus": {
       "registration": "2339793",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S936B/DS",
       "values": {
         "autonomy_h": 43.63,
@@ -1024,7 +1024,7 @@
     },
     "samsung-galaxy-s25-ultra": {
       "registration": "2339789",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S938B/DS",
       "values": {
         "autonomy_h": 44.9,
@@ -1039,7 +1039,7 @@
     },
     "samsung-galaxy-s26": {
       "registration": "2523577",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S942B/DS",
       "values": {
         "autonomy_h": 51,
@@ -1054,7 +1054,7 @@
     },
     "samsung-galaxy-s26-fe": {
       "registration": "2707876",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S741B/DS",
       "values": {
         "autonomy_h": 50,
@@ -1069,7 +1069,7 @@
     },
     "samsung-galaxy-s26-plus": {
       "registration": "2532406",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S947B/DS",
       "values": {
         "autonomy_h": 55,
@@ -1084,7 +1084,7 @@
     },
     "samsung-galaxy-s26-ultra": {
       "registration": "2488593",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-S948B/DS",
       "values": {
         "autonomy_h": 55,
@@ -1099,7 +1099,7 @@
     },
     "samsung-galaxy-xcover7": {
       "registration": "2301639",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-G556B",
       "values": {
         "autonomy_h": 41.37,
@@ -1114,7 +1114,7 @@
     },
     "samsung-galaxy-xcover7-pro": {
       "registration": "2301635",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-G766B",
       "values": {
         "autonomy_h": 38.25,
@@ -1129,7 +1129,7 @@
     },
     "samsung-galaxy-z-flip7": {
       "registration": "2284558",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F766B",
       "values": {
         "autonomy_h": 42.07,
@@ -1144,7 +1144,7 @@
     },
     "samsung-galaxy-z-flip7-fe": {
       "registration": "2284542",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F761B",
       "values": {
         "autonomy_h": 37.05,
@@ -1159,7 +1159,7 @@
     },
     "samsung-galaxy-z-flip8": {
       "registration": "2610204",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F776B",
       "values": {
         "autonomy_h": 44.17,
@@ -1174,7 +1174,7 @@
     },
     "samsung-galaxy-z-fold7": {
       "registration": "2284559",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F966B/DS",
       "values": {
         "autonomy_h": 40.47,
@@ -1189,7 +1189,7 @@
     },
     "samsung-galaxy-z-fold8": {
       "registration": "2600778",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F971B",
       "values": {
         "autonomy_h": 49.17,
@@ -1204,7 +1204,7 @@
     },
     "samsung-galaxy-z-fold8-ultra": {
       "registration": "2600776",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "SM-F976B",
       "values": {
         "autonomy_h": 51.17,
@@ -1219,7 +1219,7 @@
     },
     "xiaomi-17t": {
       "registration": "2648677",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2602DPT53G",
       "values": {
         "autonomy_h": 65.67,
@@ -1234,7 +1234,7 @@
     },
     "xiaomi-17t-pro": {
       "registration": "2615556",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2602EPTC0G",
       "values": {
         "autonomy_h": 70.92,
@@ -1249,7 +1249,7 @@
     },
     "xiaomi-18-pro": {
       "registration": "2849951",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2609BPN61G",
       "values": {
         "autonomy_h": 66.5,
@@ -1264,7 +1264,7 @@
     },
     "xiaomi-18-pro-max": {
       "registration": "2844203",
-      "checked_at": "2026-12-04",
+      "checked_at": "2026-12-12",
       "code": "2611FPNFAG",
       "values": {
         "autonomy_h": 70.67,
@@ -1275,6 +1275,409 @@
         "eu_update_years": 5,
         "eu_energy_class": "A",
         "ip": "IP68"
+      }
+    },
+    "motorola-edge-60": {
+      "registration": "2264838",
+      "checked_at": "2026-12-12",
+      "code": "edge 60 (XT2505-1)",
+      "values": {
+        "autonomy_h": 58.9,
+        "eu_battery_cycles": 1600,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-razr-70-ultra": {
+      "registration": "2631202",
+      "checked_at": "2026-12-12",
+      "code": "razr 70 ultra (XT2655-1)",
+      "values": {
+        "autonomy_h": 51.38,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "C",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-e15": {
+      "registration": "2208427",
+      "checked_at": "2026-12-12",
+      "code": "e15 (XT2523-6)",
+      "values": {
+        "autonomy_h": 68.43,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g06": {
+      "registration": "2348184",
+      "checked_at": "2026-12-12",
+      "code": "g06 (XT2535-3)",
+      "values": {
+        "autonomy_h": 55.35,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 7,
+        "eu_repairability": "A"
+      }
+    },
+    "motorola-edge-60-neo": {
+      "registration": "2453313",
+      "checked_at": "2026-12-12",
+      "code": "edge 60 neo (XT2509-1)",
+      "values": {
+        "autonomy_h": 54.47,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 7,
+        "eu_repairability": "A"
+      }
+    },
+    "motorola-moto-g05": {
+      "registration": "2208423",
+      "checked_at": "2026-12-12",
+      "code": "g05 (XT2523-3)",
+      "values": {
+        "autonomy_h": 60.37,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g87": {
+      "registration": "2650792",
+      "checked_at": "2026-12-12",
+      "code": "g87 (XT2621-6)",
+      "values": {
+        "autonomy_h": 58.38,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "oppo-a6k": {
+      "registration": "2582692",
+      "checked_at": "2026-12-12",
+      "code": "CPH2891",
+      "values": {
+        "autonomy_h": 67.5,
+        "eu_battery_cycles": 1600,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g06-power": {
+      "registration": "2348185",
+      "checked_at": "2026-12-12",
+      "code": "g06 power (XT2535-9)",
+      "values": {
+        "autonomy_h": 74.75,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 7,
+        "eu_repairability": "A"
+      }
+    },
+    "motorola-moto-g35-5g": {
+      "registration": "2266112",
+      "checked_at": "2026-12-12",
+      "code": "g35 5G (XT2433-5)",
+      "values": {
+        "autonomy_h": 48.45,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "B",
+        "eu_drop_class": "B",
+        "eu_update_years": 7,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g15": {
+      "registration": "2208419",
+      "checked_at": "2026-12-12",
+      "code": "g15 (XT2521-3)",
+      "values": {
+        "autonomy_h": 57.22,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g67": {
+      "registration": "2564902",
+      "checked_at": "2026-12-12",
+      "code": "g67 (XT2621-2)",
+      "values": {
+        "autonomy_h": 59.43,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 7,
+        "eu_repairability": "A"
+      }
+    },
+    "motorola-edge-50": {
+      "registration": "2047948",
+      "checked_at": "2026-12-12",
+      "code": "Moto Edge 50 (XT2407-1)",
+      "values": {
+        "autonomy_h": 45.8,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "B",
+        "eu_drop_class": "A",
+        "eu_update_years": 7,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g17-power": {
+      "registration": "2563001",
+      "checked_at": "2026-12-12",
+      "code": "g17 power (XT2623-4)",
+      "values": {
+        "autonomy_h": 62.85,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-edge-70-max": {
+      "registration": "2725834",
+      "checked_at": "2026-12-12",
+      "code": "edge 70 max (XT2611-3)",
+      "values": {
+        "autonomy_h": 74.63,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 7,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-razr-60-ultra": {
+      "registration": "2250774",
+      "checked_at": "2026-12-12",
+      "code": "razr 60 ultra (XT2551-6)",
+      "values": {
+        "autonomy_h": 48.8,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "D",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g86-5g": {
+      "registration": "2304402",
+      "checked_at": "2026-12-12",
+      "code": "g86 5G (XT2527-2)",
+      "values": {
+        "autonomy_h": 55.73,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-razr-fold": {
+      "registration": "2647691",
+      "checked_at": "2026-12-12",
+      "code": "razr fold (XT2651-1)",
+      "values": {
+        "autonomy_h": 59.28,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "C",
+        "eu_update_years": 7,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g37": {
+      "registration": "2667468",
+      "checked_at": "2026-12-12",
+      "code": "g37 (XT2625-4)",
+      "values": {
+        "autonomy_h": 63.92,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-edge-50-fusion": {
+      "registration": "2445477",
+      "checked_at": "2026-12-12",
+      "code": "edge 50 fusion (XT2429-2)",
+      "values": {
+        "autonomy_h": 47.03,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "B",
+        "eu_drop_class": "D",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "oppo-reno13-f": {
+      "registration": "2239819",
+      "checked_at": "2026-12-12",
+      "code": "CPH2699",
+      "values": {
+        "autonomy_h": 60,
+        "eu_battery_cycles": 1600,
+        "eu_repairability": "B",
+        "eu_drop_class": "B",
+        "eu_update_years": 6,
+        "eu_energy_class": "B"
+      }
+    },
+    "motorola-razr-60": {
+      "registration": "2270815",
+      "checked_at": "2026-12-12",
+      "code": "razr 60 (XT2553-1)",
+      "values": {
+        "autonomy_h": 45.13,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "C",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-razr-70-plus": {
+      "registration": "2627933",
+      "checked_at": "2026-12-12",
+      "code": "razr 70 plus (XT2659-3)",
+      "values": {
+        "autonomy_h": 48.88,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "nothing-phone-3a-lite": {
+      "registration": "2436916",
+      "checked_at": "2026-12-12",
+      "code": "A001T",
+      "values": {
+        "autonomy_h": 53.93,
+        "eu_battery_cycles": 1400,
+        "eu_energy_class": "A",
+        "eu_drop_class": "C",
+        "eu_update_years": 5,
+        "eu_repairability": "C"
+      }
+    },
+    "motorola-moto-g86-power-5g": {
+      "registration": "2304407",
+      "checked_at": "2026-12-12",
+      "code": "g86 power 5G (XT2527-7)",
+      "values": {
+        "autonomy_h": 67.65,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "poco-m8": {
+      "registration": "2476148",
+      "checked_at": "2026-12-12",
+      "code": "25118PC98G",
+      "values": {
+        "autonomy_h": 50,
+        "eu_battery_cycles": 1000,
+        "eu_repairability": "C",
+        "eu_drop_class": "A",
+        "eu_update_years": 5,
+        "eu_energy_class": "B"
+      }
+    },
+    "motorola-razr-70": {
+      "registration": "2606359",
+      "checked_at": "2026-12-12",
+      "code": "razr 70 (XT2657-1)",
+      "values": {
+        "autonomy_h": 59.62,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "A",
+        "eu_update_years": 6,
+        "eu_repairability": "B"
+      }
+    },
+    "motorola-moto-g15-power": {
+      "registration": "2208426",
+      "checked_at": "2026-12-12",
+      "code": "g15 power (XT2521-5)",
+      "values": {
+        "autonomy_h": 62.12,
+        "eu_battery_cycles": 1000,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 5,
+        "eu_repairability": "B"
+      }
+    },
+    "realme-gt-7t": {
+      "registration": "2304601",
+      "checked_at": "2026-12-12",
+      "code": "RMX5085",
+      "values": {
+        "autonomy_h": 79.35,
+        "eu_battery_cycles": 800,
+        "eu_repairability": "B",
+        "eu_drop_class": "A",
+        "eu_update_years": 5,
+        "eu_energy_class": "A"
+      }
+    },
+    "poco-m8-pro": {
+      "registration": "2480173",
+      "checked_at": "2026-12-12",
+      "code": "2510EPC8BG",
+      "values": {
+        "autonomy_h": 60,
+        "eu_battery_cycles": 1000,
+        "eu_repairability": "C",
+        "eu_drop_class": "A",
+        "eu_update_years": 5,
+        "eu_energy_class": "B"
+      }
+    },
+    "motorola-edge-50-neo": {
+      "registration": "2264840",
+      "checked_at": "2026-12-12",
+      "code": "edge 50 neo (XT2409-1)",
+      "values": {
+        "autonomy_h": 50.73,
+        "eu_battery_cycles": 1200,
+        "eu_energy_class": "A",
+        "eu_drop_class": "B",
+        "eu_update_years": 7,
+        "eu_repairability": "B"
       }
     }
   }

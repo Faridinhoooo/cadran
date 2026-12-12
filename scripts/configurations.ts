@@ -1,6 +1,6 @@
 /**
  * Configurations vérifiées (data/sources/configurations-verifiees.json) : couples mémoire vive / stockage réellement
- * commercialisés, relevés sur la page officielle du modèle. Les capacités de la base sont indexées par stockage seul
+ * commercialisés, relevés sur la fiche officielle du modèle ou chez un revendeur identifié. Les capacités de la base sont indexées par stockage seul
  * (« modèle-Go ») : une capacité vendue avec une seule mémoire vive la reçoit ; une capacité vendue avec plusieurs
  * mémoires vives garde une mémoire vive inconnue (aucun produit cartésien, aucune valeur choisie au hasard), et la liste
  * exacte des couples est publiée dans le champ « ram_configs ». Aucune capacité n'est créée ni supprimée : si les
@@ -16,6 +16,7 @@ export interface VerifiedConfig {
   source_url: string;
   relu_le: string;
   citation: string;
+  niveau?: "officiel" | "editorial";
 }
 
 export function readVerifiedConfigs(root = process.cwd()): VerifiedConfig[] {
@@ -34,7 +35,7 @@ export function applyVerifiedConfigs(db: DatabaseSync, list: VerifiedConfig[]) {
   const applied: string[] = [], skipped: string[] = [];
   const storages = db.prepare("SELECT storage_gb FROM configs WHERE model_id=? AND storage_gb>0 ORDER BY storage_gb");
   const setRam = db.prepare("UPDATE configs SET ram_gb=? WHERE model_id=? AND storage_gb=?");
-  const spec = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, 'ram_configs', ?, 'annonce', ?, ?, ?, 'officiel')
+  const spec = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, 'ram_configs', ?, 'annonce', ?, ?, ?, ?)
     ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url, checked_at=excluded.checked_at, level=excluded.level`);
   for (const c of list) {
     const inDb = (storages.all(c.model_id) as { storage_gb: number }[]).map((r) => r.storage_gb);
@@ -45,7 +46,9 @@ export function applyVerifiedConfigs(db: DatabaseSync, list: VerifiedConfig[]) {
       const rams = [...new Set(c.couples.filter(([, st]) => st === s).map(([r]) => r))];
       setRam.run(rams.length === 1 ? rams[0] : null, c.model_id, s);
     }
-    spec.run(c.model_id, JSON.stringify(couplesText(c.couples)), `Configurations vérifiées sur page officielle (relues le ${c.relu_le})`, c.source_url, c.relu_le);
+    const level = c.niveau ?? "officiel";
+    const source = level === "editorial" ? "Configurations relevées chez un revendeur" : "Configurations vérifiées sur page officielle";
+    spec.run(c.model_id, JSON.stringify(couplesText(c.couples)), `${source} (relues le ${c.relu_le})`, c.source_url, c.relu_le, level);
     applied.push(c.model_id);
   }
   return { applied, skipped };

@@ -63,3 +63,11 @@ describe("application du relevé versionné (sans clé API)", () => {
     expect((JSON.parse(fs.readFileSync(path.join(root, "data", "sources", "eprel-releve.json"), "utf8")) as EprelReleve).models["samsung-galaxy-a57-5g"].conserves?.ip).toBeDefined();
   });
 });
+
+it("compare la capacité nominale du GT 7T à la tension de référence documentée", () => {
+  const gt7t = {
+    eprelRegistrationNumber: "2304601", modelIdentifier: "RMX5085", supplierOrTrademark: "realme", ratedBatteryCapacity: 3425,
+  } as EprelRecord;
+  expect(eprelValues(gt7t).battery_mah).toBe(6850);
+  expect(eprelValues({ ...gt7t, eprelRegistrationNumber: "2304602" }).battery_mah).toBe(3425);
+});
