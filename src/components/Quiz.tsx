@@ -52,12 +52,10 @@ const SIZES: { id: SizePref | null; label: string; help: string }[] = [
 ];
 const SIZE_LABEL: Record<SizePref, string> = { compact: "compact", standard: "standard", grand: "grand écran", pliable: "pliable" };
 
-type OsKey = "ios" | "pref_ios" | "pref_android" | "android" | "any";
+type OsKey = Answers["os"];
 const OS: { id: OsKey; label: string; help: string }[] = [
-  { id: "ios", label: "iPhone uniquement", help: "Seuls les iPhone seront proposés." },
-  { id: "pref_ios", label: "Plutôt iPhone", help: "Les iPhone passent devant, sans exclure Android." },
-  { id: "pref_android", label: "Plutôt Android", help: "Les Android passent devant, sans exclure l'iPhone." },
-  { id: "android", label: "Android uniquement", help: "Seuls les téléphones Android seront proposés." },
+  { id: "ios", label: "iPhone", help: "Seuls les iPhone seront proposés." },
+  { id: "android", label: "Android", help: "Seuls les téléphones Android seront proposés." },
   { id: "any", label: "Peu importe", help: "La comparaison reste ouverte." },
 ];
 
@@ -78,8 +76,8 @@ const HINTS: Record<Step, string> = {
   usages: "Coche tout ce qui te ressemble. Question facultative : ça change l'ordre, n'exclut aucun modèle.",
   priorites: "Touche-les dans l'ordre d'importance, 3 maximum. Touche à nouveau pour retirer.",
   taille: "Préférence : change l'ordre des choix. Tu pourras la rendre indispensable à la dernière question.",
-  os: "« Uniquement » exclut l'autre système ; « Plutôt » le fait seulement passer devant.",
-  exigences: "Ces critères ne seront jamais assouplis : un modèle sans information confirmée est écarté.",
+  os: "Choisis ton système ou compare les deux avec « Peu importe ».",
+  exigences: "Coche ce qui est indispensable pour toi. On te proposera uniquement les modèles qui répondent à ces critères.",
 };
 const KIND: Record<Step, string> = {
   intensite: "Un seul choix", etat: "Plusieurs choix", usages: "Plusieurs choix", priorites: "Classement · 3 maximum",
@@ -110,10 +108,10 @@ interface State {
   step: number;
 }
 
-function osKeyOf(a: Partial<Answers>): OsKey | null {
-  if (a.os === "ios" || a.os === "android") return a.os;
-  if (a.os === "any") return a.osPref === "ios" ? "pref_ios" : a.osPref === "android" ? "pref_android" : "any";
-  return null;
+function restoreSystem(value: unknown): OsKey | null {
+  if (value === "pref_ios") return "ios";
+  if (value === "pref_android") return "android";
+  return value === "ios" || value === "android" || value === "any" ? value : null;
 }
 
 function Tick({ on, text, round }: { on: boolean; text?: string; round?: boolean }) {
@@ -137,7 +135,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       usages: initial.usages ?? [],
       priorities: initial.priorities?.filter((p) => p !== "une_main").slice(0, 3) ?? [],
       size: initial.size ?? (initial.priorities?.includes("une_main") ? "compact" : null),
-      osKey: fromResults ? osKeyOf(initial) : null,
+      osKey: fromResults ? restoreSystem(initial.os) : null,
       need5g: !!initial.need5g,
       minStorage: initial.minStorage ?? null,
       needWireless: !!initial.needWireless,
@@ -156,6 +154,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   const budgetCheck = parseBudget(budgetText);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
+  const previousStep = useRef(s.step);
   const loaded = useRef(false);
 
   // Reprise de la saisie (retour arrière, rechargement) sans écraser un budget fourni dans l'URL.
@@ -163,7 +162,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     try {
       const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as State | null;
       if (saved && !fromResults) {
-        setS((cur) => ({ ...saved, budget: initial.budget ?? saved.budget, step: cur.step }));
+        setS((cur) => ({ ...saved, osKey: restoreSystem(saved.osKey), budget: initial.budget ?? saved.budget, step: cur.step }));
         if (!initial.budget && saved.budget) setBudgetText(budgetInput(saved.budget));
       }
     } catch {}
@@ -181,8 +180,26 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   const current = STEPS[step];
   const isLast = step === STEPS.length - 1;
   useEffect(() => {
-    heading.current?.focus();
+    if (previousStep.current === step) return;
+    previousStep.current = step;
     setError("");
+    // Safari peut garder le focus sur le même titre et la position de la question précédente.
+    heading.current?.focus({ preventScroll: true });
+    const reset = () => window.scrollTo({ top: 0, behavior: "instant" });
+    reset();
+    // Recaler après la mise en page et la fermeture éventuelle du clavier iOS.
+    const frame = requestAnimationFrame(reset);
+    const viewport = window.visualViewport;
+    const stop = () => viewport?.removeEventListener("resize", reset);
+    viewport?.addEventListener("resize", reset);
+    const timer = window.setTimeout(stop, 450);
+    window.addEventListener("touchstart", stop, { once: true, passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      stop();
+      window.removeEventListener("touchstart", stop);
+    };
   }, [step]);
 
   /** Mise à jour fonctionnelle : deux appuis rapprochés ne s'écrasent jamais. */
@@ -240,8 +257,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       budget: budgetCheck.value,
       conditions: s.conditions.length ? s.conditions : ALL_CONDITIONS,
       priorities: s.priorities.length ? s.priorities : ["prix"],
-      os: osKey === "ios" || osKey === "android" ? osKey : "any",
-      osPref: osKey === "pref_ios" ? "ios" : osKey === "pref_android" ? "android" : null,
+      os: osKey,
       usage: s.usage,
       usages: s.usages,
       size: s.size,

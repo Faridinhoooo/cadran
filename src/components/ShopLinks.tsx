@@ -44,9 +44,9 @@ export function ShopLinks({ brand, name, storageGb, title = "Comparer les prix a
 export function UsedLinks({ brand, name, storageGb, emphasis = false }: { brand: string; name: string; storageGb?: number | null; emphasis?: boolean }) {
   const links = usedLinks(brand, name, storageGb);
   return (
-    <section aria-labelledby="occasion-liens-titre" id="occasion-liens" className={`border cut-sm p-5 scroll-mt-24 ${emphasis ? "border-ok/60 bg-[linear-gradient(160deg,rgba(74,222,128,0.08),transparent_60%)]" : "border-line bg-panel"}`}>
+    <section aria-labelledby="occasion-liens-titre" id="occasion-liens" tabIndex={-1} className={`border cut-sm p-5 scroll-mt-24 ${emphasis ? "border-ok/60 bg-[linear-gradient(160deg,rgba(74,222,128,0.08),transparent_60%)]" : "border-line bg-panel"}`}>
       <h3 id="occasion-liens-titre" className="display text-xl">{emphasis ? "Le trouver d'occasion ou reconditionné" : "Aussi en occasion et reconditionné"}</h3>
-      {emphasis && <p className="text-sm text-muted mt-1">Plus vendu neuf chez les vendeurs suivis par PickJust : voici où il se trouve encore, souvent moins cher.</p>}
+      {emphasis && <p className="text-sm text-muted mt-1">Aucune offre récente pour le {name}{storageGb ? ` (${storageGb} Go)` : ""}. Vérifie le prix, les frais et l’état chez le vendeur.</p>}
       <ul className="grid sm:grid-cols-3 gap-2 mt-4">
         {links.map((l) => (
           <li key={l.id}>

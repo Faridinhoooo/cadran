@@ -154,25 +154,12 @@ export function parseSpoken(input: string, brands: VoiceBrand[]): VoiceParse {
   // Système et marques
   const iphoneAt = Math.max(wordIndex(t, "iphone"), wordIndex(t, "apple"), wordIndex(t, "ios"));
   const androidAt = wordIndex(t, "android");
-  const prefers = (at: number) => /(plutot|de preference|idealement|si possible)( un| une| d| de)?$/.test(t.slice(Math.max(0, at - 24), at).trim());
   if (iphoneAt >= 0 && negated(t, iphoneAt)) partial.os = "android";
   else if (androidAt >= 0 && negated(t, androidAt)) partial.os = "ios";
-  else if (iphoneAt >= 0 && androidAt < 0) {
-    if (prefers(iphoneAt)) {
-      partial.os = "any";
-      partial.osPref = "ios";
-    }
-    else partial.os = "ios";
-  } else if (androidAt >= 0 && iphoneAt < 0) {
-    if (prefers(androidAt)) {
-      partial.os = "any";
-      partial.osPref = "android";
-    }
-    else partial.os = "android";
-  }
+  else if (iphoneAt >= 0 && androidAt < 0) partial.os = "ios";
+  else if (androidAt >= 0 && iphoneAt < 0) partial.os = "android";
   if (partial.os === "ios") understood.push({ label: "Système", value: "iPhone uniquement" });
   else if (partial.os === "android") understood.push({ label: "Système", value: "Android uniquement" });
-  else if (partial.osPref) understood.push({ label: "Système", value: partial.osPref === "ios" ? "plutôt iPhone" : "plutôt Android" });
 
   const include = new Set<string>();
   const exclude = new Set<string>();
@@ -279,7 +266,6 @@ export function parseSpoken(input: string, brands: VoiceBrand[]): VoiceParse {
         conditions: partial.conditions ?? ["neuf", "reconditionne", "occasion"],
         priorities: partial.priorities ?? ["prix"],
         os: partial.os ?? "any",
-        osPref: partial.osPref ?? null,
         includeBrands: partial.includeBrands ?? [],
         excludeBrands: partial.excludeBrands ?? [],
         usages: partial.usages ?? [],

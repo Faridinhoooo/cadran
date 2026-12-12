@@ -1,18 +1,20 @@
 "use client";
 
-/** Ouvre le panneau « Toutes les caractéristiques » (élément <details>) et y fait défiler la page. */
+/** Ouvre le panneau avant de défiler vers celui-ci ou une section à l'intérieur. */
 export function MoreSpecsButton({ target, children, className = "btn btn-ghost min-h-[44px] text-sm" }: { target: string; children: React.ReactNode; className?: string }) {
   return (
     <a
       href={`#${target}`}
       className={className}
       onClick={(e) => {
-        const d = document.getElementById(target) as HTMLDetailsElement | null;
+        const d = document.getElementById(target);
         if (!d) return;
         e.preventDefault();
-        d.open = true;
+        const panel = d.closest("details");
+        if (panel) panel.open = true;
+        d.focus({ preventScroll: true });
         d.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-        history.replaceState(null, "", `#${target}`);
+        history.replaceState(history.state, "", `#${target}`);
       }}
     >
       {children}

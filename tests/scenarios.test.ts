@@ -104,7 +104,7 @@ describe("Modifier une priorité", () => {
     expect(r2.picks[0].explanation[0]).toContain("batterie");
   });
   it("les réponses font l'aller-retour par l'URL", () => {
-    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, need5g: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior", usages: ["photo", "jeux"], osPref: null, needWireless: true, needWater: true, needDualSim: true, sizeStrict: true };
+    const a: Answers = { budget: 450, conditions: ["reconditionne"], priorities: ["longevite", "une_main"], os: "ios", keepYears: 4, minStorage: 256, esim: true, need5g: true, includeBrands: ["apple"], excludeBrands: [], usage: "intensif", size: "compact", forWho: "senior", usages: ["photo", "jeux"], needWireless: true, needWater: true, needDualSim: true, sizeStrict: true };
     expect(parseAnswers(Object.fromEntries(toParams(a)))).toEqual(a);
   });
   it("une ancienne URL de résultats reste lisible", () => {
@@ -113,9 +113,10 @@ describe("Modifier une priorité", () => {
     expect(a.forWho).toBe("senior");
     expect(a.needWireless).toBe(false);
   });
-  it("« plutôt iPhone » ne s'applique que si les deux systèmes sont acceptés", () => {
-    expect(parseAnswers({ budget: "400", os: "any", ospref: "ios" })!.osPref).toBe("ios");
-    expect(parseAnswers({ budget: "400", os: "android", ospref: "ios" })!.osPref).toBeNull();
+  it("les anciens liens deviennent exclusifs et le système explicite reste prioritaire", () => {
+    expect(parseAnswers({ budget: "400", os: "any", ospref: "ios" })!.os).toBe("ios");
+    expect(parseAnswers({ budget: "400", os: "android", ospref: "ios" })!.os).toBe("android");
+    expect(parseAnswers({ budget: "400", os: "any", ospref: "android" })!.os).toBe("android");
   });
 });
 

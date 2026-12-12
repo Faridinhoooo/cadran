@@ -8,7 +8,7 @@
 import { securityDeadline, keepYearsVerdict, untilPhrase, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
 import { reviewSign, type PressReviews } from "./reviews";
-import { BUDGET_USE_WEIGHT, OS_PREFERENCE_BONUS, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
+import { BUDGET_USE_WEIGHT, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
 
 /** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
 export const OFFER_MAX_AGE_DAYS = 3;
@@ -60,8 +60,6 @@ export interface Answers {
   forWho?: ForWho | null;
   /** Usages cochés (préférence). */
   usages?: UseCase[];
-  /** « Plutôt iPhone / plutôt Android » (os = "any") : bonus, n'exclut rien. */
-  osPref?: "ios" | "android" | null;
   /** Exigences indispensables : seule une donnée publiée positive les satisfait. */
   needWireless?: boolean;
   needWater?: boolean;
@@ -513,7 +511,6 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
     // Calculé sur le prix le plus bas du modèle : le bonus ne pousse jamais une capacité plus chère du même téléphone.
     // Usages : moyenne des critères correspondants ; une donnée inconnue compte 0 (n'avantage jamais un modèle).
     if (useNorms.length) score += USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
-    if (answers.osPref && e.model.os === answers.osPref) score += OS_PREFERENCE_BONUS;
     // Pour les performances, le prix du neuf ne doit pas favoriser une puce moins rapide.
     if (!["prix", "fluidite", "jeux"].includes(prios[0])) score += parts.budget = BUDGET_USE_WEIGHT * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
     // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
@@ -846,7 +843,7 @@ export function topChoices(answers: Answers, models: CandidateModel[], today: Da
 
   // « Peu importe » : au moins un iPhone et au moins un Android parmi les choix, si c'est possible avec les MÊMES
   // critères (budget, état, exigences) : aucun critère n'est assoupli automatiquement.
-  if (answers.os === "any" && !answers.osPref && count >= 2) {
+  if (answers.os === "any" && count >= 2) {
     for (const sys of ["ios", "android"] as const) {
       if (out.some((c) => c.model.os === sys)) continue;
       const alt = ranked.find((x) => x.e.model.os === sys);

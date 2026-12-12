@@ -53,16 +53,11 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
   const [broken, setBroken] = useState<Set<number>>(new Set());
   const [noLocal, setNoLocal] = useState<Set<number>>(new Set());
   const cur = photos[idx];
-  const [maquette, setMaquette] = useState(false);
-
-  if (maquette && mock) {
-    return (
-      <div>
-        <Phone3D {...mock} />
-        <button type="button" className="btn btn-ghost min-h-[44px] text-sm mt-3" onClick={() => setMaquette(false)}>Revenir à la photo</button>
-      </div>
-    );
-  }
+  const [rotating, setRotating] = useState(!!mock && photos.length === 0);
+  const [failed, setFailed] = useState(false);
+  const drag = mock && !failed && mode === "photo";
+  const photoIndex = (view: string) => photos.findIndex(item => item.view === view && !broken.has(item.id));
+  const paired = photoIndex("face") >= 0 && photoIndex("dos") >= 0;
 
   async function open3d() {
     setErr(null);
@@ -76,8 +71,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
     }
   }
 
-  return (
-    <div>
+  const photo = (
       <div data-gallery={cur?.provider==="Icecat" && mode!=="3d" ? "studio":"other"} className="relative aspect-[4/3] sm:aspect-square bg-visual grid place-items-center overflow-hidden cut">
         {mode === "3d" && model3d ? (
           createElement("model-viewer", {
@@ -92,21 +86,30 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
             },
           })
         ) : cur && !broken.has(cur.id) ? (
-          <img ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(cur.id) ? s : new Set(s).add(cur.id))))} src={webp(large(cur), "l", noLocal.has(cur.id))} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
+          <img draggable={false} ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(cur.id) ? s : new Set(s).add(cur.id))))} src={webp(large(cur), "l", noLocal.has(cur.id))} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
             onError={() => (!noLocal.has(cur.id) && localPhoto(large(cur), "l") ? setNoLocal((s) => new Set(s).add(cur.id)) : setBroken((b) => new Set(b).add(cur.id)))} />
         ) : (
           // Sans photo autorisée : même rendu que la carte du catalogue (fond d'écran abstrait propre au modèle),
           // sans légende visible ; le texte « Illustration indicative » reste dans alt.
-          <img style={{filter: illustrationTint(brandId, seed)}} src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[7%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
+          <img draggable={false} style={{filter: illustrationTint(brandId, seed)}} src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[7%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
         )}
         {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-black font-bold" role="status">Chargement de la vue 3D…</p>}
       </div>
 
-      {photos.length > 1 && mode !== "3d" && (
+  );
+  return (
+    <div>
+      {drag ? <Phone3D key={seed} {...mock} photoView={cur?.view} active={rotating} onActive={setRotating}
+        onSnap={paired ? view => setIdx(photoIndex(view)) : undefined} onFail={() => {
+        setRotating(false);
+        setFailed(true);
+        setErr("La rotation 3D est indisponible sur cet appareil.");
+      }}>{photo}</Phone3D> : photo}
+      {photos.length > 1 && mode !== "3d" && !rotating && (
         <div className="flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
           {photos.map((p, i) => (
             <button data-gallery={p.provider==="Icecat"?"studio":"other"} key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-text" : "border-transparent"}`}>
-              <img ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(-p.id) ? s : new Set(s).add(-p.id))))} src={webp(p.thumb_url ?? p.url, "s", noLocal.has(-p.id))} onError={() => setNoLocal((s) => new Set(s).add(-p.id))} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
+              <img draggable={false} ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(-p.id) ? s : new Set(s).add(-p.id))))} src={webp(p.thumb_url ?? p.url, "s", noLocal.has(-p.id))} onError={() => setNoLocal((s) => new Set(s).add(-p.id))} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               <span className="sr-only">Afficher la vue {VIEW[p.view ?? "autre"]} {i + 1}</span>
             </button>
           ))}
@@ -114,11 +117,6 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
       )}
 
       <div className="flex flex-wrap gap-3 mt-3">
-        {mock && mode !== "3d" && (
-          <button type="button" className="btn btn-primary min-h-[44px] text-sm" onClick={() => setMaquette(true)}>
-            Voir en 3D et en couleurs
-          </button>
-        )}
         {model3d && mode !== "3d" && (
           <button type="button" className="btn btn-ghost min-h-[44px] text-sm" onClick={open3d}>Voir en 3D</button>
         )}
@@ -128,7 +126,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
       </div>
       {err && <p role="alert" className="text-sm text-warn mt-2">{err}</p>}
 
-      {cur && mode !== "3d" && (
+      {cur && !rotating && mode !== "3d" && (
         <p className="text-xs text-muted mt-2">
           {VIEW[cur.view ?? "autre"]} · Photo {cur.author ? `: ${cur.author}` : ""}, {cur.license}, via{" "}
           <a href={cur.source_url} className="underline" target="_blank" rel="noopener noreferrer">{cur.provider}</a>. Le coloris illustré peut différer du coloris sélectionné.

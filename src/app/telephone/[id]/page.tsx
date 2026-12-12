@@ -15,6 +15,7 @@ import { Gallery } from "@/components/Gallery";
 import { ShopLinks, UsedLinks } from "@/components/ShopLinks";
 import { swatches } from "@/lib/colors";
 import { cameraLayout } from "@/lib/camera-layout";
+import { phoneShape } from "@/lib/phone-shape";
 import { describe } from "@/components/KeySpecs";
 import { MoreSpecsButton } from "@/components/MoreSpecsButton";
 import { segmentOf } from "@/lib/chips";
@@ -193,11 +194,12 @@ export default async function Page({ params, searchParams }: Params) {
   const specs = specMap(specRows);
   const measured = specMap(specRows, "mesure");
   // Maquette 3D : seulement si les trois dimensions sont connues (sinon aucune proportion réelle à montrer).
-  const dimH = Number(specs.height_mm), dimW = Number(specs.width_mm), dimT = Number(specs.thickness_mm);
+  const shape = phoneShape(m.id, cameraLayout(m.id));
+  const [dimH, dimW, dimT] = shape.size ?? [Number(specs.height_mm), Number(specs.width_mm), Number(specs.thickness_mm)];
   const sw = swatches(specs.colors);
-  const layout3d = cameraLayout(m.id);
-  const mock3d = dimH > 0 && dimW > 0 && dimT > 0
-    ? { name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
+  const layout3d = shape.camera;
+  const mock3d = shape.supported && dimH > 0 && dimW > 0 && dimT > 0
+    ? { shape, name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
     : null;
   // Échéance de sécurité alignée sur celle qui a autorisé la publication (même date, même source).
   const support = displaySupportFor(id);
@@ -310,11 +312,17 @@ export default async function Page({ params, searchParams }: Params) {
   ];
 
 
+  const usedSearch = (
+    <div className="mt-4">
+      <UsedLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null} emphasis={currentBest === null} />
+    </div>
+  );
   const offersBody = (
     <>
+        {currentBest === null && usedSearch}
         <div className="grid md:grid-cols-3 gap-4 mt-4">
-            <OfferBlock title="Neuf" offers={offers} cond="neuf" today={today} />
-            <OfferBlock title="Reconditionné professionnel" offers={offers} cond="reconditionne" today={today} />
+            {(currentBest !== null || offers.some(o => o.condition === "neuf")) && <OfferBlock title="Neuf" offers={offers} cond="neuf" today={today} />}
+            {(currentBest !== null || offers.some(o => o.condition === "reconditionne")) && <OfferBlock title="Reconditionné professionnel" offers={offers} cond="reconditionne" today={today} />}
             <section className="bg-panel rounded-3xl p-5 cut-sm" aria-labelledby="b-occ">
               <h3 id="b-occ" className="display text-xl">Occasion entre particuliers</h3>
               <p className="tag mt-2">Estimation de marché, pas une offre</p>
@@ -335,12 +343,10 @@ export default async function Page({ params, searchParams }: Params) {
               )}
             </section>
           </div>
-          <div className="mt-4">
-            <UsedLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null} emphasis={!offers.some((o) => o.available)} />
-          </div>
+          {currentBest !== null && usedSearch}
           <div className="mt-4">
             <ShopLinks brand={m.brand_name} name={m.name} storageGb={sel?.storage_gb || null}
-              title={offers.some((o) => o.available) ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
+              title={currentBest !== null ? "Comparer les prix ailleurs" : "Voir les prix chez les vendeurs"} />
           </div>
       </>
   );
@@ -468,7 +474,7 @@ export default async function Page({ params, searchParams }: Params) {
             )}
           </div>
           <div className="mt-6 grid gap-3 max-w-lg">
-            <MoreSpecsButton target="offres" className="btn btn-primary min-h-[48px] w-full">Voir les offres →</MoreSpecsButton>
+            <MoreSpecsButton target={currentBest === null ? "occasion-liens" : "offres"} className="btn btn-primary min-h-[48px] w-full">Voir les offres →</MoreSpecsButton>
             <Favorite id={id} name={m.name}/>
             <CompareToggle id={id} name={m.name} className="text-base font-semibold px-4 py-2 min-h-[48px] border rounded-full w-full" />
           </div>

@@ -201,12 +201,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             <Opt key={p} href={q({ priorities: [answers.priorities[0], p] })} on={answers.priorities[1] === p}>{PRIO_SHORT[p]}</Opt>
           ))}
         </EditRow>
-        <EditRow label="Système" value={answers.os === "ios" ? "iPhone uniquement" : answers.os === "android" ? "Android uniquement" : answers.osPref === "ios" ? "Plutôt iPhone" : answers.osPref === "android" ? "Plutôt Android" : "Peu importe"}>
+        <EditRow label="Système" value={answers.os === "ios" ? "iPhone uniquement" : answers.os === "android" ? "Android uniquement" : "Peu importe"}>
           <Opt href={q({ os: "ios" })} on={answers.os === "ios"}>iPhone</Opt>
           <Opt href={q({ os: "android" })} on={answers.os === "android"}>Android</Opt>
-          <Opt href={q({ os: "any", osPref: "ios" })} on={answers.os === "any" && answers.osPref === "ios"}>Plutôt iPhone</Opt>
-          <Opt href={q({ os: "any", osPref: "android" })} on={answers.os === "any" && answers.osPref === "android"}>Plutôt Android</Opt>
-          <Opt href={q({ os: "any", osPref: null })} on={answers.os === "any" && !answers.osPref}>Peu importe</Opt>
+          <Opt href={q({ os: "any" })} on={answers.os === "any"}>Peu importe</Opt>
         </EditRow>
         <EditRow label="Usage" value={answers.usage === "leger" ? "Léger" : answers.usage === "moyen" ? "Régulier" : answers.usage === "intensif" ? "Intensif" : "Sans préférence"}>
           <Opt href={q({ usage: null })} on={!answers.usage}>Sans préférence</Opt>

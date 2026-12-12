@@ -90,7 +90,8 @@ describe("Priorités, état, marques", () => {
   it("iPhone, Android, plutôt iPhone, pas d'iPhone", () => {
     expect(say("un iPhone à 600 €").answers?.os).toBe("ios");
     expect(say("pas d'iPhone, 600 €").answers?.os).toBe("android");
-    expect(say("plutôt un iPhone, 600 €").answers).toMatchObject({ os: "any", osPref: "ios" });
+    expect(say("plutôt un iPhone, 600 €").answers).toMatchObject({ os: "ios" });
+    expect(say("plutôt Android, 600 €").answers?.os).toBe("android");
     expect(say("un Samsung ou un iPhone, 600 €").answers).toMatchObject({ os: "any", includeBrands: expect.arrayContaining(["samsung", "apple"]) });
   });
 

@@ -1,5 +1,5 @@
 import { admissibleEntries, normalizeAll, photoMask, profileFit, topChoices, rawMetric, USAGE_METRICS, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "./engine";
-import { OS_PREFERENCE_BONUS, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
+import { PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
 import { BUDGET_MAX } from "./money";
 import { keepYearsVerdict, securityDeadline } from "./support";
 import { PRIORITY_LABELS } from "./engine";
@@ -45,7 +45,6 @@ export function rankProfiles<T extends Profile>(pool: T[], a: Answers, today: Da
     let score = a.priorities.reduce((sum, p, k) => sum + weights[k] * value(p), 0);
     if (uses.length) score += USAGES_WEIGHT * uses.reduce((sum, p) => sum + value(p), 0) / uses.length;
     score += PROFILE_WEIGHT * profileFit(e, a, today).fit;
-    if (a.osPref === e.model.os) score += OS_PREFERENCE_BONUS;
     return { ...e.model, score, norms: Object.fromEntries(metrics.map(p => [p, scores.get(p)?.[i]])) };
   }).sort((x, y) => y.score - x.score);
 }
