@@ -3,11 +3,13 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import { NavLinks } from "@/components/NavLinks";
+import { LocalStats } from "@/components/LocalStats";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeaderSearch } from "@/components/HeaderSearch";
 import { themeInitScript } from "@/lib/theme";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { FavoritesPanel } from "@/components/FavoritesPanel";
 import { siteUrl } from "@/lib/site-config";
 
 // Polices intégrées au site (licence SIL OFL) : le build ne dépend plus du téléchargement depuis Google Fonts.
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://images.icecat.biz" />
       </head>
       <body className="premium min-h-screen flex flex-col">
+        {process.env.NODE_ENV === "development" && <LocalStats />}
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-secondary">
           Aller au contenu
         </a>
@@ -56,13 +59,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </defs>
         </svg>
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
+          <div className="pj-header mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-3 xl:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">
               <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
             </Link>
             <HeaderSearch />
             <NavLinks />
-            <ThemeToggle />
+            <div className="flex items-center shrink-0 gap-0 sm:gap-1">
+              <FavoritesPanel />
+              <ThemeToggle />
+            </div>
           </div>
         </header>
         <main id="contenu" className="flex-1">

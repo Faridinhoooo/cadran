@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { localCount } from "./LocalStats";
 import type { Answers, Condition, Priority, SizePref, Usage, UseCase } from "@/lib/engine";
 import { toParams } from "@/lib/answers";
 import { budgetInput, parseBudget } from "@/lib/money";
@@ -254,6 +255,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       includeBrands: s.includeBrands,
       excludeBrands: s.excludeBrands,
     };
+    if (process.env.NODE_ENV === "development") localCount({ kind: "quiz", budget: answers.budget, brands: answers.includeBrands ?? [] });
     router.push(`/resultats?${toParams(answers).toString()}`);
   }
 

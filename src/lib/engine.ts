@@ -301,7 +301,13 @@ export function photoMask(specsList: Record<string, unknown>[]): Set<PhotoKey> {
   return new Set(all.filter((k) => withData.every((s) => photoKnown(s).has(k))));
 }
 
-export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date, mask?: Set<PhotoKey>): number | null {
+export type TechnicalEntry = {
+  model: Pick<CandidateModel, "specs" | "measured" | "reviews" | "support" | "form_factor">;
+  config: Pick<ConfigLite, "ram_gb">;
+  total: number | null;
+};
+
+export function rawMetric(p: Priority, e: TechnicalEntry, answers: Answers, today: Date, mask?: Set<PhotoKey>): number | null {
   const s = e.model.specs;
   switch (p) {
     case "photo": {
@@ -389,11 +395,11 @@ export function rawMetric(p: Priority, e: Entry, answers: Answers, today: Date, 
       return water * 0.7 + drop * 0.3;
     }
     case "prix":
-      return -e.total;
+      return e.total === null ? null : -e.total;
   }
 }
 
-function normalizeAll(values: (number | null)[]): (number | null)[] {
+export function normalizeAll(values: (number | null)[]): (number | null)[] {
   const known = values.filter((v): v is number => v !== null);
   if (!known.length) return values.map(() => null);
   const min = Math.min(...known);
@@ -407,7 +413,7 @@ function normalizeAll(values: (number | null)[]): (number | null)[] {
  * Adéquation au profil (0 à 1) : taille d'écran, intensité d'usage, durée de conservation. Sert de critère
  * complémentaire aux priorités ; une donnée inconnue compte pour 0,5 (ni bonus ni pénalité).
  */
-export function profileFit(e: Entry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> } {
+export function profileFit(e: TechnicalEntry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> } {
   const s = e.model.specs;
   const parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> = {};
   const inch = num(s.screen_in);
@@ -424,7 +430,7 @@ export function profileFit(e: Entry, answers: Answers, today: Date): { fit: numb
     const a = sc === null ? 0.5 : sc / 100;
     const b = mah === null ? 0.5 : clamp01((mah - 4000) / 3000);
     parts.usage = (a + b) / 2;
-  } else if (answers.usage === "leger") {
+  } else if (answers.usage === "leger" && e.total !== null) {
     parts.usage = clamp01(1 - e.total / answers.budget);
   }
   if (answers.keepYears && !answers.priorities.includes("longevite")) {
@@ -438,7 +444,7 @@ export function profileFit(e: Entry, answers: Answers, today: Date): { fit: numb
     // Robustesse (étanchéité annoncée) et prix contenu. Indice inconnu : neutre.
     const w = waterDigit(s.ip);
     const robust = w === null ? 0.5 : w >= 7 ? 1 : w >= 5 ? 0.75 : w >= 4 ? 0.5 : 0.35;
-    parts.pour = (robust + clamp01(1 - e.total / answers.budget)) / 2;
+    parts.pour = e.total === null ? robust : (robust + clamp01(1 - e.total / answers.budget)) / 2;
   } else if (answers.forWho === "senior") {
     // Grand écran lisible et grosse batterie (moins de recharges à penser).
     const mah = num(s.battery_mah);
@@ -571,7 +577,7 @@ export function decisiveSentence(p: Priority, e: Entry, answers: Answers, today:
       const chip = typeof s.chip === "string" ? s.chip : null;
       const hz = num(s.refresh_hz);
       return chip
-        ? `Pour les jeux exigeants, sa puce ${chip} est parmi les plus puissantes des modèles admissibles${hz && hz >= 120 ? `, avec un écran ${hz} Hz` : ""}.`
+        ? `Pour les jeux, le classement tient compte de la puce ${chip}${hz && hz >= 120 ? ` et de l’écran ${hz} Hz` : ""}.`
         : "La puce de ce modèle n'est pas renseignée : ses performances en jeu n'ont pas pu être comparées.";
     }
     case "une_main": {

@@ -1,8 +1,9 @@
+import { Podium, PodiumCard } from "@/components/Podium";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { parseAnswers, toParams, withPatch } from "@/lib/answers";
-import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type Result, type VerifyCard } from "@/lib/engine";
+import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, meetsModelRequirements, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type Result, type VerifyCard } from "@/lib/engine";
 import { brands, candidates, catalogSummaries, marketFor, merchantSyncs, thumbnails, usedMarketOptions } from "@/lib/queries";
 import { dateTimeFr, euros, sourceLabel, storageLabel } from "@/lib/format";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
@@ -13,11 +14,16 @@ import { ChoicesSection, UsedMarketSection } from "@/components/Choices";
 import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
-import { shopLinks } from "@/lib/shop-links";
+import { shopLinks, usedLinks } from "@/lib/shop-links";
 import { budgetSearchLinks, catalogLeads } from "@/lib/pistes";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { keepYearsVerdict } from "@/lib/support";
 import { ShareButton } from "@/components/ShareButton";
+import { PhoneVisual } from "@/components/PhoneVisual";
+import { cardVisual } from "@/lib/visual";
+import { BudgetAdvice, GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
+import { previousAnswers, rankProfiles, unchangedNotice } from "@/lib/advice";
+import { displaySupportFor, pressReviewsFor, publicationSecurity, specMap, specsFor } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ton résultat", robots: { index: false, follow: true } };
@@ -117,16 +123,22 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const today = new Date();
   const models = candidates();
   const result = recommend(answers, models, today);
+  const catalog = catalogSummaries().filter(m => meetsModelRequirements(m, answers)
+    && (!answers.minStorage || m.storages.some(g => g >= answers.minStorage!)));
+  const pool = result.status === "aucun" ? leadPool(answers, catalog) : [];
+  const leads = personalizedLeads(answers, today, pool);
   const choices = topChoices(answers, models, today);
+  const before = previousAnswers(answers, sp.rangInitial);
+  const notice = !before ? undefined : choices.length
+    ? unchangedNotice(answers, choices.map(c => ({ id: c.model.id, norms: c.norms })), topChoices(before, models, today).map(c => c.model))
+    : unchangedNotice(answers, leads, personalizedLeads(before, today, pool));
   const brandNames = new Map(brands().map((b) => [b.id, b.name]));
-  // Cote d'occasion : seulement si l'occasion ou le reconditionné est accepté, ou si aucune offre vérifiée ne convient.
-  const chosen = new Set(choices.map((c) => c.model.id));
-  const used = answers.conditions.some((c) => c !== "neuf") || choices.length === 0
-    ? usedMarketOptions(answers.budget, today, (o) =>
-        !chosen.has(o.modelId) && (answers.os === "ios" ? o.os === "ios" : answers.os === "android" ? o.os !== "ios" : true)
-        && (!answers.minStorage || o.storageGb >= answers.minStorage)
-        && (!answers.includeBrands?.length || answers.includeBrands.some((b) => brandNames.get(b) === o.brand))
-        && !answers.excludeBrands?.some((b) => brandNames.get(b) === o.brand)).slice(0, 6)
+  const eligible = new Set(catalog.map(m => m.id));
+  for (const c of choices) eligible.delete(c.model.id);
+  for (const m of leads) eligible.delete(m.id);
+  const used = choices.length || leads.length || answers.conditions.includes("occasion")
+    ? usedMarketOptions(answers.budget, today, o => eligible.has(o.modelId)
+        && (!answers.minStorage || o.storageGb >= answers.minStorage)).slice(0, 3)
     : [];
   const q = (patch: Partial<Answers>) => withPatch(answers, patch);
 
@@ -152,8 +164,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
         </div>
       </div>
-      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} usedIphones={used.some((o) => o.os === "ios") ? [] : usedIphoneModels()} />}
-      <UsedMarketSection budget={answers.budget} options={used} />
+      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} notice={notice} />}
+      {leads.length > 0 && <CatalogPicks answers={answers} leads={leads} today={today} notice={notice} />}
+      <OccasionAdvice answers={answers} catalog={catalog} picks={choices.length ? choices.map(c => c.model) : leads} used={used} />
+      <BudgetAdvice a={answers} models={models} today={today} />
     <div className="mt-12 grid lg:grid-cols-[340px_1fr] gap-8 items-start">
       <aside id="reponses" aria-label="Tes réponses" className="bg-panel border border-line rounded-3xl overflow-hidden lg:sticky lg:top-20 order-2 lg:order-none scroll-mt-24 divide-y divide-line">
         <div className="px-4 pt-4 pb-3 flex items-baseline justify-between gap-3">
@@ -293,7 +307,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </div>
           </details>
         ) : (
-          <WhereToLook answers={answers} result={result} brandName={(id) => brandNames.get(id) ?? id} q={q} />
+          <WhereToLook hasLeads={leads.length > 0} answers={answers} result={result} brandName={(id) => brandNames.get(id) ?? id} q={q} />
         )}
         {(() => {
           const g = [...GUIDE_BUDGETS].reverse().find((b) => b <= answers.budget) ?? GUIDE_BUDGETS[0];
@@ -304,7 +318,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </p>
           );
         })()}
-        <ElsewhereSection answers={answers} general={result.status === "ok"} />
+        {!choices.length && !leads.length && <ElsewhereSection catalog={catalog} answers={answers} general={result.status === "ok"} />}
         <FunnelDetails f={result.funnel} />
         <DataFreshness />
       </div>
@@ -414,13 +428,10 @@ function DataFreshness() {
  * prix ancien) : leur dernier prix connu passe sous le budget. Ils ne sont pas classés comme des offres ; on renvoie vers
  * les vendeurs pour vérifier. Plus un lien de recherche générale pour les marques sans aucun prix relevé.
  */
-function ElsewhereSection({ answers, general }: { answers: Answers; general: boolean }) {
+function ElsewhereSection({ answers, general, catalog }: { answers: Answers; general: boolean; catalog: ReturnType<typeof catalogSummaries> }) {
   const thumbs = thumbnails();
-  const models = catalogSummaries()
+  const models = catalog
     .filter((m) => m.minNew === null && m.minRefurb === null && m.priceNote && m.priceNote.price <= answers.budget)
-    .filter((m) => answers.os === "any" || m.os === answers.os)
-    .filter((m) => !answers.includeBrands?.length || answers.includeBrands.includes(m.brand_id))
-    .filter((m) => !answers.excludeBrands?.includes(m.brand_id))
     .sort((a, b) => (b.priceNote!.price - a.priceNote!.price))
     .slice(0, 4);
   const os = answers.os === "ios" ? "iPhone" : answers.os === "android" ? "smartphone Android" : "smartphone";
@@ -463,56 +474,136 @@ function ElsewhereSection({ answers, general }: { answers: Answers; general: boo
   );
 }
 
-/** iPhone « classiques » récents (hors Pro, Plus, Air) du catalogue, du plus ancien au plus récent : les plus abordables en occasion. */
-function usedIphoneModels(): string[] {
-  return catalogSummaries()
-    .filter((m) => m.brand_id === "apple" && /^iPhone \d+e?$/.test(m.name) && (m.release_date ?? "") >= "2023")
-    .sort((a, b) => (a.release_date ?? "").localeCompare(b.release_date ?? ""))
-    .slice(0, 3)
-    .map((m) => m.name);
+function OccasionAdvice({ answers, catalog, picks, used }: {
+  answers: Answers;
+  catalog: ReturnType<typeof catalogSummaries>;
+  picks: { id: string; name: string; brand_name: string }[];
+  used: ReturnType<typeof usedMarketOptions>;
+}) {
+  if (!picks.length && !used.length) return null;
+  const alreadyUsed = answers.conditions.includes("occasion");
+  // Exemple de recherche demandé pour ce budget, sans lui attribuer un prix de marché.
+  const example = answers.budget >= 350 && answers.budget <= 400
+    ? catalog.find(m => m.name === "iPhone 14" && m.brand_id === "apple") : undefined;
+  const target = example ?? picks[0];
+  const search = target && usedLinks(target.brand_name, target.name, answers.minStorage, answers.budget).find(l => l.id === "leboncoin");
+  return (
+    <details className="my-6 rounded-3xl border border-line bg-panel px-5 sm:px-6">
+      <summary className="cursor-pointer py-5 font-bold">
+        {alreadyUsed ? "Acheter d’occasion sur Leboncoin" : "Et si tu regardais l’occasion ?"}{" "}
+        <span className="text-sm font-normal text-muted">Un modèle plus puissant peut entrer dans tes {euros(answers.budget)}.</span>
+      </summary>
+      <div className="pb-5 text-sm grid gap-3">
+        <p>Un ancien haut de gamme peut offrir plus de puissance pour le même budget. En contrepartie, la batterie peut être usée et le suivi logiciel plus court.</p>
+        <p className="text-muted">Sur Leboncoin, regarde qui vend. Entre particuliers, la <a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11094">garantie légale de conformité</a> ne s’applique pas. Demande la facture, vérifie l’état de la batterie et teste le téléphone avant de payer.</p>
+        {target && search && (
+          <div>
+            <a className="btn btn-ghost min-h-[44px] text-sm !whitespace-normal" href={search.url} target="_blank" rel="noopener noreferrer nofollow">
+              Chercher le {target.name} sur Leboncoin ↗
+            </a>
+            <p className="mt-2 text-xs text-muted">Recherche plafonnée à {euros(answers.budget)}. Aucune annonce vérifiée par PickJust. Vérifie le prix total avec les frais.</p>
+          </div>
+        )}
+        {!alreadyUsed && <Link className="underline min-h-[44px] py-3" href={`/resultats?${withPatch(answers, { conditions: [...answers.conditions, "occasion"] })}`}>Inclure l’occasion dans mes résultats</Link>}
+        <UsedMarketSection budget={answers.budget} options={used} />
+      </div>
+    </details>
+  );
 }
 
-/**
- * Aucune offre vérifiée ne convient : au lieu d'un écran vide, où chercher. Recherches déjà filtrées sur le budget,
- * puis des modèles du catalogue de la gamme correspondante. Aucun prix n'est attribué à un modèle sans relevé.
- */
-function WhereToLook({ answers, result, brandName, q }: {
+function leadPool(a: Answers, catalog: ReturnType<typeof catalogSummaries>) {
+  const pub = publicationSecurity();
+  return catalogLeads(catalog, a, Infinity).map(m => ({
+    ...m, support: displaySupportFor(m.id, pub), reviews: pressReviewsFor(m.id),
+    measured: specMap(specsFor(m.id), "mesure"),
+  }));
+}
+
+function personalizedLeads(a: Answers, today: Date, pool: ReturnType<typeof leadPool>) {
+  return rankProfiles(pool, a, today).slice(0, 3);
+}
+
+function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; leads: ReturnType<typeof personalizedLeads>; today: Date; notice?: string }) {
+  const conditions = answers.conditions;
+  return (
+    <section aria-labelledby="pistes" className="mb-10">
+      <p className="eyebrow">Budget maximum · {euros(answers.budget)}</p>
+      <h2 id="pistes" className="display text-3xl sm:text-4xl mt-2">
+        {leads.length === 1 ? "Notre piste" : <>Nos <span className="text-red">{leads.length} pistes</span></>} pour toi
+      </h2>
+      <p className="mt-3 text-muted max-w-3xl">
+        Aucune offre vérifiée à {euros(answers.budget)} ou moins ne correspond à ta recherche.
+        Ces modèles respectent tes critères obligatoires. Leur gamme est estimée d’après leur puce.
+        <strong className="text-text"> Leur prix reste à vérifier.</strong>
+        {answers.priorities.includes("prix") && " Sans tarif connu, impossible de les classer par prix."}
+      </p>
+      <div className="mt-4"><Priorities a={answers} notice={notice} /></div>
+      <GamingAdvice a={answers} models={leads} unpriced />
+      <Podium count={leads.length}>
+        {leads.map((m, i) => {
+          const seg = segmentOf(m.specs);
+          const screen = m.specs.screen_in;
+          const links = [
+            ...shopLinks(m.brand_name, m.name).filter((l) => conditions.includes("neuf") && (l.id === "google" || l.id === "idealo")),
+            ...usedLinks(m.brand_name, m.name, null, answers.budget).filter((l) =>
+              conditions.includes(l.id === "backmarket" ? "reconditionne" : "occasion")),
+          ];
+          return (
+            <PodiumCard key={m.id} count={leads.length} index={i} model={m}>
+              <Link href={`/telephone/${m.id}`} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${i === 0 ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
+                <PhoneVisual visual={cardVisual(m.thumb, m.form_factor, m.brand_id, m.id)} alt={m.name} className="w-full h-full" stage bare caption={false} eager />
+              </Link>
+              <div className="text-center">
+                <h3 className={i === 0 ? "display text-3xl sm:text-4xl leading-tight" : "font-extrabold text-2xl leading-tight"}>
+                  <Link href={`/telephone/${m.id}`} className="hover:underline">{m.name}</Link>
+                </h3>
+                <p className="text-sm text-muted mt-1">
+                  {[seg && SEGMENT_LABELS[seg], typeof screen === "number" && screen.toLocaleString("fr-FR") + "″"].filter(Boolean).join(" · ")}
+                </p>
+                <span className="tag text-muted mt-2">Prix à vérifier</span>
+              </div>
+              <Tradeoffs a={answers} model={m} norms={m.norms} today={today} unpriced />
+              <Link href={`/telephone/${m.id}`} className={`btn mt-auto min-h-[44px] text-sm ${i === 0 ? "btn-primary" : "btn-ghost"}`}>Voir la fiche<span className="sr-only"> du {m.name}</span></Link>
+              <details className="border-t border-line">
+                <summary className="cursor-pointer pt-3 min-h-[44px] text-sm font-semibold">
+                  Vérifier le prix<span className="sr-only"> du {m.name}</span> chez les vendeurs
+                </summary>
+                {links.map((l) => (
+                  <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer nofollow"
+                    className="block text-sm py-3 hover:underline">
+                    {l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span>
+                  </a>
+                ))}
+              </details>
+            </PodiumCard>
+          );
+        })}
+      </Podium>
+      <Link href="/catalogue" className="inline-block mt-4 text-sm font-bold hover:underline">
+        Voir tout le catalogue <span aria-hidden>→</span>
+      </Link>
+    </section>
+  );
+}
+
+function WhereToLook({ answers, result, brandName, q, hasLeads }: {
   answers: Answers;
   result: Extract<Result, { status: "aucun" }>;
   brandName: (id: string) => string;
   q: (patch: Partial<Answers>) => string;
+  hasLeads: boolean;
 }) {
   const links = budgetSearchLinks(answers, brandName);
-  const thumbs = thumbnails();
-  const leads = catalogLeads(catalogSummaries(), answers);
   const budgetBlock = result.blockers.find((b) => b.criterion === "budget");
   const others = result.blockers.filter((b) => b.criterion !== "budget");
   return (
-    <section aria-labelledby="ou-chercher" className="grid gap-6">
-      <div className="pj-card !transform-none p-6 sm:p-8">
-        <p className="eyebrow">Ton budget : {euros(answers.budget)}</p>
-        <h2 id="ou-chercher" className="display text-3xl sm:text-4xl mt-2">
-          Pas encore d&apos;offre vérifiée sous {euros(answers.budget)}, <span className="pj-fade-text">mais voici où chercher.</span>
-        </h2>
-        <p className="text-muted mt-3 max-w-3xl">
-          {result.reason === "donnees"
-            ? "PickJust n'a pas encore assez de prix récents pour cette recherche. "
-            : budgetBlock ? `${budgetBlock.message} ` : ""}
-          Ces recherches s&apos;ouvrent chez les vendeurs, déjà réglées sur ton budget quand le site le permet. Liens neutres : PickJust ne touche rien.
-        </p>
-        {links.length > 0 && (
-          <ul className="grid sm:grid-cols-2 gap-3 mt-6">
-            {links.map((l) => (
-              <li key={l.id}>
-                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
-                  className="card-link group flex flex-col justify-between h-full min-h-[84px] bg-panel-2 rounded-2xl px-5 py-4">
-                  <span className="font-bold text-lg group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span></span>
-                  <span className="text-sm text-muted mt-1">{l.hint}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+    <section aria-labelledby="ou-chercher" className="bg-panel border border-line rounded-3xl p-5 sm:p-6">
+      <h2 id="ou-chercher" className="display text-xl sm:text-2xl">
+        {hasLeads ? "Élargir ta recherche" : `Aucune offre vérifiée à ${euros(answers.budget)} ou moins pour tes critères`}
+      </h2>
+      {result.reason === "donnees" ? (
+        <p className="text-muted mt-2">PickJust n’a pas encore assez de prix récents pour cette recherche.</p>
+      ) : budgetBlock && <p className="text-muted mt-2">{budgetBlock.message}</p>}
         {others.length > 0 && (
           <ul className="mt-6 grid gap-3">
             {others.map((b) => (
@@ -525,39 +616,22 @@ function WhereToLook({ answers, result, brandName, q }: {
             ))}
           </ul>
         )}
-      </div>
-
-      {leads.length > 0 && (
-        <div className="grid gap-4">
-          <div>
-            <h3 className="display text-xl sm:text-2xl">Des pistes dans le catalogue</h3>
-            <p className="text-sm text-muted mt-1 max-w-3xl">
-              Modèles de la gamme qui correspond à ton budget (classés d&apos;après leur puce) et qui respectent tes critères.
-              PickJust n&apos;a pas encore relevé leur prix : compare-le chez les vendeurs avant d&apos;acheter.
-            </p>
-          </div>
-          <ul className="grid md:grid-cols-2 gap-4">
-            {leads.map((m) => {
-              const seg = segmentOf(m.specs);
-              return (
-                <li key={m.id} className="bg-panel/70 border border-line rounded-3xl p-4 grid grid-cols-[88px_1fr] gap-4">
-                  <Thumb media={thumbs.get(m.id) ?? null} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} size={88} />
-                  <div className="min-w-0">
-                    <h4 className="font-extrabold text-lg leading-tight"><Link href={`/telephone/${m.id}`} className="hover:text-red">{m.name}</Link></h4>
-                    <p className="mt-1.5 flex flex-wrap gap-1.5">
-                      {seg && <span className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold">{SEGMENT_LABELS[seg]}</span>}
-                      <span className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold text-muted">Prix non relevé par PickJust</span>
-                    </p>
-                    <div className="mt-2"><ShopLinks compact title="Voir les prix" brand={m.brand_name} name={m.name} /></div>
-                  </div>
-                </li>
-              );
-            })}
+      {links.length > 0 && (
+        <details open={!hasLeads} className="mt-4">
+          <summary className="cursor-pointer font-semibold min-h-[44px] py-2">Recherches générales chez les vendeurs</summary>
+          <p className="text-sm text-muted">Le budget est appliqué quand le site le permet. PickJust ne touche aucune commission sur ces liens.</p>
+          <ul className="grid sm:grid-cols-2 gap-3 mt-6">
+            {links.map((l) => (
+              <li key={l.id}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
+                  className="card-link group flex flex-col justify-between h-full min-h-[84px] bg-panel-2 rounded-2xl px-5 py-4">
+                  <span className="font-bold text-lg group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span></span>
+                  <span className="text-sm text-muted mt-1">{l.hint}</span>
+                </a>
+              </li>
+            ))}
           </ul>
-          <Link href={`/catalogue?segment=${answers.budget < 400 ? "entree" : "milieu"}`} className="link-arrow text-sm font-semibold justify-self-start">
-            Tous les modèles {answers.budget < 400 ? "d'entrée" : "de milieu"} de gamme du catalogue
-          </Link>
-        </div>
+        </details>
       )}
     </section>
   );

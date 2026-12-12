@@ -1,11 +1,11 @@
-import {Favorite} from "@/components/StudioControls";
+import { Podium, PodiumCard } from "@/components/Podium";
 import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
 import { CONDITION_LABELS, waterDigit } from "@/lib/engine";
 import { dateFr, euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
-import { securityDeadline, keepYearsVerdict } from "@/lib/support";
+import { GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
 import { ShopLinks } from "@/components/ShopLinks";
@@ -56,7 +56,7 @@ function Gauge({ value, label, detail, from, to }: { value: number; label: strin
 }
 
 /** Compléments liés au profil précisé (usage, taille, stockage, durée) : seulement ce que la personne a demandé. */
-function profileNotes(c: Choice, answers: Answers, s: Scales, today: Date): string[] {
+function profileNotes(c: Choice, answers: Answers, s: Scales): string[] {
   const sp = c.model.specs;
   const out: string[] = [];
   const mah = num(sp.battery_mah), score = num(sp.chip_score), inch = num(sp.screen_in);
@@ -81,7 +81,6 @@ function profileNotes(c: Choice, answers: Answers, s: Scales, today: Date): stri
     if (bits.length) out.push(`Pour un proche âgé : ${bits.join(" et ")}.`);
   }
   if (answers.minStorage && c.config.storage_gb >= answers.minStorage) out.push(`${storageLabel(c.config.storage_gb)} de stockage, pour ton minimum de ${storageLabel(answers.minStorage)}.`);
-  if (answers.keepYears && answers.priorities[0] !== "longevite") out.push(keepYearsVerdict(answers.keepYears, securityDeadline(c.model.support, today)).text);
   if (c.total !== null) {
     const left = Math.round((answers.budget - c.total) * 100) / 100;
     if (left > 0) out.push(`${euros(left)} sous ton budget, frais inclus.`);
@@ -99,31 +98,6 @@ export function ficheHref(c: Choice): string {
 export function compareHref(choices: Choice[], answers: Answers): string {
   const ids = choices.map((c) => [c.model.id, c.config.storage_gb, c.offer.condition].join(":")).join(",");
   return `/comparer?ids=${ids}&${toParams(answers)}`;
-}
-
-/** Aucun iPhone vérifié dans le budget : renvoi mis en avant vers le reconditionné et l'occasion, filtrés sur le budget. */
-function UsedIphoneOption({ budget, models }: { budget: number; models: string[] }) {
-  return (
-    <aside aria-labelledby="option-iphone" className="rounded-3xl border border-line bg-panel p-5 sm:p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="option-iphone" className="display text-xl sm:text-2xl">Un iPhone en reconditionné ou d&apos;occasion&nbsp;?</h3>
-        <span className="tag text-muted">Jusqu&apos;à {euros(budget)}</span>
-      </div>
-      <p className="text-sm text-muted mt-1 max-w-3xl">
-        PickJust n&apos;a pas encore de prix vérifié pour un iPhone sous {euros(budget)}. En reconditionné (garanti) ou d&apos;occasion,
-        ces modèles entrent souvent dans ton budget : les recherches ci-dessous sont déjà filtrées.
-      </p>
-      <ul className="grid sm:grid-cols-3 gap-3 mt-4">
-        {models.map((name) => (
-          <li key={name} className="bg-panel-2 rounded-2xl p-4 grid gap-2">
-            <p className="font-extrabold text-lg">{name}</p>
-            <UsedLinks brand="Apple" name={name} budget={budget} />
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-muted mt-3">Prix non vérifiés par PickJust. Vérifie l&apos;état de la batterie, la garantie et que l&apos;iPhone n&apos;est pas bloqué (iCloud) avant d&apos;acheter.</p>
-    </aside>
-  );
 }
 
 /**
@@ -178,16 +152,16 @@ function UsedLinks({ brand, name, storage, budget }: { brand: string; name: stri
 /** Repères chiffrés courts, sans jugement : ce que la fiche publie. */
 function highlights(c: Choice, answers: Answers): string[] {
   const sp = c.model.specs;
-  const game = num(sp.chip_gaming), score = num(sp.chip_score), hz = num(sp.refresh_hz), mah = num(sp.battery_mah), g = num(sp.weight_g), inch = num(sp.screen_in);
+  const score = num(sp.chip_score), hz = num(sp.refresh_hz), mah = num(sp.battery_mah), g = num(sp.weight_g), inch = num(sp.screen_in);
   return [
-    answers.priorities[0] === "jeux" && game !== null ? `Jeux ${game}/100` : score !== null ? `Puissance ${score}/100` : null,
+    !answers.priorities.includes("jeux") && score !== null ? `Puissance ${score}/100` : null,
     inch !== null ? `${dec(inch)}″${hz ? ` · ${hz} Hz` : ""}` : null,
     mah !== null ? `${mah.toLocaleString("fr-FR")} mAh` : null,
     g !== null ? `${g} g` : null,
   ].filter((x): x is string => !!x);
 }
 
-export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIphones = [] }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; usedIphones?: string[] }) {
+export function ChoicesSection({ choices, answers, scales, thumbs, today, notice }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; notice?: string }) {
   const lowest=Math.min(...choices.map(c=>c.total??Infinity));
   const ex = explainChoices(choices, answers, today);
   return (
@@ -204,14 +178,16 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
           ) : null}
         </div>
         <div className="mt-2 text-muted"><ProfileSummary answers={answers} /></div>
+        <div className="mt-3"><Priorities a={answers} notice={notice} /></div>
+        <GamingAdvice a={answers} models={choices.map(c => c.model)} />
         {ex.shared && <p className="mt-2 text-sm text-muted"><span className="font-semibold text-text">Point commun :</span> {ex.shared}</p>}
       </div>
-      <ol className={`grid gap-5 items-stretch ${choices.length === 3 ? "lg:grid-cols-[1fr_1.22fr_1fr]" : choices.length === 2 ? "lg:grid-cols-[1.15fr_1fr]" : "max-w-xl"}`}>
+      <Podium count={choices.length}>
         {choices.map((c, i) => {
           const sp = c.model.specs;
           const first = i === 0;
           const margin=c.total!==null?Math.round((answers.budget-c.total)*100)/100:null;
-          const role=first?"Notre meilleur choix":c.total===lowest && choices.every(v=>v.total!==null) && lowest<(choices[0].total??Infinity)?"Le prix le plus bas":c.diversity?"Option "+(c.diversity==="ios"?"iPhone":"Android"):"Autre option";
+          const cheapest = !first && c.total === lowest && choices.every(v => v.total !== null) && lowest < (choices[0].total ?? Infinity);
           const chip = normalizeChip(sp.chip) ?? (typeof sp.chip === "string" ? sp.chip : null);
           const tier = num(sp.chip_tier);
           const score = num(sp.chip_score);
@@ -221,16 +197,8 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
           const href = ficheHref(c);
           const item = ex.items[i];
           const chips = highlights(c, answers);
-          // Podium : N°2 à gauche, N°1 au centre (plus haut), N°3 à droite.
-          const order = choices.length === 3 ? (first ? "lg:order-2" : i === 1 ? "lg:order-1 lg:mt-12" : "lg:order-3 lg:mt-12") : first ? "" : "lg:mt-12";
           return (
-            <li key={c.model.id} data-brand={c.model.brand_id} className={`pj-pick relative rounded-3xl border flex flex-col ${order} ${first ? "pj-best" : ""}`}>
-              <div className={`grid gap-4 ${first ? "p-5 sm:p-6" : "p-5"}`}>
-                <div className="flex items-center justify-between gap-2">
-                  <p className="pj-rank"><span>{first?"★":i+1}</span>{role}</p>
-                  <Favorite compact id={c.model.id} name={c.model.name}/>
-                </div>
-
+            <PodiumCard key={c.model.id} count={choices.length} index={i} model={c.model}>
                 <Link href={href} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${first ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
                   <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage bare caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
                 </Link>
@@ -239,6 +207,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                   <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
                   <p className="text-sm text-muted mt-1">{c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier"} · {CONDITION_LABELS[c.offer.condition]}</p>
                   <div className="mt-2 flex justify-center"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} /></div>
+                  {cheapest && <p className="text-sm font-semibold">Le prix le plus bas du podium</p>}
                   {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}
                 </div>
 
@@ -256,7 +225,8 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                     </p>
                   )}
                   <p className={`font-semibold leading-snug ${first ? "text-[1.05rem]" : ""}`}>{item.lead}</p>
-                  {item.tradeoff && <p className="pj-limit"><strong>Compromis</strong> · {item.tradeoff}</p>}
+                  <Tradeoffs a={answers} model={c.model} norms={c.norms} today={today} />
+                  {item.tradeoff && !item.tradeoff.startsWith("moins bien placé") && !item.tradeoff.startsWith("le critère") && <p className="pj-limit"><strong>Compromis</strong> · {item.tradeoff}</p>}
                   {(item.versus||item.press||item.limit)&&<details className="pj-reasons"><summary>Pourquoi ce classement ?</summary><ul className="grid gap-1.5 text-sm text-muted leading-snug">
                     {item.versus && <li><span className="font-semibold text-text/80">{first ? "Face au N°2" : "Face au N°1"} · </span>{item.versus}</li>}
                     {item.press && <li><span className="font-semibold text-text/80">Tests publiés · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</li>}
@@ -269,21 +239,13 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                     {c.total !== null ? `Voir l'offre chez ${c.offer.seller}` : `Vérifier chez ${c.offer.seller}`}<span className="sr-only"> ({storageLabel(c.config.storage_gb)}, nouvel onglet)</span>
                   </a>
                   <Link href={href} className="btn btn-ghost min-h-[44px] text-sm">Voir la fiche</Link>
-                  {c.offer.condition === "neuf" && (
-                    <div className="rounded-2xl bg-panel-2 p-3 mt-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-muted mb-2">Moins cher en reconditionné ou d&apos;occasion</p>
-                      <UsedLinks brand={c.model.brand_name} name={c.model.name} storage={c.config.storage_gb || null} budget={answers.budget} />
-                    </div>
-                  )}
                 </div>
-              </div>
-
-              <details className="group mx-5 mb-4 mt-auto border-t border-line pt-3">
+              <details className="group mt-auto border-t border-line pt-3">
                 <summary className="cursor-pointer list-none min-h-[44px] flex items-center justify-between text-sm font-semibold text-muted hover:text-text">
                   Voir les détails <span aria-hidden className="group-open:rotate-180 transition-transform">▾</span>
                 </summary>
                 {(() => {
-                  const notes = profileNotes(c, answers, scales, today);
+                  const notes = profileNotes(c, answers, scales);
                   return notes.length ? (
                     <div className="mt-2 border-l-2 border-line pl-3">
                       <p className="text-xs font-extrabold uppercase tracking-wider text-muted">Pour ton profil</p>
@@ -325,13 +287,10 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                 </dl>
                 <div className="mt-3"><ShopLinks compact title="Ailleurs" brand={c.model.brand_name} name={c.model.name} storageGb={c.config.storage_gb || null} /></div>
               </details>
-            </li>
+            </PodiumCard>
           );
         })}
-      </ol>
-      {answers.os !== "android" && !choices.some((c) => c.model.os === "ios") && usedIphones.length > 0 && (
-        <UsedIphoneOption budget={answers.budget} models={usedIphones} />
-      )}
+      </Podium>
       <p className="text-xs text-muted">
         Jauges : position du modèle entre le moins et le plus performant des smartphones du catalogue PickJust (hors téléphones gaming).
         Puissance : indice PickJust de 0 à 100, calculé d&apos;après les scores AnTuTu publiés par des tests gratuits (garumax, 91mobiles), avec un indice jeux séparé tiré de la partie graphique. Batterie : capacité annoncée par le fabricant, pas une mesure d&apos;autonomie.

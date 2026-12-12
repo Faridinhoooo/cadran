@@ -7,7 +7,7 @@ type Saved=Record<string,string>;
 function read():Saved{
   try{const data=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.fromEntries(Object.entries(data).filter(([id,n])=>/^[a-z0-9-]+$/.test(id)&&typeof n==="string")) as Saved}catch{return {}}
 }
-function useSaved(){
+export function useSaved(){
   const [values,set]=useState<Saved>({});
   useEffect(()=>{const refresh=()=>set(read());refresh();window.addEventListener(event,refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener(event,refresh);window.removeEventListener("storage",refresh)}},[]);
   return values;
@@ -18,7 +18,11 @@ export function Favorite({id,name,compact=false}:{id:string;name:string;compact?
   function toggle(){
     const values=read();
     if(values[id])delete values[id];else values[id]=name;
-    try{localStorage.setItem(KEY,JSON.stringify(values));window.dispatchEvent(new Event(event));setError(false)}catch{setError(true)}
+    try{
+      localStorage.setItem(KEY,JSON.stringify(values));
+      window.dispatchEvent(new CustomEvent(event,{detail:{name,added:!!values[id]}}));
+      setError(false);
+    }catch{setError(true)}
   }
   const label=(on?"Retirer des favoris · ":"Ajouter aux favoris · ")+name;
   return <><button type="button" className={"pj-fav "+(compact?"mini":"")} onClick={toggle} aria-pressed={on} aria-label={label} title={label}>
