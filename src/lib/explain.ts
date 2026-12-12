@@ -274,7 +274,7 @@ function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers,
     const extra = minus(fa, fb);
     const ta = tier(a), tb = tier(b);
     const chipEdge = ta !== null && tb !== null && ta > tb;
-    if (extra.length) bits.push(`Contrairement ${le(b.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")}, il offre ${joinFr(extra.map((f) => f.label))}.`);
+    if (extra.length) bits.push(`Parmi ses atouts photo, on retrouve ${joinFr(extra.map((f) => f.label))}.`);
     else bits.push(chipEdge ? `Équipement photo équivalent à celui ${le(b.model.name).replace(/^le /, "du ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} sur les critères publiés pour les deux.` : "Nos données ne permettent pas de départager leur qualité photo.");
     if (unknown.length) bits.push(`Non compté dans le classement, faute de donnée publiée pour ${le(b.model.name)} : ${joinFr(unknown.map((f) => f.label))}.`);
     const ra = reviewLevel(a, "photo"), rb = reviewLevel(b, "photo");
@@ -355,7 +355,7 @@ function tradeoff(p0: Priority, c: Choice, answers: Answers, today: Date): strin
   if (second && c.norms && c.norms[second] === null) return `le critère « ${PRIORITY_LABELS_SHORT[second]} » n'a pas pu être évalué faute de donnée publiée.`;
   if (second && c.norms && (c.norms[second] ?? 1) < 0.5) return `moins bien placé que d'autres pour ${PRIORITY_LABELS_SHORT[second]}.`;
   const d = sec(c, today);
-  if (p0 !== "longevite" && d.state === "inconnue" && !d.announcedYears) return "aucune durée de correctifs de sécurité publiée par le fabricant.";
+  if (p0 !== "longevite" && d.state === "inconnue" && !d.announcedYears) return "durée restante des correctifs de sécurité à confirmer.";
   if (p0 !== "longevite" && (d.state === "periode_terminee" || d.state === "support_termine")) return "sa période de correctifs de sécurité est terminée.";
   const g = num(s.weight_g);
   if (p0 !== "une_main" && g !== null && g >= 215) return `plutôt lourd (${dec(g)} g).`;
@@ -434,8 +434,8 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
       // Le N°1 : ce qui le distingue est dit dans la comparaison au N°2, pas deux fois.
       lead = i === 0 && n >= 2 ? ""
         : own.length
-        ? `En plus, il offre ${joinFr(own.map((f) => f.label))} (caractéristiques annoncées).`
-        : i > 0 && tiedOnPriority("photo", c, choices[0], today) ? "Pour la photo, même équipement annoncé que le N°1." : "";
+        ? `Sa fiche mentionne aussi ${joinFr(own.map((f) => f.label))}.`
+        : i > 0 && tiedOnPriority("photo", c, choices[0], today) ? "Les caractéristiques photo communes ne suffisent pas à le départager du N°1." : "";
     }
     if (p0 === "longevite" && shared) lead = "";
 

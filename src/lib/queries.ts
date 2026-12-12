@@ -1,4 +1,6 @@
 import "server-only";
+import { videoSources } from "./galaxy";
+import { video4k60 } from "./engine";
 import { getDb } from "./db";
 import { excludedBrands, excludedSql, isExcludedBrand } from "./brand-policy";
 import { cardVisual } from "./visual";
@@ -120,7 +122,13 @@ export function getBrand(id: string) {
 }
 
 export function specsFor(id: string): SpecRow[] {
-  return rows<SpecRow>("SELECT key, value, kind, source_name, source_url, checked_at, level FROM specs WHERE model_id=?", id);
+  const list = rows<SpecRow>("SELECT key, value, kind, source_name, source_url, checked_at, level FROM specs WHERE model_id=?", id);
+  const extra = Object.hasOwn(videoSources, id) && videoSources[id];
+  if (!extra || video4k60(specMap(list))) return list;
+  return [...list.filter(s => s.kind !== "annonce" || s.key !== "video"), {
+    key: "video", value: JSON.stringify(extra.video), kind: "annonce", level: "editorial",
+    source_name: extra.source, source_url: extra.url, checked_at: "2026-12-12",
+  }];
 }
 
 export function specMap(list: SpecRow[], kind: "annonce" | "mesure" = "annonce"): Record<string, unknown> {
@@ -365,6 +373,10 @@ export function catalogSummaries(): ModelSummary[] {
       r[s.key] = JSON.parse(s.value);
       reliable.set(s.model_id, r);
     }
+  }
+  for (const [id, extra] of Object.entries(videoSources)) {
+    const model = specs.get(id);
+    if (model && !video4k60(model)) model.video = extra.video;
   }
   const cutoff = new Date(Date.now() - 7 * 864e5).toISOString();
   const fresh = new Set(rows<{ model_id: string }>(`SELECT DISTINCT c.model_id FROM offers o JOIN configs c ON c.id=o.config_id

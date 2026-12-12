@@ -286,7 +286,7 @@ export function photoKnown(s: Record<string, unknown>): Set<PhotoKey> {
   if (num(s.optical_zoom) !== null || cams) k.add("zoom");
   if (typeof s.ois === "boolean") k.add("ois");
   if (cams) k.add("uw");
-  if (typeof s.video === "string" && s.video.trim() !== "") k.add("v60");
+  if (rates4k(s).length) k.add("v60");
   if (num(s.chip_tier) !== null) k.add("chip");
   return k;
 }
@@ -471,11 +471,15 @@ export interface ScoreParts {
 }
 
 /** Vidéo 4K à 60 images par seconde ou plus, annoncée (« 4K à 30/60 fps », « 4K jusqu'à 120 i/s »). */
-export function video4k60(specs: Record<string, unknown>): boolean {
+function rates4k(specs: Record<string, unknown>): number[] {
   const v = typeof specs.video === "string" ? specs.video : "";
-  const seg = v.match(/4K[^;]*/i)?.[0] ?? "";
-  const rates = [...seg.matchAll(/(\d+)\s*(?:fps|ips|i\/s|images)/gi)].map((m) => Number(m[1]));
-  return rates.some((r) => r >= 60);
+  return v.split(/(?=\b(?:[248]K|1080p|720p|Full HD|FHD|HD)\b)|;/i)
+    .filter(segment => /^4K\b/i.test(segment))
+    .flatMap(segment => [...segment.matchAll(/(\d+)\s*(?:fps|ips|i\/s|images)/gi)].map(m => Number(m[1])));
+}
+
+export function video4k60(specs: Record<string, unknown>): boolean {
+  return rates4k(specs).some(r => r >= 60);
 }
 
 /** Critères mesurés associés à chaque usage déclaré. */
@@ -510,7 +514,8 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
     // Usages : moyenne des critères correspondants ; une donnée inconnue compte 0 (n'avantage jamais un modèle).
     if (useNorms.length) score += USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
     if (answers.osPref && e.model.os === answers.osPref) score += OS_PREFERENCE_BONUS;
-    if (prios[0] !== "prix") score += parts.budget = BUDGET_USE_WEIGHT * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
+    // Pour les performances, le prix du neuf ne doit pas favoriser une puce moins rapide.
+    if (!["prix", "fluidite", "jeux"].includes(prios[0])) score += parts.budget = BUDGET_USE_WEIGHT * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
     // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
     if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = PROFILE_WEIGHT * profileFit(e, answers, today).fit;
     // Départage léger : à valeur égale, la moins chère passe devant.
@@ -659,7 +664,7 @@ function advantagesOver(alt: Entry, first: Entry, altNorms: Partial<Record<Prior
     if (p === "prix" || p === "longevite") continue;
     const a = altNorms[p];
     const f = firstNorms[p];
-    if (a !== null && a !== undefined && (f === null || f === undefined || a - f > 0.15)) out.push(`mieux placé pour ${PRIORITY_LABELS[p]}`);
+    if (a != null && f != null && a - f > 0.15) out.push(`mieux placé pour ${PRIORITY_LABELS[p]}`);
   }
   return out;
 }

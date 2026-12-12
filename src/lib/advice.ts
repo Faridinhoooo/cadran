@@ -1,4 +1,4 @@
-import { admissibleEntries, normalizeAll, photoMask, profileFit, rank, rawMetric, USAGE_METRICS, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "./engine";
+import { admissibleEntries, normalizeAll, photoMask, profileFit, topChoices, rawMetric, USAGE_METRICS, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "./engine";
 import { OS_PREFERENCE_BONUS, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
 import { BUDGET_MAX } from "./money";
 import { keepYearsVerdict, securityDeadline } from "./support";
@@ -56,29 +56,46 @@ export function securityNote(model: Profile, a: Answers, today: Date) {
 }
 
 // Ne jamais comparer des scores normalisés sur deux ensembles différents.
-export function budgetOptions(a: Answers, models: CandidateModel[], today: Date) {
+export function budgetOptions(a: Answers, models: CandidateModel[], today: Date, podium = topChoices(a, models, today)) {
   const ceilings = [50, 100].map(delta => a.budget + delta).filter(n => n <= BUDGET_MAX);
   if (!ceilings.length) return null;
   const entries = admissibleEntries({ ...a, budget: ceilings[ceilings.length - 1] }, models, today);
-  const best = (budget: number) => rank({ ...a, budget }, entries.filter(e => e.total <= budget), today)[0]?.e;
-  const base = best(a.budget);
+  const base = podium[0];
   if (!entries.length) return null;
-  const mask = photoMask(entries.map(e => e.model.specs));
   const seen = new Set<string>();
   const options = ceilings.flatMap(budget => {
-    const next = best(budget);
-    if (!next || next.total <= a.budget || next.model.id === base?.model.id || seen.has(next.model.id)) return [];
+    // Même moteur que le bouton « Explorer ». Ne jamais remplacer le premier choix
+    // par un autre modèle pour la seule raison que ses frais restent à vérifier.
+    const winner = topChoices({ ...a, budget }, models, today, 1)[0];
+    if (!winner || winner.total === null || winner.total <= a.budget || winner.model.id === base?.model.id || seen.has(winner.model.id)) return [];
+    const next = { ...winner, total: winner.total };
+    const mask = base ? photoMask([base.model.specs, next.model.specs]) : undefined;
     seen.add(next.model.id);
     const gains: Priority[] = [], losses: Priority[] = [], unknown: Priority[] = [];
     if (base) for (const p of a.priorities) {
+      if (p === "longevite" && [base, next].some(c => securityDeadline(c.model.support, today).atLeast)) {
+        unknown.push(p);
+        continue;
+      }
+      if (p === "fluidite" && ![base, next].every(c => typeof c.model.specs.chip_score === "number"
+        && typeof c.model.specs.refresh_hz === "number" && typeof (c.config.ram_gb ?? c.model.specs.ram_gb) === "number")) {
+        unknown.push(p);
+        continue;
+      }
       const prev = rawMetric(p, base, a, today, mask);
       const after = rawMetric(p, next, a, today, mask);
+      if (p === "fluidite" && prev !== null && after !== null &&
+          (after - prev) * (Number(next.model.specs.chip_score) - Number(base.model.specs.chip_score)) < 0) {
+        // Une fréquence d’écran supérieure ne suffit pas à conclure quand la puce est moins puissante.
+        unknown.push(p);
+        continue;
+      }
       if (prev === null || after === null) unknown.push(p);
       else if (after > prev) gains.push(p);
       else if (after < prev) losses.push(p);
     }
     const security = securityNote(next.model, a, today);
-    const covers = security?.ok && base && !securityNote(base.model, a, today)?.ok;
+    const covers = security?.ok && base && securityNote(base.model, a, today)?.ok === false;
     if (base && !gains.length && !covers) return [];
     return [{ budget, next, gains, losses, unknown, security }];
   });

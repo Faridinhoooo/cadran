@@ -1,4 +1,5 @@
 import { Podium, PodiumCard } from "@/components/Podium";
+import { galaxyRange } from "@/lib/galaxy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -167,7 +168,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} notice={notice} />}
       {leads.length > 0 && <CatalogPicks answers={answers} leads={leads} today={today} notice={notice} />}
       <OccasionAdvice answers={answers} catalog={catalog} picks={choices.length ? choices.map(c => c.model) : leads} used={used} />
-      <BudgetAdvice a={answers} models={models} today={today} />
+      <BudgetAdvice a={answers} models={models} today={today} podium={choices} />
     <div className="mt-12 grid lg:grid-cols-[340px_1fr] gap-8 items-start">
       <aside id="reponses" aria-label="Tes réponses" className="bg-panel border border-line rounded-3xl overflow-hidden lg:sticky lg:top-20 order-2 lg:order-none scroll-mt-24 divide-y divide-line">
         <div className="px-4 pt-4 pb-3 flex items-baseline justify-between gap-3">
@@ -558,7 +559,7 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
                   <Link href={`/telephone/${m.id}`} className="hover:underline">{m.name}</Link>
                 </h3>
                 <p className="text-sm text-muted mt-1">
-                  {[seg && SEGMENT_LABELS[seg], typeof screen === "number" && screen.toLocaleString("fr-FR") + "″"].filter(Boolean).join(" · ")}
+                  {[galaxyRange(m)?.label ?? (seg && SEGMENT_LABELS[seg]), typeof screen === "number" && screen.toLocaleString("fr-FR") + "″"].filter(Boolean).join(" · ")}
                 </p>
                 <span className="tag text-muted mt-2">Prix à vérifier</span>
               </div>

@@ -1,4 +1,5 @@
 import { Podium, PodiumCard } from "@/components/Podium";
+import { galaxyRange } from "@/lib/galaxy";
 import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
 import { CONDITION_LABELS, waterDigit } from "@/lib/engine";
@@ -205,7 +206,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
 
                 <div className="text-center">
                   <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
-                  <p className="text-sm text-muted mt-1">{c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier"} · {CONDITION_LABELS[c.offer.condition]}</p>
+                  <p className="text-sm text-muted mt-1">{[galaxyRange(c.model)?.label, c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier", CONDITION_LABELS[c.offer.condition]].filter(Boolean).join(" · ")}</p>
                   <div className="mt-2 flex justify-center"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} /></div>
                   {cheapest && <p className="text-sm font-semibold">Le prix le plus bas du podium</p>}
                   {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}

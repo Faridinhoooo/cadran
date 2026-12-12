@@ -3,8 +3,10 @@ import { gamingLevel, mostlyLight } from "@/lib/gaming";
 import { budgetOptions } from "@/lib/advice";
 import { withPatch } from "@/lib/answers";
 import { CONDITION_LABELS, formatMatches, PRIORITY_LABELS, video4k60, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "@/lib/engine";
-import { euros } from "@/lib/format";
-import { keepYearsVerdict, securityDeadline } from "@/lib/support";
+import { dateFr, euros, storageLabel } from "@/lib/format";
+import { galaxyRange } from "@/lib/galaxy";
+import type { Choice } from "@/lib/engine";
+import { keepYearsVerdict, securityDeadline, untilPhrase } from "@/lib/support";
 
 function labels(list: Priority[]) {
   return new Intl.ListFormat("fr").format(list.map(p => PRIORITY_LABELS[p]));
@@ -100,27 +102,37 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
   </>;
 }
 
-export function BudgetAdvice({ a, models, today }: { a: Answers; models: CandidateModel[]; today: Date }) {
-  const simulation = budgetOptions(a, models, today);
+export function BudgetAdvice({ a, models, today, podium }: { a: Answers; models: CandidateModel[]; today: Date; podium?: Choice[] }) {
+  const simulation = budgetOptions(a, models, today, podium);
   if (!simulation) return null;
   const { base, options, max, hasMore } = simulation;
   return (
     <details className="my-6 rounded-3xl bg-panel border border-line px-5 sm:px-6">
-      <summary className="cursor-pointer py-5 font-bold">Que gagnerais-tu avec {max - a.budget > 50 ? "50 ou 100" : "50"} € de plus ?</summary>
+      <summary className="cursor-pointer py-5 font-bold">Faut-il ajouter {max - a.budget > 50 ? "50 ou 100" : "50"} € à ton budget ?</summary>
+      {base && <p className="text-sm mb-3">
+        Ton n° 1 · <strong>{base.model.name}</strong> · {CONDITION_LABELS[base.offer.condition]} · {euros(base.total ?? base.shown)}
+        {base.total === null ? " (total à confirmer)" : " frais inclus"}
+      </p>}
       {!options.length ? <p className="mt-2 text-muted">
-        {hasMore ? "Le recalcul ne fait pas ressortir de meilleur choix sur tes priorités pour ce supplément." :
-          "Aucune offre vérifiée supplémentaire avec tes critères dans cette tranche de prix."} Tu peux garder ton budget de {euros(a.budget)}.
+        {hasMore ? "Avec les offres et les données disponibles, on ne peut pas justifier ce supplément pour tes priorités." :
+          "Aucune offre supplémentaire avec un prix total vérifié dans cette tranche."}
+        {base?.total === null && " Vérifie d’abord les frais du premier choix."}
       </p> : <>
-        <p className="text-muted mt-2">{base
-          ? `Comparaison avec le ${base.model.name} à ${euros(base.total)}, d’après les caractéristiques disponibles.`
-          : "Ces offres vérifiées dépassent ton plafond. Tes autres critères restent identiques."}</p>
+        {!base && <p className="text-muted mt-2">Ces offres dépassent ton plafond. Le prix des pistes du catalogue reste à vérifier.</p>}
         <div className="grid gap-4 mt-4 sm:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
           {options.map(({ budget, next, gains, losses, unknown, security }) => (
             <div key={budget} className="bg-panel-2 rounded-2xl p-4 grid gap-2 text-sm">
-              <p className="font-bold text-base">{next.model.name} · {euros(next.total)} · {CONDITION_LABELS[next.offer.condition]}</p>
-              <p>{euros(next.total - a.budget)} au-dessus de ton plafond, frais inclus.</p>
-              {!!gains.length && <p>Mieux classé pour {labels(gains)}.</p>}
-              {!!losses.length && <p>En retrait sur {labels(losses)}.</p>}
+              <p className="font-bold text-base">{next.model.name} · {storageLabel(next.config.storage_gb)} · {CONDITION_LABELS[next.offer.condition]}</p>
+              <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} ↗</a> · relevé le {dateFr(next.offer.checked_at)}</p>
+              <p>{euros(next.total - a.budget)} au-dessus de ton plafond.</p>
+              {base && galaxyRange(base.model)?.family === "S" && galaxyRange(next.model)?.family === "A" &&
+                <p>Tu passes de la gamme Galaxy S à la gamme Galaxy A. Le prix plus élevé ne garantit pas de meilleures performances.</p>}
+              {!!gains.length && <p>Avantage estimé face au {base.model.name} pour {labels(gains)}.</p>}
+              {!!losses.length && <p>En retrait face au {base.model.name} sur {labels(losses)}.</p>}
+              {[...gains, ...losses].includes("longevite") && <p className="text-muted">
+                Correctifs de sécurité annoncés {untilPhrase(securityDeadline(next.model.support, today))} pour le {next.model.name},
+                {" "}{untilPhrase(securityDeadline(base.model.support, today))} pour le {base.model.name}.
+              </p>}
               {!!unknown.length && <p>Comparaison impossible pour {labels(unknown)}.</p>}
               {security && <p>{security.text}</p>}
               <Link prefetch={false} href={`/resultats?${withPatch(a, { budget })}`} className="btn btn-ghost min-h-[44px] justify-self-start">Explorer à {euros(budget)}</Link>
@@ -128,7 +140,7 @@ export function BudgetAdvice({ a, models, today }: { a: Answers; models: Candida
           ))}
         </div>
       </>}
-      <p className="text-xs text-muted mt-3 pb-5">Simulation par paliers de 50 € sur les offres vérifiées, frais inclus. Ton budget reste inchangé.</p>
+      <p className="text-xs text-muted mt-3 pb-5">Prix relevés chez les vendeurs suivis par PickJust. D’autres boutiques peuvent proposer moins cher. Ton budget reste inchangé.</p>
     </details>
   );
 }
