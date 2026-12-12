@@ -44,6 +44,8 @@ const WALLPAPERS = 12;
 
 export function illustrationFor(form: string | null | undefined, brandId?: string | null, seed?: string | null): string {
   const shape = form === "pliable" ? "pliable" : form === "clapet" ? "clapet" : "smartphone";
+  // Smartphone classique : vue de face générique (rendu détouré, WebP) ; pliables et clapets gardent leur dessin.
+  if (shape === "smartphone") return "/illustrations/smartphone-face.webp";
   // Avec l'identifiant du modèle : un des fonds d'écran abstraits (scripts/gen-fonds.mjs), toujours le même pour un modèle.
   if (seed) {
     let h = 0;

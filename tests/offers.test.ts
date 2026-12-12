@@ -98,14 +98,14 @@ describe("Capacités", () => {
 
 describe("Visuels", () => {
   it("image manquante → illustration locale selon la forme", () => {
-    expect(cardVisual(null, "classique")).toEqual({ type: "illustration", src: "/illustrations/smartphone.svg" });
+    expect(cardVisual(null, "classique")).toEqual({ type: "illustration", src: "/illustrations/smartphone-face.webp" });
     expect(cardVisual([], "pliable").src).toBe("/illustrations/pliable.svg");
     expect(illustrationFor("clapet")).toBe("/illustrations/clapet.svg");
   });
   it("photo de magasin non retenue en miniature ; détourage retenu, avec repli local si le lien casse", () => {
     expect(cardVisual({ url: "https://x/a.jpg", thumb_url: null, quality: "photo" }, "classique").type).toBe("illustration");
     expect(cardVisual({ url: "https://x/a.png", thumb_url: null, quality: "detoure" }, "classique")).toEqual({
-      type: "photo", src: "https://x/a.png", fallback: "/illustrations/smartphone.svg",
+      type: "photo", src: "https://x/a.png", fallback: "/illustrations/smartphone-face.webp",
     });
   });
 });
