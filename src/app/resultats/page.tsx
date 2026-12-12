@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { parseAnswers, toParams, withPatch } from "@/lib/answers";
-import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type VerifyCard } from "@/lib/engine";
+import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type Result, type VerifyCard } from "@/lib/engine";
 import { brands, candidates, catalogSummaries, marketFor, merchantSyncs, thumbnails, usedMarketOptions } from "@/lib/queries";
 import { dateTimeFr, euros, sourceLabel, storageLabel } from "@/lib/format";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
@@ -14,6 +14,8 @@ import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
 import { shopLinks } from "@/lib/shop-links";
+import { budgetSearchLinks, catalogLeads } from "@/lib/pistes";
+import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { keepYearsVerdict } from "@/lib/support";
 import { ShareButton } from "@/components/ShareButton";
 
@@ -290,38 +292,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             )}
             </div>
           </details>
-        ) : result.reason === "donnees" ? (
-          <section className="bg-panel border border-warn/60 cut p-6 sm:p-8" aria-labelledby="donnees">
-            <h2 id="donnees" className="display text-2xl sm:text-3xl">
-              Nous n&apos;avons pas assez de prix récents pour répondre à cette recherche
-            </h2>
-            <p className="text-muted mt-2">Les modèles restent consultables dans le catalogue, avec la mention « Prix à actualiser ».</p>
-            <Link href="/catalogue" className="btn btn-ghost mt-6">
-              Explorer le catalogue
-            </Link>
-          </section>
         ) : (
-          <section className="bg-panel border border-red cut p-6 sm:p-8" aria-labelledby="aucun">
-            <h2 id="aucun" className="display text-2xl sm:text-3xl">
-              Aucune offre trouvée avec ces critères
-            </h2>
-            <p className="text-muted mt-2">Voici ce qui bloque. Ton budget n&apos;est jamais relevé automatiquement : c&apos;est toi qui décides.</p>
-            <ul className="mt-6 grid gap-4">
-              {result.blockers.map((b) => (
-                <li key={b.criterion} className="border-l-4 border-red pl-4">
-                  <p className="font-semibold">{b.message}</p>
-                  {b.suggestion && b.criterion !== "budget" && (
-                    <Link href={`/resultats?${q(b.suggestion.patch)}`} className="btn btn-ghost mt-2 min-h-[44px] text-sm">
-                      {b.suggestion.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <Link href="/catalogue" className="inline-block mt-6 underline">
-              Explorer le catalogue complet
-            </Link>
-          </section>
+          <WhereToLook answers={answers} result={result} brandName={(id) => brandNames.get(id) ?? id} q={q} />
         )}
         {(() => {
           const g = [...GUIDE_BUDGETS].reverse().find((b) => b <= answers.budget) ?? GUIDE_BUDGETS[0];
@@ -332,7 +304,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </p>
           );
         })()}
-        <ElsewhereSection answers={answers} />
+        <ElsewhereSection answers={answers} general={result.status === "ok"} />
         <FunnelDetails f={result.funnel} />
         <DataFreshness />
       </div>
@@ -442,7 +414,7 @@ function DataFreshness() {
  * prix ancien) : leur dernier prix connu passe sous le budget. Ils ne sont pas classés comme des offres ; on renvoie vers
  * les vendeurs pour vérifier. Plus un lien de recherche générale pour les marques sans aucun prix relevé.
  */
-function ElsewhereSection({ answers }: { answers: Answers }) {
+function ElsewhereSection({ answers, general }: { answers: Answers; general: boolean }) {
   const thumbs = thumbnails();
   const models = catalogSummaries()
     .filter((m) => m.minNew === null && m.minRefurb === null && m.priceNote && m.priceNote.price <= answers.budget)
@@ -452,7 +424,8 @@ function ElsewhereSection({ answers }: { answers: Answers }) {
     .sort((a, b) => (b.priceNote!.price - a.priceNote!.price))
     .slice(0, 4);
   const os = answers.os === "ios" ? "iPhone" : answers.os === "android" ? "smartphone Android" : "smartphone";
-  const general = shopLinks("", `${os} moins de ${answers.budget} €`)[0].url;
+  const generalUrl = shopLinks("", `${os} moins de ${answers.budget} €`)[0].url;
+  if (!models.length && !general) return null;
   return (
     <section aria-labelledby="ailleurs-res" className="grid gap-4">
       <div>
@@ -479,13 +452,13 @@ function ElsewhereSection({ answers }: { answers: Answers }) {
           ))}
         </ul>
       )}
-      <p className="text-sm text-muted rounded-2xl border border-line px-4 py-3">
+      {general && <p className="text-sm text-muted rounded-2xl border border-line px-4 py-3">
         D&apos;autres marques (OPPO, vivo, HONOR, OnePlus…) n&apos;ont pas encore de prix sur PickJust :{" "}
-        <a href={general} target="_blank" rel="noopener noreferrer nofollow" className="underline font-semibold text-text hover:opacity-80">
+        <a href={generalUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline font-semibold text-text hover:opacity-80">
           voir les {os === "iPhone" ? "iPhone" : "smartphones"} à moins de {euros(answers.budget)} sur Google Shopping ↗
         </a>
         <span className="text-muted"> (lien neutre, sans affiliation).</span>
-      </p>
+      </p>}
     </section>
   );
 }
@@ -497,4 +470,95 @@ function usedIphoneModels(): string[] {
     .sort((a, b) => (a.release_date ?? "").localeCompare(b.release_date ?? ""))
     .slice(0, 3)
     .map((m) => m.name);
+}
+
+/**
+ * Aucune offre vérifiée ne convient : au lieu d'un écran vide, où chercher. Recherches déjà filtrées sur le budget,
+ * puis des modèles du catalogue de la gamme correspondante. Aucun prix n'est attribué à un modèle sans relevé.
+ */
+function WhereToLook({ answers, result, brandName, q }: {
+  answers: Answers;
+  result: Extract<Result, { status: "aucun" }>;
+  brandName: (id: string) => string;
+  q: (patch: Partial<Answers>) => string;
+}) {
+  const links = budgetSearchLinks(answers, brandName);
+  const thumbs = thumbnails();
+  const leads = catalogLeads(catalogSummaries(), answers);
+  const budgetBlock = result.blockers.find((b) => b.criterion === "budget");
+  const others = result.blockers.filter((b) => b.criterion !== "budget");
+  return (
+    <section aria-labelledby="ou-chercher" className="grid gap-6">
+      <div className="pj-card !transform-none p-6 sm:p-8">
+        <p className="eyebrow">Ton budget : {euros(answers.budget)}</p>
+        <h2 id="ou-chercher" className="display text-3xl sm:text-4xl mt-2">
+          Pas encore d&apos;offre vérifiée sous {euros(answers.budget)}, <span className="pj-fade-text">mais voici où chercher.</span>
+        </h2>
+        <p className="text-muted mt-3 max-w-3xl">
+          {result.reason === "donnees"
+            ? "PickJust n'a pas encore assez de prix récents pour cette recherche. "
+            : budgetBlock ? `${budgetBlock.message} ` : ""}
+          Ces recherches s&apos;ouvrent chez les vendeurs, déjà réglées sur ton budget quand le site le permet. Liens neutres : PickJust ne touche rien.
+        </p>
+        {links.length > 0 && (
+          <ul className="grid sm:grid-cols-2 gap-3 mt-6">
+            {links.map((l) => (
+              <li key={l.id}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
+                  className="card-link group flex flex-col justify-between h-full min-h-[84px] bg-panel-2 rounded-2xl px-5 py-4">
+                  <span className="font-bold text-lg group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span></span>
+                  <span className="text-sm text-muted mt-1">{l.hint}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {others.length > 0 && (
+          <ul className="mt-6 grid gap-3">
+            {others.map((b) => (
+              <li key={b.criterion} className="border-l-4 border-red pl-4">
+                <p className="font-semibold">{b.message}</p>
+                {b.suggestion && (
+                  <Link href={`/resultats?${q(b.suggestion.patch)}`} className="btn btn-ghost mt-2 min-h-[44px] text-sm">{b.suggestion.label}</Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {leads.length > 0 && (
+        <div className="grid gap-4">
+          <div>
+            <h3 className="display text-xl sm:text-2xl">Des pistes dans le catalogue</h3>
+            <p className="text-sm text-muted mt-1 max-w-3xl">
+              Modèles de la gamme qui correspond à ton budget (classés d&apos;après leur puce) et qui respectent tes critères.
+              PickJust n&apos;a pas encore relevé leur prix : compare-le chez les vendeurs avant d&apos;acheter.
+            </p>
+          </div>
+          <ul className="grid md:grid-cols-2 gap-4">
+            {leads.map((m) => {
+              const seg = segmentOf(m.specs);
+              return (
+                <li key={m.id} className="bg-panel/70 border border-line rounded-3xl p-4 grid grid-cols-[88px_1fr] gap-4">
+                  <Thumb media={thumbs.get(m.id) ?? null} alt={m.name} form={m.form_factor} size={88} />
+                  <div className="min-w-0">
+                    <h4 className="font-extrabold text-lg leading-tight"><Link href={`/telephone/${m.id}`} className="hover:text-red">{m.name}</Link></h4>
+                    <p className="mt-1.5 flex flex-wrap gap-1.5">
+                      {seg && <span className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold">{SEGMENT_LABELS[seg]}</span>}
+                      <span className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold text-muted">Prix non relevé par PickJust</span>
+                    </p>
+                    <div className="mt-2"><ShopLinks compact title="Voir les prix" brand={m.brand_name} name={m.name} /></div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href={`/catalogue?segment=${answers.budget < 400 ? "entree" : "milieu"}`} className="link-arrow text-sm font-semibold justify-self-start">
+            Tous les modèles {answers.budget < 400 ? "d'entrée" : "de milieu"} de gamme du catalogue
+          </Link>
+        </div>
+      )}
+    </section>
+  );
 }

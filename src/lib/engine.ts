@@ -239,6 +239,14 @@ function modelBlock(model: CandidateModel, answers: Answers, skip: Set<Constrain
   return null;
 }
 
+/** Le modèle respecte-t-il les exigences du visiteur qui ne dépendent pas d'une offre (système, marques, 5G, eSIM…) ? */
+export function meetsModelRequirements(
+  model: Pick<CandidateModel, "os" | "specs" | "net5g" | "form_factor" | "brand_id">,
+  answers: Answers,
+): boolean {
+  return modelBlock(model as CandidateModel, answers, new Set()) === null;
+}
+
 export function admissibleEntries(answers: Answers, models: CandidateModel[], today: Date, ignore: Constraint[] = []): Entry[] {
   const skip = new Set(ignore);
   const out: Entry[] = [];
