@@ -527,3 +527,50 @@ html.theme-switching * {
 .pj-gulp { animation: pj-gulp .45s cubic-bezier(.3,1.5,.5,1); }
 @keyframes pj-land { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
 .pj-land { animation: pj-land .4s cubic-bezier(.3,1.6,.5,1); }
+
+/* Recherche vocale (accueil) : déclencheur discret sous le formulaire, micro rouge qui pulse pendant l'écoute. */
+.pj-voice-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0 1.1rem 0 0.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: background-color 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+}
+.pj-voice-trigger:hover { background: var(--panel); }
+.pj-voice-dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  transition: background-color 0.15s, color 0.15s;
+}
+.pj-voice-trigger:hover .pj-voice-dot { background: var(--red); color: #fff; }
+.pj-voice-mic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.pj-voice-mic:hover { background: var(--red-deep); }
+.pj-voice-mic:active { transform: scale(0.96); }
+.pj-voice-mic:disabled { background: var(--panel-2); color: var(--muted); cursor: not-allowed; }
+.pj-voice-mic.is-on { animation: pj-voice 1.6s ease-out infinite; }
+@keyframes pj-voice {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent), 0 0 0 0 color-mix(in srgb, var(--red) 25%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent, 0 0 0 28px transparent; }
+}

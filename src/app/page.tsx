@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { HeroPhones } from "@/components/HeroPhones";
 import { BudgetForm } from "@/components/BudgetForm";
+import { VoiceSearch } from "@/components/VoiceSearch";
 import { FrenchFlag } from "@/components/Logo";
 import { PhotoFrame } from "@/components/ui";
-import { brands, catalogSummaries, lastUpdate, type ModelSummary } from "@/lib/queries";
+import { brandAliases, brands, catalogSummaries, lastUpdate, type ModelSummary } from "@/lib/queries";
 import { dateTimeFr, euros } from "@/lib/format";
 import { cardVisual } from "@/lib/visual";
 
@@ -98,6 +99,9 @@ export default function Home() {
           </p>
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
             <BudgetForm />
+          </div>
+          <div className="rise rise-2 mt-4 max-w-xl mx-auto">
+            <VoiceSearch brands={brandAliases()} />
           </div>
           <div className="rise rise-3 mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Budgets fréquents">
             {QUICK.map((b) => (
