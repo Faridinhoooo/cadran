@@ -1,3 +1,4 @@
+import { catalogPrice, inPriceBand } from "@/lib/catalog-price";
 import {Drops} from "@/components/Market";
 import Link from "next/link";
 import { BudgetForm } from "@/components/BudgetForm";
@@ -16,7 +17,7 @@ const QUICK = [200, 300, 400, 600, 800];
 // gardent leurs pages dédiées ; chaque catégorie renvoie au catalogue filtré avec exactement les mêmes bornes.
 const RANGES = [
   { key: "essentiel", label: "L'essentiel", hint: "Jusqu'à 400 €", min: 0, max: 400, href: "/catalogue?max=400&tri=prix" },
-  { key: "equilibre", label: "L'équilibre", hint: "De 400 à 800 €", min: 400, max: 800, href: "/catalogue?min=400&max=800&tri=prix" },
+  { key: "equilibre", label: "L'équilibre", hint: "Plus de 400 € et jusqu’à 800 €", min: 400, max: 800, href: "/catalogue?min=400&max=800&tri=prix" },
   { key: "premium", label: "Le premium", hint: "Au-dessus de 800 €", min: 800, max: Infinity, href: "/catalogue?min=800&tri=prix" },
 ];
 const ICON = {
@@ -34,7 +35,7 @@ function Pictogram({ name }: { name: keyof typeof ICON }) {
     </span>
   );
 }
-const lowest = (m: ModelSummary) => Math.min(m.minNew ?? Infinity, m.minRefurb ?? Infinity);
+const lowest = (m: ModelSummary) => catalogPrice(m);
 const hasPhoto = (m: ModelSummary) => cardVisual(m.thumb, m.form_factor).type === "photo";
 
 /** Jusqu'à n modèles de marques différentes (photo autorisée d'abord), puis complète si besoin. */
@@ -53,10 +54,10 @@ export default function Home() {
   const allBrands = brands();
 
   const ranges = RANGES.map((r) => {
-    const band = priced.filter((m) => lowest(m) > r.min && lowest(m) <= r.max);
+    const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
     // Photos autorisées uniquement ; les autres marques de la gamme sont citées en texte.
     const picks = diverse(band.filter(hasPhoto), 3);
-    const others = [...new Set(band.filter((m) => !picks.includes(m)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
+    const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
     return { ...r, count: band.length, picks, others };
   });
 
@@ -171,22 +172,22 @@ export default function Home() {
         </div>
         <ul className="grid md:grid-cols-3 gap-4 mt-8">
           {ranges.map((r) => (
-            <li key={r.key}>
+            <li key={r.key} data-range={r.key}>
               <Link href={r.href} className="pj-card group flex flex-col h-full overflow-hidden p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="display text-3xl">{r.label}</p>
                   <p className="text-sm text-muted tabular-nums shrink-0">{r.count} modèle{r.count > 1 ? "s" : ""}</p>
                 </div>
                 <p className="text-sm text-muted mt-1">{r.hint}</p>
-                <div className="grid grid-cols-3 gap-2 mt-6">
+                <div className="range-pics grid grid-cols-3 gap-2 mt-6">
                   {r.picks.length ? r.picks.map((m) => (
                     <div key={m.id}>
                       <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-2xl" />
-                      <p className="mt-2 text-xs text-muted truncate">{m.name}</p>
+                      <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p>
                     </div>
                   )) : <p className="col-span-3 py-8 text-center text-sm text-muted">{r.count ? "Photos officielles à venir pour cette gamme." : "Aucun prix vérifié dans cette gamme pour l’instant."}</p>}
                 </div>
-                {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Aussi : {r.others.join(", ")}</p>}
+                {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Autres marques · {r.others.join(", ")}</p>}
                 <p className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
                   Voir les modèles <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
                 </p>

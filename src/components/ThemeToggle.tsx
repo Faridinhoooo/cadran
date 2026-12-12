@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
-const KEY = "pickjust-theme";
+import { KEY } from "@/lib/theme";
 
 /** Thème affiché : choix enregistré (posé sur <html> avant l'affichage), sinon thème sombre. */
 function current(): Theme {
   const set = document.documentElement.dataset.theme;
   if (set === "light" || set === "dark") return set;
-  return "light";
+  return "dark";
 }
 
 /** Bouton soleil / lune de l'en-tête : bascule entre thème clair et thème sombre. */
@@ -27,6 +27,7 @@ export function ThemeToggle() {
     const root = document.documentElement;
     root.classList.add("theme-switching");
     root.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",next === "light" ? "#fafafa" : "#060810");
     try {
       localStorage.setItem(KEY, next);
     } catch {
@@ -36,7 +37,7 @@ export function ThemeToggle() {
     window.setTimeout(() => root.classList.remove("theme-switching"), 300);
   }
 
-  const dark = theme === "dark";
+  const dark = theme !== "light";
   const label = dark ? "Passer au thème clair" : "Passer au thème sombre";
   return (
     <button
@@ -57,6 +58,3 @@ export function ThemeToggle() {
     </button>
   );
 }
-
-/** Script posé dans <head> : applique le choix enregistré avant le premier affichage (pas de flash blanc). */
-export const themeInitScript = `try{var t=localStorage.getItem("${KEY}");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;

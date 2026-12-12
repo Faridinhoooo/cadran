@@ -1,3 +1,4 @@
+import { catalogPrice, inPriceBand } from "@/lib/catalog-price";
 import {Favorites,Favorite} from "@/components/StudioControls";
 import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import type { Metadata } from "next";
@@ -34,15 +35,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   if (sp.reseau === "5g") list = list.filter((m) => m.net5g === "oui");
   if (sp.reseau === "4g") list = list.filter((m) => m.net5g === "non");
   if (sp.annee) list = list.filter((m) => m.release_date?.startsWith(sp.annee!));
-  if (sp.offre === "1") list = list.filter((m) => m.minNew !== null || m.minRefurb !== null);
-  if (sp.offre === "neuf") list = list.filter((m) => m.minNew !== null);
-  if (sp.offre === "reconditionne") list = list.filter((m) => m.minRefurb !== null);
-  // Prix max : seuls les modèles avec un prix fiable peuvent le respecter (un modèle sans prix n'est jamais « dans le budget »).
-  const max = Number(sp.max);
-  if (max > 0) list = list.filter((m) => [m.minNew, m.minRefurb].some((p) => p !== null && p <= max));
-  // Prix min : le prix le plus bas affiché dépasse ce montant (même règle que les catégories de l'accueil).
-  const min = Number(sp.min);
-  if (min > 0) list = list.filter((m) => Math.min(m.minNew ?? Infinity, m.minRefurb ?? Infinity) > min && (m.minNew !== null || m.minRefurb !== null));
+  const bound = (raw?: string) => {
+    const value = Number(raw);
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
+  const min = bound(sp.min), max = bound(sp.max);
+  const price = (m: ModelSummary) => catalogPrice(m, sp.offre);
+  if (min || max || ["1", "neuf", "reconditionne"].includes(sp.offre ?? "")) {
+    list = list.filter(m => inPriceBand(price(m), min, max || Infinity));
+  }
   // Compteur d'une marque = ce qu'affiche sa sélection : la marque et ses sous-marques (Xiaomi = Xiaomi + REDMI + POCO).
   const parentId = (id: string) => allBrands.find((b) => b.id === id)?.parent_id ?? null;
   const brandCount = new Map<string, number>();
@@ -60,26 +61,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const familyCount = new Map<string, number>();
   for (const m of list) { const f = placeModel(m).family?.id; if (f) familyCount.set(f, (familyCount.get(f) ?? 0) + 1); }
   if (sp.gamme) list = list.filter((m) => placeModel(m).family?.id === sp.gamme);
-  if (sp.tri === "prix") list = [...list].sort((a, b) => (Math.min(a.minNew ?? 1e9, a.minRefurb ?? 1e9) - Math.min(b.minNew ?? 1e9, b.minRefurb ?? 1e9)));
+  if (sp.tri === "prix") list = [...list].sort((a,b) => price(a) - price(b));
   if (sp.tri === "nom") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "fr"));
   if (sp.tri === "recent") list = [...list].sort((a, b) => (b.release_date ?? "").localeCompare(a.release_date ?? ""));
 
-  // Présence dans le menu : sur le catalogue entier (une marque ne disparaît pas parce qu'un filtre la vide).
-  const publishedCount = new Map<string, number>();
-  for (const m of all) publishedCount.set(m.brand_id, (publishedCount.get(m.brand_id) ?? 0) + 1);
   const brand = allBrands.find((b) => b.id === sp.marque);
   // Gammes de la marque choisie (et de ses sous-marques : Xiaomi → REDMI, POCO), avec le nombre de fiches visibles.
   const brandIds = sp.marque ? [sp.marque, ...allBrands.filter((b) => b.parent_id === sp.marque).map((b) => b.id)] : [];
   const brandFamilies = brandIds.flatMap((b) => familiesOf(b)).filter((f) => (familyCount.get(f.id) ?? 0) > 0);
   const serie = sp.gamme ? familyById(sp.gamme) : null;
   const parentOf = (id: string) => allBrands.find((b) => b.id === id)?.parent_id;
-  // Sous-marques rangées sous leur marque mère (Xiaomi → Redmi, POCO ; Nothing → CMF)
-  // Marques sans téléphone publié masquées (une marque mère reste si une sous-marque en a).
-  const has = (id: string) => (publishedCount.get(id) ?? 0) > 0;
-  const navBrands = allBrands
-    .filter((b) => !b.parent_id)
-    .flatMap((b) => [b, ...allBrands.filter((c) => c.parent_id === b.id && has(c.id))])
-    .filter((b) => has(b.id) || allBrands.some((c) => c.parent_id === b.id && has(c.id)));
+  // Les compteurs reflètent les modèles accessibles avec les filtres actuels.
+  const has = (id: string) => (brandCount.get(id) ?? 0) > 0;
+  const navBrands = allBrands.filter(b => !b.parent_id && has(b.id))
+    .flatMap(b => [b, ...allBrands.filter(c => c.parent_id === b.id && has(c.id))]);
   const years = [...new Set(all.map((m) => m.release_date?.slice(0, 4)).filter((y): y is string => !!y && /^\d{4}$/.test(y)))].sort().reverse();
 
   const brandOrder = navBrands.map((b) => b.id);
@@ -94,7 +89,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     if (!("page" in patch)) p.delete("page");
     return `/catalogue?${p}`;
   };
-  const active = ["os", "forme", "segment", "reseau", "annee", "offre", "max", "tri"].filter((k) => sp[k]).length;
+  const active = ["os", "forme", "segment", "reseau", "annee", "offre", "min", "max", "tri", "q", "marque", "gamme"].filter((k) => sp[k]).length;
   const select = "bg-page border border-line rounded-lg px-2.5 py-2 text-sm min-h-[40px]";
 
   return (
@@ -107,10 +102,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
       <Favorites /><p className="hidden sm:block text-sm text-muted mt-1 max-w-3xl">Smartphones vendus en France, encore suivis au moins 24 mois par des correctifs de sécurité démontrés. Un prix n&apos;apparaît que s&apos;il est fiable (en vente, en stock, relevé il y a moins de {OFFER_MAX_AGE_DAYS} jours, capacité précise).</p>
 
       {/* Recherche rapide et filtres : une seule ligne défilante sur mobile. */}
-      <form action="/catalogue" method="get" role="search" className="mt-4 bg-panel rounded-2xl p-2.5 grid gap-2">
+      <form key={JSON.stringify(sp)} action="/catalogue" method="get" role="search" className="mt-4 bg-panel rounded-2xl p-2.5 grid gap-2">
         {sp.marque && <input type="hidden" name="marque" value={sp.marque} />}
         {sp.gamme && <input type="hidden" name="gamme" value={sp.gamme} />}
-        {sp.min && <input type="hidden" name="min" value={sp.min} />}
         <div className="flex gap-2">
           <label className="flex-1">
             <span className="sr-only">Rechercher un modèle, une marque ou une gamme</span>
@@ -137,19 +131,25 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
           <select name="annee" defaultValue={sp.annee ?? ""} aria-label="Année de sortie" className={select}>
             <option value="">Année</option>{years.map((y) => <option key={y}>{y}</option>)}
           </select>
+          <label className="flex items-center gap-1.5 shrink-0 text-sm"><span className="text-muted">Plus de</span>
+            <input name="min" type="number" min={0} step="any" defaultValue={sp.min} placeholder="€" aria-label="Prix minimum en euros, borne exclue" className={select+" w-20"} />
+          </label>
           <label className="flex items-center gap-1.5 shrink-0 text-sm"><span className="text-muted">Max</span>
-            <input name="max" type="number" min={0} step={10} defaultValue={sp.max} placeholder="€" aria-label="Prix maximum en euros" className={`${select} w-20`} />
+            <input name="max" type="number" min={0} step="any" defaultValue={sp.max} placeholder="€" aria-label="Prix maximum en euros" className={`${select} w-20`} />
           </label>
           <select name="tri" defaultValue={sp.tri ?? ""} aria-label="Tri" className={select}>
             <option value="">Tri : par gamme</option><option value="recent">Plus récents</option><option value="prix">Prix croissant</option><option value="nom">Nom</option>
           </select>
-          {active > 0 && <Link href={href({ os: undefined, forme: undefined, segment: undefined, reseau: undefined, annee: undefined, offre: undefined, max: undefined, tri: undefined })} className="shrink-0 text-sm underline text-muted px-1">Effacer ({active})</Link>}
         </div>
       </form>
 
+      {active > 0 && <div className="catalog-context">
+        <span>{min>0||max>0 ? <><b>Prix vérifié</b>{min>0 && <> · Plus de {euros(min)}</>}{max>0 && <> · Jusqu’à {euros(max)}</>}</> : <b>{list.length} modèle{list.length>1?"s":""} dans la sélection</b>}</span>
+        <Link href="/catalogue">Tout effacer · {all.length} modèles</Link>
+      </div>}
       {/* Marques sur mobile et tablette : rangée défilante. */}
       <nav aria-label="Marques" className="lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
-        <Link scroll={false} href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes</Link>
+        <Link scroll={false} href={href({ marque: undefined, gamme: undefined })} className={chip(!sp.marque)}>Toutes {filteredTotal || ""}</Link>
         {navBrands.map((b) => (
           <Link scroll={false} key={b.id} href={href({ marque: b.id, gamme: undefined })} aria-current={sp.marque === b.id ? "true" : undefined} className={chip(sp.marque === b.id)}>
             {b.name} <span className="text-muted font-normal">{brandCount.get(b.id) ?? 0}</span>
@@ -174,7 +174,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             <h2 className="px-2.5 pt-1.5 pb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Marques</h2>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
               <li><Link scroll={false} href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
-                <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span><Count n={filteredTotal} on={!sp.marque} /><Chevron />
+                <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span>{filteredTotal>0 && <Count n={filteredTotal} on={!sp.marque} />}<Chevron />
               </Link></li>
               {navBrands.map((b) => {
                 const on = sp.marque === b.id;
@@ -230,10 +230,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             }
             // Premières cartes visibles : photos chargées tout de suite et en priorité (pas de chargement différé).
             const first = new Set(shown.slice(0, 6).map((m) => m.id));
-            if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères.</p>;
+            if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères. <Link className="underline" href="/catalogue">Voir les {all.length} modèles</Link></p>;
             const grid = (items: ModelSummary[], inRange = false) => (
               <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
-                {items.map((m) => <Card key={m.id} m={m} inRange={inRange} eager={first.has(m.id)} />)}
+                {items.map((m) => <Card key={m.id} m={m} offerState={sp.offre} inRange={inRange} eager={first.has(m.id)} />)}
               </ul>
             );
             if (!byRange) return grid(groups.flatMap((g) => g.gens.flatMap((x) => x.items)));
@@ -293,12 +293,12 @@ const shortFamily = (family: string, brandName: string) => {
 };
 const SUB = "text-xs text-text/70";
 
-function Card({ m, inRange = false, eager = false }: { m: ModelSummary; inRange?: boolean; eager?: boolean }) {
+function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSummary; offerState?: string; inRange?: boolean; eager?: boolean }) {
   const fam = placeModel(m).family;
   const seg = segmentOf(m.specs);
   const prices = [
-    m.minNew !== null ? { l: "Neuf", p: m.minNew, k: m.newKind, cls: "border-text/25" } : null,
-    m.minRefurb !== null ? { l: "Reconditionné", p: m.minRefurb, k: m.refurbKind, cls: "border-ok/50" } : null,
+    offerState !== "reconditionne" && m.minNew !== null ? { l: "Neuf", p: m.minNew, k: m.newKind, cls: "border-text/25" } : null,
+    offerState !== "neuf" && m.minRefurb !== null ? { l: "Reconditionné", p: m.minRefurb, k: m.refurbKind, cls: "border-ok/50" } : null,
   ].filter(Boolean) as { l: string; p: number; k: string | null; cls: string }[];
   const score = typeof m.specs.chip_score === "number" ? m.specs.chip_score : null;
   const visual = cardVisual(m.thumb, m.form_factor, m.brand_id, m.id);

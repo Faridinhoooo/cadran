@@ -726,3 +726,28 @@ header a[aria-label*="accueil"] svg{height:14px}
 ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:14px auto 0;text-align:center;font-size:13px;color:var(--muted)}
 @media(max-width:700px){.compare-art{width:176px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.compare-art:hover [data-display=generic] img{transform:translateY(-4px) scale(1.035)}}
+
+.catalog-context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-top:12px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px}
+.catalog-context a{font-weight:600;color:var(--pj-blue);padding:6px 0}
+.catalog-context a:hover{text-decoration:underline}
+[data-range]{--tint-range:#80baff}
+[data-range=equilibre]{--tint-range:#969cff}
+[data-range=premium]{--tint-range:#be97ff}
+[data-range] .pj-card{background:linear-gradient(145deg,color-mix(in srgb,var(--panel),var(--tint-range) 9%),var(--panel) 65%);border-color:color-mix(in srgb,var(--line),var(--tint-range) 18%);padding:clamp(16px,1.65vw,24px)}
+[data-range] .pj-card:hover{border-color:var(--tint-range)}
+[data-range] .pj-card>div:first-child{flex-wrap:wrap;gap:4px 12px}
+[data-range] .pj-card .display{font-size:clamp(23px,2.1vw,30px)}
+[data-range] .pj-card .grid>div{min-width:0}
+[data-range] .pj-card>p:last-child{color:var(--pj-blue)}
+:root[data-theme=dark]:has(.premium){--soft:#1b2234;--red-soft:#212c46;--band:#0e1422;--stage:#1b253b;--stage-edge:#101626}
+[data-theme=dark] .premium :is(.bg-stage,.bg-visual[data-art],.pj-stage.bg-visual,[data-gallery=studio]){background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--tint-range,var(--pj-blue)) 11%,#182137),#11192a 94%);box-shadow:inset 0 0 0 1px #b5caff1f}
+[data-theme=dark] .premium :is([data-art=product],[data-gallery=studio])>img{mix-blend-mode:normal;filter:url(#pj-matte)}
+[data-theme=dark] .premium :is(.bg-stage,.bg-visual)[data-art]>span{color:var(--muted)}
+[data-theme=dark] .premium [data-gallery=studio][aria-pressed=true]{border-color:var(--pj-blue)}
+[data-theme=dark] [data-range] .pj-card>p:last-child{color:var(--tint-range)}
+[data-theme=dark] nav[aria-label="Marques"] [aria-current=true]{background:var(--red-soft);color:#e0eaff}
+/* Le dégradé doit couvrir le débord optique du dernier glyphe. */
+.premium main:not(:has(.studio)) h1.display,#choix,.pj-sizes h2,.studio .pj-fade-text{padding-inline-end:.13em;margin-inline-end:-.13em;overflow-wrap:anywhere}
+#gammes{scroll-margin-top:115px}
+.range-pics:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,32%));justify-content:center}
+.range-pics:has(>div:only-child){grid-template-columns:minmax(0,32%);justify-content:center}

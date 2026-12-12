@@ -6,7 +6,8 @@ import { NavLinks } from "@/components/NavLinks";
 import { Wordmark } from "@/components/Wordmark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HeaderSearch } from "@/components/HeaderSearch";
-import { ThemeToggle, themeInitScript } from "@/components/ThemeToggle";
+import { themeInitScript } from "@/lib/theme";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { siteUrl } from "@/lib/site-config";
 
 // Polices intégrées au site (licence SIL OFL) : le build ne dépend plus du téléchargement depuis Google Fonts.
@@ -23,16 +24,16 @@ export const metadata: Metadata = {
   applicationName: "PickJust",
   formatDetection: { telephone: false },
   title: { default: "PickJust — le bon smartphone pour ton budget", template: "%s · PickJust" },
-  description: "Entre ton budget, réponds à 3 questions rapides et découvre quel smartphone acheter, dans quel état et pourquoi.",
+  description: "Entre ton budget, précise tes besoins et découvre quel smartphone acheter, dans quel état et pourquoi.",
 };
 
-export const viewport: Viewport = { themeColor: "#fafafa", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#060810", width: "device-width", initialScale: 1 };
 
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="fr" data-theme="dark" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Photos fabricant servies par Icecat : connexion ouverte dès l'en-tête pour gagner le temps de poignée de main. */}
@@ -43,6 +44,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-secondary">
           Aller au contenu
         </a>
+        <svg width="0" height="0" aria-hidden style={{position:"absolute"}}>
+          <defs>
+            <filter id="pj-matte" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -10 -10 -10 0 29.8" />
+              <feMorphology operator="dilate" radius="1" />
+              <feMorphology operator="erode" radius="2" />
+              <feGaussianBlur stdDeviation="0.45" result="silhouette" />
+              <feComposite in="SourceGraphic" in2="silhouette" operator="in" />
+            </filter>
+          </defs>
+        </svg>
         <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">

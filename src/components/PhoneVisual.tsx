@@ -39,7 +39,7 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
   // Vue de face détourée (WebP) : affichée entière comme une photo, sans le zoom ni le recadrage des dessins SVG.
   const flat = showIllustration && src.endsWith(".webp");
   return (
-    <div data-display={showcase ? (showIllustration ? "generic" : "photo") : undefined} style={{ containerType: "inline-size" }} className={`relative overflow-hidden ${naked ? "" : stage ? "bg-stage" : "bg-visual"} ${className}`}>
+    <div data-art={showIllustration ? "drawing" : "product"} data-display={showcase ? (showIllustration ? "generic" : "photo") : undefined} style={{ containerType: "inline-size" }} className={`relative overflow-hidden ${naked ? "" : stage ? "bg-stage" : "bg-visual"} ${className}`}>
       {/* Vitrine : ombre portée douce sous le téléphone. */}
       {stage && !naked && <span aria-hidden className="absolute left-[26%] right-[26%] bottom-[7%] h-[4%] rounded-[50%] bg-black/20 blur-[5px]" />}
       <img
