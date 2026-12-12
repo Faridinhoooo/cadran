@@ -1,3 +1,4 @@
+import {Favorite} from "@/components/StudioControls";
 import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
 import { CONDITION_LABELS, waterDigit } from "@/lib/engine";
@@ -187,6 +188,7 @@ function highlights(c: Choice, answers: Answers): string[] {
 }
 
 export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIphones = [] }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; usedIphones?: string[] }) {
+  const lowest=Math.min(...choices.map(c=>c.total??Infinity));
   const ex = explainChoices(choices, answers, today);
   return (
     <section aria-labelledby="choix" className="grid gap-5">
@@ -208,6 +210,8 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
         {choices.map((c, i) => {
           const sp = c.model.specs;
           const first = i === 0;
+          const margin=c.total!==null?Math.round((answers.budget-c.total)*100)/100:null;
+          const role=first?"Notre meilleur choix":c.total===lowest && choices.every(v=>v.total!==null) && lowest<(choices[0].total??Infinity)?"Le prix le plus bas":c.diversity?"Option "+(c.diversity==="ios"?"iPhone":"Android"):"Autre option";
           const chip = normalizeChip(sp.chip) ?? (typeof sp.chip === "string" ? sp.chip : null);
           const tier = num(sp.chip_tier);
           const score = num(sp.chip_score);
@@ -220,27 +224,22 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
           // Podium : N°2 à gauche, N°1 au centre (plus haut), N°3 à droite.
           const order = choices.length === 3 ? (first ? "lg:order-2" : i === 1 ? "lg:order-1 lg:mt-12" : "lg:order-3 lg:mt-12") : first ? "" : "lg:mt-12";
           return (
-            <li key={c.model.id} className={`relative rounded-3xl border flex flex-col ${order} ${first ? "border-[#fe9500]/50 bg-panel shadow-[0_0_32px_-14px_rgba(254,149,0,0.55)]" : "bg-panel/70 border-line"}`}>
+            <li key={c.model.id} data-brand={c.model.brand_id} className={`pj-pick relative rounded-3xl border flex flex-col ${order} ${first ? "pj-best" : ""}`}>
               <div className={`grid gap-4 ${first ? "p-5 sm:p-6" : "p-5"}`}>
                 <div className="flex items-center justify-between gap-2">
-                  {first ? (
-                    <p className="inline-flex items-center gap-2 rounded-full bg-[#fe9500]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fe9500]">
-                      <span aria-hidden>★</span> N°1 · Notre meilleur choix
-                    </p>
-                  ) : (
-                    <p className="text-xs font-bold uppercase tracking-wider text-muted">N°{i + 1}{c.diversity && <> · Option {c.diversity === "ios" ? "iPhone" : "Android"}</>}</p>
-                  )}
-                  <span className="text-xs text-muted truncate">{c.offer.seller}</span>
+                  <p className="pj-rank"><span>{first?"★":i+1}</span>{role}</p>
+                  <Favorite compact id={c.model.id} name={c.model.name}/>
                 </div>
 
-                <Link href={href} tabIndex={-1} aria-hidden className={`block mx-auto overflow-hidden rounded-2xl ring-1 ring-line ${first ? "w-[190px] sm:w-[210px]" : "w-[140px]"} aspect-[4/5]`}>
-                  <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
+                <Link href={href} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${first ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
+                  <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage bare caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
                 </Link>
 
                 <div className="text-center">
                   <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
                   <p className="text-sm text-muted mt-1">{c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier"} · {CONDITION_LABELS[c.offer.condition]}</p>
                   <div className="mt-2 flex justify-center"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} /></div>
+                  {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}
                 </div>
 
                 {chips.length > 0 && (
@@ -257,12 +256,12 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, usedIp
                     </p>
                   )}
                   <p className={`font-semibold leading-snug ${first ? "text-[1.05rem]" : ""}`}>{item.lead}</p>
-                  <ul className="grid gap-1.5 text-sm text-muted leading-snug">
+                  {item.tradeoff && <p className="pj-limit"><strong>Compromis</strong> · {item.tradeoff}</p>}
+                  {(item.versus||item.press||item.limit)&&<details className="pj-reasons"><summary>Pourquoi ce classement ?</summary><ul className="grid gap-1.5 text-sm text-muted leading-snug">
                     {item.versus && <li><span className="font-semibold text-text/80">{first ? "Face au N°2" : "Face au N°1"} · </span>{item.versus}</li>}
                     {item.press && <li><span className="font-semibold text-text/80">Tests publiés · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</li>}
-                    {item.tradeoff && <li><span className="font-semibold text-text/80">Compromis · </span>{item.tradeoff}</li>}
                   </ul>
-                  {item.limit && <p className="text-xs text-muted leading-snug">{item.limit}</p>}
+                  {item.limit && <p className="text-xs text-muted leading-snug">{item.limit}</p>}</details>}
                 </div>
 
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-2">

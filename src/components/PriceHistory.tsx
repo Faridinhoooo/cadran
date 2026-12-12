@@ -1,3 +1,4 @@
+import {PriceSignal} from "./Market";
 // Historique des prix relevés pour une capacité : courbe en escalier (le prix reste identique entre deux relevés)
 // et repères « plus bas relevé ». Rien n'est extrapolé : sans relevé, pas de courbe.
 import { isStale, MIN_HISTORY_DAYS, stats, type Series } from "@/lib/price-history";
@@ -21,7 +22,7 @@ function Chart({ s, label }: { s: Series; label: string }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-24 mt-2" role="img" aria-label={`${label} : de ${euros(st.lowest)} à ${euros(st.highest)} entre le ${dateFr(st.since)} et le ${dateFr(st.last)}`}>
       <line x1={PAD} x2={W - PAD} y1={y(lo)} y2={y(lo)} className="stroke-line" strokeDasharray="3 4" />
       <path d={d} fill="none" className="stroke-red" strokeWidth="2.5" strokeLinejoin="round" />
-      <circle cx={x(st.last)} cy={y(st.current)} r="4" className="fill-red" />
+      <circle cx={x(st.last)} cy={y(st.current)} r="4" fill="var(--pj-blue)" />
     </svg>
   );
 }
@@ -30,7 +31,7 @@ export function PriceHistory({ series, storage }: { series: Partial<Record<"neuf
   const conds = (["neuf", "reconditionne"] as const).filter((c) => series[c]);
   if (!conds.length) return null;
   return (
-    <section aria-labelledby="historique" className="mt-12">
+    <section aria-labelledby="historique" className="mt-12 scroll-mt-24">
       <h2 id="historique" className="display text-2xl sm:text-3xl">Historique des prix <span className="text-red">· {storage}</span></h2>
       <p className="text-sm text-muted mt-1 max-w-3xl">
         Prix le plus bas relevé chaque jour chez les vendeurs suivis par PickJust (frais inclus quand ils sont publiés).
@@ -46,6 +47,7 @@ export function PriceHistory({ series, storage }: { series: Partial<Record<"neuf
             <div key={c} className="bg-panel rounded-3xl p-5">
               <p className="text-[11px] uppercase tracking-wider text-muted font-bold">{COND[c]}</p>
               <p className="text-2xl font-extrabold tabular-nums mt-1">{euros(st.current)}</p>
+              <PriceSignal series={s}/>
               {stale && (
                 <p className="text-sm text-warn mt-1">Dernier prix relevé le {dateFr(st.last)} : ce n&apos;est pas un prix actuel.</p>
               )}

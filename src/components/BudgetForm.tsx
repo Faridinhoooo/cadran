@@ -26,7 +26,7 @@ export function BudgetForm({ defaultValue, id = "budget" }: { defaultValue?: num
           <span aria-hidden className="absolute right-6 top-1/2 -translate-y-1/2 text-muted text-2xl font-semibold">€</span>
         </div>
         <button type="submit" className="btn btn-red h-[60px] text-base px-8">
-          Trouver mon smartphone
+          Trouver mon smartphone <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
         </button>
       </div>
       <p id={`${id}-aide`} className="text-sm text-muted mt-2">

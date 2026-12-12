@@ -61,7 +61,7 @@ export function KeySpecs({ specs, ram, storages, selected, scales }: { specs: Re
       <h2 id="essentiel" className="text-xs font-extrabold uppercase tracking-wider text-muted">L&apos;essentiel</h2>
       <dl className="mt-2 grid grid-cols-2 gap-3">
         <div className="bg-panel rounded-3xl p-4 col-span-2">
-          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><span aria-hidden className="text-red text-base">⚡</span> Processeur</dt>
+          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--pj-blue)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg> Processeur</dt>
           <dd className="font-extrabold text-lg mt-0.5">{chip ?? "Non publié par le fabricant"}</dd>
           {score !== null && (
             <dd><Gauge value={position(score, scales.chip)} label="Puissance du processeur"
@@ -74,7 +74,7 @@ export function KeySpecs({ specs, ram, storages, selected, scales }: { specs: Re
           )}
         </div>
         <div className="bg-panel rounded-3xl p-4 col-span-2">
-          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><span aria-hidden className="text-red text-base">▮</span> Batterie</dt>
+          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--pj-blue)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M2 6h17v12H2z M22 10v4 M6 10v4m4-4v4"/></svg> Batterie</dt>
           <dd className="font-extrabold text-lg mt-0.5">{mah ? `${mah.toLocaleString("fr-FR")} mAh` : "Non publiée par le fabricant"}{w ? <span className="text-sm font-semibold text-muted"> · charge {w} W</span> : null}</dd>
           {mah !== null && (
             <dd><Gauge value={position(mah, scales.battery)} label="Capacité de la batterie"
@@ -83,12 +83,12 @@ export function KeySpecs({ specs, ram, storages, selected, scales }: { specs: Re
           )}
         </div>
         <div className="bg-panel rounded-3xl p-4">
-          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><span aria-hidden className="text-red text-base">▤</span> Stockage</dt>
+          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--pj-blue)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M3 4h18v16H3z M3 13h18M7 16h1m4 0h5"/></svg> Stockage</dt>
           <dd className="font-extrabold text-lg mt-0.5">{selected ? storageLabel(selected) : st.length ? st.map(storageLabel).join(" / ") : "Non publié"}</dd>
           {selected && st.length > 1 && <dd className="text-xs text-muted mt-0.5">Existe aussi en {st.filter((x) => x !== selected).map(storageLabel).join(", ")}</dd>}
         </div>
         <div className="bg-panel rounded-3xl p-4">
-          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><span aria-hidden className="text-red text-base">◫</span> Mémoire vive</dt>
+          <dt className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted font-bold"><svg aria-hidden width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--pj-blue)" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d="M2 6h20v11H2z M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"/></svg> Mémoire vive</dt>
           <dd className="font-extrabold text-lg mt-0.5">{ram ? `${ram} Go` : "Non publiée"}</dd>
         </div>
       </dl>

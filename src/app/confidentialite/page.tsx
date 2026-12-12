@@ -21,6 +21,7 @@ export default function Page() {
         <h2>Ce qui est enregistré dans ton navigateur</h2>
         <ul>
           <li><strong>Questionnaire</strong> (stockage de session) : tes réponses en cours, pour revenir en arrière sans les perdre. Effacé à la fermeture de l&apos;onglet.</li>
+          <li><strong>Favoris</strong> Les noms et identifiants des modèles enregistrés restent dans ce navigateur. Pour les retirer, ouvre « Mes favoris » dans le catalogue et touche le cœur.</li>
           <li><strong>Comparateur</strong> (stockage local) : la liste des téléphones à comparer. Tu peux la vider avec le bouton « Vider ».</li>
           <li><strong>Suivis de prix</strong> (stockage local) : les téléphones dont tu surveilles le prix et ton prix cible. La page « Mes suivis »
             télécharge la liste complète des prix actuels et fait la comparaison sur ton appareil : tes suivis ne sont jamais envoyés. Tu peux

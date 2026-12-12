@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 const KEY = "pickjust-theme";
 
-/** Thème affiché : choix enregistré (posé sur <html> avant l'affichage), sinon thème clair. */
+/** Thème affiché : choix enregistré (posé sur <html> avant l'affichage), sinon thème sombre. */
 function current(): Theme {
   const set = document.documentElement.dataset.theme;
   if (set === "light" || set === "dark") return set;
@@ -16,7 +16,7 @@ function current(): Theme {
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
-  // Le thème ne suit pas le réglage du système (clair par défaut) : aucune écoute de matchMedia, dont
+  // Le thème ne suit pas le réglage du système (sombre par défaut) : aucune écoute de matchMedia, dont
   // addEventListener manque dans les anciennes WebView et ferait échouer le composant.
   useEffect(() => {
     setTheme(current());
@@ -59,4 +59,4 @@ export function ThemeToggle() {
 }
 
 /** Script posé dans <head> : applique le choix enregistré avant le premier affichage (pas de flash blanc). */
-export const themeInitScript = `try{var t=localStorage.getItem("${KEY}");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}`;
+export const themeInitScript = `try{var t=localStorage.getItem("${KEY}");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;

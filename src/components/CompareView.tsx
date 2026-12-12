@@ -1,3 +1,6 @@
+import {Upgrade} from "./Upgrade";
+import {CurrentPhone} from "@/components/StudioControls";
+import {allModels} from "@/lib/queries";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, displaySupportFor } from "@/lib/queries";
@@ -49,7 +52,7 @@ function rank(v: number, all: number[], up: boolean): number {
 
 /** Tableau comparatif (page /comparer et pages de duel /duel/a-vs-b). */
 export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<string, string | string[] | undefined>; heading?: string; intro?: ReactNode }) {
-  const ids = (Array.isArray(sp.ids) ? sp.ids[0] : sp.ids) ?? "";
+  const ids = [(Array.isArray(sp.ids) ? sp.ids[0] : sp.ids),typeof sp.second==="string"?sp.second:null].filter(Boolean).join(",");
   const today = new Date();
   // Contexte des résultats (budget, priorité, état…) : transmis par « Comparer mes choix », absent depuis le catalogue.
   const answers = sp.budget ? parseAnswers(sp) : null;
@@ -79,6 +82,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     return (
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
         <h1 className="display text-4xl sm:text-6xl">{heading}</h1>
+        <CurrentPhone options={allModels().map(({id,name})=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,"fr"))}/>
         <p className="text-muted mt-4">Choisis deux ou trois téléphones dans le catalogue avec le bouton « + Comparer », puis reviens ici.</p>
         <div className="flex flex-wrap gap-3 mt-6">
           <Link href="/catalogue" className="btn btn-primary">Ouvrir le catalogue</Link>
@@ -147,6 +151,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     if (r.label === "Neuf") r.win = winners(items.map((i) => (i.neuf ? priceStatus(i.neuf).amount : null)), false);
     if (r.label === "Reconditionné") r.win = winners(items.map((i) => (i.reco ? priceStatus(i.reco).amount : null)), false);
   }
+  const sizes=items.map(i=>({name:i.m.name,h:toNum(i.specs.height_mm),w:toNum(i.specs.width_mm)}));
   const names = items.map((i) => i.m.name);
 
   return (
@@ -161,7 +166,8 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           Tes {items.length} choix dans l&apos;ordre du classement · budget {euros(answers.budget)} · priorité : {PRIORITY_LABELS[answers.priorities[0]]}.
         </p>
       )}
-      <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
+      {items.length===2 && items[0].m.id!==items[1].m.id && <Upgrade key={names.join("|")} phones={items.map(i=>({name:i.m.name,id:i.m.id,data:{...Object.fromEntries(["weight_g","refresh_hz","screen_in","width_mm","charge_w"].map(k=>[k,valueOf(i,k)])),storage:i.sel?.storage_gb??null}}))}/>}
+            <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
         {items.map((i, n) => [
           n === 1 && items.length === 2 && (
             <li key="vs" aria-hidden className="hidden sm:grid place-items-center">
@@ -170,11 +176,11 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           ),
           <li key={i.m.id} className="relative bg-panel rounded-3xl border border-line p-5 grid gap-4 content-start text-center overflow-hidden">
             <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: COMPARE_COLORS[n] }} />
-            <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="block mx-auto w-[150px] sm:w-[180px] aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-line">
-              <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage caption className="w-full h-full" />
+            <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="compare-art" data-brand={i.m.brand_id}>
+              <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage showcase eager className="w-full h-full" />
             </Link>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: COMPARE_COLORS[n] }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
               {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p> : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
@@ -209,6 +215,16 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           </li>,
         ])}
       </ol>
+      <p className="compare-note">Quand la photo du modèle manque, un visuel générique prend sa place. Les coloris peuvent varier.</p>
+      {sizes.every(m=>m.h && m.w) && (
+        <section className="pj-sizes mt-8 bg-panel rounded-3xl border border-line p-5 sm:p-8">
+         <h2 className="display text-2xl sm:text-3xl">Les formats côte à côte</h2>
+         <p className="text-sm text-muted mt-1">Hauteur × largeur en mm, à la même échelle. Les silhouettes sont indicatives.</p>
+         <div className="flex items-end justify-center gap-3 sm:gap-10 mt-6">{sizes.map((m,i)=><figure key={i} className="text-center min-w-0 flex-1 max-w-40">
+           <svg viewBox={`0 0 ${Math.max(170,...sizes.map(x=>x.w!+8))} ${Math.max(210,...sizes.map(x=>x.h!+12))}`} className="w-full" aria-hidden><rect x={(Math.max(170,...sizes.map(x=>x.w!+8))-m.w!)/2} y={Math.max(204,...sizes.map(x=>x.h!+6))-m.h!} width={m.w!} height={m.h!} rx="10" stroke={COMPARE_COLORS[i]} fill={COMPARE_COLORS[i]} fillOpacity=".14" strokeWidth="2"/><path stroke={COMPARE_COLORS[i]} strokeWidth="3" strokeLinecap="round" d="M75 197h20"/></svg>
+           <figcaption className="text-xs sm:text-sm mt-2"><strong>{m.name}</strong><br/>{m.h?.toLocaleString("fr-FR")} × {m.w?.toLocaleString("fr-FR")}</figcaption>
+         </figure>)}</div>
+        </section>)}
       {radar.length >= 3 && (
         <section className="mt-8 bg-panel rounded-3xl border border-line p-5 sm:p-8 grid gap-6 lg:grid-cols-[1fr_1fr] items-center">
           <div>

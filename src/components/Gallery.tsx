@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { createElement, useState } from "react";
-import { illustrationFor } from "@/lib/visual";
+import { illustrationFor, illustrationTint } from "@/lib/visual";
 import { failedBeforeHydration, localPhoto } from "@/lib/photo-path";
 import { Phone3D, type Phone3DProps } from "./Phone3D";
 
@@ -97,7 +97,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
         ) : (
           // Sans photo autorisée : même rendu que la carte du catalogue (fond d'écran abstrait propre au modèle),
           // sans légende visible ; le texte « Illustration indicative » reste dans alt.
-          <img src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[12%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
+          <img style={{filter: illustrationTint(brandId, seed)}} src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[7%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
         )}
         {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-black font-bold" role="status">Chargement de la vue 3D…</p>}
       </div>

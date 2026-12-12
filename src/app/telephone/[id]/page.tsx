@@ -1,3 +1,5 @@
+import {CurrentPhone, Favorite} from "@/components/StudioControls";
+import {allModels} from "@/lib/queries";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -440,8 +442,8 @@ export default async function Page({ params, searchParams }: Params) {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-28">
       {jsonLd}
       {crumbs}
-      <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-8 lg:gap-12 items-start">
-        <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} brandId={m.brand_id} seed={m.id} /></div>
+      <div className="grid lg:grid-cols-[minmax(0,492px)_1fr] gap-8 lg:gap-12 items-start">
+        <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} brandId={m.brand_id} seed={m.id} /><CurrentPhone target={m.id} options={allModels().map(({id,name})=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,"fr"))}/></div>
         <div>
           <p className="eyebrow">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
           <h1 className="display text-4xl sm:text-6xl mt-2">{m.name}</h1>
@@ -467,6 +469,7 @@ export default async function Page({ params, searchParams }: Params) {
           </div>
           <div className="mt-6 grid gap-3 max-w-lg">
             <MoreSpecsButton target="offres" className="btn btn-primary min-h-[48px] w-full">Voir les offres →</MoreSpecsButton>
+            <Favorite id={id} name={m.name}/>
             <CompareToggle id={id} name={m.name} className="text-base font-semibold px-4 py-2 min-h-[48px] border rounded-full w-full" />
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -497,12 +500,13 @@ export default async function Page({ params, searchParams }: Params) {
       {/* Puce sans mesure publiée : aucun argument de puissance tiré d'une estimation. */}
       <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} />
       <Indices scores={[]} />
+      {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
 
       <div className="mt-12 space-y-3">
-        <Fold id="offres" title={`Toutes les offres${sel ? ` en ${storageLabel(sel.storage_gb)}` : ""} et historique des prix`}>
+        <Fold id="offres" title={`Toutes les offres${sel ? ` en ${storageLabel(sel.storage_gb)}` : ""}`}>
           <p className="text-sm text-muted">Une offre est utilisée si elle a été vérifiée il y a moins de {OFFER_MAX_AGE_DAYS} jours et que son coût total est connu.</p>
           {offersBody}
-          {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
+
         </Fold>
         <Fold id="tout" title="Caractéristiques techniques détaillées">
           <SpecSheet lines={specLines} footer={<>

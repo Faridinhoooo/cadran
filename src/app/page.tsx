@@ -1,5 +1,5 @@
+import {Drops} from "@/components/Market";
 import Link from "next/link";
-import { HeroPhones } from "@/components/HeroPhones";
 import { BudgetForm } from "@/components/BudgetForm";
 import { VoiceSearch } from "@/components/VoiceSearch";
 import { FrenchFlag } from "@/components/Logo";
@@ -78,35 +78,29 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
-      <div className="pj-tricolore" aria-hidden />
-
-      {/* ——— Héros ——— */}
-      <section className="relative">
-        <div className="pj-glow absolute left-1/2 -translate-x-1/2 -top-48 w-[56rem] h-[40rem] pointer-events-none" aria-hidden />
-        {/* Décor : deux smartphones génériques (aucune marque), seulement sur grand écran pour laisser la place au formulaire. */}
-        <div aria-hidden className="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]">
-          <HeroPhones />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
-          <p className="rise text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-muted">Comparateur indépendant de smartphones</p>
-          <h1 className="rise display text-[2.9rem] leading-[0.95] sm:text-7xl xl:text-[6.5rem] mt-4">
+      <section className="studio">
+        <div className="stage">
+          <p className="eyebrow">Comparateur indépendant</p>
+          <div className="devices" aria-hidden="true"><div/><div/></div>
+          <h1 className="display">
             Le bon smartphone,
             <br />
             <span className="pj-fade-text">au juste prix.</span>
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-            Ton budget, tes besoins : jusqu&apos;à 3 recommandations et des offres vérifiées sur le marché français.
+            Indique ton budget et tes priorités. On te propose jusqu’à 3 smartphones avec des prix vérifiés en France.
           </p>
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
-            <BudgetForm />
+            <BudgetForm defaultValue={400} />
+          </div>
+
+          <div className="rise rise-3 mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Budgets fréquents">
+            {QUICK.map((b) => (
+              <Link key={b} href={`/trouver?budget=${b}`} className="preset">{euros(b)}</Link>
+            ))}
           </div>
           <div className="rise rise-2 mt-4 max-w-xl mx-auto">
             <VoiceSearch brands={brandAliases()} />
-          </div>
-          <div className="rise rise-3 mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Budgets fréquents">
-            {QUICK.map((b) => (
-              <Link key={b} href={`/trouver?budget=${b}`} className="chip">{euros(b)}</Link>
-            ))}
           </div>
 
           {/* Réassurance : PICKJUST compare, il ne vend pas. */}
@@ -114,7 +108,7 @@ export default function Home() {
             {[
               { t: "Gratuit", d: <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01" /> },
               { t: "Classement indépendant", d: <><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></> },
-              { t: "Nous ne vendons aucun téléphone", d: <><path d="M3 4h2l2.4 11h10.2L20 8H7" /><circle cx="9" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /><path d="M3 3l18 18" /></> },
+              { t: "Sans inscription", d: <><path d="M3 4h2l2.4 11h10.2L20 8H7" /><circle cx="9" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /><path d="M3 3l18 18" /></> },
             ].map((x) => (
               <li key={x.t} className="flex items-center gap-2.5 sm:px-6">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-red shrink-0">{x.d}</svg>
@@ -125,6 +119,8 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="home-upgrade mx-auto max-w-6xl"><div><h2 className="display">Tu hésites à changer ?</h2><p>Compare ton téléphone actuel avec celui qui te fait envie.</p></div><Link href="/comparer" className="btn btn-ghost">Comparer deux modèles →</Link></div>
+      <Drops models={all}/>
       {/* ——— Chiffres (même périmètre que les fiches affichées) ——— */}
       <section aria-label="Le catalogue en chiffres" className="border-y border-line">
         <dl className="mx-auto max-w-6xl grid grid-cols-2 lg:grid-cols-4">
@@ -185,7 +181,7 @@ export default function Home() {
                 <div className="grid grid-cols-3 gap-2 mt-6">
                   {r.picks.length ? r.picks.map((m) => (
                     <div key={m.id}>
-                      <PhotoFrame media={m.thumb} alt={m.name} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-2xl" />
+                      <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-2xl" />
                       <p className="mt-2 text-xs text-muted truncate">{m.name}</p>
                     </div>
                   )) : <p className="col-span-3 py-8 text-center text-sm text-muted">{r.count ? "Photos officielles à venir pour cette gamme." : "Aucun prix vérifié dans cette gamme pour l’instant."}</p>}

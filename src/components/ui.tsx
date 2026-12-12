@@ -60,14 +60,14 @@ export function NoVisual({ className = "" }: { className?: string }) {
 }
 
 /** Cadre visuel homogène : détourage autorisé, sinon illustration locale (jamais une photo de magasin en miniature). */
-export function PhotoFrame({ media, alt, form, className = "" }: { media: MediaRow | null; alt: string; form?: string | null; className?: string }) {
-  return <PhoneVisual visual={cardVisual(media, form)} alt={alt} className={className} />;
+export function PhotoFrame({ media, brandId, seed, alt, form, className = "" }: { brandId?: string; seed?: string; media: MediaRow | null; alt: string; form?: string | null; className?: string }) {
+  return <PhoneVisual visual={cardVisual(media, form, brandId, seed)} alt={alt} className={className} />;
 }
 
-export function Thumb({ media, alt, size = 96, form, refurb = false }: { media: MediaRow | null; alt: string; size?: number; form?: string | null; refurb?: boolean }) {
+export function Thumb({ media, brandId, seed, alt, size = 96, form, refurb = false }: { brandId?: string; seed?: string; media: MediaRow | null; alt: string; size?: number; form?: string | null; refurb?: boolean }) {
   return (
     <div style={{ width: size, height: size }} className="shrink-0">
-      <PhoneVisual visual={cardVisual(media, form)} alt={alt} className="w-full h-full" caption={size >= 96} refurb={refurb} />
+      <PhoneVisual visual={cardVisual(media, form, brandId, seed)} alt={alt} className="w-full h-full" caption={size >= 96} refurb={refurb} />
     </div>
   );
 }

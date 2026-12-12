@@ -88,7 +88,7 @@ export function Alternatives({ id, items, thumbs }: { id: string; items: Alterna
             <li key={a.kind} className="bg-panel rounded-3xl p-5 flex flex-col">
               <p className="text-[11px] uppercase tracking-wider text-red font-bold">{a.title}</p>
               <div className="flex items-center gap-3 mt-2">
-                <Thumb media={t ?? null} alt="" form={a.model.form_factor} size={56} />
+                <Thumb media={t ?? null} alt="" brandId={a.model.id.split("-")[0]} seed={a.model.id} form={a.model.form_factor} size={56} />
                 <Link href={`/telephone/${a.model.id}`} className="font-extrabold text-lg leading-tight hover:text-red">{a.model.name}</Link>
               </div>
               {a.model.price !== null && <p className="text-sm mt-1 tabular-nums">Dès {euros(a.model.price)}</p>}

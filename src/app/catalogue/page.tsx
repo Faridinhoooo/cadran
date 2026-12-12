@@ -1,3 +1,4 @@
+import {Favorites,Favorite} from "@/components/StudioControls";
 import { OFFER_MAX_AGE_DAYS } from "@/lib/engine";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -103,7 +104,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <h1 className="display text-3xl sm:text-5xl">{brand ? brand.name : "Catalogue"}{serie ? <span className="text-muted"> · {serie.label}</span> : null}</h1>
         <p className="text-sm text-muted" aria-live="polite">{list.length} modèle{list.length > 1 ? "s" : ""}{q && <> pour « {q} »</>}</p>
       </div>
-      <p className="hidden sm:block text-sm text-muted mt-1 max-w-3xl">Smartphones vendus en France, encore suivis au moins 24 mois par des correctifs de sécurité démontrés. Un prix n&apos;apparaît que s&apos;il est fiable (en vente, en stock, relevé il y a moins de {OFFER_MAX_AGE_DAYS} jours, capacité précise).</p>
+      <Favorites /><p className="hidden sm:block text-sm text-muted mt-1 max-w-3xl">Smartphones vendus en France, encore suivis au moins 24 mois par des correctifs de sécurité démontrés. Un prix n&apos;apparaît que s&apos;il est fiable (en vente, en stock, relevé il y a moins de {OFFER_MAX_AGE_DAYS} jours, capacité précise).</p>
 
       {/* Recherche rapide et filtres : une seule ligne défilante sur mobile. */}
       <form action="/catalogue" method="get" role="search" className="mt-4 bg-panel rounded-2xl p-2.5 grid gap-2">
@@ -302,25 +303,26 @@ function Card({ m, inRange = false, eager = false }: { m: ModelSummary; inRange?
   const score = typeof m.specs.chip_score === "number" ? m.specs.chip_score : null;
   const visual = cardVisual(m.thumb, m.form_factor, m.brand_id, m.id);
   return (
-    <li className="card-link group relative bg-panel border border-line rounded-2xl p-3 flex gap-3 hover:border-text/30 transition-colors">
+    <li data-brand={m.brand_id} className="card-link group relative bg-panel border border-line rounded-2xl p-3 flex gap-3 hover:border-text/30 transition-colors">
       <div className="absolute top-3 right-3 z-10"><CompareToggle round id={m.id} name={m.name} visual={visual} /></div>
-      <div className="relative shrink-0 w-[92px] self-center">
+      <div className="absolute bottom-2 right-2 z-10"><Favorite compact id={m.id} name={m.name}/></div>
+        <div className="relative shrink-0 w-[92px] self-center">
         <div data-fly className={`w-[92px] h-[124px] ${visual.type === "photo" ? "rounded-xl overflow-hidden" : ""}`}>
           <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare eager={eager} />
         </div>
         {score !== null && <ScoreRing value={score} />}
       </div>
-      <div className="min-w-0 flex-1 flex flex-col gap-1">
+      <div className="min-w-0 flex-1 flex flex-col gap-1 pb-8">
         {/* Dans une section de gamme, marque et gamme sont déjà dans l'en-tête : pas de surtitre. */}
         {!inRange && (
-          <p className="text-[11px] text-text/65 uppercase tracking-wider font-semibold truncate">
+          <p className="text-[11px] text-text/65 uppercase tracking-wider font-semibold truncate pr-10">
             {fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : `${m.brand_name} · ${fam.label}`) : m.brand_name}
           </p>
         )}
         <h4 className="font-extrabold text-[15px] leading-tight -mt-0.5 pr-9">
           <Link href={`/telephone/${m.id}`} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
         </h4>
-        <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 ${SUB}`}>
+        <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 pr-10 ${SUB}`}>
           <span>{shortRelease(m.release_date)}</span>
           {seg && <span>· {SEGMENT_LABELS[seg]}</span>}
           {m.net5g === "non" && <span className="font-semibold text-text">· 4G</span>}

@@ -77,7 +77,7 @@ export default async function Page({ params }: Params) {
                 {w.item ? (
                   <>
                     <div className="grid grid-cols-[104px_1fr] gap-4 p-4">
-                      <Thumb media={thumbs.get(w.item.entry.model.id) ?? null} alt={w.item.entry.model.name} form={w.item.entry.model.form_factor} size={104} refurb={w.item.entry.offer.condition === "reconditionne"} />
+                      <Thumb media={thumbs.get(w.item.entry.model.id) ?? null} alt={w.item.entry.model.name} brandId={w.item.entry.model.brand_id} seed={w.item.entry.model.id} form={w.item.entry.model.form_factor} size={104} refurb={w.item.entry.offer.condition === "reconditionne"} />
                       <div className="min-w-0">
                         <h3 className="font-extrabold text-lg leading-tight">
                           <Link href={`/telephone/${w.item.entry.model.id}${w.item.entry.config.storage_gb ? `?go=${w.item.entry.config.storage_gb}` : ""}`} className="hover:text-red">

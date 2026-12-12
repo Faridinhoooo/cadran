@@ -268,7 +268,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   const Help = ({ text }: { text: string }) => <span className="block text-muted text-sm mt-0.5">{text}</span>;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 py-8">
+    <div className="pj-quiz mx-auto max-w-3xl px-4 sm:px-6 py-8">
       <div className="flex flex-wrap items-center gap-3 justify-between mb-4">
         <p className="text-sm font-bold uppercase tracking-wider text-muted">
           Question {step + 1} sur {STEPS.length} <span className="font-semibold normal-case tracking-normal">· {KIND[current]}</span>
@@ -296,8 +296,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
         </label>
       </div>
 
-      <div className="h-1 bg-panel-2 rounded-full mb-8 overflow-hidden" aria-hidden>
-        <div className="h-full bg-red transition-all duration-300" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
+      <div className="h-2 bg-panel-2 rounded-full mb-8 overflow-hidden" aria-hidden>
+        <div className="pj-progress h-full transition-all duration-300" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
       </div>
 
       <h1 ref={heading} tabIndex={-1} className="display text-3xl sm:text-5xl mb-2 outline-none">
