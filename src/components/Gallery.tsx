@@ -44,7 +44,7 @@ function loadModelViewer(): Promise<void> {
   return mvLoading;
 }
 
-export function Gallery({ name, media, form, mock }: { name: string; media: GalleryMedia[]; form?: string | null; mock?: Phone3DProps | null }) {
+export function Gallery({ name, media, form, mock, brandId, seed }: { name: string; media: GalleryMedia[]; form?: string | null; mock?: Phone3DProps | null; brandId?: string | null; seed?: string | null }) {
   const photos = media.filter((m) => m.kind === "photo");
   const model3d = media.find((m) => m.kind === "3d");
   const [idx, setIdx] = useState(0);
@@ -95,10 +95,9 @@ export function Gallery({ name, media, form, mock }: { name: string; media: Gall
           <img ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(cur.id) ? s : new Set(s).add(cur.id))))} src={webp(large(cur), "l", noLocal.has(cur.id))} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-contain p-[3%] mix-blend-multiply"
             onError={() => (!noLocal.has(cur.id) && localPhoto(large(cur), "l") ? setNoLocal((s) => new Set(s).add(cur.id)) : setBroken((b) => new Set(b).add(cur.id)))} />
         ) : (
-          <>
-            <img src={illustrationFor(form)} alt={`Illustration indicative (${name})`} className="absolute inset-0 w-full h-full object-contain p-[10%]" />
-            <span className="absolute bottom-2 right-3 text-xs font-semibold text-black/60">Illustration indicative — aucun visuel autorisé disponible</span>
-          </>
+          // Sans photo autorisée : même rendu que la carte du catalogue (fond d'écran abstrait propre au modèle),
+          // sans légende visible ; le texte « Illustration indicative » reste dans alt.
+          <img src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[12%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
         )}
         {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-black font-bold" role="status">Chargement de la vue 3D…</p>}
       </div>

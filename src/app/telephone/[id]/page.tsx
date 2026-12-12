@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
+import { skinFor } from "@/lib/skins";
 import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, displaySupportFor, supportCommitmentSourceFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engine";
 import { priceStatus } from "@/lib/price";
@@ -277,6 +278,7 @@ export default async function Page({ params, searchParams }: Params) {
     ...(m.series_name ? [{ label: "Gamme", value: m.series_name, level: null, url: null }] : []),
     ...(m.release_date ? [{ label: "Sortie", value: rel.date, level: m.release_level ?? "editorial", url: releaseUrl }] : []),
     ...(support?.os_launch ? [{ label: "Système au lancement", value: support.os_launch, level: support.level ?? "communautaire", url: support.source_url ?? null }] : []),
+    ...(skinFor(m.brand_id, m.name) ? [{ label: "Interface (surcouche)", value: skinFor(m.brand_id, m.name)!, level: null, url: null }] : []),
     ...specValues.filter((x) => x.r.kind).map((x) => ({ label: x.label, value: String(x.r.value), level: x.r.level ?? "editorial", url: x.r.url, measured: x.r.kind === "mesure" })),
   ];
 
@@ -439,7 +441,7 @@ export default async function Page({ params, searchParams }: Params) {
       {jsonLd}
       {crumbs}
       <div className="grid lg:grid-cols-[minmax(0,460px)_1fr] gap-8 lg:gap-12 items-start">
-        <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} /></div>
+        <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} brandId={m.brand_id} seed={m.id} /></div>
         <div>
           <p className="eyebrow">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
           <h1 className="display text-4xl sm:text-6xl mt-2">{m.name}</h1>
