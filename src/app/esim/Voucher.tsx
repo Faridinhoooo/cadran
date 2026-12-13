@@ -14,7 +14,7 @@ export default function Voucher(){
       setMessage("Sélectionne le code pour le copier.");
     }
   }
-  return <aside className={s.voucher} aria-label="Code partenaire Simbye">
+  return <aside id="conditions-simbye" className={s.voucher} aria-label="Code partenaire Simbye">
     <div>
       <small>Partenaire · Simbye</small>
       <h2>−15 % sur toutes les eSIM Simbye</h2>

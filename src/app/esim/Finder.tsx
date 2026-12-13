@@ -83,18 +83,22 @@ export default function Finder({offers}:{offers:Offer[]}){
     <div aria-live="polite" className={s.results}>
       {incomplete?<p>{options.length?"Sélectionne un pays dans la liste.":"Aucun pays trouvé. Vérifie le nom de ta destination."}</p>:
       !offers.length?<div className={s.notice}>
-        <div aria-hidden="true">i</div><div><h2>{selected?selected.name+" · Forfaits à venir":"Les forfaits arrivent bientôt"}</h2>
-          <p>Nous attendons les tarifs des fournisseurs. Les offres apparaîtront ici après vérification des prix et des conditions.</p></div>
-      </div>:!results.length?<p>Aucun forfait vérifié pour ces critères. <button onClick={reset}>Effacer les filtres</button></p>:<>
+        <div aria-hidden="true">i</div><div><h2>{selected?selected.name+" · Tarifs indisponibles":"Tarifs momentanément indisponibles"}</h2>
+          <p>Réessaie un peu plus tard pour consulter les tarifs à jour.</p></div>
+      </div>:!selected?<div className={s.notice}><div aria-hidden="true">↗</div><div>
+        <h2>{new Set(offers.flatMap(o=>o.countries)).size} destinations couvertes</h2>
+        <p>Choisis un pays pour comparer les forfaits disponibles sur place.</p>
+      </div></div>:!results.length?<p>Aucun forfait vérifié pour ces critères. <button onClick={reset}>Effacer les filtres</button></p>:<>
         <h2>{results.length} forfait{results.length>1?"s":""} {selected?"· "+selected.name:""} </h2>
-        <p>Prix croissants. PickJust peut recevoir une commission via ces liens. Elle ne modifie pas le classement.</p>
+        <p>Prix avant remise, du moins cher au plus cher. Chez Simbye, sélectionne le volume et la durée indiqués, puis utilise le code <b>PICKJUST</b> pour obtenir −15 % sur ton eSIM. <a href="#conditions-simbye">Conditions</a></p>
+        <p>PickJust peut recevoir une commission via ces liens. Elle ne modifie pas le classement.</p>
         <div className={s.grid}>{results.map(o=><article key={o.provider+":"+o.id}>
           <small>{o.provider}</small><h3>{o.name}</h3>
           <p>{o.dataGB==="unlimited"?"Données illimitées":o.dataGB.toLocaleString("fr-FR")+" Go"} · {o.days} jour{o.days>1?"s":""}</p>
           <details><summary>Destinations couvertes ({o.countries.length})</summary>
             <p>{destinations.filter(d=>o.countries.includes(d.code)).map(d=>d.name).join(", ")}</p></details>
           <strong>{price.format(o.priceCents/100)}</strong>
-          <p>{o.conditions}</p><small>Prix vérifié le {date.format(new Date(o.checkedAt))}</small>
+          <p>{o.conditions}</p><small>Tarif relevé le {date.format(new Date(o.checkedAt))}</small>
           {o.promo&&<p>Code <b>{o.promo.code}</b> · {o.promo.terms}</p>}
           <a href={o.url} target="_blank" rel="sponsored noopener noreferrer">Voir l’offre ↗</a>
         </article>)}</div>

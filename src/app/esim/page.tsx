@@ -21,9 +21,11 @@ const benefits=[
   ["M3 6h18v13H3z M4 10h16 M7 15h3","Choisis ton budget","Adapte le volume de données à ton séjour. Vérifie aussi si le forfait inclut les appels et les SMS."],
 ];
 
-export default function EsimPage(){
+import { simbyeProviders } from "@/lib/simbye-server";
+
+export default async function EsimPage(){
   const phones=esimDevices();
-  const offers=publishable(catalog.providers as Provider[],Date.now());
+  const offers=publishable([...(catalog.providers as Provider[]),...await simbyeProviders()],Date.now());
   return <div className={s.page}>
     <Finder offers={offers}/>
     <Voucher/>
