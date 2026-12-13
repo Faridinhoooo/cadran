@@ -55,8 +55,7 @@ export default function Home() {
 
   const ranges = RANGES.map((r) => {
     const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
-    // Photos autorisées uniquement ; les autres marques de la gamme sont citées en texte.
-    const picks = diverse(band.filter(hasPhoto), 3);
+    const picks = diverse(band, 3);
     const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
     return { ...r, count: band.length, picks, others };
   });
@@ -200,7 +199,7 @@ export default function Home() {
                       <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-2xl" />
                       <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p>
                     </div>
-                  )) : <p className="col-span-3 py-8 text-center text-sm text-muted">{r.count ? "Photos officielles à venir pour cette gamme." : "Aucun prix vérifié dans cette gamme pour l’instant."}</p>}
+                  )) : <p className="col-span-3 py-8 text-center text-sm text-muted">Aucun prix vérifié dans cette gamme pour l’instant.</p>}
                 </div>
                 {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Autres marques · {r.others.join(", ")}</p>}
                 <p className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
