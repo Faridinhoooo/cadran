@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from "@/lib/site-config";
 const heading = "text-[11px] font-bold uppercase tracking-[0.12em] text-muted";
 /** Pied de page minimaliste : logo complet, contact, trois colonnes. Les guides par budget restent accessibles via « Guides par budget ». */
 const COLUMNS: [title: string, links: [href: string, label: string][]][] = [
-  ["Découvrir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"], ["/meilleurs-smartphones", "Guides par budget"], ["/suivis", "Mes suivis de prix"]]],
+  ["Découvrir", [["/trouver", "Trouver mon smartphone"], ["/catalogue", "Catalogue"], ["/comparer", "Comparer"], ["/esim", "eSIM de voyage"], ["/meilleurs-smartphones", "Guides par budget"], ["/suivis", "Mes suivis de prix"]]],
   ["PickJust", [["/a-propos", "À propos"], ["/couverture", "Sources et méthode"], ["/classement", "Comment nous classons"], ["/contact", "Contact"]]],
   ["Informations", [["/mentions-legales", "Mentions légales"], ["/confidentialite", "Confidentialité"]]],
 ];

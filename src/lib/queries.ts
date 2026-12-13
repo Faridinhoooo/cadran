@@ -490,3 +490,20 @@ export function currentBestPrices(): Record<string, { model_id: string; name: st
   }
   return out;
 }
+
+/** Le vérificateur eSIM suit exactement la liste publique et ne charge que la caractéristique utile. */
+export function esimDevices() {
+  const sources = new Map(rows<Pick<SpecRow, "source_url" | "value" | "level"> & {model_id:string}>(
+    "SELECT model_id,value,level,source_url FROM specs WHERE kind='annonce' AND key='esim'"
+  ).map(r => [r.model_id,r]));
+  return allModels().map(m => {
+    const row = sources.get(m.id);
+    const name = m.name.toLowerCase().startsWith(m.brand_name.toLowerCase()) ? m.name : m.brand_name+" "+m.name;
+    return {
+      id:m.id, name,
+      value:row?.value==="true" ? true : row?.value==="false" ? false : null,
+      verified:row?.level==="officiel" || row?.level==="autorise",
+      source:row?.source_url?.startsWith("https://") ? row.source_url : null,
+    };
+  });
+}

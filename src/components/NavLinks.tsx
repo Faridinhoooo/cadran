@@ -8,6 +8,7 @@ const NAV = [
   { href: "/trouver", label: "Trouver mon smartphone", short: "Trouver", match: ["/trouver", "/resultats"] },
   { href: "/catalogue", label: "Catalogue", match: ["/catalogue", "/telephone"] },
   { href: "/comparer", label: "Comparer", match: ["/comparer"] },
+  { href: "/esim", label: "eSIM", match: ["/esim"] },
 ];
 
 export function NavLinks() {

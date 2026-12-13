@@ -663,7 +663,7 @@ body:has(.pj-saved-panel[open]){overflow:hidden}
   .pj-header nav[aria-label] a{padding-inline:4px}
   .pj-header a[aria-label*="accueil"] svg{height:16px}
 }
-@media(max-width:369px){
+@media(max-width:479px){
   header>.pj-header{height:auto;flex-wrap:wrap;justify-content:space-between}
   .pj-header nav[aria-label]{order:3;width:100%;justify-content:space-around}
 }

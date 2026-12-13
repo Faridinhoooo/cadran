@@ -24686,7 +24686,7 @@
       "model_id": "motorola-razr-60-ultra",
       "key": "screen_in",
       "ancienne_valeur": null,
-      "nouvelle_valeur": 7.0,
+      "nouvelle_valeur": 7,
       "citation": "Motorola, assistance en-emea, razr-60-ultra (XT2551-6). Dimensions en position fermée, écran principal. Valeur publiée pour screen_in : 7.0.",
       "source_url": "https://en-emea.support.motorola.com/app/answers/detail/a_id/185980",
       "relu_le": "2026-12-12",
@@ -29961,6 +29961,627 @@
       "relu_le": "2026-12-12",
       "niveau": "editorial",
       "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "apple-iphone-se-2022",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone SE (2022) · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111866",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-14-pro-max",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 14 Pro Max · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111846",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-14-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 14 Pro · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111849",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-14-plus",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 14 Plus · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111854",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-14",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 14 · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111850",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-13-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 13 Pro · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111871",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-13-mini",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 13 mini · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111873",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-12-pro-max",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 12 Pro Max · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111874",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-12-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 12 Pro · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111875",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-12",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 12 · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111876",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "apple-iphone-12-mini",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "iPhone 12 mini · eSIM : Oui. Fiche Apple, version européenne.",
+      "source_url": "https://support.apple.com/fr-fr/111877",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-7-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Pixel 7 Pro · eSIM : Oui. Données matérielles Google.",
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-7",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Pixel 7 · eSIM : Oui. Données matérielles Google.",
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-fold",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Pixel Fold · eSIM : Oui. Dimensions plié, définition de l’écran intérieur. Capacités internationales.",
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-6a",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Pixel 6a · eSIM : Oui. Données matérielles Google.",
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "motorola-moto-g87",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Moto G87 · eSIM : Oui.",
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/moto-g/87/pmipmjh44mo",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "motorola-moto-g37",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Motorola, Moto G37 5G : mode double SIM sur deux cartes nano-SIM. Les variantes françaises consultées indiquent également deux nano-SIM. Valeur publiée pour esim : false.",
+      "source_url": "https://en-us.support.motorola.com/app/answers/detail/a_id/192322/p/30",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "motorola-moto-g17-power",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Assistance Motorola, configuration UE 8/256 Go, 6000 mAh : deux nano-SIM physiques. Absence d’eSIM confirmée dans l’essai Computer Bild. Valeur publiée pour esim : false.",
+      "source_url": "https://en-us.support.motorola.com/app/answers/detail/a_id/191061/~/specyfikacje--moto-g17-power",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "motorola-edge-60-neo",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Motorola edge 60 neo · eSIM : Oui.",
+      "source_url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/motorola-edge-60-neo/pmipmjd43mc?pn=PBA80003SE",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "motorola-moto-g06",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Motorola EMEA G06 : deux nano-SIM physiques et emplacement microSD. Valeur publiée pour esim : false.",
+      "source_url": "https://en-emea.support.motorola.com/app/answers/detail/a_id/189450",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "motorola-moto-g06-power",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Moto g06 power · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/motorola-moto-g06-power",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "motorola-moto-e15",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Motorola EMEA : réseaux LTE, double nano-SIM et seul objectif arrière 32 Mpx.",
+      "source_url": "https://en-emea.support.motorola.com/app/answers/detail/a_id/184469",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "motorola-moto-g15",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Moto G15 · eSIM : Non.",
+      "source_url": "https://www.argos.co.uk/product/4668895",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "motorola-moto-g15-power",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "L’opérateur MTS indique explicitement l’absence d’eSIM pour le XT2521-5, résultat concordant avec le test européen OCU. Valeur publiée pour esim : false.",
+      "source_url": "https://mts.rs/Privatni/Pojedinacni-uredjaji/motorola_g15_pow_grey_plus_motobuds/5ica_l",
+      "relu_le": "2026-12-12",
+      "niveau": "editorial",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "nothing-phone-3a-lite",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Smartzone, essai européen du Nothing Phone (3a) Lite : 2392 × 1084 et absence d’eSIM ; résolution également indiquée dans la fiche A001T de GSMchoice. Valeur publiée pour esim : false.",
+      "source_url": "https://www.smartzone.de/nothing-phone-3a-lite-test/",
+      "relu_le": "2026-12-12",
+      "niveau": "editorial",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "oppo-a6k",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "OPPO France : carte nano-SIM/nano-USIM et double SIM physique pour le A6k. Valeur publiée pour esim : false.",
+      "source_url": "https://www.oppo.com/fr/smartphones/series-a/a6k/specs/",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "realme-gt-7t",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "realme Global : épaisseur selon le coloris et deux emplacements nano-SIM physiques pour le GT 7T. Valeur publiée pour esim : false.",
+      "source_url": "https://www.realme.com/global/realme-gt-7t-5g/specs",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "samsung-galaxy-s21-fe-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy S21 FE 5G · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-s21-fe-5g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a53-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A53 5G · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a53-5g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a34-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A34 5G · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a34-5g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a33-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A33 5G · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a33-5g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a17",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "NanoReview, Galaxy A17 4G : vidéo avant, charge et carte SIM. Valeur publiée pour esim : false.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a17-4g",
+      "relu_le": "2026-12-12",
+      "niveau": "editorial",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "samsung-galaxy-a14",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A14 · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a14",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a14-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A14 5G · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a14-5g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a07",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A07 · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a07-4g",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a06",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A06 · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a06",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a05s",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Galaxy A05s · eSIM : Non.",
+      "source_url": "https://nanoreview.net/en/phone/samsung-galaxy-a05s",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "poco-m8-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Xiaomi, FAQ du POCO M8 Pro 5G (2510EPC8BG) : absence explicite d’eSIM et de recharge sans fil. Valeur publiée pour esim : false.",
+      "source_url": "https://www.mi.com/uk/support/faq/details/KA-649316/",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "poco-m8",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Xiaomi, FAQ du POCO M8 5G (25118PC98G) : absence explicite d’eSIM et de recharge sans fil. Valeur publiée pour esim : false.",
+      "source_url": "https://www.mi.com/fr/support/faq/details/KA-996376/",
+      "relu_le": "2026-12-12",
+      "niveau": "officiel",
+      "motif": "Inventaire du 11-12-2026 : compléter seulement si le champ est vide."
+    },
+    {
+      "model_id": "samsung-galaxy-s26-fe",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S26 FE · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-11",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Google Pixel 11 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://store.google.com/fr/product/pixel_11_specs?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-z-flip8",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Flip8 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f776bligeub/148400068.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-z-fold8",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Fold8 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f971blvbeub/148400060.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-z-fold8-ultra",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Fold8 Ultra · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f976bzvbeub/148400073.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a37-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy A37 5G · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzageub/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-a57-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy A57 5G · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbbeub/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-s26",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S26 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvhrfr/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-s26-ultra",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S26 Ultra · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-1tb-certified-re-newed-sm5s948bzvhrfr/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-s26-plus",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S26+ · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgrfr/",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "google-pixel-10a",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Google Pixel 10a · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://store.google.com/fr/product/pixel_10a_specs?hl=fr",
+      "relu_le": "2026-12-13",
+      "niveau": "officiel"
+    },
+    {
+      "model_id": "samsung-galaxy-z-flip7-fe",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Flip7 FE · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f761bzkgeub/132622690.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-xcover7-pro",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy XCover7 Pro · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-g766bzkdeeb/130374939.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a36-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy A36 5G · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-a366bzkgeub/128696441.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a56-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy A56 5G · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-a566bzkaeub/128696438.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-xcover7",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy XCover7 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-g556bzkdeeb/117639030.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-a54-5g",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy A54 5G · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-a546bzkdeub/108764621.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-z-flip4",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Flip4 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f721bzaheub/101287073.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-z-fold4",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy Z Fold4 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-f936bzkneub/101613509.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-s22",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S22 · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-s901bzkdeub/96571528.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-s22-plus",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S22+ · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-s906bzkdeub/96571530.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
+    },
+    {
+      "model_id": "samsung-galaxy-s22-ultra",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Samsung Galaxy S22 Ultra · eSIM Oui. Reprise du relevé public PickJust du 13 décembre 2026 avec son lien source, uniquement en cas de donnée manquante.",
+      "source_url": "https://icecat.biz/fr/p/samsung/sm-s908bzkdeub/96571542.html",
+      "relu_le": "2026-12-13",
+      "niveau": "editorial"
     }
   ]
 }
