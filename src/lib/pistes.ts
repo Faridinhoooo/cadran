@@ -23,18 +23,26 @@ export function segmentsForBudget(budget: number): Segment[] {
  * du visiteur (système, marques, 5G, eSIM, étanchéité…). Les plus récents d'abord, une marque différente à chaque
  * fois tant que c'est possible.
  */
-export function catalogLeads<T extends LeadInput>(models: T[], answers: Answers, limit = 6): T[] {
+export function catalogLeads<T extends LeadInput>(models: T[], answers: Answers, limit = 6, today = new Date()): T[] {
   const segments = segmentsForBudget(answers.budget);
-  const pool = models
+  const eligible = models
     .filter((m) => m.minNew === null && m.minRefurb === null && m.priceNote === null)
-    .filter((m) => {
-      const seg = segmentOf(m.specs);
-      return seg !== null && segments.includes(seg);
-    })
     .filter((m) => meetsModelRequirements(m, answers))
     // Stockage exigé : seule une capacité publiée le satisfait (une capacité inconnue ne valide rien).
     .filter((m) => !answers.minStorage || m.storages.some((g) => g >= answers.minStorage!))
     .sort((a, b) => (b.release_date ?? "").localeCompare(a.release_date ?? ""));
+  const pool = eligible.filter(m => {
+    const seg = segmentOf(m.specs);
+    return seg !== null && segments.includes(seg);
+  });
+  // Un ancien modèle peut garder une puce haut de gamme. Sans prix connu,
+  // proposer uniquement des recherches de seconde main si la sélection est vide.
+  if (!pool.length && answers.budget >= 200 && answers.conditions.some(c => c !== "neuf")) {
+    const cutoff = new Date(today);
+    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - (answers.budget < 300 ? 4 : 3));
+    pool.push(...eligible.filter(m => !!m.release_date && Date.parse(m.release_date) <= cutoff.getTime()
+      && segmentOf(m.specs) !== null));
+  }
   const out: T[] = [];
   for (const m of pool) if (out.length < limit && !out.some((o) => o.brand_id === m.brand_id)) out.push(m);
   for (const m of pool) if (out.length < limit && !out.includes(m)) out.push(m);

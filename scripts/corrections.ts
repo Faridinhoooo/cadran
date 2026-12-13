@@ -20,6 +20,7 @@ export interface VerifiedCorrection {
   citation: string; source_url: string; relu_le: string; motif?: string;
   /** Niveau de la source : « officiel » (défaut, page constructeur) ou « editorial » (presse, revendeur, base tierce). */
   niveau?: "officiel" | "editorial";
+  kind?: "annonce" | "mesure";
   /** Archive mi.com : « inconnue vérifiée » levée par une source officielle postérieure (trace conservée). */
   levee?: { le: string; par: string; valeur: unknown; source_url: string; motif: string };
 }
@@ -28,35 +29,36 @@ export function readCorrections(root = process.cwd()): VerifiedCorrection[] {
   const dir = path.join(root, "data", "sources");
   const read = (f: string) => (fs.existsSync(path.join(dir, f)) ? (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).corrections as VerifiedCorrection[]) : []);
   // Archive mi.com : seules les valeurs vidées (inconnues vérifiées) ; les valeurs corrigées sont déjà dans l'archive.
-  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null && !c.levee)];
+  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null && !c.levee), ...read("fiches-2026-12-13.json")];
 }
 
 const TRUSTED = new Set(["officiel", "autorise"]);
 
 export function applyCorrections(db: DatabaseSync, list: VerifiedCorrection[]) {
-  const get = db.prepare("SELECT value, level, source_name FROM specs WHERE model_id=? AND key=? AND kind='annonce'");
-  const set = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,'annonce',?,?,?,?)
+  const get = db.prepare("SELECT value, level, source_name FROM specs WHERE model_id=? AND key=? AND kind=?");
+  const set = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?,?,?,?,?,?,?,?)
     ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url,
     checked_at=excluded.checked_at, level=excluded.level`);
-  const del = db.prepare("DELETE FROM specs WHERE model_id=? AND key=? AND kind='annonce'");
+  const del = db.prepare("DELETE FROM specs WHERE model_id=? AND key=? AND kind=?");
   const exists = db.prepare("SELECT 1 FROM models WHERE id=?");
   const applied: string[] = [], emptied: string[] = [], skipped: string[] = [];
   for (const c of list) {
     const label = `${c.model_id} ${c.key}`;
     if (!exists.get(c.model_id)) { skipped.push(`${label} (fiche absente)`); continue; }
-    const row = get.get(c.model_id, c.key) as { value: string; level: string | null; source_name: string } | undefined;
+    const kind = c.kind ?? "annonce";
+    const row = get.get(c.model_id, c.key, kind) as { value: string; level: string | null; source_name: string } | undefined;
     const current = row ? JSON.parse(row.value) : null;
     if (c.nouvelle_valeur === null) {
       if (!row) continue; // vide, comme attendu
       if (JSON.stringify(current) === JSON.stringify(c.ancienne_valeur) || !TRUSTED.has(row.level ?? "")) {
-        del.run(c.model_id, c.key);
+        del.run(c.model_id, c.key, kind);
         emptied.push(`${label} (${row.source_name} : ${row.value})`);
       } else skipped.push(`${label} (valeur ${row.level} ${row.value} de « ${row.source_name} » sur un champ vérifié inconnu : à examiner)`);
       continue;
     }
     if (JSON.stringify(current) === JSON.stringify(c.nouvelle_valeur)) continue; // déjà à jour
     if (JSON.stringify(current) !== JSON.stringify(c.ancienne_valeur)) { skipped.push(`${label} (valeur en base ${JSON.stringify(current)} ≠ ancienne valeur relevée)`); continue; }
-    set.run(c.model_id, c.key, JSON.stringify(c.nouvelle_valeur), c.niveau === "editorial" ? `Relevé vérifié, source éditoriale (relu le ${c.relu_le})` : `Correction vérifiée sur page officielle (relue le ${c.relu_le})`, c.source_url, c.relu_le, c.niveau ?? "officiel");
+    set.run(c.model_id, c.key, JSON.stringify(c.nouvelle_valeur), kind, kind === "mesure" ? `Essai indépendant (relu le ${c.relu_le})` : c.niveau === "editorial" ? `Relevé vérifié, source éditoriale (relu le ${c.relu_le})` : `Correction vérifiée sur page officielle (relue le ${c.relu_le})`, c.source_url, c.relu_le, c.niveau ?? "officiel");
     applied.push(label);
   }
   return { applied, emptied, skipped };

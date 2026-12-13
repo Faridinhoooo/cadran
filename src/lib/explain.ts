@@ -59,8 +59,7 @@ export function photoFeatures(specs: Record<string, unknown>): Feature[] {
   else if (z === null && typeof specs.cameras === "string" && /t[ée]l[ée]objectif/i.test(specs.cameras))
     f.push({ key: "tele", label: "un téléobjectif (grossissement non publié)" });
   if (specs.ois === true) f.push({ key: "ois", label: "une stabilisation optique" });
-  if (typeof specs.cameras === "string" && /ultra grand-angle/i.test(specs.cameras)) f.push({ key: "uw", label: "un ultra grand-angle" });
-  if (video4k60(specs)) f.push({ key: "v60", label: "la vidéo 4K à 60 images par seconde" });
+  if (typeof specs.cameras === "string" && /ultra[ ‑-]*grand[ ‑-]*angle/i.test(specs.cameras)) f.push({ key: "uw", label: "un ultra grand-angle" });
   return f;
 }
 const de = (label: string) => label.replace(/^une /, "d'une ").replace(/^un /, "d'un ").replace(/^la /, "de la ");
@@ -243,7 +242,7 @@ function tiedOnPriority(p0: Priority, a: Choice, b: Choice, today: Date): boolea
 /** Pourquoi le N°1 passe devant le N°2 : critère principal, sinon critère de départage réellement décisif. */
 /** Deux choix indiscernables pour le classement : même prix, même critère principal, même score. */
 function equivalent(p0: Priority, a: Choice, b: Choice, today: Date): boolean {
-  const score = (c: Choice) => (c.parts ? c.parts.priorities + c.parts.budget + c.parts.profile : NaN);
+  const score = (c: Choice) => (c.parts ? c.parts.priorities + c.parts.usages + c.parts.profile : NaN);
   return Math.abs(amount(a) - amount(b)) < 1 && tiedOnPriority(p0, a, b, today) && Math.abs(score(a) - score(b)) < 0.005;
 }
 
@@ -265,9 +264,9 @@ function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers,
   const tied = tiedOnPriority(p0, a, b, today);
   // Ce qui l'a réellement placé devant : la plus grande contribution au score (mêmes poids que le classement).
   const dPrio = (a.parts?.priorities ?? 0) - (b.parts?.priorities ?? 0);
-  const dBudget = (a.parts?.budget ?? 0) - (b.parts?.budget ?? 0);
+  const dUsages = (a.parts?.usages ?? 0) - (b.parts?.usages ?? 0);
   const dProfile = (a.parts?.profile ?? 0) - (b.parts?.profile ?? 0);
-  const decisive = dProfile > 0.02 && dProfile >= dBudget && dProfile >= dPrio ? "profil" : dBudget > 0.02 && dBudget > dPrio ? "budget" : "priorite";
+  const decisive = dProfile > 0.02 && dProfile >= dUsages && dProfile >= dPrio ? "profil" : dUsages > 0.02 && dUsages > dPrio ? "usages" : "priorite";
 
   if (p0 === "photo") {
     const { fa, fb, unknown } = comparablePhoto(a, b);
@@ -299,8 +298,7 @@ function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers,
     else if (answers.forWho) bits.push(answers.forWho === "enfant" ? "Il est mieux adapté à un enfant ou un ado (résistance, prix)." : "Il est mieux adapté à un proche âgé (taille d'écran, batterie).");
   }
   if (priceBit) bits.push(priceBit);
-  // Un N°1 plus cher qu'un N°2 équivalent : c'est le bonus « proche du plafond » du classement qui l'a placé devant.
-  if (decisive === "budget" && d <= -1) bits.push("C'est surtout ce prix plus proche de ton plafond qui le place devant : notre classement favorise un modèle proche du budget, en général d'une gamme supérieure.");
+  if (decisive === "usages") bits.push("Il correspond mieux aux usages que tu as sélectionnés.");
   return bits.join(" ");
 }
 

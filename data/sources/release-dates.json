@@ -949,6 +949,54 @@
       "level": "officiel",
       "url": "https://www.prnewswire.com/news-releases/vivo-launches-x300-ultra-globally-a-professional-creative-powerhouse-featuring-zeiss-master-lenses-collection-302743389.html",
       "quote": "vivo annonce le lancement international du X300 Ultra le 15 avril 2026"
+    },
+    "samsung-galaxy-z-flip4": {
+      "date": "2022-08-26",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-08-26 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-z-flip4-z-fold4"
+    },
+    "samsung-galaxy-z-fold4": {
+      "date": "2022-08-26",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-08-26 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-z-flip4-z-fold4"
+    },
+    "samsung-galaxy-s22": {
+      "date": "2022-03-11",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-03-11 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-s22-galaxy-s22plus"
+    },
+    "samsung-galaxy-s22-plus": {
+      "date": "2022-03-11",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-03-11 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-s22-galaxy-s22plus"
+    },
+    "samsung-galaxy-s22-ultra": {
+      "date": "2022-02-25",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-02-25 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-s22-ultra"
+    },
+    "samsung-galaxy-s21-fe-5g": {
+      "date": "2022-01-04",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-01-04 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-s21-fe-5g"
+    },
+    "samsung-galaxy-a53-5g": {
+      "date": "2022-04-01",
+      "scope": "fr",
+      "quote": "Commercialisation annoncée par Samsung en France le 2022-04-01 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/fr/galaxy-a53-5g-et-a33-5g"
+    },
+    "samsung-galaxy-a33-5g": {
+      "date": "2022-04-22",
+      "scope": "ue",
+      "quote": "Commercialisation annoncée par Samsung en Allemagne le 2022-04-22 (consulté le 13 décembre 2026)",
+      "url": "https://news.samsung.com/de/samsung-stellt-das-galaxy-a53-5g-und-a33-5g-vor"
     }
   },
   "sans_date": {

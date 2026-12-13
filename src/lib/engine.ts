@@ -8,7 +8,7 @@
 import { securityDeadline, keepYearsVerdict, untilPhrase, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
 import { reviewSign, type PressReviews } from "./reviews";
-import { BUDGET_USE_WEIGHT, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
+import { PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
 
 /** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
 export const OFFER_MAX_AGE_DAYS = 3;
@@ -45,6 +45,8 @@ export interface Answers {
   conditions: Condition[];
   priorities: Priority[]; // 1 à 3, par ordre d'importance
   os: OsChoice;
+  preferZoom?: boolean;
+  preferOis?: boolean;
   keepYears?: number | null;
   minStorage?: number | null;
   esim?: boolean;
@@ -271,11 +273,12 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /** Critères photo et poids (somme 1). Jamais les mégapixels. */
-export type PhotoKey = "zoom" | "ois" | "uw" | "v60" | "chip";
+export type PhotoKey = "zoom" | "ois" | "uw" | "chip";
 /** Poids des avis des tests : face à l'équipement (somme 1), un verdict « très bon » ou « faible » pèse 0,35. */
 export const REVIEW_PHOTO_WEIGHT = 0.35;
 export const REVIEW_AUTONOMY_FACTOR = 0.15;
-const PHOTO_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.4, ois: 0.25, uw: 0.15, v60: 0.1, chip: 0.1 };
+const ZOOM_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.65, ois: 0.18, uw: 0.10, chip: 0.07 };
+const PHOTO_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.45, ois: 0.28, uw: 0.17, chip: 0.1 };
 
 /** Critères photo dont la valeur est connue (publiée, même si elle est « non ») pour ce modèle. */
 export function photoKnown(s: Record<string, unknown>): Set<PhotoKey> {
@@ -284,7 +287,6 @@ export function photoKnown(s: Record<string, unknown>): Set<PhotoKey> {
   if (num(s.optical_zoom) !== null || cams) k.add("zoom");
   if (typeof s.ois === "boolean") k.add("ois");
   if (cams) k.add("uw");
-  if (rates4k(s).length) k.add("v60");
   if (num(s.chip_tier) !== null) k.add("chip");
   return k;
 }
@@ -316,14 +318,14 @@ export function rawMetric(p: Priority, e: TechnicalEntry, answers: Answers, toda
       // Téléobjectif annoncé sans grossissement publié : compté comme un zoom 2x (minimum d'un téléobjectif).
       const teleOnly = zoom === null && cams !== null && /t[ée]l[ée]objectif/i.test(cams);
       const zoomScore = teleOnly ? 0.5 : zoom === null ? 0 : zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : zoom >= 2 ? 0.5 : 0;
-      // Équipement annoncé : zoom optique, stabilisation, ultra grand-angle, vidéo 4K à 60 i/s, puis gamme de la puce
+      // Équipement annoncé : zoom optique, stabilisation, ultra grand-angle, puis gamme de la puce
       // (traitement d'image). Jamais les mégapixels. Les mêmes éléments sont cités dans l'explication (explain.ts).
-      const v60 = video4k60(s);
       const parts: Record<PhotoKey, number> = {
-        zoom: zoomScore, ois: ois === true ? 1 : 0, uw: cams && /ultra grand-angle/i.test(cams) ? 1 : 0, v60: v60 ? 1 : 0, chip: (num(s.chip_tier) ?? 0) / 5,
+        zoom: zoomScore, ois: ois === true ? 1 : 0, uw: cams && /ultra[ ‑-]*grand[ ‑-]*angle/i.test(cams) ? 1 : 0, chip: (num(s.chip_tier) ?? 0) / 5,
       };
       // Avec un masque (classement), seuls les critères connus chez tous les modèles comparés comptent.
-      const equipment = (Object.keys(PHOTO_WEIGHTS) as PhotoKey[]).filter((k) => !mask || mask.has(k)).reduce((t, k) => t + PHOTO_WEIGHTS[k] * parts[k], 0);
+      const weights = answers.preferZoom && (!mask || mask.has("zoom")) ? ZOOM_WEIGHTS : PHOTO_WEIGHTS;
+      const equipment = (Object.keys(weights) as PhotoKey[]).filter((k) => !mask || mask.has(k)).reduce((t, k) => t + weights[k] * parts[k], 0);
       // Avis des tests publiés : corrige l'équipement annoncé (très bon +, faible −) ; sans test retenu, ni bonus ni pénalité.
       return equipment + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.photo?.verdict);
     }
@@ -366,7 +368,8 @@ export function rawMetric(p: Priority, e: TechnicalEntry, answers: Answers, toda
       // Vidéo 4K à 60 i/s, stabilisation optique, gamme de la puce, avis des tests (sans test : ni bonus ni pénalité).
       const hasVideo = typeof s.video === "string" && s.video.trim() !== "";
       if (!hasVideo && typeof s.ois !== "boolean") return null;
-      return (video4k60(s) ? 0.45 : 0) + (s.ois === true ? 0.3 : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.25 + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.video?.verdict);
+      const oisWeight = answers.preferOis ? 0.50 : 0.30;
+      return (video4k60(s) ? 0.75 - oisWeight : 0) + (s.ois === true ? oisWeight : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.25 + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.video?.verdict);
     }
     case "fluidite": {
       // Puissance mesurée (indice PickJust) ou gamme de puce, écran rapide, mémoire vive. Puce inconnue : non évalué.
@@ -453,17 +456,11 @@ export function profileFit(e: TechnicalEntry, answers: Answers, today: Date): { 
   return { fit: vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0.5, parts };
 }
 
-/** Part du budget exploitée, ramenée entre 0 (≤ 45 % du budget) et 1 (≥ 95 %). */
-export function budgetUse(total: number, budget: number): number {
-  return clamp01((total / budget - 0.45) / 0.5);
-}
-
 /** Contributions au score, pour expliquer ce qui départage deux modèles. */
 export interface ScoreParts {
   /** Priorités choisies (pondérées). */
   priorities: number;
-  /** Bonus « exploite bien le budget ». */
-  budget: number;
+  usages: number;
   /** Taille, intensité d'usage, durée de conservation. */
   profile: number;
 }
@@ -494,29 +491,20 @@ export function rank(answers: Answers, entries: Entry[], today: Date) {
   const raws = prios.map((p) => entries.map((e) => rawMetric(p, e, answers, today, mask)));
   const norms = raws.map(normalizeAll);
   const useNorms = useMetrics.map((p) => normalizeAll(entries.map((e) => rawMetric(p, e, answers, today, mask))));
-  const minByModel = new Map<string, number>();
-  for (const e of entries) minByModel.set(e.model.id, Math.min(minByModel.get(e.model.id) ?? Infinity, e.total));
   let scored = entries.map((e, i) => {
     const n: Partial<Record<Priority, number | null>> = {};
-    const parts: ScoreParts = { priorities: 0, budget: 0, profile: 0 };
+    const parts: ScoreParts = { priorities: 0, usages: 0, profile: 0 };
     let score = 0;
     prios.forEach((p, k) => {
       n[p] = norms[k][i];
       score += weights[k] * (norms[k][i] ?? 0);
     });
     parts.priorities = score;
-    // Budget : sauf si la priorité est le prix, un budget plus élevé signale une attente de gamme supérieure.
-    // Un modèle qui exploite bien le budget (≥ 85 %) passe devant un modèle bien moins cher et un peu meilleur
-    // sur un seul critère. Un modèle à moins de 45 % du budget ne reçoit pas ce bonus.
-    // Calculé sur le prix le plus bas du modèle : le bonus ne pousse jamais une capacité plus chère du même téléphone.
     // Usages : moyenne des critères correspondants ; une donnée inconnue compte 0 (n'avantage jamais un modèle).
-    if (useNorms.length) score += USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
-    // Pour les performances, le prix du neuf ne doit pas favoriser une puce moins rapide.
-    if (!["prix", "fluidite", "jeux"].includes(prios[0])) score += parts.budget = BUDGET_USE_WEIGHT * budgetUse(minByModel.get(e.model.id) ?? e.total, answers.budget);
+    if (useNorms.length) score += parts.usages = USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
     // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
     if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = PROFILE_WEIGHT * profileFit(e, answers, today).fit;
-    // Départage léger : à valeur égale, la moins chère passe devant.
-    score += 0.02 * (1 - e.total / answers.budget);
+    // Le prix départage les scores égaux au moment du tri.
     return { e, score, norms: n, parts };
   });
 
@@ -549,7 +537,7 @@ function photoFeatures(s: Record<string, unknown>): string[] {
   const z = num(s.optical_zoom);
   if (z && z > 1) f.push(`un téléobjectif ${z}x`);
   if (s.ois === true) f.push("une stabilisation optique");
-  if (typeof s.cameras === "string" && /ultra grand-angle/i.test(s.cameras)) f.push("un ultra grand-angle");
+  if (typeof s.cameras === "string" && /ultra[ ‑-]*grand[ ‑-]*angle/i.test(s.cameras)) f.push("un ultra grand-angle");
   return f;
 }
 
@@ -563,7 +551,7 @@ export function decisiveSentence(p: Priority, e: Entry, answers: Answers, today:
     case "photo": {
       const f = photoFeatures(s);
       return f.length
-        ? `Pour tes photos et vidéos, il réunit ${joinFr(f)}. Ce sont des caractéristiques annoncées par le fabricant, pas un test indépendant.`
+        ? `Pour tes photos, il réunit ${joinFr(f)}. Ce sont des caractéristiques annoncées par le fabricant, pas un test indépendant.`
         : "Les caractéristiques photo de ce modèle ne sont pas renseignées : ce point n'a pas pu être comparé.";
     }
     case "autonomie": {
@@ -718,10 +706,10 @@ const dec = (v: unknown) => String(v).replace(".", ",");
 export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today: Date): string {
   const s = e.model.specs;
   const price = euros(shownPrice(e.offer));
-  const fallback = `Ses données pour ce critère ne sont pas encore renseignées : il ressort ici surtout pour son prix (${price}).`;
+  const fallback = `Données insuffisantes pour évaluer ce critère. Vérifie ce point avant de choisir.`;
   switch (answers.priorities[0]) {
     case "prix":
-      return rankIndex === 0
+      return rankIndex === 0 && answers.priorities.length === 1
         ? `C'est le prix le plus bas parmi les offres qui respectent tes critères : ${price}.`
         : `Il fait partie des prix les plus bas pour tes critères (${price}).`;
     case "une_main":
@@ -737,7 +725,9 @@ export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today
     case "photo": {
       const z = num(s.optical_zoom);
       const f = [z && z > 1 ? `un téléobjectif ${z}x` : null, s.ois === true ? "une stabilisation optique" : null].filter(Boolean);
-      return f.length ? `Il ressort pour la photo avec ${f.join(" et ")} (caractéristiques annoncées).` : fallback;
+      if (f.length) return `Il ressort pour la photo avec ${f.join(" et ")} (caractéristiques annoncées).`;
+      if (e.model.reviews?.photo) return "Le classement tient compte des avis photo de plusieurs tests indépendants.";
+      return fallback;
     }
     case "longevite": {
       const d = securityDeadline(e.model.support, today);
@@ -829,11 +819,13 @@ export interface Choice {
  * confirmées (frais inclus) et celles dont le prix affiché respecte le budget (frais à vérifier).
  */
 export function topChoices(answers: Answers, models: CandidateModel[], today: Date, count = 3): Choice[] {
-  const entries = [...admissibleEntries(answers, models, today), ...verifyEntries(answers, models, today)];
+  // Écarter les prix incomplets avant la normalisation, uniquement si ce modèle
+  // dispose déjà d'une offre admissible dont les frais sont connus.
+  const confirmed = admissibleEntries(answers, models, today);
+  const confirmedIds = new Set(confirmed.map(e => e.model.id));
+  const entries = [...confirmed, ...verifyEntries(answers, models, today).filter(e => !confirmedIds.has(e.model.id))];
   if (!entries.length) return [];
-  // Une offre confirmée passe devant une offre à vérifier du même modèle.
-  const confirmedFirst = (list: Entry[]) => [...list].sort((a, b) => Number(offerTotal(a.offer) === null) - Number(offerTotal(b.offer) === null));
-  const ranked = rank(answers, confirmedFirst(entries), today);
+  const ranked = rank(answers, entries, today);
   const pick = (x: (typeof ranked)[number], i: number, extra: Partial<Choice> = {}): Choice => ({
     model: x.e.model, config: x.e.config, offer: x.e.offer,
     total: offerTotal(x.e.offer), shown: shownPrice(x.e.offer),

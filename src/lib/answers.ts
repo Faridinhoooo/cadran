@@ -26,6 +26,8 @@ export function parseAnswers(p: Params): Answers | null {
   return {
     budget,
     conditions: conditions.length ? conditions : ["neuf", "reconditionne", "occasion"],
+    ...(priorities.includes("photo") && one(p.zoom) === "1" ? { preferZoom: true } : {}),
+    ...(priorities.includes("video") && one(p.ois) === "1" ? { preferOis: true } : {}),
     priorities: priorities.length ? priorities : ["prix"],
     os,
     keepYears: Number.isFinite(keep) && keep > 0 ? keep : null,
@@ -51,6 +53,8 @@ export function toParams(a: Answers): URLSearchParams {
   q.set("etat", a.conditions.join(","));
   q.set("prio", a.priorities.join(","));
   q.set("os", a.os);
+  if (a.preferZoom && a.priorities.includes("photo")) q.set("zoom", "1");
+  if (a.preferOis && a.priorities.includes("video")) q.set("ois", "1");
   if (a.keepYears) q.set("annees", String(a.keepYears));
   if (a.minStorage) q.set("stockage", String(a.minStorage));
   if (a.esim) q.set("esim", "1");

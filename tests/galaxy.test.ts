@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { budgetOptions } from "../src/lib/advice";
 import { galaxyRange, videoSources } from "../src/lib/galaxy";
-import { photoKnown, topChoices, video4k60, type Answers } from "../src/lib/engine";
+import { topChoices, video4k60, type Answers } from "../src/lib/engine";
 import { model, offer, support, TODAY } from "./fixtures";
 
 const ask: Answers = { budget: 300, conditions: ["reconditionne","neuf"], os: "any", priorities: ["fluidite","longevite"] };
@@ -42,7 +42,7 @@ it("sépare la famille, la série et la génération",()=>{
   expect(galaxyRange({...s,brand_id:"other"})).toBeNull();
 });
 it("ne déduit pas la cadence 4K à partir de la 8K ou du 1080p",()=>{
-  expect(photoKnown({video:"8K à 24 i/s"}).has("v60")).toBe(false);
+  expect(video4k60({video:"8K à 24 i/s"})).toBe(false);
   expect(video4k60({video:"4K à 30 fps, 1080p à 120 fps"})).toBe(false);
   expect(video4k60(videoSources["samsung-galaxy-s22"])).toBe(true);
 });

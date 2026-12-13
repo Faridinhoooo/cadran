@@ -15,14 +15,15 @@ describe("Classement photo équitable", () => {
   it("la vidéo 4K 60 i/s ne compte pas si un concurrent n'a pas publié sa vidéo", () => {
     const a = entry("avec-video", { cameras: cams, ois: true, video: "4K à 30/60 fps", chip_tier: 3 });
     const b = entry("sans-video", { cameras: cams, ois: true, chip_tier: 3 });
-    expect(photoMask([a.model.specs, b.model.specs]).has("v60")).toBe(false);
     const r = rank(answers, [a, b], TODAY);
     expect(r[0].norms.photo).toBe(r[1].norms.photo);
   });
-  it("si les deux l'ont publiée, la vidéo 4K 60 i/s compte", () => {
+  it("la 4K 60 i/s différencie la vidéo sans modifier la note photo", () => {
     const a = entry("v60", { cameras: cams, ois: true, video: "4K à 30/60 fps", chip_tier: 3 });
     const b = entry("v30", { cameras: cams, ois: true, video: "4K à 30 fps", chip_tier: 3 });
-    expect(rank(answers, [b, a], TODAY)[0].e.model.id).toBe("v60");
+    const photo = rank(answers, [a, b], TODAY);
+    expect(photo[0].norms.photo).toBe(photo[1].norms.photo);
+    expect(rank({ ...answers, priorities: ["video"] }, [b, a], TODAY)[0].e.model.id).toBe("v60");
   });
   it("une stabilisation publiée « non » reste comparable ; non publiée, elle ne l'est pas", () => {
     expect(photoMask([{ cameras: cams, ois: false }, { cameras: cams, ois: true }]).has("ois")).toBe(true);

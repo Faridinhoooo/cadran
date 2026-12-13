@@ -29,7 +29,19 @@ export function verdictOf(levels: Level[]): Verdict | null {
 export function summarize(sources: ReviewSource[]): PressReviews {
   const out: PressReviews = {};
   for (const a of ASPECTS) {
-    const rated = sources.filter((s) => s[a]).map((s) => ({ source: s.source, url: s.url, level: s[a] as Level }));
+    // Un média peut avoir plusieurs pages de test, notamment pour la batterie.
+    const publishers = new Set<string>();
+    const pages = new Set<string>();
+    const rated: AspectReview["sources"] = [];
+    for (const { source, url, [a]: level } of sources) {
+      if (!level) continue;
+      const publisher = source.split(" · ")[0].trim().toLowerCase().replace(/’/g, "'");
+      const page = url.split("#")[0].replace(/\/$/, "");
+      if (publishers.has(publisher) || pages.has(page)) continue;
+      publishers.add(publisher);
+      pages.add(page);
+      rated.push({ source, url, level });
+    }
     const v = verdictOf(rated.map((r) => r.level));
     if (v) out[a] = { verdict: v, count: rated.length, sources: rated };
   }

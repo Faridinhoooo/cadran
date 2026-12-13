@@ -210,13 +210,13 @@ describe("Profil et 3 choix", () => {
   });
 });
 
-describe("Fiabilité du questionnaire : le budget sert à viser la bonne gamme", () => {
+describe("Fiabilité du questionnaire : le budget est un plafond", () => {
   const phone = (id: string, price: number, mah: number) =>
     model({ id, name: id, specs: { battery_mah: mah, screen_in: 6.6, chip_tier: 3 }, configs: [{ id: `${id}-256`, storage_gb: 256, ram_gb: 8, offers: [offer({ id: `o-${id}`, price })] }] });
   const tous = [phone("pas-cher", 350, 8000), phone("haut", 750, 7000), phone("milieu", 500, 5000), phone("trop-cher", 900, 9000)];
-  it("à 800 € pour l'autonomie, un modèle qui exploite le budget passe devant un modèle bien moins cher à peine meilleur", () => {
+  it("à 800 € pour l’autonomie, le modèle plus endurant et moins cher passe devant", () => {
     const c = topChoices({ ...base, budget: 800, priorities: ["autonomie"] }, tous, TODAY);
-    expect(c[0].model.id).toBe("haut");
+    expect(c[0].model.id).toBe("pas-cher");
   });
   it("jamais au-dessus du budget, frais inclus", () => {
     for (const b of [400, 800, 1200]) for (const p of ["photo", "autonomie", "jeux", "prix"] as const)

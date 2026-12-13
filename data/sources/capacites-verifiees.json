@@ -750,6 +750,64 @@
       "source_url": "https://www.phonandroid.com/test-realme-gt-7t.html",
       "relu_le": "2026-12-12",
       "citation": "Phonandroid, configurations GT 7T RMX5085 commercialisées en France : 8/256 et 12/512 Go."
+    },
+    {
+      "model_id": "google-pixel-7-pro",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "citation": "Pixel 7 Pro · stockage documenté : 128 / 256 Go. Données matérielles Google."
+    },
+    {
+      "model_id": "google-pixel-7",
+      "stockage_go": [
+        128,
+        256
+      ],
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "citation": "Pixel 7 · stockage documenté : 128 / 256 Go. Données matérielles Google."
+    },
+    {
+      "model_id": "google-pixel-fold",
+      "stockage_go": [
+        256,
+        512
+      ],
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "citation": "Pixel Fold · stockage documenté : 256 / 512 Go. Dimensions plié, définition de l’écran intérieur. Capacités internationales."
+    },
+    {
+      "model_id": "google-pixel-6a",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
+      "relu_le": "2026-12-13",
+      "citation": "Pixel 6a · stockage documenté : 128 Go. Données matérielles Google."
+    },
+    {
+      "model_id": "samsung-galaxy-a07",
+      "stockage_go": [
+        128
+      ],
+      "source_url": "https://www.backmarket.fr/fr-fr/p/samsung-go/3fbf5c08-e4e8-4291-8c74-da8ff87d1ea0",
+      "relu_le": "2026-12-13",
+      "citation": "Galaxy A07 · stockage documenté : 128 Go. "
+    },
+    {
+      "model_id": "samsung-galaxy-a06",
+      "stockage_go": [
+        64,
+        128
+      ],
+      "source_url": "https://www.backmarket.fr/fr-fr/p/samsung-go/8b601e65-c2ff-4ce2-9d21-5ea18094a988",
+      "relu_le": "2026-12-13",
+      "citation": "Galaxy A06 · stockage documenté : 64 / 128 Go. 128 Go également documentés par https://www.backmarket.fr/fr-fr/p/samsung-go/6aa3dca2-0976-4964-aae8-aeabe9a03e1e"
     }
   ],
   "en_attente": [

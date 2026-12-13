@@ -12,9 +12,6 @@ export const PRIORITY_RANK_WEIGHTS: Record<1 | 2 | 3, number[]> = {
 /** Usages cochés (question 3) : préférence, moins forte que les priorités. */
 export const USAGES_WEIGHT = 0.25;
 
-/** Bonus « exploite bien le budget » (sauf si la priorité n°1 est le prix). */
-export const BUDGET_USE_WEIGHT = 0.38;
-
 /** Profil (taille d'écran, intensité d'usage, durée de conservation) : critère complémentaire. */
 export const PROFILE_WEIGHT = 0.35;
 

@@ -1,136 +1,698 @@
 {
-  "_about": "Indice PickJust de puissance des puces, de 0 à 100, calculé à partir de mesures publiées gratuitement sur des téléphones réels (AnTuTu v11) : « mesures » donne, en milliers de points, le score total puis le score GPU. Indice général = 100 × ln(total / 200) / ln(21) ; indice jeux = 100 × ln(GPU / 20) / ln(80), bornés à 1–100 (échelle logarithmique : chaque palier de gain se ressent pareil). Sources : g = tests réels publiés par garumax.com, 9 = laboratoire 91mobiles.com (classement des puces 2026), k = tableau v11 de kakuyasu-sim.jp, e = estimation PickJust d'après la puce mesurée la plus proche de la même famille (à remplacer dès qu'une mesure est publiée). Recoupé avec 3DMark Wild Life Extreme quand il est publié (ex. Pixel 10 Pro / Tensor G5 ≈ moitié d'un Snapdragon 8 Elite). Un benchmark n'est pas l'usage réel : la chauffe et l'optimisation du fabricant comptent aussi. r = résultats AnTuTu 11 publiés et recoupés entre plusieurs sources (91mobiles, Beebom, TechARP, agrégats de résultats d'utilisateurs), vérification de décembre 2026. nr = soumission AnTuTu v11 traçable sur NanoReview (moto g56 5G, Dimensity 7060, soumission pycoda du 30-07-2026, essais 712 174 total / 54 471 GPU : https://nanoreview.net/en/benchmark-ranking/motorola-moto-g56-5g). Puces Apple et Exynos 2400/2500 : relevés du seul laboratoire 91mobiles pour comparer sur un même protocole (les moyennes AnTuTu 11 d'utilisateurs sur iOS sont trop dispersées) ; A14 estimée d'après l'écart A14/A15 publié en AnTuTu 11 (9 décembre 2026).",
+  "_about": "Indice PickJust de puissance des puces, de 0 à 100, calculé à partir de mesures publiées gratuitement sur des téléphones réels (AnTuTu v11) : « mesures » donne, en milliers de points, le score total puis le score GPU. Indice général = 100 × ln(total / 200) / ln(21) ; indice jeux = 100 × ln(GPU / 20) / ln(80), bornés à 1–100 (échelle logarithmique : chaque palier de gain se ressent pareil). Sources : g = tests réels publiés par garumax.com, 9 = laboratoire 91mobiles.com (classement des puces 2026), k = tableau v11 de kakuyasu-sim.jp, e = estimation PickJust d'après la puce mesurée la plus proche de la même famille (à remplacer dès qu'une mesure est publiée). Recoupé avec 3DMark Wild Life Extreme quand il est publié (ex. Pixel 10 Pro / Tensor G5 ≈ moitié d'un Snapdragon 8 Elite). Un benchmark n'est pas l'usage réel : la chauffe et l'optimisation du fabricant comptent aussi. r = résultats AnTuTu 11 publiés et recoupés entre plusieurs sources (91mobiles, Beebom, TechARP, agrégats de résultats d'utilisateurs), vérification de décembre 2026. nr = soumission AnTuTu v11 traçable sur NanoReview (moto g56 5G, Dimensity 7060, soumission pycoda du 30-07-2026, essais 712 174 total / 54 471 GPU : https://nanoreview.net/en/benchmark-ranking/motorola-moto-g56-5g). Puces Apple et Exynos 2400/2500 : relevés du seul laboratoire 91mobiles pour comparer sur un même protocole (les moyennes AnTuTu 11 d'utilisateurs sur iOS sont trop dispersées) ; A14 estimée d'après l'écart A14/A15 publié en AnTuTu 11 (9 décembre 2026). nr11 = indices indicatifs issus des résultats AnTuTu 11 agrégés par NanoReview, relevés le 13 décembre 2026, échelle en milliers de points. Liens par puce dans sources_nr11.",
   "mesures": {
-    "Snapdragon 8 Elite Extreme Gen 6": [4510, 1780, "g"],
-    "Snapdragon 8 Elite Gen 6": [4400, 1700, "e"],
-    "Snapdragon 8 Elite Gen 5": [3950, 1490, "g9"],
-    "Snapdragon 8 Elite Gen 5 V Series": [3600, 1350, "e"],
-    "Snapdragon 8 Gen 5": [3200, 1075, "g9"],
-    "Snapdragon 8 Elite": [3150, 1150, "g9"],
-    "Snapdragon 8 Gen 3": [2400, 815, "g9"],
-    "Snapdragon 8s Gen 4": [2400, 800, "g9"],
-    "Snapdragon 8s Gen 3": [1870, 510, "g9"],
-    "Snapdragon 8 Gen 2": [1800, 432, "g"],
-    "Snapdragon 8+ Gen 1": [1500, 222, "g"],
-    "Snapdragon 7+ Gen 3": [1690, 422, "g9"],
-    "Snapdragon 7+ Gen 2": [1460, 330, "g"],
-    "Snapdragon 7 Gen 4": [1440, 320, "g9"],
-    "Snapdragon 7 Gen 3": [1050, 210, "g"],
-    "Snapdragon 7s Gen 4": [1050, 188, "g9"],
-    "Snapdragon 7s Gen 3": [1010, 145, "g9"],
-    "Snapdragon 7s Gen 2": [785, 72, "g"],
-    "Snapdragon 7 Gen 1": [830, 111, "g"],
-    "Snapdragon 7 Gen 1 Accelerated Edition": [850, 115, "e"],
-    "Snapdragon 778G": [790, 100, "g"],
-    "QCM6490": [790, 100, "e"],
-    "Snapdragon 6 Gen 5": [990, 120, "g"],
-    "Snapdragon 6 Gen 4": [955, 120, "g"],
-    "Snapdragon 6 Gen 3": [860, 132, "gk"],
-    "Snapdragon 6 Gen 1": [800, 90, "g"],
-    "Snapdragon 6s Gen 4": [810, 116, "r"],
-    "Snapdragon 6s Gen 3": [630, 60, "g"],
-    "Snapdragon 6s 4G Gen 2": [400, 28, "e"],
-    "Snapdragon 6s 4G Gen 1": [374, 26, "g"],
-    "Snapdragon 4 Gen 5": [700, 55, "e"],
-    "Snapdragon 4 Gen 4": [620, 50, "e"],
-    "Snapdragon 4 Gen 3": [580, 46, "e"],
-    "Snapdragon 4 Gen 2": [560, 46, "r"],
-    "Snapdragon 4 Gen 1": [530, 40, "e"],
-    "Snapdragon 695": [590, 56, "g"],
-    "Snapdragon 685": [465, 29, "r"],
-    "Snapdragon 680": [436, 27, "g"],
-    "Snapdragon 732G": [500, 45, "e"],
-    "Dimensity 9600 Pro": [4240, 1675, "g"],
-    "Dimensity 9600M": [3200, 800, "e"],
-    "Dimensity 9500": [3550, 1370, "g9"],
-    "Dimensity 9400+": [2830, 990, "g9"],
-    "Dimensity 9400": [2700, 920, "g9"],
-    "Dimensity 9400e": [2350, 833, "g9"],
-    "Dimensity 9300+": [2200, 690, "g9"],
-    "Dimensity 9200": [1760, 495, "r"],
-    "Dimensity 9000": [1442, 263, "g"],
-    "Dimensity 8550 Super": [2200, 640, "e"],
-    "Dimensity 8500-Ultra": [2150, 620, "gk"],
-    "Dimensity 8450": [2000, 630, "r"],
-    "Dimensity 8400-Ultra": [1980, 610, "g9"],
-    "Dimensity 8350": [1700, 500, "g"],
-    "Dimensity 8350 Apex": [1690, 511, "g"],
-    "Dimensity 8300-Ultra": [1580, 460, "g9"],
-    "Dimensity 7400-Ultra": [1000, 150, "g"],
-    "Dimensity 7400-Turbo": [1000, 150, "e"],
-    "Dimensity 7300": [880, 127, "r"],
-    "Dimensity 7300-Ultra": [880, 127, "e"],
-    "Dimensity 7300-Energy": [880, 127, "e"],
-    "Dimensity 7360-Turbo": [950, 135, "e"],
-    "Dimensity 7200-Ultra": [1000, 160, "k"],
-    "Dimensity 7200": [880, 140, "e"],
-    "Dimensity 7200 Pro": [850, 120, "e"],
-    "Dimensity 7100 Elite": [900, 120, "e"],
-    "Dimensity 7050": [850, 80, "k"],
-    "Dimensity 1080": [850, 80, "e"],
-    "Dimensity 920": [700, 100, "e"],
-    "Dimensity 7025-Ultra": [737, 55, "g"],
-    "Dimensity 6360 Max": [560, 47, "e"],
-    "Dimensity 6300": [530, 46, "r"],
-    "Dimensity 6100+": [500, 44, "e"],
-    "Dimensity 6080": [500, 44, "e"],
-    "Dimensity 6020": [450, 42, "e"],
-    "Dimensity 700": [638, 43, "g"],
-    "Helio G200-Ultra": [620, 50, "e"],
-    "Helio G200": [600, 48, "e"],
-    "Helio G100-Ultra": [580, 45, "e"],
-    "Helio G100": [570, 45, "e"],
-    "Helio G99-Ultra": [560, 45, "e"],
-    "Helio G99": [555, 44, "r"],
-    "Helio G92 Max": [400, 30, "e"],
-    "Helio G91-Ultra": [360, 28, "e"],
-    "Helio G91": [355, 28, "r"],
-    "Helio G88": [355, 28, "e"],
-    "Helio G85": [350, 28, "r"],
-    "Helio G81-Ultra": [362, 24, "e"],
-    "Helio G81": [359, 24, "r"],
-    "Helio G37": [210, 10, "e"],
-    "Helio G36": [196, 10, "r"],
-    "Helio P35": [200, 10, "e"],
-    "UNISOC T7250": [400, 30, "e"],
-    "UNISOC T7225": [400, 30, "e"],
-    "UNISOC T612": [300, 20, "e"],
-    "UNISOC T606": [330, 20, "r"],
-    "Exynos 2600": [3110, 1200, "9e"],
-    "Exynos 2500": [2472, 976, "9"],
-    "Exynos 2400": [2070, 735, "9"],
-    "Exynos 2400e": [1970, 656, "g"],
-    "Exynos 2200": [1460, 330, "k"],
-    "Exynos 1580": [1230, 290, "gk"],
-    "Exynos 1480": [1013, 222, "gk"],
-    "Exynos 1380": [765, 90, "r"],
-    "Exynos 1330": [607, 44, "r"],
-    "Exynos 1280": [614, 72, "r"],
-    "Tensor G6": [2000, 435, "g"],
-    "Tensor G5": [1550, 180, "g9"],
-    "Tensor G4": [1500, 405, "g"],
-    "Tensor G3": [1468, 400, "g"],
-    "Tensor G2": [1290, 300, "g"],
-    "A20 Pro": [3610, 1440, "g"],
-    "A19 Pro": [2650, 955, "g9"],
-    "A19": [2400, 800, "g"],
-    "A18 Pro": [1775, 646, "9"],
-    "A18": [1764, 595, "9"],
-    "A17 Pro": [1545, 501, "9"],
-    "A16 Bionic": [1303, 409, "9"],
-    "A15 Bionic": [1286, 371, "9"],
-    "A14 Bionic": [1208, 312, "e"],
-    "Snapdragon 888": [1110, 178, "r"],
-    "Tensor": [1015, 127, "r"],
-    "Exynos 2100": [1050, 104, "r"],
-    "Dimensity 9000+": [1500, 280, "r"],
-    "Dimensity 9200+": [1822, 477, "r"],
-    "Dimensity 8200-Ultra": [1220, 216, "r"],
-    "Dimensity 9500s": [2900, 1000, "r"],
-    "Exynos 1680": [1390, 375, "r"],
-    "Dimensity 6400 Turbo": [570, 47, "r"],
-    "Dimensity 8400 Max": [1980, 610, "e"],
-    "Dimensity 7300 Max": [880, 127, "e"],
-    "Dimensity 7060": [712.174, 54.471, "nr"]
+    "Snapdragon 8 Elite Extreme Gen 6": [
+      4510,
+      1780,
+      "g"
+    ],
+    "Snapdragon 8 Elite Gen 6": [
+      4400,
+      1700,
+      "e"
+    ],
+    "Snapdragon 8 Elite Gen 5": [
+      3950,
+      1490,
+      "g9"
+    ],
+    "Snapdragon 8 Elite Gen 5 V Series": [
+      3600,
+      1350,
+      "e"
+    ],
+    "Snapdragon 8 Gen 5": [
+      3200,
+      1075,
+      "g9"
+    ],
+    "Snapdragon 8 Elite": [
+      3150,
+      1150,
+      "g9"
+    ],
+    "Snapdragon 8 Gen 3": [
+      2400,
+      815,
+      "g9"
+    ],
+    "Snapdragon 8s Gen 4": [
+      2400,
+      800,
+      "g9"
+    ],
+    "Snapdragon 8s Gen 3": [
+      1870,
+      510,
+      "g9"
+    ],
+    "Snapdragon 8 Gen 2": [
+      1800,
+      432,
+      "g"
+    ],
+    "Snapdragon 8+ Gen 1": [
+      1500,
+      222,
+      "g"
+    ],
+    "Snapdragon 7+ Gen 3": [
+      1690,
+      422,
+      "g9"
+    ],
+    "Snapdragon 7+ Gen 2": [
+      1460,
+      330,
+      "g"
+    ],
+    "Snapdragon 7 Gen 4": [
+      1440,
+      320,
+      "g9"
+    ],
+    "Snapdragon 7 Gen 3": [
+      1050,
+      210,
+      "g"
+    ],
+    "Snapdragon 7s Gen 4": [
+      1050,
+      188,
+      "g9"
+    ],
+    "Snapdragon 7s Gen 3": [
+      1010,
+      145,
+      "g9"
+    ],
+    "Snapdragon 7s Gen 2": [
+      785,
+      72,
+      "g"
+    ],
+    "Snapdragon 7 Gen 1": [
+      830,
+      111,
+      "g"
+    ],
+    "Snapdragon 7 Gen 1 Accelerated Edition": [
+      850,
+      115,
+      "e"
+    ],
+    "Snapdragon 778G": [
+      790,
+      100,
+      "g"
+    ],
+    "QCM6490": [
+      790,
+      100,
+      "e"
+    ],
+    "Snapdragon 6 Gen 5": [
+      990,
+      120,
+      "g"
+    ],
+    "Snapdragon 6 Gen 4": [
+      955,
+      120,
+      "g"
+    ],
+    "Snapdragon 6 Gen 3": [
+      860,
+      132,
+      "gk"
+    ],
+    "Snapdragon 6 Gen 1": [
+      800,
+      90,
+      "g"
+    ],
+    "Snapdragon 6s Gen 4": [
+      810,
+      116,
+      "r"
+    ],
+    "Snapdragon 6s Gen 3": [
+      630,
+      60,
+      "g"
+    ],
+    "Snapdragon 6s 4G Gen 2": [
+      400,
+      28,
+      "e"
+    ],
+    "Snapdragon 6s 4G Gen 1": [
+      374,
+      26,
+      "g"
+    ],
+    "Snapdragon 4 Gen 5": [
+      700,
+      55,
+      "e"
+    ],
+    "Snapdragon 4 Gen 4": [
+      620,
+      50,
+      "e"
+    ],
+    "Snapdragon 4 Gen 3": [
+      580,
+      46,
+      "e"
+    ],
+    "Snapdragon 4 Gen 2": [
+      560,
+      46,
+      "r"
+    ],
+    "Snapdragon 4 Gen 1": [
+      530,
+      40,
+      "e"
+    ],
+    "Snapdragon 695": [
+      590,
+      56,
+      "g"
+    ],
+    "Snapdragon 685": [
+      465,
+      29,
+      "r"
+    ],
+    "Snapdragon 680": [
+      436,
+      27,
+      "g"
+    ],
+    "Snapdragon 732G": [
+      500,
+      45,
+      "e"
+    ],
+    "Dimensity 9600 Pro": [
+      4240,
+      1675,
+      "g"
+    ],
+    "Dimensity 9600M": [
+      3200,
+      800,
+      "e"
+    ],
+    "Dimensity 9500": [
+      3550,
+      1370,
+      "g9"
+    ],
+    "Dimensity 9400+": [
+      2830,
+      990,
+      "g9"
+    ],
+    "Dimensity 9400": [
+      2700,
+      920,
+      "g9"
+    ],
+    "Dimensity 9400e": [
+      2350,
+      833,
+      "g9"
+    ],
+    "Dimensity 9300+": [
+      2200,
+      690,
+      "g9"
+    ],
+    "Dimensity 9200": [
+      1760,
+      495,
+      "r"
+    ],
+    "Dimensity 9000": [
+      1442,
+      263,
+      "g"
+    ],
+    "Dimensity 8550 Super": [
+      2200,
+      640,
+      "e"
+    ],
+    "Dimensity 8500-Ultra": [
+      2150,
+      620,
+      "gk"
+    ],
+    "Dimensity 8450": [
+      2000,
+      630,
+      "r"
+    ],
+    "Dimensity 8400-Ultra": [
+      1980,
+      610,
+      "g9"
+    ],
+    "Dimensity 8350": [
+      1700,
+      500,
+      "g"
+    ],
+    "Dimensity 8350 Apex": [
+      1690,
+      511,
+      "g"
+    ],
+    "Dimensity 8300-Ultra": [
+      1580,
+      460,
+      "g9"
+    ],
+    "Dimensity 7400-Ultra": [
+      1000,
+      150,
+      "g"
+    ],
+    "Dimensity 7400-Turbo": [
+      1000,
+      150,
+      "e"
+    ],
+    "Dimensity 7300": [
+      880,
+      127,
+      "r"
+    ],
+    "Dimensity 7300-Ultra": [
+      880,
+      127,
+      "e"
+    ],
+    "Dimensity 7300-Energy": [
+      880,
+      127,
+      "e"
+    ],
+    "Dimensity 7360-Turbo": [
+      950,
+      135,
+      "e"
+    ],
+    "Dimensity 7200-Ultra": [
+      1000,
+      160,
+      "k"
+    ],
+    "Dimensity 7200": [
+      880,
+      140,
+      "e"
+    ],
+    "Dimensity 7200 Pro": [
+      850,
+      120,
+      "e"
+    ],
+    "Dimensity 7100 Elite": [
+      900,
+      120,
+      "e"
+    ],
+    "Dimensity 7050": [
+      850,
+      80,
+      "k"
+    ],
+    "Dimensity 1080": [
+      850,
+      80,
+      "e"
+    ],
+    "Dimensity 920": [
+      700,
+      100,
+      "e"
+    ],
+    "Dimensity 7025-Ultra": [
+      737,
+      55,
+      "g"
+    ],
+    "Dimensity 6360 Max": [
+      560,
+      47,
+      "e"
+    ],
+    "Dimensity 6300": [
+      530,
+      46,
+      "r"
+    ],
+    "Dimensity 6100+": [
+      500,
+      44,
+      "e"
+    ],
+    "Dimensity 6080": [
+      500,
+      44,
+      "e"
+    ],
+    "Dimensity 6020": [
+      450,
+      42,
+      "e"
+    ],
+    "Dimensity 700": [
+      638,
+      43,
+      "g"
+    ],
+    "Helio G200-Ultra": [
+      620,
+      50,
+      "e"
+    ],
+    "Helio G200": [
+      600,
+      48,
+      "e"
+    ],
+    "Helio G100-Ultra": [
+      580,
+      45,
+      "e"
+    ],
+    "Helio G100": [
+      570,
+      45,
+      "e"
+    ],
+    "Helio G99-Ultra": [
+      560,
+      45,
+      "e"
+    ],
+    "Helio G99": [
+      555,
+      44,
+      "r"
+    ],
+    "Helio G92 Max": [
+      400,
+      30,
+      "e"
+    ],
+    "Helio G91-Ultra": [
+      360,
+      28,
+      "e"
+    ],
+    "Helio G91": [
+      355,
+      28,
+      "r"
+    ],
+    "Helio G88": [
+      355,
+      28,
+      "e"
+    ],
+    "Helio G85": [
+      350,
+      28,
+      "r"
+    ],
+    "Helio G81-Ultra": [
+      362,
+      24,
+      "e"
+    ],
+    "Helio G81": [
+      359,
+      24,
+      "r"
+    ],
+    "Helio G37": [
+      210,
+      10,
+      "e"
+    ],
+    "Helio G36": [
+      196,
+      10,
+      "r"
+    ],
+    "Helio P35": [
+      200,
+      10,
+      "e"
+    ],
+    "UNISOC T7250": [
+      400,
+      30,
+      "e"
+    ],
+    "UNISOC T7225": [
+      400,
+      30,
+      "e"
+    ],
+    "UNISOC T612": [
+      300,
+      20,
+      "e"
+    ],
+    "UNISOC T606": [
+      330,
+      20,
+      "r"
+    ],
+    "Exynos 2600": [
+      3110,
+      1200,
+      "9e"
+    ],
+    "Exynos 2500": [
+      2472,
+      976,
+      "9"
+    ],
+    "Exynos 2400": [
+      2070,
+      735,
+      "9"
+    ],
+    "Exynos 2400e": [
+      1970,
+      656,
+      "g"
+    ],
+    "Exynos 2200": [
+      1460,
+      330,
+      "k"
+    ],
+    "Exynos 1580": [
+      1230,
+      290,
+      "gk"
+    ],
+    "Exynos 1480": [
+      1013,
+      222,
+      "gk"
+    ],
+    "Exynos 1380": [
+      765,
+      90,
+      "r"
+    ],
+    "Exynos 1330": [
+      607,
+      44,
+      "r"
+    ],
+    "Exynos 1280": [
+      614,
+      72,
+      "r"
+    ],
+    "Tensor G6": [
+      2000,
+      435,
+      "g"
+    ],
+    "Tensor G5": [
+      1550,
+      180,
+      "g9"
+    ],
+    "Tensor G4": [
+      1500,
+      405,
+      "g"
+    ],
+    "Tensor G3": [
+      1468,
+      400,
+      "g"
+    ],
+    "Tensor G2": [
+      1290,
+      300,
+      "g"
+    ],
+    "A20 Pro": [
+      3610,
+      1440,
+      "g"
+    ],
+    "A19 Pro": [
+      2650,
+      955,
+      "g9"
+    ],
+    "A19": [
+      2400,
+      800,
+      "g"
+    ],
+    "A18 Pro": [
+      1775,
+      646,
+      "9"
+    ],
+    "A18": [
+      1764,
+      595,
+      "9"
+    ],
+    "A17 Pro": [
+      1545,
+      501,
+      "9"
+    ],
+    "A16 Bionic": [
+      1303,
+      409,
+      "9"
+    ],
+    "A15 Bionic": [
+      1286,
+      371,
+      "9"
+    ],
+    "A14 Bionic": [
+      1208,
+      312,
+      "e"
+    ],
+    "Snapdragon 888": [
+      1110,
+      178,
+      "r"
+    ],
+    "Tensor": [
+      1015,
+      127,
+      "r"
+    ],
+    "Exynos 2100": [
+      1050,
+      104,
+      "r"
+    ],
+    "Dimensity 9000+": [
+      1500,
+      280,
+      "r"
+    ],
+    "Dimensity 9200+": [
+      1822,
+      477,
+      "r"
+    ],
+    "Dimensity 8200-Ultra": [
+      1220,
+      216,
+      "r"
+    ],
+    "Dimensity 9500s": [
+      2900,
+      1000,
+      "r"
+    ],
+    "Exynos 1680": [
+      1390,
+      375,
+      "r"
+    ],
+    "Dimensity 6400 Turbo": [
+      570,
+      47,
+      "r"
+    ],
+    "Dimensity 8400 Max": [
+      1980,
+      610,
+      "e"
+    ],
+    "Dimensity 7300 Max": [
+      880,
+      127,
+      "e"
+    ],
+    "Dimensity 7060": [
+      712.174,
+      54.471,
+      "nr"
+    ],
+    "Helio G80": [
+      318.039,
+      16.62,
+      "nr11"
+    ],
+    "Dimensity 6400": [
+      581.041,
+      46.666,
+      "nr11"
+    ],
+    "Dimensity 7400": [
+      953.15,
+      152.14,
+      "nr11"
+    ],
+    "Unisoc T760": [
+      628.581,
+      52.033,
+      "nr11"
+    ],
+    "Unisoc T612": [
+      342.79,
+      16.297,
+      "nr11"
+    ],
+    "Exynos 1610": [
+      608.564,
+      42.91,
+      "nr11"
+    ]
+  },
+  "sources_nr11": {
+    "Helio G80": "https://nanoreview.net/en/soc/mediatek-helio-g80",
+    "Dimensity 6400": "https://nanoreview.net/en/soc/mediatek-dimensity-6400",
+    "Dimensity 7400": "https://nanoreview.net/en/soc/mediatek-dimensity-7400",
+    "Unisoc T760": "https://nanoreview.net/en/soc/unisoc-t760",
+    "Unisoc T612": "https://nanoreview.net/en/soc/unisoc-tiger-t612",
+    "Exynos 1610": "https://nanoreview.net/en/soc/samsung-exynos-1610"
   }
 }

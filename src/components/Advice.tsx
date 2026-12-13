@@ -1,3 +1,4 @@
+import { testNotes } from "@/lib/test-notes";
 import Link from "next/link";
 import { gamingLevel, mostlyLight } from "@/lib/gaming";
 import { budgetOptions } from "@/lib/advice";
@@ -17,6 +18,8 @@ export function Priorities({ a, notice }: { a: Answers; notice?: string }) {
   return (
     <div className="flex flex-wrap gap-2 items-center text-sm mb-5">
       <span className="font-semibold mr-1">Tu privilégies {PRIORITY_LABELS[a.priorities[0]]}.</span>
+      {a.preferZoom && <span className="tag">Zoom optique privilégié</span>}
+      {a.preferOis && <span className="tag">Stabilisation optique privilégiée</span>}
       {others.map((p, i) => (
         <Link key={p} prefetch={false} scroll={false}
           href={`/resultats?${withPatch(a, { priorities: [p, ...a.priorities.filter(x => x !== p)] })}&rangInitial=${i + 2}`}
@@ -78,7 +81,7 @@ function evidence(p: Priority, s: Record<string, unknown>) {
 }
 
 export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
-  a: Answers; model: TechnicalEntry["model"]; norms?: Partial<Record<Priority, number | null>>; today: Date; unpriced?: boolean;
+  a: Answers; model: TechnicalEntry["model"] & { id: string }; norms?: Partial<Record<Priority, number | null>>; today: Date; unpriced?: boolean;
 }) {
   const priorities = a.priorities.filter(p => p !== "prix" && !(p === "longevite" && a.keepYears));
   const unknown = priorities.filter(p => p !== "jeux" && norms?.[p] == null);
@@ -86,6 +89,7 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
   const security = a.keepYears && keepYearsVerdict(a.keepYears, securityDeadline(model.support, today));
   const size = a.size && !a.sizeStrict && !formatMatches(model, a.size);
   const known = typeof model.specs.screen_in === "number" || a.size === "pliable";
+  const notes = testNotes(model.id, priorities);
   const facts = unpriced ? [...new Set(priorities.map(p => evidence(p, model.specs)).filter(Boolean))] : [];
   const points = [
     facts.length && facts.join(" · "),
@@ -96,6 +100,12 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
   ].filter((x): x is string => typeof x === "string");
   return <>
     {a.priorities.includes("jeux") && <GamingDetails specs={model.specs} />}
+    {notes.length > 0 && <details className="text-sm leading-relaxed">
+      <summary className="cursor-pointer font-semibold py-2">Ce que montrent les tests</summary>
+      {notes.map(note => <p key={note.topic + note.url} className="mb-2 text-muted">
+        {note.text} <a className="underline" href={note.url} target="_blank" rel="noopener noreferrer">{note.source} ↗</a>
+      </p>)}
+    </details>}
     {points.length > 0 && <ul className="grid gap-1.5 text-sm leading-relaxed text-muted border-l-2 border-current pl-3">
     {points.map(point => <li key={point}>{point}</li>)}
     </ul>}

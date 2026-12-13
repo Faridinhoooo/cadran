@@ -31,12 +31,12 @@ const USES: { id: UseCase; label: string }[] = [
   { id: "appels", label: "Surtout appels et messages" },
 ];
 
-const PRIORITIES: { id: Priority; label: string }[] = [
+const PRIORITIES: { id: Priority; label: string; help?: string }[] = [
   { id: "autonomie", label: "Une batterie qui tient" },
   { id: "fluidite", label: "Un téléphone fluide" },
-  { id: "photo", label: "Un bon appareil photo" },
-  { id: "video", label: "Une bonne qualité vidéo" },
-  { id: "jeux", label: "Des performances en jeu" },
+  { id: "photo", label: "Un bon appareil photo", help: "Pour les photos en intérieur, les sujets en mouvement ou le zoom." },
+  { id: "video", label: "Une bonne qualité vidéo", help: "Pour filmer en marchant, changer de zoom pendant un plan ou filmer en intérieur." },
+  { id: "jeux", label: "Des performances en jeu", help: "Pour jouer plus confortablement, surtout sur les jeux exigeants." },
   { id: "ecran", label: "La qualité d'écran" },
   { id: "longevite", label: "Le garder longtemps" },
   { id: "resistance", label: "Résistant aux chutes et à l'eau" },
@@ -91,6 +91,8 @@ interface State {
   anyCondition: boolean;
   usages: UseCase[];
   priorities: Priority[];
+  preferZoom?: boolean;
+  preferOis?: boolean;
   size: SizePref | null;
   osKey: OsKey | null;
   need5g: boolean;
@@ -132,6 +134,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       usage: initial.usage ?? null,
       conditions: initial.conditions ?? [],
       anyCondition: initial.conditions?.length === 3,
+      preferZoom: initial.preferZoom,
+      preferOis: initial.preferOis,
       usages: initial.usages ?? [],
       priorities: initial.priorities?.filter((p) => p !== "une_main").slice(0, 3) ?? [],
       size: initial.size ?? (initial.priorities?.includes("une_main") ? "compact" : null),
@@ -259,6 +263,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       priorities: s.priorities.length ? s.priorities : ["prix"],
       os: osKey,
       usage: s.usage,
+      preferZoom: s.preferZoom,
+      preferOis: s.preferOis,
       usages: s.usages,
       size: s.size,
       sizeStrict: s.sizeStrict && !!s.size,
@@ -378,10 +384,25 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
                 aria-label={on ? `${p.label}, priorité ${rank + 1}` : p.label}>
                 <Tick on={on} text={String(rank + 1)} round />
                 <span className="block text-lg font-bold">{p.label}</span>
+                {p.help && <Help text={p.help} />}
               </button>
             );
           })}
         </div>
+      )}
+
+      {current === "priorites" && (s.priorities.includes("photo") || s.priorities.includes("video")) && (
+        <fieldset className="mt-4 rounded-2xl border border-line px-4 py-2 text-sm">
+          <legend className="px-2 font-semibold">Affiner mon choix · facultatif</legend>
+          {s.priorities.includes("photo") && <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">
+            <input type="checkbox" checked={!!s.preferZoom} onChange={e => set({ preferZoom: e.target.checked })} />
+            Photo · privilégier le zoom optique pour les sujets éloignés
+          </label>}
+          {s.priorities.includes("video") && <label className="flex items-center gap-3 min-h-[44px] cursor-pointer">
+            <input type="checkbox" checked={!!s.preferOis} onChange={e => set({ preferOis: e.target.checked })} />
+            Vidéo · privilégier la stabilisation optique pour filmer à main levée
+          </label>}
+        </fieldset>
       )}
 
       {current === "taille" && (

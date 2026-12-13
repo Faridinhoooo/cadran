@@ -16,7 +16,7 @@ import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
 import { shopLinks, usedLinks } from "@/lib/shop-links";
-import { budgetSearchLinks, catalogLeads } from "@/lib/pistes";
+import { budgetSearchLinks, catalogLeads, segmentsForBudget } from "@/lib/pistes";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { keepYearsVerdict } from "@/lib/support";
 import { ShareButton } from "@/components/ShareButton";
@@ -126,7 +126,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const result = recommend(answers, models, today);
   const catalog = catalogSummaries().filter(m => meetsModelRequirements(m, answers)
     && (!answers.minStorage || m.storages.some(g => g >= answers.minStorage!)));
-  const pool = result.status === "aucun" ? leadPool(answers, catalog) : [];
+  const pool = result.status === "aucun" ? leadPool(answers, catalog, today) : [];
   const leads = personalizedLeads(answers, today, pool);
   const choices = topChoices(answers, models, today);
   const before = previousAnswers(answers, sp.rangInitial);
@@ -510,9 +510,9 @@ function OccasionAdvice({ answers, catalog, picks, used }: {
   );
 }
 
-function leadPool(a: Answers, catalog: ReturnType<typeof catalogSummaries>) {
+function leadPool(a: Answers, catalog: ReturnType<typeof catalogSummaries>, today: Date) {
   const pub = publicationSecurity();
-  return catalogLeads(catalog, a, Infinity).map(m => ({
+  return catalogLeads(catalog, a, Infinity, today).map(m => ({
     ...m, support: displaySupportFor(m.id, pub), reviews: pressReviewsFor(m.id),
     measured: specMap(specsFor(m.id), "mesure"),
   }));
@@ -523,7 +523,12 @@ function personalizedLeads(a: Answers, today: Date, pool: ReturnType<typeof lead
 }
 
 function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; leads: ReturnType<typeof personalizedLeads>; today: Date; notice?: string }) {
-  const conditions = answers.conditions;
+  const segments = segmentsForBudget(answers.budget);
+  const older = leads.some(m => {
+    const seg = segmentOf(m.specs);
+    return seg && !segments.includes(seg);
+  });
+  const conditions = older ? answers.conditions.filter(c => c !== "neuf") : answers.conditions;
   return (
     <section aria-labelledby="pistes" className="mb-10">
       <p className="eyebrow">Budget maximum · {euros(answers.budget)}</p>
@@ -532,7 +537,8 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
       </h2>
       <p className="mt-3 text-muted max-w-3xl">
         Aucune offre vérifiée à {euros(answers.budget)} ou moins ne correspond à ta recherche.
-        Ces modèles respectent tes critères obligatoires. Leur gamme est estimée d’après leur puce.
+        {older ? "Voici des modèles plus anciens à rechercher en seconde main. Vérifie la santé de la batterie et les mises à jour restantes." :
+          "Ces modèles respectent tes critères obligatoires. Leur gamme est estimée d’après leur puce."}
         <strong className="text-text"> Leur prix reste à vérifier.</strong>
         {answers.priorities.includes("prix") && " Sans tarif connu, impossible de les classer par prix."}
       </p>
@@ -544,7 +550,7 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
           const screen = m.specs.screen_in;
           const links = [
             ...shopLinks(m.brand_name, m.name).filter((l) => conditions.includes("neuf") && (l.id === "google" || l.id === "idealo")),
-            ...usedLinks(m.brand_name, m.name, null, answers.budget).filter((l) =>
+            ...usedLinks(m.brand_name, m.name, answers.minStorage, answers.budget).filter((l) =>
               conditions.includes(l.id === "backmarket" ? "reconditionne" : "occasion")),
           ];
           return (

@@ -2,7 +2,7 @@
  "_about": "Preuves 5G et vente en France déjà établies sur une source officielle, conservées pour qu'un échec temporaire d'une source ne retire aucun smartphone vérifié (scripts/last-valid.ts). Ajout seulement, mis à jour par les imports locaux. Une preuve contraire du jour ou une décision manuelle l'emporte toujours.",
  "models": {
   "apple-iphone-12": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP830?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -15,7 +15,7 @@
    }
   },
   "apple-iphone-12-mini": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP829?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -28,7 +28,7 @@
    }
   },
   "apple-iphone-12-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP831?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -41,7 +41,7 @@
    }
   },
   "apple-iphone-12-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP832?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -54,7 +54,7 @@
    }
   },
   "apple-iphone-13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP851?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -67,7 +67,7 @@
    }
   },
   "apple-iphone-13-mini": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP847?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -80,7 +80,7 @@
    }
   },
   "apple-iphone-13-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP852?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -93,7 +93,7 @@
    }
   },
   "apple-iphone-13-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP848?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -106,7 +106,7 @@
    }
   },
   "apple-iphone-14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP873?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -119,7 +119,7 @@
    }
   },
   "apple-iphone-14-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP874?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -132,7 +132,7 @@
    }
   },
   "apple-iphone-14-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP875?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -145,7 +145,7 @@
    }
   },
   "apple-iphone-14-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP876?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -158,7 +158,7 @@
    }
   },
   "apple-iphone-15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP901?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -171,7 +171,7 @@
    }
   },
   "apple-iphone-15-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP902?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -184,7 +184,7 @@
    }
   },
   "apple-iphone-15-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP903?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -197,7 +197,7 @@
    }
   },
   "apple-iphone-15-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP904?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -210,7 +210,7 @@
    }
   },
   "apple-iphone-16": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/121029",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -223,7 +223,7 @@
    }
   },
   "apple-iphone-16-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/121030",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -236,7 +236,7 @@
    }
   },
   "apple-iphone-16-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/121031",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -249,7 +249,7 @@
    }
   },
   "apple-iphone-16-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/121032",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -262,7 +262,7 @@
    }
   },
   "apple-iphone-16e": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/122208",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -275,7 +275,7 @@
    }
   },
   "apple-iphone-17": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/125089",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -288,7 +288,7 @@
    }
   },
   "apple-iphone-17-air": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/125092",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -301,7 +301,7 @@
    }
   },
   "apple-iphone-17-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/125090",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -314,7 +314,7 @@
    }
   },
   "apple-iphone-17-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/125091",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -327,7 +327,7 @@
    }
   },
   "apple-iphone-17e": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/126470",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -340,7 +340,7 @@
    }
   },
   "apple-iphone-18-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/148590",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -353,7 +353,7 @@
    }
   },
   "apple-iphone-18-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/148591",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -366,7 +366,7 @@
    }
   },
   "apple-iphone-duo": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/fr-fr/148588",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -379,7 +379,7 @@
    }
   },
   "apple-iphone-se-2022": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.apple.com/kb/SP867?locale=fr_FR",
     "source": "Apple — caractéristiques techniques (rubrique réseaux cellulaires)",
@@ -392,7 +392,7 @@
    }
   },
   "asus-rog-phone-7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM077230013/",
@@ -400,11 +400,11 @@
    }
   },
   "asus-rog-phone-8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://rog.asus.com/fr/phones/rog-phone-8/spec/",
-    "source": "ASUS France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "ASUS France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "enseigne FR",
@@ -413,19 +413,19 @@
    }
   },
   "asus-rog-phone-8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://rog.asus.com/fr/phones/rog-phone-8-pro/spec/",
-    "source": "ASUS France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "ASUS France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "asus-rog-phone-9": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://rog.asus.com/fr/phones/rog-phone-9/spec/",
-    "source": "ASUS France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "ASUS France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "boutique officielle FR",
@@ -434,11 +434,11 @@
    }
   },
   "asus-rog-phone-9-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://rog.asus.com/fr/phones/rog-phone-9-pro/spec/",
-    "source": "ASUS France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "ASUS France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "boutique officielle FR",
@@ -447,7 +447,7 @@
    }
   },
   "asus-zenfone-11-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-11-ultra/techspec/",
     "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
@@ -460,7 +460,7 @@
    }
   },
   "asus-zenfone-12-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.asus.com/fr/mobile-handhelds/phones/zenfone/zenfone-12-ultra/techspec/",
     "source": "ASUS — caractéristiques techniques (normes réseau, bandes 5G)",
@@ -473,7 +473,7 @@
    }
   },
   "google-pixel-10": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 » (rubrique réseau)",
@@ -486,7 +486,7 @@
    }
   },
   "google-pixel-10-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro » (rubrique réseau)",
@@ -499,7 +499,7 @@
    }
   },
   "google-pixel-10-pro-fold": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro Fold » (rubrique réseau)",
@@ -512,7 +512,7 @@
    }
   },
   "google-pixel-10-pro-xl": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10 Pro XL » (rubrique réseau)",
@@ -525,7 +525,7 @@
    }
   },
   "google-pixel-10a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 10a » (rubrique réseau)",
@@ -538,7 +538,7 @@
    }
   },
   "google-pixel-11": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 » (rubrique réseau)",
@@ -551,7 +551,7 @@
    }
   },
   "google-pixel-11-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro » (rubrique réseau)",
@@ -564,7 +564,7 @@
    }
   },
   "google-pixel-11-pro-fold": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro Fold » (rubrique réseau)",
@@ -577,7 +577,7 @@
    }
   },
   "google-pixel-11-pro-xl": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 11 Pro XL » (rubrique réseau)",
@@ -590,7 +590,7 @@
    }
   },
   "google-pixel-6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 » (rubrique réseau)",
@@ -603,7 +603,7 @@
    }
   },
   "google-pixel-6-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6 Pro » (rubrique réseau)",
@@ -616,7 +616,7 @@
    }
   },
   "google-pixel-6a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 6a » (rubrique réseau)",
@@ -629,7 +629,7 @@
    }
   },
   "google-pixel-7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 » (rubrique réseau)",
@@ -642,7 +642,7 @@
    }
   },
   "google-pixel-7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7 Pro » (rubrique réseau)",
@@ -655,7 +655,7 @@
    }
   },
   "google-pixel-7a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 7a » (rubrique réseau)",
@@ -668,7 +668,7 @@
    }
   },
   "google-pixel-8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 » (rubrique réseau)",
@@ -681,7 +681,7 @@
    }
   },
   "google-pixel-8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8 Pro » (rubrique réseau)",
@@ -694,7 +694,7 @@
    }
   },
   "google-pixel-8a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 8a » (rubrique réseau)",
@@ -707,7 +707,7 @@
    }
   },
   "google-pixel-9": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 » (rubrique réseau)",
@@ -720,7 +720,7 @@
    }
   },
   "google-pixel-9-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro » (rubrique réseau)",
@@ -733,7 +733,7 @@
    }
   },
   "google-pixel-9-pro-fold": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro Fold » (rubrique réseau)",
@@ -746,7 +746,7 @@
    }
   },
   "google-pixel-9-pro-xl": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9 Pro XL » (rubrique réseau)",
@@ -759,7 +759,7 @@
    }
   },
   "google-pixel-9a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel 9a » (rubrique réseau)",
@@ -772,7 +772,7 @@
    }
   },
   "google-pixel-fold": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://support.google.com/pixelphone/answer/7158570?hl=fr",
     "source": "Google — aide Pixel, « Caractéristiques techniques du Pixel Fold » (rubrique réseau)",
@@ -785,11 +785,11 @@
    }
   },
   "honor-200": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-200/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -798,11 +798,11 @@
    }
   },
   "honor-200-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-200-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -811,11 +811,11 @@
    }
   },
   "honor-200-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-200-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "reconditionneur (Recommerce, France)",
@@ -824,11 +824,11 @@
    }
   },
   "honor-200-smart": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-200-smart/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -837,11 +837,11 @@
    }
   },
   "honor-400": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-400/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -850,11 +850,11 @@
    }
   },
   "honor-400-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-400-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -863,7 +863,7 @@
    }
   },
   "honor-400-smart": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.honor.com/fr/phones/honor-400-smart/spec/",
@@ -871,11 +871,11 @@
    }
   },
   "honor-400-smart-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-400-smart-5g/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -884,11 +884,11 @@
    }
   },
   "honor-600": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-600/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -897,11 +897,11 @@
    }
   },
   "honor-600-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-600-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -910,11 +910,11 @@
    }
   },
   "honor-600-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-600-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -923,11 +923,11 @@
    }
   },
   "honor-600-smart-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-600-smart-5g/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -936,7 +936,7 @@
    }
   },
   "honor-70-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.honor.com/fr/phones/honor-70-lite/",
@@ -944,11 +944,11 @@
    }
   },
   "honor-90": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-90/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -957,11 +957,11 @@
    }
   },
   "honor-90-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-90-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -970,11 +970,11 @@
    }
   },
   "honor-90-smart-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-90-smart-5g/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -983,11 +983,11 @@
    }
   },
   "honor-magic-v2": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic-v2/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -996,11 +996,11 @@
    }
   },
   "honor-magic-v2-rsr-porsche-design": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic-v2-rsr-porsche-design/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1009,11 +1009,11 @@
    }
   },
   "honor-magic-v3": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic-v3/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1022,11 +1022,11 @@
    }
   },
   "honor-magic-v5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic-v5/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1035,11 +1035,11 @@
    }
   },
   "honor-magic-v6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic-v6/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1048,11 +1048,11 @@
    }
   },
   "honor-magic5-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic5-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -1061,11 +1061,11 @@
    }
   },
   "honor-magic5-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic5-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -1074,11 +1074,11 @@
    }
   },
   "honor-magic6-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic6-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "reconditionneur (Recommerce, France)",
@@ -1087,11 +1087,11 @@
    }
   },
   "honor-magic6-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic6-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -1100,11 +1100,11 @@
    }
   },
   "honor-magic6-rsr-porsche-design": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic6-rsr-porsche-design/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1113,11 +1113,11 @@
    }
   },
   "honor-magic7-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic7-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1126,11 +1126,11 @@
    }
   },
   "honor-magic7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic7-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -1139,11 +1139,11 @@
    }
   },
   "honor-magic7-rsr-porsche-design": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic7-rsr-porsche-design/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -1152,11 +1152,11 @@
    }
   },
   "honor-magic8-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic8-lite/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "reconditionneur (Recommerce, France)",
@@ -1165,11 +1165,11 @@
    }
   },
   "honor-magic8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.honor.com/fr/phones/honor-magic8-pro/spec/",
     "source": "HONOR France — caractéristiques officielles (relevé du 2026-11-26)",
-    "checked": "2026-12-12"
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "reconditionneur (Recommerce, France)",
@@ -1178,7 +1178,7 @@
    }
   },
   "honor-magic9-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.honor.com/fr/phones/honor-magic9-pro-max/",
@@ -1186,7 +1186,7 @@
    }
   },
   "honor-x5c-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.honor.com/fr/phones/honor-x5c-plus/spec/",
@@ -1194,7 +1194,7 @@
    }
   },
   "honor-x6b": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/COM057240016",
@@ -1202,7 +1202,7 @@
    }
   },
   "honor-x7a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.honor.com/fr/phones/honor-x7a/spec/",
@@ -1210,7 +1210,7 @@
    }
   },
   "motorola-edge-40-neo": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/RED077250006/",
@@ -1218,7 +1218,7 @@
    }
   },
   "motorola-edge-50": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (Topbiz) et prélèvement ANFR",
     "url": "https://www.topbiz.fr/smartphones/375332-motorola-edge-50-16-9-cm-6-67-do-0840023265440.html",
@@ -1231,7 +1231,7 @@
    }
   },
   "motorola-edge-50-fusion": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/pb3t0027fr-motorola-xt2429-2-moto-edge-50-fusion-5g-8gb-ram-256gb-hot-pink-i5483998.html",
@@ -1244,7 +1244,7 @@
    }
   },
   "motorola-edge-50-neo": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/50-neo/pmipmgz38mq?pn=PB310029SE",
@@ -1257,7 +1257,7 @@
    }
   },
   "motorola-edge-60": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2505-1-moto-edge-60-5g-8gb-ram-512gb-pantone-shamrock-i6238846.html",
@@ -1270,7 +1270,7 @@
    }
   },
   "motorola-edge-60-fusion": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2503-4-moto-edge-60-fusion-5g-12gb-ram-256gb-slipstream-i6130346.html",
@@ -1283,7 +1283,7 @@
    }
   },
   "motorola-edge-60-neo": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2509-1-moto-edge-60-neo-5g-8gb-ram-256gb-grey-i6158635.html",
@@ -1296,7 +1296,7 @@
    }
   },
   "motorola-edge-60-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/pb7x0006se-motorola-edge-60-pro---5g-smartphone---double-sim---ram-12-go---memoire-interne-512-go---ecran-poled---6-7----2712-x-1220-pixels--120-hz----3-x-cameras-arriere-i5808817.html",
@@ -1304,7 +1304,7 @@
    }
   },
   "motorola-edge-70": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.01net.com/tests/motorola-edge-70-fiche-technique-69214.html ; https://www.quechoisir.org/comparatif-smartphone-n431/motorola-edge-70-p289814/",
     "source": "Fiche et test laboratoire confirment la 5G. (lot de recherches manuelles n°4, source éditoriale)",
@@ -1317,7 +1317,7 @@
    }
   },
   "motorola-edge-70-fusion": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.lesnumeriques.com/telephone-portable/motorola-edge-70-fusion-p78303/test.html",
     "source": "Offre française 5G. (lot de recherches manuelles n°4, source éditoriale)",
@@ -1330,7 +1330,7 @@
    }
   },
   "motorola-edge-70-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/motorola-edge-70-max/pmipmjt45mc",
@@ -1343,7 +1343,7 @@
    }
   },
   "motorola-edge-70-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/motorola-edge/motorola-edge-70-pro/pmipmjp44mp",
@@ -1356,7 +1356,7 @@
    }
   },
   "motorola-moto-e13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM004230002/",
@@ -1364,7 +1364,7 @@
    }
   },
   "motorola-moto-e14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/RED085250006/",
@@ -1372,7 +1372,7 @@
    }
   },
   "motorola-moto-e15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-e/15/pmipmhk40mb",
@@ -1380,7 +1380,7 @@
    }
   },
   "motorola-moto-g05": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "opérateur (Bouygues Telecom)",
     "url": "https://www.bouyguestelecom.fr/telephones-mobiles/motorola-moto-g05",
@@ -1388,7 +1388,7 @@
    }
   },
   "motorola-moto-g06": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (E.Leclerc)",
     "url": "https://www.e.leclerc/fp/moto-g06-4-128-tapestry-bleu-0840493608112",
@@ -1396,7 +1396,7 @@
    }
   },
   "motorola-moto-g06-power": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (Auchan)",
     "url": "https://www.auchan.fr/motorola-g06-power-256go-bleu/pr-C1858629",
@@ -1404,7 +1404,7 @@
    }
   },
   "motorola-moto-g13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM077230016/",
@@ -1412,7 +1412,7 @@
    }
   },
   "motorola-moto-g15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (LDLC)",
     "url": "https://www.ldlc.com/fiche/PB00668330.html",
@@ -1420,7 +1420,7 @@
    }
   },
   "motorola-moto-g15-power": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (LDLC)",
     "url": "https://www.ldlc.com/fiche/PB00668335.html",
@@ -1428,7 +1428,7 @@
    }
   },
   "motorola-moto-g17-power": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "vendeur en ligne livrant en France (CSmobiles)",
     "url": "https://csmobiles.com/fr/portable/223688-smartphone-motorola-moto-g17-power-8-go-256-go-ecran-lcd-full-hd-672-ips-6000-mah-bleu-soir-0840493614496.html",
@@ -1436,7 +1436,7 @@
    }
   },
   "motorola-moto-g35-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "opérateur (SFR) et grossiste (Spectrum International)",
     "url": "https://static.s-sfr.fr/media/EtiquettesEnergetiques/FicheProduits/motorola/g35_5G_XT2433-5/Fiche_2266112_FR.pdf",
@@ -1449,7 +1449,7 @@
    }
   },
   "motorola-moto-g37": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/pbce0003se-motorola-moto-g37-5g-smartphone-double-sim-ram-4-go-memoire-interne-128-go-microsd-slot-ecran-lcd-6-67-1604-x-720-pixels-120-hz-2x-cam--i6089547.html",
@@ -1457,7 +1457,7 @@
    }
   },
   "motorola-moto-g53-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM091230006/",
@@ -1465,7 +1465,7 @@
    }
   },
   "motorola-moto-g56-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/187118/p/7901,8013,",
     "source": "Bandes 5G NR, dont n78. | Recoupement : https://www.fnac.com/Motorola-Moto-G56-5G-smartphone-double-SIM-RAM-8-Go-Memoire-interne-256-Go-microSD-slot-Ecran-LCD-6-72-2400-x-1080-pixels-120-Hz-2x-cameras-arriere-50-MP-8-MP-front-camera-32-MP-pantone-aneth/a21672504/w-4 (lot de recherches manuelles n°4)",
@@ -1478,7 +1478,7 @@
    }
   },
   "motorola-moto-g57-power": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/57-power/pmipmjf43ml",
@@ -1491,7 +1491,7 @@
    }
   },
   "motorola-moto-g67": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/67/pmipmjh43mu",
@@ -1504,7 +1504,7 @@
    }
   },
   "motorola-moto-g75-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/75-5g/pmipmhd39mi",
     "source": "Connectivité 5G sub-6 GHz. (lot de recherches manuelles n°4)",
@@ -1517,7 +1517,7 @@
    }
   },
   "motorola-moto-g77": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/77/pmipmjh43mw",
@@ -1530,7 +1530,7 @@
    }
   },
   "motorola-moto-g84-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/RED091250008/",
@@ -1538,7 +1538,7 @@
    }
   },
   "motorola-moto-g86-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2527-2-moto-g86-5g-dual-sim-8gb-ram-256gb-spellbound-i6238236.html",
@@ -1551,7 +1551,7 @@
    }
   },
   "motorola-moto-g86-power-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2527-7-moto-g86-power-5g-dual-sim-8gb-ram-512gb-chrysanthemum-i6152605.html",
@@ -1564,15 +1564,20 @@
    }
   },
   "motorola-moto-g87": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/87/pmipmjh44mo",
     "date": "2026-12-11"
+   },
+   "net5g": {
+    "url": "https://www.motorola.com/fr/fr/p/phones/moto-g/87/pmipmjh44mo",
+    "source": "Correction vérifiée sur page officielle (relue le 2026-12-13)",
+    "checked": "2026-12-13"
    }
   },
   "motorola-razr-40-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM077240004/",
@@ -1580,7 +1585,7 @@
    }
   },
   "motorola-razr-60": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (PC21)",
     "url": "https://www.pc21.fr/fiche/motorola-xt2553-1-razr-60-5g-dual-sim-8gb-ram-256gb-buds-loop-bundle-swarovski-edtition-i6084675.html",
@@ -1593,7 +1598,7 @@
    }
   },
   "motorola-razr-60-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (LDLC)",
     "url": "https://www.ldlc.com/fiche/PB00686835.html",
@@ -1606,7 +1611,7 @@
    }
   },
   "motorola-razr-70": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70/pmipmjl44m6",
@@ -1619,7 +1624,7 @@
    }
   },
   "motorola-razr-70-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70-plus/pmipmjq45m3",
@@ -1632,15 +1637,20 @@
    }
   },
   "motorola-razr-70-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70-ultra/pmipmjk44m2",
     "date": "2026-12-11"
+   },
+   "net5g": {
+    "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-70-ultra/pmipmjk44m2?pn=PBB20001SE",
+    "source": "Correction vérifiée sur page officielle (relue le 2026-12-13)",
+    "checked": "2026-12-13"
    }
   },
   "motorola-razr-fold": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Motorola France)",
     "url": "https://www.motorola.com/fr/fr/p/phones/razr/razr-fold/pmipmjj43mx",
@@ -1653,7 +1663,7 @@
    }
   },
   "motorola-signature": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr-fr.support.motorola.com/app/answers/detail/a_id/190751",
     "source": "5G sub-6 GHz. (lot de recherches manuelles n°4)",
@@ -1666,7 +1676,7 @@
    }
   },
   "motorola-signature-27": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://boutique.orange.fr/mobile/details/motorola-signature27-5g-noir-512-go",
     "source": "Compatible 5G : oui. (lot de recherches manuelles n°4, source éditoriale)",
@@ -1679,7 +1689,7 @@
    }
   },
   "motorola-thinkphone-by-motorola": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM095240002/",
@@ -1687,7 +1697,7 @@
    }
   },
   "nokia-g22": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -1695,7 +1705,7 @@
    }
   },
   "nokia-g42-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -1703,7 +1713,7 @@
    }
   },
   "nothing-phone-2": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
     "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2",
@@ -1711,7 +1721,7 @@
    }
   },
   "nothing-phone-2a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
     "url": "https://www.backmarket.fr/fr-fr/p/nothing-phone-2a",
@@ -1719,7 +1729,7 @@
    }
   },
   "nothing-phone-2a-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED077250008",
@@ -1727,7 +1737,7 @@
    }
   },
   "nothing-phone-3": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr.nothing.tech/products/phone-3",
     "source": "Nothing — page produit officielle (bandes 5G NR)",
@@ -1740,7 +1750,7 @@
    }
   },
   "nothing-phone-3a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.01net.com/tests/nothing-phone-3a-fiche-technique-68825.html",
     "source": "Bandes 5G dont n78. | Recoupement : https://www.quechoisir.org/comparatif-smartphone-n431/nothing-phone-3a-p280248/ (lot de recherches manuelles n°4, source éditoriale)",
@@ -1753,7 +1763,7 @@
    }
   },
   "nothing-phone-3a-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (Boulanger)",
     "url": "https://www.boulanger.com/ref/1231557",
@@ -1761,7 +1771,7 @@
    }
   },
   "nothing-phone-3a-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://checkout-eu.nothing.tech/fr/pages/phone-3a-pro",
     "source": "Double 5G. (lot de recherches manuelles n°4)",
@@ -1774,7 +1784,7 @@
    }
   },
   "nothing-phone-4a": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr.nothing.tech/products/phone-4a",
     "source": "Nothing — page produit officielle (bandes 5G NR)",
@@ -1787,7 +1797,7 @@
    }
   },
   "nothing-phone-4a-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr.nothing.tech/products/phone-4a-pro",
     "source": "Nothing — page produit officielle (bandes 5G NR)",
@@ -1800,7 +1810,7 @@
    }
   },
   "nothing-phone-4b": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://fr.nothing.tech/products/phone-4b",
     "source": "Nothing — page produit officielle (bandes 5G NR)",
@@ -1813,7 +1823,7 @@
    }
   },
   "oneplus-11": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/11/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1826,7 +1836,7 @@
    }
   },
   "oneplus-12": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/12/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1839,7 +1849,7 @@
    }
   },
   "oneplus-12r": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/12r/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1852,7 +1862,7 @@
    }
   },
   "oneplus-13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/13/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1865,7 +1875,7 @@
    }
   },
   "oneplus-13r": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/13r/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1878,7 +1888,7 @@
    }
   },
   "oneplus-15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/15/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1891,7 +1901,7 @@
    }
   },
   "oneplus-15r": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/15r/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1904,7 +1914,7 @@
    }
   },
   "oneplus-nord-3-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-3-5g/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1917,7 +1927,7 @@
    }
   },
   "oneplus-nord-4": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-4/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1930,7 +1940,7 @@
    }
   },
   "oneplus-nord-5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-5/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1943,7 +1953,7 @@
    }
   },
   "oneplus-nord-ce3-lite-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-ce-3-lite-5g/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1956,7 +1966,7 @@
    }
   },
   "oneplus-nord-ce4-lite-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-ce4-lite-5g/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1964,7 +1974,7 @@
    }
   },
   "oneplus-nord-ce5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/nord-ce5/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1977,7 +1987,7 @@
    }
   },
   "oneplus-open": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oneplus.com/uk/open/specs",
     "source": "OnePlus — caractéristiques officielles (site Royaume-Uni, bandes 5G NR)",
@@ -1990,7 +2000,7 @@
    }
   },
   "oppo-a40": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.oppo.com/fr/smartphones/series-a/a40/specs/",
@@ -1998,7 +2008,7 @@
    }
   },
   "oppo-a5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.oppo.com/fr/smartphones/series-a/a5/specs/",
@@ -2006,15 +2016,15 @@
    }
   },
   "oppo-a5-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a5-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-a5-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro/specs/",
@@ -2022,11 +2032,11 @@
    }
   },
   "oppo-a5-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-a/a5-pro-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2035,11 +2045,11 @@
    }
   },
   "oppo-a6-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-a/a6-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2048,11 +2058,11 @@
    }
   },
   "oppo-a6-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-a/a6-pro-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2061,15 +2071,15 @@
    }
   },
   "oppo-a60-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a60-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-a6k": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.oppo.com/fr/smartphones/series-a/a6k/specs/",
@@ -2077,7 +2087,7 @@
    }
   },
   "oppo-a6x": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.oppo.com/fr/smartphones/series-a/a6x/specs/",
@@ -2085,11 +2095,11 @@
    }
   },
   "oppo-a6x-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-a/a6x-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2098,11 +2108,11 @@
    }
   },
   "oppo-a7-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a7-pro-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "enseigne (LDLC)",
@@ -2111,11 +2121,11 @@
    }
   },
   "oppo-a78-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a78-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
@@ -2124,19 +2134,19 @@
    }
   },
   "oppo-a79-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a79-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-a80-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a80-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -2145,11 +2155,11 @@
    }
   },
   "oppo-a98-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-a/a98-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
@@ -2158,11 +2168,11 @@
    }
   },
   "oppo-find-n3": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3/specs/",
-    "source": "OPPO — caractéristiques officielles (site Maroc)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Maroc) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
@@ -2171,19 +2181,19 @@
    }
   },
   "oppo-find-n3-flip": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/ma/smartphones/series-find-n/find-n3-flip/specs/",
-    "source": "OPPO — caractéristiques officielles (site Maroc)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Maroc) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-find-x10": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2192,11 +2202,11 @@
    }
   },
   "oppo-find-x10-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2205,11 +2215,11 @@
    }
   },
   "oppo-find-x8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x8-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2218,11 +2228,11 @@
    }
   },
   "oppo-find-x9": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2231,11 +2241,11 @@
    }
   },
   "oppo-find-x9-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2244,11 +2254,11 @@
    }
   },
   "oppo-find-x9-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x9-ultra/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2257,11 +2267,11 @@
    }
   },
   "oppo-reno10": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
@@ -2270,27 +2280,27 @@
    }
   },
   "oppo-reno10-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-reno/reno10-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-reno11": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/ma/smartphones/series-reno/reno11/specs/",
-    "source": "OPPO — caractéristiques officielles (site Maroc)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Maroc) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    }
   },
   "oppo-reno12": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -2299,7 +2309,7 @@
    }
   },
   "oppo-reno12-f": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED013250003",
@@ -2307,11 +2317,11 @@
    }
   },
   "oppo-reno12-f-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/befr/smartphones/series-reno/reno12-f-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site Belgique)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site Belgique) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "place de marché française (Back Market FR, offre reconditionnée)",
@@ -2320,11 +2330,11 @@
    }
   },
   "oppo-reno12-fs-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-fs-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2333,11 +2343,11 @@
    }
   },
   "oppo-reno12-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno12-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2346,11 +2356,11 @@
    }
   },
   "oppo-reno13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2359,11 +2369,11 @@
    }
   },
   "oppo-reno13-f": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2372,11 +2382,11 @@
    }
   },
   "oppo-reno13-fs-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-fs-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2385,11 +2395,11 @@
    }
   },
   "oppo-reno13-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno13-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -2398,11 +2408,11 @@
    }
   },
   "oppo-reno14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2411,11 +2421,11 @@
    }
   },
   "oppo-reno14-f": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-f-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2424,11 +2434,11 @@
    }
   },
   "oppo-reno14-fs-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno14-fs-5g/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2437,11 +2447,11 @@
    }
   },
   "oppo-reno15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2450,11 +2460,11 @@
    }
   },
   "oppo-reno15-f": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-f/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2463,11 +2473,11 @@
    }
   },
   "oppo-reno15-fs": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-fs/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2476,11 +2486,11 @@
    }
   },
   "oppo-reno15-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno15-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2489,11 +2499,11 @@
    }
   },
   "oppo-reno16": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2502,11 +2512,11 @@
    }
   },
   "oppo-reno16-f": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-f/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2515,11 +2525,11 @@
    }
   },
   "oppo-reno16-fs": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-fs/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2528,11 +2538,11 @@
    }
   },
   "oppo-reno16-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.oppo.com/fr/smartphones/series-reno/reno16-pro/specs/",
-    "source": "OPPO — caractéristiques officielles (site France)",
-    "checked": "2026-12-12"
+    "source": "OPPO — caractéristiques officielles (site France) — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2541,7 +2551,7 @@
    }
   },
   "poco-c65": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Xiaomi France)",
     "url": "https://www.mi.com/fr/product/poco-c65/buy/",
@@ -2549,7 +2559,7 @@
    }
   },
   "poco-c75": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Xiaomi France)",
     "url": "https://www.mi.com/fr/product/poco-c75/buy/",
@@ -2557,7 +2567,7 @@
    }
   },
   "poco-c81-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.mi.com/fr/product/poco-c81-pro/",
@@ -2565,7 +2575,7 @@
    }
   },
   "poco-c85": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.mi.com/fr/product/poco-c85/",
@@ -2573,7 +2583,7 @@
    }
   },
   "poco-c95-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/poco-c95-pro/buy/?gid=4223718777",
@@ -2581,7 +2591,7 @@
    }
   },
   "poco-f5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f5/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2594,7 +2604,7 @@
    }
   },
   "poco-f5-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f5-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2607,7 +2617,7 @@
    }
   },
   "poco-f6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f6/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2620,7 +2630,7 @@
    }
   },
   "poco-f6-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f6-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2633,7 +2643,7 @@
    }
   },
   "poco-f7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f7/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2646,7 +2656,7 @@
    }
   },
   "poco-f7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f7-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2659,7 +2669,7 @@
    }
   },
   "poco-f7-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f7-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2672,7 +2682,7 @@
    }
   },
   "poco-f8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f8-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2685,7 +2695,7 @@
    }
   },
   "poco-f8-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f8-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2698,7 +2708,7 @@
    }
   },
   "poco-f9-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f9-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2711,7 +2721,7 @@
    }
   },
   "poco-f9-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-f9-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2724,7 +2734,7 @@
    }
   },
   "poco-m6-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Xiaomi France)",
     "url": "https://www.mi.com/fr/product/poco-m6-pro/buy/",
@@ -2732,7 +2742,7 @@
    }
   },
   "poco-m8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (conditions de vente Xiaomi France)",
     "url": "https://www.mi.com/fr/support/terms/series-poco-m8-first-sale/",
@@ -2745,7 +2755,7 @@
    }
   },
   "poco-m8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (conditions de vente Xiaomi France)",
     "url": "https://www.mi.com/fr/support/terms/series-poco-m8-first-sale/",
@@ -2758,7 +2768,7 @@
    }
   },
   "poco-x5-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x5-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2771,7 +2781,7 @@
    }
   },
   "poco-x5-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x5-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2784,7 +2794,7 @@
    }
   },
   "poco-x6-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x6/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2792,7 +2802,7 @@
    }
   },
   "poco-x6-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x6-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2805,7 +2815,7 @@
    }
   },
   "poco-x7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x7/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2818,7 +2828,7 @@
    }
   },
   "poco-x7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x7-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2831,7 +2841,7 @@
    }
   },
   "poco-x8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x8/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2844,7 +2854,7 @@
    }
   },
   "poco-x8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x8-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2857,7 +2867,7 @@
    }
   },
   "poco-x8-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/poco-x8-pro-max/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -2870,7 +2880,7 @@
    }
   },
   "poco-x8s": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/poco-x8s/buy/?gid=4223719365",
@@ -2883,11 +2893,11 @@
    }
   },
   "realme-11-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-11-pro-plus/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2896,11 +2906,11 @@
    }
   },
   "realme-12-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-12-plus/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2909,11 +2919,11 @@
    }
   },
   "realme-12-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-12-pro-plus/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2922,11 +2932,11 @@
    }
   },
   "realme-12x-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-12x/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2935,11 +2945,11 @@
    }
   },
   "realme-14-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-14-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2948,11 +2958,11 @@
    }
   },
   "realme-14-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-14-pro-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
@@ -2961,11 +2971,11 @@
    }
   },
   "realme-14-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-14-pro-plus-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2974,11 +2984,11 @@
    }
   },
   "realme-14t-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-14t-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -2987,11 +2997,11 @@
    }
   },
   "realme-14x-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-14x-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3000,11 +3010,11 @@
    }
   },
   "realme-16-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-16-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3013,11 +3023,11 @@
    }
   },
   "realme-16-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-16-pro-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3026,11 +3036,11 @@
    }
   },
   "realme-16-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-16-pro-plus-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3039,7 +3049,7 @@
    }
   },
   "realme-c55": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-c55/specs",
@@ -3047,7 +3057,7 @@
    }
   },
   "realme-c61": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-c61/specs",
@@ -3055,7 +3065,7 @@
    }
   },
   "realme-c67": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-c67/specs",
@@ -3063,7 +3073,7 @@
    }
   },
   "realme-c71": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-c71/specs",
@@ -3071,7 +3081,7 @@
    }
   },
   "realme-c75": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-c75/specs",
@@ -3079,11 +3089,11 @@
    }
   },
   "realme-gt-6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-gt-6/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3092,11 +3102,11 @@
    }
   },
   "realme-gt-6t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-gt-6t/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3105,11 +3115,11 @@
    }
   },
   "realme-gt-7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-gt-7-5g/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3118,11 +3128,11 @@
    }
   },
   "realme-gt-7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-gt-7-pro/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3131,7 +3141,7 @@
    }
   },
   "realme-gt-7t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "revendeur français (realmeshop.fr, société Webstore GT)",
     "url": "https://realmeshop.fr/produit/realme-gt-7t/",
@@ -3144,11 +3154,11 @@
    }
   },
   "realme-gt-8-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.realme.com/fr/realme-gt-8-pro/specs",
-    "source": "realme France — caractéristiques officielles",
-    "checked": "2026-12-12"
+    "source": "realme France — caractéristiques officielles — dernier relevé valide du 2026-12-12",
+    "checked": "2026-12-13"
    },
    "france": {
     "kind": "site officiel France",
@@ -3157,7 +3167,7 @@
    }
   },
   "realme-note-50": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED085250005",
@@ -3165,7 +3175,7 @@
    }
   },
   "realme-note-60": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-note60/specs",
@@ -3173,7 +3183,7 @@
    }
   },
   "realme-note-70t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-note-70t/specs",
@@ -3181,7 +3191,7 @@
    }
   },
   "realme-p3": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "annonce de commercialisation en France",
     "url": "https://www.lesmobiles.com/actualite/le-realme-p3-debarque-en-france-avec-un-rapport-qualite-prix-redoutable",
@@ -3189,7 +3199,7 @@
    }
   },
   "realme-p3-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France",
     "url": "https://www.realme.com/fr/realme-p3-lite/specs",
@@ -3197,7 +3207,7 @@
    }
   },
   "redmi-12": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-12/",
@@ -3205,7 +3215,7 @@
    }
   },
   "redmi-12-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-12-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3218,7 +3228,7 @@
    }
   },
   "redmi-12c": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -3226,7 +3236,7 @@
    }
   },
   "redmi-13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED038250010",
@@ -3234,7 +3244,7 @@
    }
   },
   "redmi-13c": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -3242,7 +3252,7 @@
    }
   },
   "redmi-13c-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-13c-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3255,7 +3265,7 @@
    }
   },
   "redmi-14c": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -3263,7 +3273,7 @@
    }
   },
   "redmi-15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-15/buy/?gid=4223711623",
@@ -3271,7 +3281,7 @@
    }
   },
   "redmi-15-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-15-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3284,7 +3294,7 @@
    }
   },
   "redmi-15c": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-15c/buy/?gid=4223711579",
@@ -3292,7 +3302,7 @@
    }
   },
   "redmi-15c-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-15c-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3305,7 +3315,7 @@
    }
   },
   "redmi-17": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-17/buy/?gid=4223717665",
@@ -3313,7 +3323,7 @@
    }
   },
   "redmi-17-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-17-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3326,7 +3336,7 @@
    }
   },
   "redmi-17c-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-17c-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3339,7 +3349,7 @@
    }
   },
   "redmi-a2": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-a2/",
@@ -3347,7 +3357,7 @@
    }
   },
   "redmi-a3": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED033250019",
@@ -3355,7 +3365,7 @@
    }
   },
   "redmi-a5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-a5/",
@@ -3363,7 +3373,7 @@
    }
   },
   "redmi-a7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-a7-pro/buy/?gid=4223715750",
@@ -3371,7 +3381,7 @@
    }
   },
   "redmi-note-12": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-note-12/",
@@ -3379,7 +3389,7 @@
    }
   },
   "redmi-note-12-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-12-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3392,7 +3402,7 @@
    }
   },
   "redmi-note-12-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-note-12-pro/",
@@ -3400,7 +3410,7 @@
    }
   },
   "redmi-note-12-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-12-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3413,7 +3423,7 @@
    }
   },
   "redmi-note-12-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-12-pro-plus-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3426,7 +3436,7 @@
    }
   },
   "redmi-note-13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-note-13/",
@@ -3434,7 +3444,7 @@
    }
   },
   "redmi-note-13-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-13-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3447,7 +3457,7 @@
    }
   },
   "redmi-note-13-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-note-13-pro/",
@@ -3455,7 +3465,7 @@
    }
   },
   "redmi-note-13-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-13-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3468,7 +3478,7 @@
    }
   },
   "redmi-note-13-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-13-pro-plus-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3481,7 +3491,7 @@
    }
   },
   "redmi-note-14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "site officiel France (boutique Xiaomi)",
     "url": "https://www.mi.com/fr/product/redmi-note-14/",
@@ -3489,7 +3499,7 @@
    }
   },
   "redmi-note-14-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-14-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3502,7 +3512,7 @@
    }
   },
   "redmi-note-14-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED091250009",
@@ -3510,7 +3520,7 @@
    }
   },
   "redmi-note-14-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-14-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3523,7 +3533,7 @@
    }
   },
   "redmi-note-14-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-14-pro-plus-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3536,7 +3546,7 @@
    }
   },
   "redmi-note-15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-note-15/buy/?gid=4223713455",
@@ -3544,7 +3554,7 @@
    }
   },
   "redmi-note-15-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-15-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3557,7 +3567,7 @@
    }
   },
   "redmi-note-15-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-note-15-pro/buy/?gid=4223713443",
@@ -3565,7 +3575,7 @@
    }
   },
   "redmi-note-15-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-15-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3578,7 +3588,7 @@
    }
   },
   "redmi-note-15-pro-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-15-pro-plus-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3591,7 +3601,7 @@
    }
   },
   "redmi-note-17": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle",
     "url": "https://www.mi.com/fr/product/redmi-note-17/buy/?gid=4223718119",
@@ -3599,7 +3609,7 @@
    }
   },
   "redmi-note-17-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-17-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3612,7 +3622,7 @@
    }
   },
   "redmi-note-17-pro-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-17-pro-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3625,7 +3635,7 @@
    }
   },
   "redmi-note-17-pro-max-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/redmi-note-17-pro-max-5g/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -3638,7 +3648,7 @@
    }
   },
   "samsung-galaxy-a05s": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -3646,7 +3656,7 @@
    }
   },
   "samsung-galaxy-a06": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Reconditionneur ou place de marché FR (Back Market FR)",
     "url": "https://www.backmarket.fr/fr-fr/p/samsung-galaxy-a06-64-go-bleu-debloque-tout-operateur/7a3890d6-d154-4517-a401-fddf0285b66c",
@@ -3654,7 +3664,7 @@
    }
   },
   "samsung-galaxy-a07": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Reconditionneur ou place de marché FR (Back Market FR)",
     "url": "https://www.backmarket.fr/fr-fr/p/samsung-go/3fbf5c08-e4e8-4291-8c74-da8ff87d1ea0",
@@ -3662,7 +3672,7 @@
    }
   },
   "samsung-galaxy-a13-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a136bzkueub/99822154.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3675,7 +3685,7 @@
    }
   },
   "samsung-galaxy-a14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "Contrôle ANFR (prélèvement sur le marché français)",
     "url": "https://www.anfr.fr/das/COM095240003/",
@@ -3683,7 +3693,7 @@
    }
   },
   "samsung-galaxy-a14-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a146pzkdeub/108600076.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3696,7 +3706,7 @@
    }
   },
   "samsung-galaxy-a15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -3704,7 +3714,7 @@
    }
   },
   "samsung-galaxy-a15-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a156bzkdeub/117818146.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3717,7 +3727,7 @@
    }
   },
   "samsung-galaxy-a16": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://www.anfr.fr/das/RED038250007",
@@ -3725,7 +3735,7 @@
    }
   },
   "samsung-galaxy-a16-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a166bzkdeub/122282998.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3738,7 +3748,7 @@
    }
   },
   "samsung-galaxy-a17": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "enseigne (LDLC)",
     "url": "https://www.ldlc.com/fiche/PB00703242.html",
@@ -3746,7 +3756,7 @@
    }
   },
   "samsung-galaxy-a17-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbaeub/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -3759,7 +3769,7 @@
    }
   },
   "samsung-galaxy-a18": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Samsung France)",
     "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a18-black-128gb-galaxy-a18-sm-a185fzkdeub/",
@@ -3767,7 +3777,7 @@
    }
   },
   "samsung-galaxy-a23-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a236bzkueub/101287064.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3780,7 +3790,7 @@
    }
   },
   "samsung-galaxy-a25-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a256bzkdeub/117487963.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3793,7 +3803,7 @@
    }
   },
   "samsung-galaxy-a26-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a266bzkbeub/128696453.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3806,7 +3816,7 @@
    }
   },
   "samsung-galaxy-a27-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a27-5g-light-pink-128gb-sm-a276blibeub/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -3819,7 +3829,7 @@
    }
   },
   "samsung-galaxy-a33-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a336bzkgeub/96944439.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3832,7 +3842,7 @@
    }
   },
   "samsung-galaxy-a34-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a346bzkaeub/108600046.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3845,7 +3855,7 @@
    }
   },
   "samsung-galaxy-a35-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a356bzkgeub/118632427.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3858,7 +3868,7 @@
    }
   },
   "samsung-galaxy-a36-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a366bzkgeub/128696441.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3871,7 +3881,7 @@
    }
   },
   "samsung-galaxy-a37-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a37-5g-awesome-charcoal-256gb-sm-a376bzageub/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -3884,7 +3894,7 @@
    }
   },
   "samsung-galaxy-a53-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a536bzkneub/97249186.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3897,7 +3907,7 @@
    }
   },
   "samsung-galaxy-a54-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a546bzkdeub/108764621.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3910,7 +3920,7 @@
    }
   },
   "samsung-galaxy-a55-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a556bzkaeub/118637166.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3923,7 +3933,7 @@
    }
   },
   "samsung-galaxy-a56-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-a566bzkaeub/128696438.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3936,7 +3946,7 @@
    }
   },
   "samsung-galaxy-a57-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a57-5g-awesome-navy-128gb-sm-a576bdbbeub/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -3949,7 +3959,7 @@
    }
   },
   "samsung-galaxy-s21-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g991bzadeub/88166693.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3962,7 +3972,7 @@
    }
   },
   "samsung-galaxy-s21-fe-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g990bzadeub/96051373.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3975,7 +3985,7 @@
    }
   },
   "samsung-galaxy-s21-plus-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g996bzkdeub/88166676.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -3988,7 +3998,7 @@
    }
   },
   "samsung-galaxy-s21-ultra-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g998bzkdeub/88166683.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4001,7 +4011,7 @@
    }
   },
   "samsung-galaxy-s22": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s901bzkdeub/96571528.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4014,7 +4024,7 @@
    }
   },
   "samsung-galaxy-s22-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s906bzkdeub/96571530.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4027,7 +4037,7 @@
    }
   },
   "samsung-galaxy-s22-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s908bzkdeub/96571542.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4040,7 +4050,7 @@
    }
   },
   "samsung-galaxy-s23": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s911bzkdeub/107934938.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4053,7 +4063,7 @@
    }
   },
   "samsung-galaxy-s23-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s711bzadeub/117066474.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4066,7 +4076,7 @@
    }
   },
   "samsung-galaxy-s23-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s916bzkdeub/107934859.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4079,7 +4089,7 @@
    }
   },
   "samsung-galaxy-s23-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s918bzkdeub/107934891.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4092,7 +4102,7 @@
    }
   },
   "samsung-galaxy-s24": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s921bzkdeub/118055399.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4105,7 +4115,7 @@
    }
   },
   "samsung-galaxy-s24-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s721bzkdeub/122347384.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4118,7 +4128,7 @@
    }
   },
   "samsung-galaxy-s24-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s926bzkdeub/118051709.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4131,7 +4141,7 @@
    }
   },
   "samsung-galaxy-s24-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s928bzkgeub/118051715.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4144,7 +4154,7 @@
    }
   },
   "samsung-galaxy-s25": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s931bzrdeub/125227635.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4157,7 +4167,7 @@
    }
   },
   "samsung-galaxy-s25-edge": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s937blbgeub/130374937.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4170,7 +4180,7 @@
    }
   },
   "samsung-galaxy-s25-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s731bzkdeub/134315231.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4183,7 +4193,7 @@
    }
   },
   "samsung-galaxy-s25-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-s936bzkdeub/125227630.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4196,7 +4206,7 @@
    }
   },
   "samsung-galaxy-s25-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s25-ultra-titanium-jetblack-256gb-certified-re-newed-sm5s938bakdeuh/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4209,7 +4219,7 @@
    }
   },
   "samsung-galaxy-s26": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-cobalt-violet-512gb-certified-re-newed-sm5s942bzvhrfr/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4222,7 +4232,7 @@
    }
   },
   "samsung-galaxy-s26-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4235,7 +4245,7 @@
    }
   },
   "samsung-galaxy-s26-plus": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-plus-cobalt-violet-512gb-certified-re-newed-sm5s947bzvgrfr/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4248,7 +4258,7 @@
    }
   },
   "samsung-galaxy-s26-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-s/galaxy-s26-ultra-cobalt-violet-1tb-certified-re-newed-sm5s948bzvhrfr/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4261,7 +4271,7 @@
    }
   },
   "samsung-galaxy-xcover7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g556bzkdeeb/117639030.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4274,7 +4284,7 @@
    }
   },
   "samsung-galaxy-xcover7-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-g766bzkdeeb/130374939.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4287,7 +4297,7 @@
    }
   },
   "samsung-galaxy-z-flip3-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f711bzkaeub/92868182.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4300,7 +4310,7 @@
    }
   },
   "samsung-galaxy-z-flip4": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f721bzaheub/101287073.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4313,7 +4323,7 @@
    }
   },
   "samsung-galaxy-z-flip5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f731bzaheub/113009088.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4326,7 +4336,7 @@
    }
   },
   "samsung-galaxy-z-flip6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f741blbgeub/121013348.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4339,7 +4349,7 @@
    }
   },
   "samsung-galaxy-z-flip7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-flip7-jetblack-512gb-certified-re-newed-sm5f766bzkhrfr/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4352,7 +4362,7 @@
    }
   },
   "samsung-galaxy-z-flip7-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f761bzkgeub/132622690.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4365,7 +4375,7 @@
    }
   },
   "samsung-galaxy-z-flip8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f776bligeub/148400068.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4378,7 +4388,7 @@
    }
   },
   "samsung-galaxy-z-fold3-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f926bzkdeub/92868174.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4391,7 +4401,7 @@
    }
   },
   "samsung-galaxy-z-fold4": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f936bzkneub/101613509.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4404,7 +4414,7 @@
    }
   },
   "samsung-galaxy-z-fold5": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f946bzkneub/113009105.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4417,7 +4427,7 @@
    }
   },
   "samsung-galaxy-z-fold6": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f956bdbbeub/121013352.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4430,7 +4440,7 @@
    }
   },
   "samsung-galaxy-z-fold7": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.samsung.com/fr/smartphones/galaxy-z/galaxy-z-fold7-jetblack-256gb-certified-re-newed-sm5f966bzkbrfr/",
     "source": "Samsung France — fiche produit (samsung.com/fr)",
@@ -4443,7 +4453,7 @@
    }
   },
   "samsung-galaxy-z-fold8": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f971blvbeub/148400060.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4456,7 +4466,7 @@
    }
   },
   "samsung-galaxy-z-fold8-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://icecat.biz/fr/p/samsung/sm-f976bzvbeub/148400073.html",
     "source": "Open Icecat — données fournies par le fabricant",
@@ -4469,7 +4479,7 @@
    }
   },
   "sony-xperia-1-v": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -4477,7 +4487,7 @@
    }
   },
   "sony-xperia-1-vii": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.sony.fr/smartphones/products/xperia-1m7/spec",
     "source": "Correction vérifiée sur page officielle (relue le 2026-12-11)",
@@ -4490,7 +4500,7 @@
    }
   },
   "sony-xperia-1-viii": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.sony.fr/smartphones/products/xperia-1m8/spec",
     "source": "Correction vérifiée sur page officielle (relue le 2026-12-11)",
@@ -4503,7 +4513,7 @@
    }
   },
   "sony-xperia-10-v": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -4511,7 +4521,7 @@
    }
   },
   "sony-xperia-10-vii": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.sony.fr/smartphones/products/xperia-10m7/spec",
     "source": "Correction vérifiée sur page officielle (relue le 2026-12-11)",
@@ -4524,7 +4534,7 @@
    }
   },
   "sony-xperia-10-viii": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.sony.fr/smartphones/products/xperia-10m8/spec",
     "source": "Correction vérifiée sur page officielle (relue le 2026-12-11)",
@@ -4537,7 +4547,7 @@
    }
   },
   "sony-xperia-5-v": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -4545,7 +4555,7 @@
    }
   },
   "vivo-v23-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/fr/products/param/v235g",
     "source": "vivo France — caractéristiques officielles (rubrique réseau)",
@@ -4558,7 +4568,7 @@
    }
   },
   "vivo-v29-lite-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/fr/products/param/v29-lite-5g",
     "source": "vivo France — caractéristiques officielles (rubrique réseau)",
@@ -4571,7 +4581,7 @@
    }
   },
   "vivo-v70": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/v70",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4584,7 +4594,7 @@
    }
   },
   "vivo-v70-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/v70-fe",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4597,7 +4607,7 @@
    }
   },
   "vivo-v70-lite-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/v70-lite-5g",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4610,7 +4620,7 @@
    }
   },
   "vivo-x200-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x200-pro",
     "source": "vivo España — caractéristiques officielles (rubrique réseau, bandes 5G)",
@@ -4623,7 +4633,7 @@
    }
   },
   "vivo-x300-fe": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x300-fe",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4636,7 +4646,7 @@
    }
   },
   "vivo-x300-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x300-pro",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4649,7 +4659,7 @@
    }
   },
   "vivo-x300-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x300-ultra",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4662,7 +4672,7 @@
    }
   },
   "vivo-x500-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x500-pro",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4675,7 +4685,7 @@
    }
   },
   "vivo-x500-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/x500-pro-max",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4688,7 +4698,7 @@
    }
   },
   "vivo-x80": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/en/products/param/x80",
     "source": "vivo — caractéristiques officielles (site mondial, rubrique réseau ; le X80 n'existe qu'en version 5G)",
@@ -4701,7 +4711,7 @@
    }
   },
   "vivo-x90-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/fr/products/param/x90-pro",
     "source": "vivo France — caractéristiques officielles (rubrique réseau)",
@@ -4714,7 +4724,7 @@
    }
   },
   "vivo-y21-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/y21-5g",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4727,7 +4737,7 @@
    }
   },
   "vivo-y31-5g": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.vivo.com/es/products/param/y31-5g",
     "source": "vivo España — caractéristiques officielles de la version européenne (rubrique réseau, bande n78 incluse)",
@@ -4740,7 +4750,7 @@
    }
   },
   "xiaomi-13": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-13/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4753,7 +4763,7 @@
    }
   },
   "xiaomi-13-lite": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Xiaomi France)",
     "url": "https://www.mi.com/fr/product/xiaomi-13-lite/buy/",
@@ -4761,7 +4771,7 @@
    }
   },
   "xiaomi-13-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-13-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4774,7 +4784,7 @@
    }
   },
   "xiaomi-13-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-13-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4787,7 +4797,7 @@
    }
   },
   "xiaomi-13t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "reconditionneur (Recommerce, France)",
     "url": "https://www.recommerce.com/fr/les-telephones-reconditionnes/xiaomi/13t",
@@ -4795,7 +4805,7 @@
    }
   },
   "xiaomi-13t-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "contrôle ANFR (prélevé sur le marché français)",
     "url": "https://data.anfr.fr/",
@@ -4803,7 +4813,7 @@
    }
   },
   "xiaomi-14": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-14/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4816,7 +4826,7 @@
    }
   },
   "xiaomi-14-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "france": {
     "kind": "boutique officielle (Xiaomi France)",
     "url": "https://www.mi.com/fr/product/xiaomi-14-ultra/buy/",
@@ -4829,7 +4839,7 @@
    }
   },
   "xiaomi-14t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-14t/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4842,7 +4852,7 @@
    }
   },
   "xiaomi-14t-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-14t-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4855,7 +4865,7 @@
    }
   },
   "xiaomi-15": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-15/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4868,7 +4878,7 @@
    }
   },
   "xiaomi-15-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-15-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4881,7 +4891,7 @@
    }
   },
   "xiaomi-15t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-15t/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4894,7 +4904,7 @@
    }
   },
   "xiaomi-15t-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-15t-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4907,7 +4917,7 @@
    }
   },
   "xiaomi-17": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-17/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4920,7 +4930,7 @@
    }
   },
   "xiaomi-17-ultra": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-17-ultra/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4933,7 +4943,7 @@
    }
   },
   "xiaomi-17t": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-17t/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4946,7 +4956,7 @@
    }
   },
   "xiaomi-17t-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-17t-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4959,7 +4969,7 @@
    }
   },
   "xiaomi-18-pro": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-18-pro/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4972,7 +4982,7 @@
    }
   },
   "xiaomi-18-pro-max": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-18-pro-max/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",
@@ -4985,7 +4995,7 @@
    }
   },
   "xiaomi-mix-flip": {
-   "vu_le": "2026-12-12",
+   "vu_le": "2026-12-13",
    "net5g": {
     "url": "https://www.mi.com/fr/product/xiaomi-mix-flip/specs/",
     "source": "Xiaomi France — caractéristiques (mi.com/fr)",

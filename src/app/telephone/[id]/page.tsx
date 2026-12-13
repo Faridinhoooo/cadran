@@ -96,15 +96,15 @@ function productJsonLd(m: { id: string; name: string; brand_name: string }, imag
 
 const GROUPS: { title: string; keys: [string, string][] }[] = [
   { title: "Écran", keys: [["screen_in", "Diagonale"], ["screen_tech", "Technologie"], ["resolution", "Résolution"], ["refresh_hz", "Fréquence"]] },
-  { title: "Format", keys: [["height_mm", "Hauteur"], ["width_mm", "Largeur"], ["thickness_mm", "Épaisseur"], ["weight_g", "Poids"]] },
+  { title: "Format", keys: [["height_mm", "Hauteur"], ["width_mm", "Largeur"], ["thickness_mm", "Épaisseur"], ["weight_g", "Poids"], ["weight_variants", "Poids selon la finition"]] },
   { title: "Performances", keys: [["chip", "Processeur"], ["ram_gb", "Mémoire vive (RAM)"], ["storage", "Stockage"], ["ram_configs", "Mémoire vive / stockage"], ["expandable", "Extension microSD"]] },
   { title: "Photo et vidéo", keys: [["cameras", "Appareils photo arrière"], ["ois", "Stabilisation optique"], ["optical_zoom", "Zoom optique"], ["video", "Principaux modes vidéo"], ["front_camera", "Caméra avant"], ["front_video", "Vidéo avant"]] },
-  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["charge_measured", "Charge filaire mesurée (essai indépendant)"], ["wireless", "Recharge sans fil"]] },
+  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["battery_variants", "Capacité selon la version"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["charge_measured", "Charge filaire mesurée (essai indépendant)"], ["wireless", "Recharge sans fil"]] },
   { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["nfc", "NFC"], ["ip", "Indice de protection"], ["eu_repairability", "Réparabilité (étiquette UE)"], ["eu_drop_class", "Résistance aux chutes (étiquette UE)"], ["eu_update_years", "Mises à jour logicielles (engagement UE)"], ["policy", "Politique de mises à jour"]] },
 ];
 
 /** Lignes affichées seulement si renseignées (relevés récents, pas encore couverts pour tous les modèles). */
-const OPTIONAL_KEYS = new Set(["ram_configs", "front_camera", "front_video", "fast_charge", "charge_measured"]);
+const OPTIONAL_KEYS = new Set(["weight_variants", "battery_variants", "ram_configs", "front_camera", "front_video", "fast_charge", "charge_measured"]);
 
 function bestBy(offers: OfferRow[], cond: string, today: Date) {
   const fresh = offers.filter((o) => o.condition === cond && isFresh(o, today));
@@ -276,12 +276,14 @@ export default async function Page({ params, searchParams }: Params) {
 
   const specValues = GROUPS.flatMap((g) => g.keys).map(([k, label]) => ({ key: k, label, r: row(k) }));
   // Lignes ajoutées seulement quand une source les documente : leur absence n'est pas une donnée « non publiée ».
-  const hiddenSpecs = specValues.filter((x) => !x.r.kind && !OPTIONAL_KEYS.has(x.key)).length;
+  const hiddenSpecs = specValues.filter((x) => !x.r.kind && !OPTIONAL_KEYS.has(x.key) && !(x.key === "charge_w" && measured.charge_measured) && !(x.key === "battery_mah" && specs.battery_variants) && !(x.key === "weight_g" && specs.weight_variants)).length;
+  const launch = specRow("os_initial", "annonce");
   const specLines: SpecLine[] = [
     { label: "Marque", value: m.brand_name, level: null, url: null },
     ...(m.series_name ? [{ label: "Gamme", value: m.series_name, level: null, url: null }] : []),
     ...(m.release_date ? [{ label: "Sortie", value: rel.date, level: m.release_level ?? "editorial", url: releaseUrl }] : []),
-    ...(support?.os_launch ? [{ label: "Système au lancement", value: support.os_launch, level: support.level ?? "communautaire", url: support.source_url ?? null }] : []),
+    ...(support?.os_launch ? [{ label: "Système au lancement", value: support.os_launch, level: support.level ?? "communautaire", url: support.source_url ?? null }]
+      : launch && typeof specs.os_initial === "string" ? [{ label: "Système au lancement", value: specs.os_initial, level: launch.level, url: launch.source_url }] : []),
     ...(skinFor(m.brand_id, m.name) ? [{ label: "Interface (surcouche)", value: skinFor(m.brand_id, m.name)!, level: null, url: null }] : []),
     ...specValues.filter((x) => x.r.kind).map((x) => ({ label: x.label, value: String(x.r.value), level: x.r.level ?? "editorial", url: x.r.url, measured: x.r.kind === "mesure" })),
   ];
