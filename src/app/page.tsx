@@ -38,7 +38,7 @@ function Pictogram({ name }: { name: keyof typeof ICON }) {
 const lowest = (m: ModelSummary) => catalogPrice(m);
 const hasPhoto = (m: ModelSummary) => cardVisual(m.thumb, m.form_factor).type === "photo";
 
-/** Une vignette par marque, avec priorité aux photos au sein de chaque marque. */
+/** Deux marques si possible. Complète avec un autre modèle de la gamme au besoin. */
 function diverse(list: ModelSummary[], limit: number, appearances: Map<string, number>) {
   const ranked = [...list].sort((a, b) =>
     (appearances.get(a.brand_id) ?? 0) - (appearances.get(b.brand_id) ?? 0) ||
@@ -53,6 +53,12 @@ function diverse(list: ModelSummary[], limit: number, appearances: Map<string, n
     appearances.set(model.brand_id, (appearances.get(model.brand_id) ?? 0) + 1);
     if (picks.length === limit) break;
   }
+  for (const model of ranked) {
+    if (picks.length === limit) break;
+    if (picks.includes(model)) continue;
+    picks.push(model);
+    appearances.set(model.brand_id, (appearances.get(model.brand_id) ?? 0) + 1);
+  }
   return picks;
 }
 
@@ -65,7 +71,7 @@ export default function Home() {
   const appearances = new Map<string, number>();
   const ranges = RANGES.map((r) => {
     const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
-    const picks = diverse(band, 3, appearances);
+    const picks = diverse(band, 2, appearances);
     const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
     return { ...r, count: band.length, picks, others };
   });

@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </filter>
           </defs>
         </svg>
-        <header className="border-b border-line bg-page/95 backdrop-blur-xl sticky top-0 z-40">
+        <header className="bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="pj-header mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-3 xl:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">
               <Wordmark id="header" tagline={false} className="h-[18px] sm:h-7" />
@@ -70,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ThemeToggle />
             </div>
           </div>
+          <div className="pj-tricolore" aria-hidden="true" />
         </header>
         <main id="contenu" className="flex-1">
           {children}
