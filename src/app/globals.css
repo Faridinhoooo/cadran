@@ -823,3 +823,37 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
   border-color:#4264d4;
   box-shadow:0 0 0 1px #4264d4;
 }
+
+.simbye-promo {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.55rem, 2vw, .85rem);
+  max-width: 100%;
+  padding: .5rem .85rem .5rem .5rem;
+  border: 1px solid #8cc9ad;
+  border-radius: 1.4rem;
+  background: #e7f8ef;
+  color: #113d29;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.simbye-promo:hover { border-color: #087044; }
+.simbye-promo:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.simbye-promo-discount {
+  flex: none;
+  padding: .48rem .7rem;
+  border-radius: .95rem;
+  background: #08623e;
+  color: #fff;
+  font-size: 1rem;
+}
+.simbye-promo-label { display: block; font-size: .72rem; color: #315a46; }
+.simbye-promo-arrow { margin-inline-start: .2rem; }
+:root[data-theme="dark"] .simbye-promo {
+  background: #112e24;
+  border-color: #428367;
+  color: #ebfff3;
+}
+:root[data-theme="dark"] .simbye-promo-discount { background: #a4efc6; color: #103c28; }
+:root[data-theme="dark"] .simbye-promo-label { color: #b6d8c6; }
+:root[data-theme="dark"] .simbye-promo:hover { border-color: #a4efc6; }

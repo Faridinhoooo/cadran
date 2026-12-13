@@ -49,6 +49,12 @@ export function illustrationTint(brand?: string | null, id?: string | null) {
   if (!brand) return undefined;
   let hash = 0;
   for (const c of id || brand) hash = (Math.imul(hash, 31) + c.charCodeAt(0)) >>> 0;
+  if (id) {
+    const sourceHue = [340, 155, 267, 265, 22, 211, 290, 223, 309, 142, 320, 220][wallpaperIndex(id)];
+    const brandHue = (HUE[brand] ?? hash % 360) + 218;
+    const targetHue = brand === "oneplus" ? 15 : brand === "honor" ? 278 : brandHue;
+    return `saturate(.65) hue-rotate(${targetHue - sourceHue + (hash % 13) - 6}deg)`;
+  }
   const angle = (HUE[brand] ?? hash % 360) + ((hash % 7) - 3) * 6;
   const saturation = brand === 'nothing' ? 0.1 : [0.74, 0.96, 1.16][(hash >>> 4) % 3];
   return `hue-rotate(${angle}deg) saturate(${saturation}) brightness(${[1, 1.10, 1.22][(hash >>> 2) % 3]})`;
@@ -57,16 +63,16 @@ export function illustrationTint(brand?: string | null, id?: string | null) {
 /** Nombre de fonds d'écran générés par scripts/gen-fonds.mjs. */
 const WALLPAPERS = 12;
 
+export function wallpaperIndex(seed: string): number {
+  let hash = 2166136261;
+  for (const c of seed) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+  return (hash >>> 0) % WALLPAPERS;
+}
+
 export function illustrationFor(form: string | null | undefined, brandId?: string | null, seed?: string | null): string {
   const shape = form === "pliable" ? "pliable" : form === "clapet" ? "clapet" : "smartphone";
-  // Smartphone classique : vue de face générique (rendu détouré, WebP) ; pliables et clapets gardent leur dessin.
+  if (seed) return `/illustrations/fonds/${shape}-${wallpaperIndex(seed)}.svg`;
   if (shape === "smartphone") return "/illustrations/smartphone-face.webp";
-  // Avec l'identifiant du modèle : un des fonds d'écran abstraits (scripts/gen-fonds.mjs), toujours le même pour un modèle.
-  if (seed && !brandId) {
-    let h = 0;
-    for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return `/illustrations/fonds/${shape}-${h % WALLPAPERS}.svg`;
-  }
   return brandId ? `/illustrations/${shape}-${screenTone(brandId)}.svg` : `/illustrations/${shape}.svg`;
 }
 

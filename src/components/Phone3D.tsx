@@ -1,5 +1,6 @@
 "use client";
 
+import { wallpaperIndex } from "@/lib/visual";
 import { useEffect, useRef, useState } from "react";
 import type { Swatch } from "@/lib/colors";
 import type { phoneShape } from "@/lib/phone-shape";
@@ -19,6 +20,7 @@ export interface Phone3DProps {
 }
 
 type Viewer = Phone3DProps & {
+  varyWallpaper?: boolean;
   photoView?: string | null;
   onSnap?: (view: "face" | "dos") => void;
   children: React.ReactNode;
@@ -122,13 +124,51 @@ export function Phone3D(p: Viewer) {
           /^(xiaomi|redmi|poco)-/.test(id) ? ["#08172a","#2576cc","#e3fbff","#193c65"] :
           /^(oneplus|realme|oppo)-/.test(id) ? ["#2f1029","#dd683c","#ffe2a1","#63344f"] :
           ["#160f35","#9762dc","#ffd0c7","#3c2b85"];
-        g.fillStyle = hues[0]; g.fillRect(0,0,512,1024);
-        for (let i=0;i<4;i++) {
-          const x = i%2 ? 520 : -30, y = 110 + i*265;
-          const grad = g.createRadialGradient(x,y,0,x,y,460);
-          grad.addColorStop(0,hues[0]); grad.addColorStop(.65,hues[3]);
-          grad.addColorStop(.92,hues[1]); grad.addColorStop(1,hues[2]);
-          g.fillStyle=grad; g.beginPath(); g.arc(x,y,460,0,Math.PI*2); g.fill();
+        if (p.varyWallpaper) {
+          const variant = wallpaperIndex(id);
+          const backdrop = g.createLinearGradient(0, 0, 512, 1024);
+          backdrop.addColorStop(0, hues[0]);
+          backdrop.addColorStop(1, hues[3]);
+          g.fillStyle = backdrop;
+          g.fillRect(0, 0, 512, 1024);
+          for (let layer = 0; layer < 4; layer++) {
+            const y = 310 + layer * 180 + (variant % 4) * 24;
+            const tilt = variant % 2 === 0 ? 1 : -1;
+            const light = g.createLinearGradient(0, y - 100, 512, y + 100);
+            light.addColorStop(0, hues[3]);
+            light.addColorStop(.58, hues[1]);
+            light.addColorStop(.82, hues[2]);
+            light.addColorStop(1, hues[1]);
+            g.fillStyle = light;
+            g.globalAlpha = .52 + layer * .08;
+            g.beginPath();
+            if (variant < 4) {
+              g.ellipse(256 + tilt * (170 - layer * 80), y, 350, 118, tilt * .55, 0, Math.PI * 2);
+            } else if (variant < 8) {
+              g.moveTo(-20, y);
+              g.bezierCurveTo(100, y - tilt * 250, 300, y + tilt * 220, 540, y - 95);
+              g.lineTo(540, y);
+              g.bezierCurveTo(300, y + tilt * 240, 100, y - tilt * 145, -20, y + 95);
+              g.closePath();
+            } else {
+              g.moveTo(-30, y + 120);
+              g.lineTo(140 + 38 * (variant % 4), y - 134);
+              g.lineTo(540, y + tilt * 35);
+              g.lineTo(540, y + 180);
+              g.closePath();
+            }
+            g.fill();
+          }
+          g.globalAlpha = 1;
+        } else {
+          g.fillStyle = hues[0]; g.fillRect(0,0,512,1024);
+          for (let i=0;i<4;i++) {
+            const x = i%2 ? 520 : -30, y = 110 + i*265;
+            const grad = g.createRadialGradient(x,y,0,x,y,460);
+            grad.addColorStop(0,hues[0]); grad.addColorStop(.65,hues[3]);
+            grad.addColorStop(.92,hues[1]); grad.addColorStop(1,hues[2]);
+            g.fillStyle=grad; g.beginPath(); g.arc(x,y,460,0,Math.PI*2); g.fill();
+          }
         }
         const cover = hinged ? document.createElement("canvas") : null;
         if (cover) {

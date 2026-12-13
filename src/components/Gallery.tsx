@@ -99,7 +99,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
   );
   return (
     <div>
-      {drag ? <Phone3D key={seed} {...mock} photoView={cur?.view} active={rotating} onActive={setRotating}
+      {drag ? <Phone3D key={seed} {...mock} varyWallpaper={photos.length === 0 && !model3d} photoView={cur?.view} active={rotating} onActive={setRotating}
         onSnap={paired ? view => setIdx(photoIndex(view)) : undefined} onFail={() => {
         setRotating(false);
         setFailed(true);

@@ -53,12 +53,6 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
         style={cropped ? stageCropStyle(visual.crop!) : showIllustration && visual.tint ? { filter: visual.tint + (flat ? " drop-shadow(0 8px 10px rgba(0,0,0,.24))" : "") } : undefined}
         className={cropped ? "absolute max-w-none mix-blend-multiply" : flat ? `absolute inset-0 w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)] ${showcase ? "p-[3%]" : naked ? "p-[4%] pb-[14%]" : stage ? "px-[8%] pt-[6%] pb-[13%]" : "px-[10%] pt-[6%] pb-[16%]"}` : `absolute inset-0 w-full h-full ${stage && showIllustration && !naked ? "object-cover" : "object-contain"} ${naked ? "scale-[1.35] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" : stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
       />
-      {naked && !showcase && <span className="absolute inset-x-0 bottom-0 text-center text-[9px] leading-none text-muted">Illustration</span>}
-      {showIllustration && !naked && (
-        <span className={`absolute ${stage ? "bottom-1.5" : "bottom-1"} inset-x-0 text-center leading-none font-semibold text-black/50 ${caption ? "text-[9px]" : "text-[7px] uppercase tracking-wide"}`}>
-          {caption ? "Illustration indicative" : "Illustration"}
-        </span>
-      )}
       {/* Offre reconditionnée : la photo montre le modèle, pas l'exemplaire vendu. */}
       {!showIllustration && refurb && (
         <span className="absolute bottom-1 inset-x-0 text-center text-[9px] leading-none font-semibold text-black/55">Visuel du modèle</span>

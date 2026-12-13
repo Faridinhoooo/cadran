@@ -79,6 +79,16 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
+      <aside aria-label="Offre partenaire Simbye" className="flex justify-center px-4 pt-4 sm:pt-5">
+        <Link href="/esim#conditions-simbye" className="simbye-promo">
+          <strong className="simbye-promo-discount">−15 %</strong>
+          <span>
+            <span className="simbye-promo-label">Offre partenaire · Simbye</span>
+            <span className="block font-semibold">eSIM de voyage · Code <strong>PICKJUST</strong></span>
+          </span>
+          <span aria-hidden="true" className="simbye-promo-arrow">→</span>
+        </Link>
+      </aside>
       <section className="studio">
         <div className="stage">
           <p className="eyebrow">Comparateur indépendant</p>
@@ -90,6 +100,11 @@ export default function Home() {
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
             Indique ton budget et tes priorités. On te propose jusqu’à 3 smartphones avec des prix vérifiés en France.
+          </p>
+          <p className="relative z-10 mt-3 text-sm font-semibold">
+            <Link href="/classement" className="underline decoration-line underline-offset-4 hover:decoration-current">
+              Aucun vendeur ne paie pour passer devant
+            </Link>
           </p>
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
             <BudgetForm defaultValue={400} />
