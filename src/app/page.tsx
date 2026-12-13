@@ -38,13 +38,22 @@ function Pictogram({ name }: { name: keyof typeof ICON }) {
 const lowest = (m: ModelSummary) => catalogPrice(m);
 const hasPhoto = (m: ModelSummary) => cardVisual(m.thumb, m.form_factor).type === "photo";
 
-/** Jusqu'à n modèles de marques différentes (photo autorisée d'abord), puis complète si besoin. */
-function diverse(list: ModelSummary[], n: number) {
-  const sorted = [...list].sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)));
-  const out: ModelSummary[] = [];
-  for (const m of sorted) if (out.length < n && !out.some((o) => o.brand_id === m.brand_id)) out.push(m);
-  for (const m of sorted) if (out.length < n && !out.includes(m)) out.push(m);
-  return out;
+/** Une vignette par marque, avec priorité aux photos au sein de chaque marque. */
+function diverse(list: ModelSummary[], limit: number, appearances: Map<string, number>) {
+  const ranked = [...list].sort((a, b) =>
+    (appearances.get(a.brand_id) ?? 0) - (appearances.get(b.brand_id) ?? 0) ||
+    Number(hasPhoto(b)) - Number(hasPhoto(a)),
+  );
+  const brands = new Set<string>();
+  const picks: ModelSummary[] = [];
+  for (const model of ranked) {
+    if (brands.has(model.brand_id)) continue;
+    brands.add(model.brand_id);
+    picks.push(model);
+    appearances.set(model.brand_id, (appearances.get(model.brand_id) ?? 0) + 1);
+    if (picks.length === limit) break;
+  }
+  return picks;
 }
 
 export default function Home() {
@@ -53,9 +62,10 @@ export default function Home() {
   const priced = all.filter((m) => Number.isFinite(lowest(m)));
   const allBrands = brands();
 
+  const appearances = new Map<string, number>();
   const ranges = RANGES.map((r) => {
     const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
-    const picks = diverse(band, 3);
+    const picks = diverse(band, 3, appearances);
     const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
     return { ...r, count: band.length, picks, others };
   });
@@ -196,7 +206,7 @@ export default function Home() {
                 <div className="range-pics grid grid-cols-3 gap-2 mt-6">
                   {r.picks.length ? r.picks.map((m) => (
                     <div key={m.id}>
-                      <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[4/5] rounded-2xl" />
+                      <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[100/136] rounded-2xl" />
                       <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p>
                     </div>
                   )) : <p className="col-span-3 py-8 text-center text-sm text-muted">Aucun prix vérifié dans cette gamme pour l’instant.</p>}

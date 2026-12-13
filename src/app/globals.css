@@ -857,3 +857,17 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 :root[data-theme="dark"] .simbye-promo-discount { background: #a4efc6; color: #103c28; }
 :root[data-theme="dark"] .simbye-promo-label { color: #b6d8c6; }
 :root[data-theme="dark"] .simbye-promo:hover { border-color: #a4efc6; }
+
+/* Les SVG comportent des marges transparentes autour du téléphone. */
+.range-pics [data-art="drawing"] > img {
+  padding: 0;
+  object-fit: contain;
+  transform-origin: center;
+  transform: scale(1.43);
+}
+.range-pics [data-art="drawing"] > img[src*="/clapet-"] {
+  transform: scale(1.36);
+}
+.range-pics [data-art="drawing"] > img[src*="/pliable-"] {
+  transform: scale(1.31);
+}
