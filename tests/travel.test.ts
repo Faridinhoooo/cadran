@@ -14,3 +14,8 @@ it("dimensionne les trois voyages sans arrondir en dessous",()=>{
 it("chaque guide pointe vers son pays",()=>{
   for(const g of travelGuides)expect(searchCountries(g.name)[0]?.code).toBe(g.code);
 });
+import {destinations as allDestinations} from "../src/lib/esim";
+it("Israël n'est pas proposé comme destination",()=>{
+  expect(allDestinations.some(d=>d.code==="IL")).toBe(false);
+  expect(searchCountries("Isra")).toHaveLength(0);
+});

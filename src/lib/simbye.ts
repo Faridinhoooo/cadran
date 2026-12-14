@@ -1,4 +1,4 @@
-import { destinations, type Provider } from "./esim";
+import { destinations, hiddenDestinations, type Provider } from "./esim";
 
 // CSV Awin Google. Les champs product_detail contiennent eux-mêmes des virgules et guillemets.
 function fields(line:string){
@@ -37,11 +37,11 @@ export function parseSimbye(csv:string,checkedAt:string):Provider {
     if(url.href!==get("aw_deep_link"))continue;
     const detail=new Map(Array.from(get("product_detail").matchAll(/"eSIM:([^:]+):'([^']*)'"/g),m=>[m[1],m[2]]));
     const days=/^(\d+) days?$/.exec(detail.get("Validity")??"");
-    const countries=(detail.get("Coverage countries (ISO)")??"").split(",");
+    const countries=(detail.get("Coverage countries (ISO)")??"").split(",").filter(c=>!hiddenDestinations.has(c));
     const data=detail.get("Data")??"";
     const fixed=/^(\d+) GB$/.exec(data);
     const unlimited=/^unlimited, (\d+) GB(\/day)? at full speed then (\d+) (Mbps|kbps)$/.exec(data);
-    if(!days||(!fixed&&!unlimited)||detail.get("Unlimited")!==(fixed?"no":"yes")||
+    if(!days||(!fixed&&!unlimited)||!countries.length||detail.get("Unlimited")!==(fixed?"no":"yes")||
        !countries.every(c=>destinations.some(d=>d.code===c)))continue;
     const name=countries.length===1?destinations.find(d=>d.code===countries[0])!.name:"Multi-pays · "+countries.length+" destinations";
     const network=detail.get("Network");

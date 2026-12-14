@@ -25,3 +25,7 @@ it("ouvre directement le forfait choisi chez Simbye, seulement si la référence
   expect(withVariant(url,"esim-algeria-T1_DZ_99GB_30",variants,4495)).toBe(url);
   expect(withVariant(url,"autre-T1_DZ_50GB_30",variants,4495)).toBe(url);
 });
+it("n'affiche pas Israël : retiré des couvertures, forfait écarté s'il ne couvre que ce pays",()=>{
+  expect(read(row.replace("JP,KR","JP,IL"))[0].countries).toEqual(["JP"]);
+  expect(read(row.replace("JP,KR","IL"))).toHaveLength(0);
+});

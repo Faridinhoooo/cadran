@@ -12,7 +12,7 @@ function Flag({code}:{code:string}){
 
 const price=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"});
 const date=new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeZone:"Europe/Paris"});
-const presets=["SA","JP","US","MA","TR","TH"];
+const presets=["DZ","SA","JP","US","MA","TR","TH"];
 
 export default function Finder({offers,initial="",children}:{offers:Offer[];initial?:string;children?:React.ReactNode}){
   const [query,setQuery]=useState(initial);

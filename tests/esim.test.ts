@@ -12,7 +12,7 @@ const provider:Provider={
 };
 describe("eSIM de voyage",()=>{
   it("retrouve les destinations sans accents, avec alias et codes",()=>{
-    expect(new Set(destinations.map(d=>d.code)).size).toBe(250);
+    expect(new Set(destinations.map(d=>d.code)).size).toBe(249);
     for(const [q,code] of [["etats unis","US"],["Japon","JP"],["Dubai","AE"],["Reunion","RE"],["Bali","ID"]])
       expect(searchCountries(q).map(d=>d.code)).toContain(code);
   });
