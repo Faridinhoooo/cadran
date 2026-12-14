@@ -17,8 +17,8 @@ Les fonctions tournent à Paris (`cdg1`, voir `vercel.json`). Les photos Wikimed
 ## Mise en route (une seule fois)
 
 1. **Compte** : https://vercel.com/signup → **Continue with GitHub**.
-2. **Projet** : **Add New… → Project**, puis **Import** à côté de `Faridinhoooo/cadran`
-   (si le dépôt n'apparaît pas : **Configure GitHub App** et autorise l'accès à `cadran`).
+2. **Projet** : **Add New… → Project**, puis **Import** à côté de `Faridinhoooo/pickjust`
+   (si le dépôt n'apparaît pas : **Configure GitHub App** et autorise l'accès à `pickjust`).
 3. **Variables d'environnement** (même écran, section *Environment Variables*, ou plus tard *Settings → Environment Variables*) :
 
    | Variable | Valeur | Obligatoire |
@@ -35,7 +35,7 @@ Les fonctions tournent à Paris (`cdg1`, voir `vercel.json`). Les photos Wikimed
    Ces variables restent côté serveur : aucune n'est envoyée au navigateur.
 4. **Deploy**. Le premier build dure environ 4 minutes. Le journal affiche « Contrôle qualité validé : … offres récentes ».
 5. **Actualisation automatique** : *Settings → Git → Deploy Hooks*, nom `actualisation`, branche `main`, **Create Hook**,
-   copie l'URL. Puis sur GitHub : dépôt `cadran` → *Settings → Secrets and variables → Actions* → **New repository secret**,
+   copie l'URL. Puis sur GitHub : dépôt `pickjust` → *Settings → Secrets and variables → Actions* → **New repository secret**,
    nom `VERCEL_DEPLOY_HOOK`, valeur : l'URL copiée.
 
 Une fois le site en ligne, les tâches planifiées Windows ne sont plus nécessaires :

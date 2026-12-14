@@ -220,9 +220,9 @@ export default function Home() {
 
       {/* ——— Méthode ——— */}
       <section aria-labelledby="comment" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
-        <div className="pj-card pj-dots !transform-none px-6 sm:px-12 py-12 sm:py-16">
+        <div className="pj-card pj-dots !transform-none px-6 sm:px-12 py-12 sm:py-16 [container-type:inline-size]">
           <p className="eyebrow">Méthode</p>
-          <h2 id="comment" className="display text-5xl sm:text-7xl mt-2">3 choix. <span className="pj-fade-text">Pas 300.</span></h2>
+          <h2 id="comment" className="display text-[min(12cqi,4.5rem)] mt-2">3 choix. <span className="pj-fade-text">Pas 300.</span></h2>
           <ol className="grid md:grid-cols-3 gap-8 mt-10">
             {([
               ["budget", "Ton budget", "Le montant maximum, livraison et frais obligatoires compris."],
