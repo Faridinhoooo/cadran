@@ -73,9 +73,9 @@ const TITLES: Record<Step, string> = {
 const HINTS: Record<Step, string> = {
   intensite: "Ça nous aide à viser la bonne puissance et la bonne batterie.",
   etat: "Plusieurs réponses possibles.",
-  usages: "Coche tout ce qui te ressemble. Question facultative : ça change l'ordre, n'exclut aucun modèle.",
+  usages: "Coche ce qui te correspond. Tu peux aussi passer cette question.",
   priorites: "Touche-les dans l'ordre d'importance, 3 maximum. Touche à nouveau pour retirer.",
-  taille: "Préférence : change l'ordre des choix. Tu pourras la rendre indispensable à la dernière question.",
+  taille: "On mettra en avant les téléphones de ce format. Si tu ne veux que ce format, tu pourras l'exiger à la dernière question.",
   os: "Choisis ton système ou compare les deux avec « Peu importe ».",
   exigences: "Coche ce qui est indispensable pour toi. On te proposera uniquement les modèles qui répondent à ces critères.",
 };

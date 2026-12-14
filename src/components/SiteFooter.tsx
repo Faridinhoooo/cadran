@@ -32,7 +32,12 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
           <p>© {new Date().getFullYear()} PickJust · Les prix peuvent changer chez le vendeur : vérifie toujours le montant final avant de payer.</p>
-          <a href="#contenu" className="inline-flex items-center gap-1.5 hover:text-text transition-colors shrink-0">Haut de page <span aria-hidden>↑</span></a>
+          <div className="flex items-center gap-4 shrink-0">
+            <span className="tabular-nums" title={process.env.NEXT_PUBLIC_SITE_COMMIT ? `Code de mise en ligne : ${process.env.NEXT_PUBLIC_SITE_COMMIT}` : undefined}>
+              Version {process.env.NEXT_PUBLIC_SITE_VERSION}
+            </span>
+            <a href="#contenu" className="inline-flex items-center gap-1.5 hover:text-text transition-colors">Haut de page <span aria-hidden>↑</span></a>
+          </div>
         </div>
       </div>
     </footer>

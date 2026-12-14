@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historique complet : comparaison du numéro de version
+      - name: Numéro de version (règle dans AGENTS.md)
+        run: node scripts/check-version.mjs "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
       - uses: actions/setup-node@v4
         with:
           node-version: 24 # node:sqlite (≥ 22.5) est utilisé par la base et l'import

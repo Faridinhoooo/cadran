@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { execSync } from "node:child_process";
+import pkg from "./package.json";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -25,8 +27,24 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/** Code exact du commit mis en ligne (Vercel) ou, en local, du commit en cours : affiché au survol du numéro de version. */
+function commitCode(): string {
+  let sha = process.env.VERCEL_GIT_COMMIT_SHA ?? "";
+  if (!sha) {
+    try {
+      sha = execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    } catch {}
+  }
+  return sha.slice(0, 7);
+}
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Numéro de version (règle dans AGENTS.md) et code du commit, affichés en pied de page.
+  env: {
+    NEXT_PUBLIC_SITE_VERSION: pkg.version,
+    NEXT_PUBLIC_SITE_COMMIT: commitCode(),
+  },
   // La base SQLite et les sources éditoriales sont lues à l'exécution : elles doivent être embarquées
   // dans chaque fonction serveur déployée (Vercel).
   outputFileTracingIncludes: {
