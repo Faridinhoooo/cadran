@@ -1,0 +1,1037 @@
+{
+ "_about": "Gravure et cœurs du processeur, par libellé de puce tel qu’il figure en base. Relevé du 14-12-2026 (fabricants des puces, listes Wikipedia, Notebookcheck). Les valeurs incertaines sont écartées.",
+ "puces": [
+  {
+   "libelle": "A16 Bionic",
+   "nom_propre": "Apple A16 Bionic",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.46,
+   "cpu_coeurs": "6 cœurs (2 performance + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "A17 Pro",
+   "nom_propre": "Apple A17 Pro",
+   "gravure": "3 nm (TSMC N3B)",
+   "cpu_ghz": 3.78,
+   "cpu_coeurs": "6 cœurs (2 performance + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "A18",
+   "nom_propre": "Apple A18",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 4.05,
+   "cpu_coeurs": "6 cœurs (2 performance + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "A18 Pro",
+   "nom_propre": "Apple A18 Pro",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 4.05,
+   "cpu_coeurs": "6 cœurs (2 × 4,05 GHz + 4 × 2,42 GHz)",
+   "source_url": "https://www.notebookcheck.com/Apple-A18-Pro-Prozessor-Benchmarks-und-Specs.898785.0.html"
+  },
+  {
+   "libelle": "A19",
+   "nom_propre": "Apple A19",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.26,
+   "cpu_coeurs": "6 cœurs (2 performance + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "A19 Pro",
+   "nom_propre": "Apple A19 Pro",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.26,
+   "cpu_coeurs": "6 cœurs (2 × 4,26 GHz + 4 × 2,6 GHz)",
+   "source_url": "https://www.notebookcheck.net/Apple-A19-Pro-Processor-Benchmarks-and-Specs.1126974.0.html"
+  },
+  {
+   "libelle": "Exynos 2400",
+   "nom_propre": "Samsung Exynos 2400",
+   "gravure": "4 nm (Samsung 4LPP+)",
+   "cpu_ghz": 3.2,
+   "cpu_coeurs": "10 cœurs (1 × Cortex-X4 + 2 × A720 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 3",
+   "nom_propre": "Snapdragon 8 Gen 3",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.3,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 5 × A720 + 2 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 2400e",
+   "nom_propre": "Samsung Exynos 2400e",
+   "gravure": "4 nm (Samsung 4LPP+)",
+   "cpu_ghz": 3.1,
+   "cpu_coeurs": "10 cœurs (1 × Cortex-X4 + 2 × A720 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite",
+   "nom_propre": "Snapdragon 8 Elite",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 4.32,
+   "cpu_coeurs": "8 cœurs (2 × Oryon Prime + 6 × Oryon Performance)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 1380",
+   "nom_propre": "Samsung Exynos 1380",
+   "gravure": "5 nm (Samsung, EUV)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (4 × 2,4 GHz + 4 × 2,0 GHz)",
+   "source_url": "https://www.gsmarena.com/samsung_details_exynos_1380_chipset-news-57669.php"
+  },
+  {
+   "libelle": "MediaTek Dimensity 1080",
+   "nom_propre": "MediaTek Dimensity 1080",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (2 × 2,6 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/tablets/mediatek-dimensity-1080"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6100-plus-pdp"
+  },
+  {
+   "libelle": "Exynos 1280",
+   "nom_propre": "Samsung Exynos 1280",
+   "gravure": "5 nm (Samsung, EUV)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz + 6 × 2,0 GHz)",
+   "source_url": "https://www.notebookcheck.net/Samsung-Exynos-1380-Processor-Benchmarks-and-Specs.710149.0.html"
+  },
+  {
+   "libelle": "Exynos 1480",
+   "nom_propre": "Samsung Exynos 1480",
+   "gravure": "4 nm (Samsung 4LPP)",
+   "cpu_ghz": 2.75,
+   "cpu_coeurs": "8 cœurs (4 × Cortex-A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Exynos 1330",
+   "nom_propre": "Samsung Exynos 1330",
+   "gravure": "5 nm (Samsung)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz + 6 × 2,0 GHz)",
+   "source_url": "https://www.91mobiles.com/processor/samsung-exynos-1330-pdp"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 3",
+   "nom_propre": "Snapdragon 6 Gen 3",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (4 × 2,4 GHz Cortex-A78 + 4 × 1,8 GHz A55)",
+   "source_url": "https://m.gsmarena.com/qualcomm_silently_introduces_snapdragon_6_gen_3-amp-64365.php"
+  },
+  {
+   "libelle": "Exynos 1580",
+   "nom_propre": "Samsung Exynos 1580",
+   "gravure": "4 nm (Samsung 4LPP+)",
+   "cpu_ghz": 2.9,
+   "cpu_coeurs": "8 cœurs (1 × A720 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite for Galaxy",
+   "nom_propre": "Snapdragon 8 Elite for Galaxy",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 4.47,
+   "cpu_coeurs": "8 cœurs (2 × Oryon Prime + 6 × Oryon Performance)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 2500",
+   "nom_propre": "Samsung Exynos 2500",
+   "gravure": "3 nm (Samsung 3GAP)",
+   "cpu_ghz": 3.3,
+   "cpu_coeurs": "10 cœurs (1 × Cortex-X925 + 2 × A725 + 5 × A725 + 2 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Tensor G2",
+   "nom_propre": "Google Tensor G2",
+   "gravure": "5 nm (Samsung)",
+   "cpu_ghz": 2.85,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-X1 + 2 × A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G3",
+   "nom_propre": "Google Tensor G3",
+   "gravure": "4 nm (Samsung 4LPP)",
+   "cpu_ghz": 2.91,
+   "cpu_coeurs": "9 cœurs (1 × Cortex-X3 + 4 × A715 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G4",
+   "nom_propre": "Google Tensor G4",
+   "gravure": "4 nm (Samsung 4LPP+)",
+   "cpu_ghz": 3.1,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G5",
+   "nom_propre": "Google Tensor G5",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 3.78,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 5 × A725 + 2 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 3",
+   "nom_propre": "Snapdragon 7s Gen 3",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs",
+   "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7s-gen-3-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 7+ Gen 2",
+   "nom_propre": "Snapdragon 7+ Gen 2",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.91,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X2 + 3 × A710 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8+ Gen 1",
+   "nom_propre": "Snapdragon 8+ Gen 1",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 3.2,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X2 + 3 × A710 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Puce haut de gamme Snapdragon 8s Gen 3",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gravure": "4 nm",
+   "cpu_ghz": 3,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 4 × A720 + 3 × A520)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8s-gen-3-mobile-platform"
+  },
+  {
+   "libelle": "haut de gamme Snapdragon 8s Gen 4",
+   "nom_propre": "Snapdragon 8s Gen 4",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.21,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 3 × A720 + 4 × A720)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 3 Mobile",
+   "nom_propre": "Snapdragon 8 Gen 3",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.3,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 5 × A720 + 2 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 5",
+   "nom_propre": "Snapdragon 8 Elite Gen 5",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.61,
+   "cpu_coeurs": "8 cœurs (2 × Oryon Prime + 6 × Oryon Performance)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 5 V Series",
+   "nom_propre": "Snapdragon 8 Elite Gen 5 V Series",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.6,
+   "cpu_coeurs": "8 cœurs",
+   "source_url": "https://www.notebookcheck.net/Qualcomm-Snapdragon-8-Elite-Gen-5-Processor-Benchmarks-and-Specs.1271123.0.html"
+  },
+  {
+   "libelle": "Snapdragon 695 5G",
+   "nom_propre": "Snapdragon 695",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz + 6 × 1,8 GHz)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 778G",
+   "nom_propre": "Snapdragon 778G",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (1 × A78 + 3 × A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 8300-Ultra",
+   "nom_propre": "MediaTek Dimensity 8300",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.35,
+   "cpu_coeurs": "8 cœurs (1 × 3,35 GHz A715 + 3 × 3,2 GHz A715 + 4 × 2,2 GHz A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7300-Ultra",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "Dimensity 8400-Ultra",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.25,
+   "cpu_coeurs": "8 cœurs (1 × 3,25 GHz + 3 × 3,0 GHz + 4 × 2,1 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6s Gen 4",
+   "nom_propre": "Snapdragon 6s Gen 4",
+   "gravure": "4 nm (Samsung 4LPX)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (4 × Cortex-A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 8500-Ultra",
+   "nom_propre": "MediaTek Dimensity 8500",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz + 3 × 3,2 GHz + 4 × 2,2 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9500s",
+   "nom_propre": "MediaTek Dimensity 9500s",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 3.73,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X925 + 3 × X4 + 4 × A720)",
+   "source_url": "https://www.notebookcheck.net/Mediatek-Dimensity-9500s-Processor-Benchmarks-and-Specs.1314460.0.html"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 4",
+   "nom_propre": "Snapdragon 7 Gen 4",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.8,
+   "cpu_coeurs": "8 cœurs",
+   "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7-gen-4-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 2",
+   "nom_propre": "Snapdragon 4 Gen 2",
+   "gravure": "4 nm (Samsung 4LPX)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A78 + 6 × 1,95 GHz A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "8 cœurs Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6100-plus-pdp"
+  },
+  {
+   "libelle": "Snapdragon 6s Gen 3",
+   "nom_propre": "Snapdragon 6s Gen 3",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.3,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-A78 + 6 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 5",
+   "nom_propre": "Snapdragon 4 Gen 5",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-5-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 1",
+   "nom_propre": "Snapdragon 4 Gen 1",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2,
+   "cpu_coeurs": "8 cœurs (2 × 2,0 GHz A78 + 6 × 1,8 GHz A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6080",
+   "nom_propre": "MediaTek Dimensity 6080",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6080"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 2",
+   "nom_propre": "Snapdragon 7s Gen 2",
+   "gravure": "4 nm (Samsung 4LPX)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (4 × Cortex-A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7200-Ultra",
+   "nom_propre": "MediaTek Dimensity 7200",
+   "gravure": "4 nm (TSMC 2e gén.)",
+   "cpu_ghz": 2.8,
+   "cpu_coeurs": "8 cœurs (2 × 2,8 GHz A715 + 6 × A510)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7200"
+  },
+  {
+   "libelle": "Dimensity 7025-Ultra",
+   "nom_propre": "MediaTek Dimensity 7025",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (2 × 2,5 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7025"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300-Ultra",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400-Ultra",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × 2,6 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 4",
+   "nom_propre": "Snapdragon 7s Gen 4",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 2.7,
+   "cpu_coeurs": "8 cœurs",
+   "source_url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-7s-gen-4-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 4",
+   "nom_propre": "Snapdragon 4 Gen 4",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.3,
+   "cpu_coeurs": "8 cœurs (2 × 2,3 GHz A78 + 6 × 1,95 GHz A55)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 5",
+   "nom_propre": "Snapdragon 6 Gen 5",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × Cortex-A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8300-Ultra",
+   "nom_propre": "MediaTek Dimensity 8300",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.35,
+   "cpu_coeurs": "8 cœurs (1 × 3,35 GHz A715 + 3 × 3,2 GHz A715 + 4 × 2,2 GHz A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9300+",
+   "nom_propre": "MediaTek Dimensity 9300+",
+   "gravure": "4 nm (TSMC 3e gén.)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz Cortex-X4 + 3 × X4 + 4 × A720)",
+   "source_url": "https://www.mediatek.com/press-room/mediatek-boosts-flagship-smartphone-performance-with-dimensity-9300-soc"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8400-Ultra",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.25,
+   "cpu_coeurs": "8 cœurs (1 × 3,25 GHz + 3 × 3,0 GHz + 4 × 2,1 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400+",
+   "nom_propre": "MediaTek Dimensity 9400+",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 3.73,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X925 + 3 × X4 + 4 × A720)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8500-Ultra",
+   "nom_propre": "MediaTek Dimensity 8500",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz + 3 × 3,2 GHz + 4 × 2,2 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.21,
+   "cpu_coeurs": "8 cœurs (1 × 4,21 GHz C1-Ultra + 3 × 3,5 GHz C1-Premium + 4 × 2,7 GHz C1-Pro)",
+   "source_url": "https://www.notebookcheck.net/MediaTek-Dimensity-9500-Processor-Benchmarks-and-Specs.957550.0.html"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 6",
+   "nom_propre": "Snapdragon 8 Elite Gen 6",
+   "gravure": "2 nm",
+   "cpu_ghz": 5,
+   "cpu_coeurs": "8 cœurs (2 × Oryon Prime + 6 × Oryon Performance)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-gen-6-mobile-platform"
+  },
+  {
+   "libelle": "A20 Pro",
+   "nom_propre": "Apple A20 Pro",
+   "gravure": "2 nm (TSMC N2)",
+   "cpu_ghz": 4.93,
+   "cpu_coeurs": "6 cœurs (2 super + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6360 MAX",
+   "nom_propre": "MediaTek Dimensity 6360 MAX",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": null,
+   "cpu_coeurs": "8 cœurs",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6360-max-pdp"
+  },
+  {
+   "libelle": "MediaTek 6833",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gravure": "7 nm (TSMC N7)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-A76 + 6 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 695 (SDM 695)",
+   "nom_propre": "Snapdragon 695",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz + 6 × 1,8 GHz)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400",
+   "nom_propre": "MediaTek Dimensity 9400",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 3.62,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X925 + 3 × X4 + 4 × A720)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9 500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.21,
+   "cpu_coeurs": "8 cœurs (1 × 4,21 GHz C1-Ultra + 3 × 3,5 GHz C1-Premium + 4 × 2,7 GHz C1-Pro)",
+   "source_url": "https://www.notebookcheck.net/MediaTek-Dimensity-9500-Processor-Benchmarks-and-Specs.957550.0.html"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9600M",
+   "nom_propre": "MediaTek Dimensity 9600M",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.21,
+   "cpu_coeurs": "8 cœurs (1 × 4,21 GHz + 3 × 3,5 GHz + 4 × 2,7 GHz)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-9600m-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9600 Pro",
+   "nom_propre": "MediaTek Dimensity 9600 Pro",
+   "gravure": "2 nm (TSMC N2P)",
+   "cpu_ghz": 4.55,
+   "cpu_coeurs": "8 cœurs (2 × C2-Ultra 4,55 GHz + 3 × C2-Pro 4,35 GHz + 3 × C2-Pro 3,1 GHz)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7050",
+   "nom_propre": "MediaTek Dimensity 7050",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (2 × 2,6 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7050"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300-Energy",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8350",
+   "nom_propre": "MediaTek Dimensity 8350",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 3.35,
+   "cpu_coeurs": "8 cœurs (1 × 3,35 GHz A715 + 3 × 3,2 GHz A715 + 4 × 2,2 GHz A510)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-8350-apex-pdp"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 1",
+   "nom_propre": "Snapdragon 6 Gen 1",
+   "gravure": "4 nm (Samsung 4LPX)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (4 × Cortex-A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8450",
+   "nom_propre": "MediaTek Dimensity 8450",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 3.25,
+   "cpu_coeurs": "8 cœurs (1 × 3,25 GHz + 3 × 3,0 GHz + 4 × 2,1 GHz, tous Cortex-A725)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-8450-vs-mediatek-dimensity-8350-apex"
+  },
+  {
+   "libelle": "Dimensity 8550 SUPER",
+   "nom_propre": "MediaTek Dimensity 8550",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz + 3 × 3,2 GHz + 4 × 2,2 GHz, tous Cortex-A725)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-8450-vs-mediatek-dimensity-8550"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 3",
+   "nom_propre": "Snapdragon 7 Gen 3",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 2.63,
+   "cpu_coeurs": "8 cœurs (1 × A715 + 3 × A715 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8s Gen 3",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gravure": "4 nm",
+   "cpu_ghz": 3,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 4 × A720 + 3 × A520)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8s-gen-3-mobile-platform"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7025-Ultra",
+   "nom_propre": "MediaTek Dimensity 7025",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (2 × 2,5 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7025"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7100 Elite",
+   "nom_propre": "MediaTek Dimensity 7100",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (4 × 2,4 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://m.gsmarena.com/mediatek_dimensity_7100_soc_is_official-news-70936.php"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen4",
+   "nom_propre": "Snapdragon 4 Gen 4",
+   "gravure": "4 nm",
+   "cpu_ghz": 2.3,
+   "cpu_coeurs": "8 cœurs (2 × 2,3 GHz A78 + 6 × 1,95 GHz A55)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 1 Accelerated Edition",
+   "nom_propre": "Snapdragon 7 Gen 1",
+   "gravure": "4 nm (Samsung 4LPX)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-A710 + 3 × A710 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6020",
+   "nom_propre": "MediaTek Dimensity 6020",
+   "gravure": "7 nm (TSMC N7)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6020"
+  },
+  {
+   "libelle": "Snapdragon 695",
+   "nom_propre": "Snapdragon 695",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz + 6 × 1,8 GHz)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Mobile Platform",
+   "nom_propre": "Snapdragon 8 Elite",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 4.32,
+   "cpu_coeurs": "8 cœurs (2 × Oryon Prime + 6 × Oryon Performance)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 4",
+   "nom_propre": "Snapdragon 6 Gen 4",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 2.3,
+   "cpu_coeurs": "8 cœurs (1 × A720 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400e",
+   "nom_propre": "MediaTek Dimensity 9400e",
+   "gravure": "4 nm (TSMC 3e gén.)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz X4 + 3 × 2,85 GHz X4 + 4 × 2,0 GHz A720)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400e"
+  },
+  {
+   "libelle": "Chipset Snapdragon 8S 3e gén.",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gravure": "4 nm",
+   "cpu_ghz": 3,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 4 × A720 + 3 × A520)",
+   "source_url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8s-gen-3-mobile-platform"
+  },
+  {
+   "libelle": "Snapdragon 7+ 3e gén.",
+   "nom_propre": "Snapdragon 7+ Gen 3",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 2.8,
+   "cpu_coeurs": "8 cœurs (1 × 2,8 GHz X4 + 4 × 2,6 GHz A720 + 3 × 1,9 GHz A520)",
+   "source_url": "https://www.gsmarena.com/snapdragon_7_gen_3_arrives_with_cortexx4_core_and_ondevice_ai_features-news-62095.php"
+  },
+  {
+   "libelle": "Dimensity 7050",
+   "nom_propre": "MediaTek Dimensity 7050",
+   "gravure": "6 nm (TSMC N6)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (2 × 2,6 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7050"
+  },
+  {
+   "libelle": "Chipset MediaTek Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6100-plus-pdp"
+  },
+  {
+   "libelle": "Chipset Snapdragon 6 Gen 4",
+   "nom_propre": "Snapdragon 6 Gen 4",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 2.3,
+   "cpu_coeurs": "8 cœurs (1 × A720 + 3 × A720 + 4 × A520)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "5G Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300"
+  },
+  {
+   "libelle": "Dimensity 7300 Energy",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "Exynos 2600",
+   "nom_propre": "Samsung Exynos 2600",
+   "gravure": "2 nm (Samsung SF2)",
+   "cpu_ghz": 3.8,
+   "cpu_coeurs": "10 cœurs (1 × C1-Ultra + 3 × C1-Pro + 6 × C1-Pro)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 888",
+   "nom_propre": "Snapdragon 888",
+   "gravure": "5 nm (Samsung 5LPE)",
+   "cpu_ghz": 2.84,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X1 + 3 × A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "A15 Bionic",
+   "nom_propre": "Apple A15 Bionic",
+   "gravure": "5 nm (TSMC N5P)",
+   "cpu_ghz": 2.93,
+   "cpu_coeurs": "6 cœurs (2 performance + 4 efficacité)",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "A14 Bionic",
+   "nom_propre": "Apple A14 Bionic",
+   "gravure": "5 nm (TSMC N5)",
+   "cpu_ghz": 3,
+   "cpu_coeurs": "6 cœurs",
+   "source_url": "https://en.wikipedia.org/wiki/Apple_silicon"
+  },
+  {
+   "libelle": "Tensor",
+   "nom_propre": "Google Tensor",
+   "gravure": "5 nm (Samsung 5LPE)",
+   "cpu_ghz": 2.8,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-X1 + 2 × A76 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Exynos 2100",
+   "nom_propre": "Samsung Exynos 2100",
+   "gravure": "5 nm (Samsung 5LPE)",
+   "cpu_ghz": 2.91,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X1 + 3 × A78 + 4 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Dimensity 6400 Turbo",
+   "nom_propre": "MediaTek Dimensity 6400 Turbo",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (2 × 2,5 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6400-turbo-pdp"
+  },
+  {
+   "libelle": "Dimensity 9200",
+   "nom_propre": "MediaTek Dimensity 9200",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.05,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X3 + 3 × A715 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 920",
+   "nom_propre": "MediaTek Dimensity 920",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (2 × 2,5 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://i.mediatek.com/dimensity-920"
+  },
+  {
+   "libelle": "Dimensity 9000",
+   "nom_propre": "MediaTek Dimensity 9000",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 3.05,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X2 + 3 × A710 + 4 × A510)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 9600 Pro",
+   "nom_propre": "MediaTek Dimensity 9600 Pro",
+   "gravure": "2 nm (TSMC N2P)",
+   "cpu_ghz": 4.55,
+   "cpu_coeurs": "8 cœurs (2 × C2-Ultra 4,55 GHz + 3 × C2-Pro 4,35 GHz + 3 × C2-Pro 3,1 GHz)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 9500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 4.21,
+   "cpu_coeurs": "8 cœurs (1 × 4,21 GHz C1-Ultra + 3 × 3,5 GHz C1-Premium + 4 × 2,7 GHz C1-Pro)",
+   "source_url": "https://www.notebookcheck.net/MediaTek-Dimensity-9500-Processor-Benchmarks-and-Specs.957550.0.html"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 5",
+   "nom_propre": "Snapdragon 8 Gen 5",
+   "gravure": "3 nm (TSMC N3P)",
+   "cpu_ghz": 3.8,
+   "cpu_coeurs": "8 cœurs (2 × 3,8 GHz + 6 × 3,32 GHz)",
+   "source_url": "https://www.91mobiles.com/processor/qualcomm-snapdragon-8-gen-5-pdp"
+  },
+  {
+   "libelle": "Dimensity 7360-Turbo",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "Dimensity 7400-Turbo",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × 2,6 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400"
+  },
+  {
+   "libelle": "Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.4,
+   "cpu_coeurs": "8 cœurs (2 × 2,4 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6300"
+  },
+  {
+   "libelle": "Snapdragon 7+ Gen 3",
+   "nom_propre": "Snapdragon 7+ Gen 3",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 2.8,
+   "cpu_coeurs": "8 cœurs (1 × 2,8 GHz X4 + 4 × 2,6 GHz A720 + 3 × 1,9 GHz A520)",
+   "source_url": "https://www.gsmarena.com/snapdragon_7_gen_3_arrives_with_cortexx4_core_and_ondevice_ai_features-news-62095.php"
+  },
+  {
+   "libelle": "Dimensity 8350 Apex",
+   "nom_propre": "MediaTek Dimensity 8350",
+   "gravure": "4 nm (TSMC)",
+   "cpu_ghz": 3.35,
+   "cpu_coeurs": "8 cœurs (1 × 3,35 GHz A715 + 3 × 3,2 GHz A715 + 4 × 2,2 GHz A510)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-8350-apex-pdp"
+  },
+  {
+   "libelle": "Snapdragon 8s Gen 4",
+   "nom_propre": "Snapdragon 8s Gen 4",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.21,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X4 + 3 × A720 + 4 × A720)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 9400",
+   "nom_propre": "MediaTek Dimensity 9400",
+   "gravure": "3 nm (TSMC N3E)",
+   "cpu_ghz": 3.62,
+   "cpu_coeurs": "8 cœurs (1 × Cortex-X925 + 3 × X4 + 4 × A720)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400"
+  },
+  {
+   "libelle": "Exynos 1680",
+   "nom_propre": "Samsung Exynos 1680",
+   "gravure": "4 nm (Samsung 4LPP)",
+   "cpu_ghz": 2.91,
+   "cpu_coeurs": "8 cœurs (1 × 2,9 GHz + 4 × 2,6 GHz + 3 × 1,95 GHz)",
+   "source_url": "https://www.notebookcheck.net/Samsung-Exynos-1680-Processor-Benchmarks-and-Specs.1339461.0.html"
+  },
+  {
+   "libelle": "Dimensity 8400 Max",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.25,
+   "cpu_coeurs": "8 cœurs (1 × 3,25 GHz + 3 × 3,0 GHz + 4 × 2,1 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7300 Max",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 700",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gravure": "7 nm (TSMC N7)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-A76 + 6 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × 2,2 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-6100-plus-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7060",
+   "nom_propre": "MediaTek Dimensity 7060",
+   "gravure": "6 nm (TSMC)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (2 × 2,6 GHz A78 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7060-pdp"
+  },
+  {
+   "libelle": "Unisoc T760",
+   "nom_propre": "Unisoc T760",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (4 × 2,2 GHz A76 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.notebookcheck.net/UNISOC-T760-Processor-Benchmarks-and-Specs.582677.0.html"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (4 × 2,5 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-7300-pdp"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400X",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × 2,6 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6400",
+   "nom_propre": "MediaTek Dimensity 6400",
+   "gravure": "6 nm",
+   "cpu_ghz": 2.5,
+   "cpu_coeurs": "8 cœurs (2 × 2,5 GHz A76 + 6 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8500 Extreme",
+   "nom_propre": "MediaTek Dimensity 8500",
+   "gravure": "4 nm (TSMC N4P)",
+   "cpu_ghz": 3.4,
+   "cpu_coeurs": "8 cœurs (1 × 3,4 GHz + 3 × 3,2 GHz + 4 × 2,2 GHz, tous Cortex-A725)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7450X",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × 2,6 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gravure": "4 nm (TSMC N4)",
+   "cpu_ghz": 2.6,
+   "cpu_coeurs": "8 cœurs (4 × 2,6 GHz A78 + 4 × 2,0 GHz A55)",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7400"
+  },
+  {
+   "libelle": "Dimensity 700",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gravure": "7 nm (TSMC N7)",
+   "cpu_ghz": 2.2,
+   "cpu_coeurs": "8 cœurs (2 × Cortex-A76 + 6 × A55)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  }
+ ]
+}

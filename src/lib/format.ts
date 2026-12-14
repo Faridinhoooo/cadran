@@ -39,7 +39,10 @@ export function specText(key: string, v: unknown): string {
     case "weight_g": return `${n} g`;
     case "ram_gb": return `${n} Go`;
     case "battery_mah": return `${n} mAh`;
-    case "charge_w": return `${n} W`;
+    case "charge_w": case "wireless_w": return `${n} W`;
+    case "peak_nits": return `${Number(v).toLocaleString("fr-FR")} nits (pic annoncé)`;
+    case "ppi": return `${n} pixels par pouce`;
+    case "bluetooth": return `Bluetooth ${n}`;
     case "optical_zoom": return v === 1 ? "Aucun (pas de téléobjectif)" : `${n}x`;
     case "autonomy_h": return `${n} h par charge (protocole de l'étiquette énergie UE)`;
     case "eu_battery_cycles": return `${Number(v).toLocaleString("fr-FR")} cycles avant de descendre à 80 % de capacité`;

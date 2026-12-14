@@ -98,16 +98,16 @@ function productJsonLd(m: { id: string; name: string; brand_name: string }, imag
 }
 
 const GROUPS: { title: string; keys: [string, string][] }[] = [
-  { title: "Écran", keys: [["screen_in", "Diagonale"], ["screen_tech", "Technologie"], ["resolution", "Résolution"], ["refresh_hz", "Fréquence"]] },
+  { title: "Écran", keys: [["screen_in", "Diagonale"], ["screen_tech", "Technologie"], ["ltpo", "LTPO (fréquence adaptative)"], ["resolution", "Résolution"], ["ppi", "Densité de pixels"], ["refresh_hz", "Fréquence"], ["peak_nits", "Luminosité maximale"], ["hdr", "HDR"], ["glass", "Verre de protection"]] },
   { title: "Format", keys: [["height_mm", "Hauteur"], ["width_mm", "Largeur"], ["thickness_mm", "Épaisseur"], ["weight_g", "Poids"], ["weight_variants", "Poids selon la finition"]] },
-  { title: "Performances", keys: [["chip", "Processeur"], ["gpu", "Puce graphique"], ["ram_gb", "Mémoire vive (RAM)"], ["storage", "Stockage"], ["ram_configs", "Mémoire vive / stockage"], ["expandable", "Extension microSD"]] },
-  { title: "Photo et vidéo", keys: [["cameras", "Appareils photo arrière"], ["ois", "Stabilisation optique"], ["optical_zoom", "Zoom optique"], ["video", "Principaux modes vidéo"], ["front_camera", "Caméra avant"], ["front_video", "Vidéo avant"]] },
-  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["battery_variants", "Capacité selon la version"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["charge_measured", "Charge filaire mesurée (essai indépendant)"], ["wireless", "Recharge sans fil"]] },
-  { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["dual_sim", "Double SIM"], ["nfc", "NFC"], ["ip", "Indice de protection"], ["eu_repairability", "Réparabilité (étiquette UE)"], ["eu_drop_class", "Résistance aux chutes (étiquette UE)"], ["eu_update_years", "Mises à jour logicielles (engagement UE)"], ["policy", "Politique de mises à jour"]] },
+  { title: "Performances", keys: [["chip", "Processeur"], ["cpu", "Cœurs et fréquence"], ["chip_node", "Gravure de la puce"], ["gpu", "Puce graphique"], ["ram_gb", "Mémoire vive (RAM)"], ["ram_type", "Type de mémoire vive"], ["storage", "Stockage"], ["storage_ufs", "Type de stockage"], ["ram_configs", "Mémoire vive / stockage"], ["expandable", "Extension microSD"]] },
+  { title: "Photo et vidéo", keys: [["photo_partner", "Partenaire photo"], ["cameras", "Appareils photo arrière"], ["ois", "Stabilisation optique"], ["optical_zoom", "Zoom optique"], ["video", "Principaux modes vidéo"], ["front_camera", "Caméra avant"], ["front_video", "Vidéo avant"]] },
+  { title: "Batterie", keys: [["battery_mah", "Capacité"], ["battery_variants", "Capacité selon la version"], ["autonomy_h", "Autonomie (étiquette énergie UE)"], ["eu_battery_cycles", "Cycles de charge (étiquette UE)"], ["charge_w", "Puissance de charge filaire"], ["fast_charge", "Charge rapide (mesure du fabricant)"], ["charge_measured", "Charge filaire mesurée (essai indépendant)"], ["wireless", "Recharge sans fil"], ["wireless_w", "Puissance de recharge sans fil"], ["reverse_wireless", "Recharge sans fil inversée"]] },
+  { title: "Connectivité et durabilité", keys: [["five_g", "5G"], ["esim", "eSIM"], ["dual_sim", "Double SIM"], ["sim_config", "Cartes SIM"], ["wifi", "Wi-Fi"], ["bluetooth", "Bluetooth"], ["nfc", "NFC"], ["jack", "Prise jack 3,5 mm"], ["ip", "Indice de protection"], ["eu_repairability", "Réparabilité (étiquette UE)"], ["eu_drop_class", "Résistance aux chutes (étiquette UE)"], ["eu_update_years", "Mises à jour logicielles (engagement UE)"], ["policy", "Politique de mises à jour"]] },
 ];
 
 /** Lignes affichées seulement si renseignées (relevés récents, pas encore couverts pour tous les modèles). */
-const OPTIONAL_KEYS = new Set(["gpu", "dual_sim", "weight_variants", "battery_variants", "ram_configs", "front_camera", "front_video", "fast_charge", "charge_measured"]);
+const OPTIONAL_KEYS = new Set(["gpu", "dual_sim", "ltpo", "ppi", "peak_nits", "hdr", "glass", "cpu", "chip_node", "ram_type", "storage_ufs", "photo_partner", "wireless_w", "reverse_wireless", "sim_config", "wifi", "bluetooth", "jack", "weight_variants", "battery_variants", "ram_configs", "front_camera", "front_video", "fast_charge", "charge_measured"]);
 
 function bestBy(offers: OfferRow[], cond: string, today: Date) {
   const fresh = offers.filter((o) => o.condition === cond && isFresh(o, today));
@@ -292,7 +292,8 @@ export default async function Page({ params, searchParams }: Params) {
     ...(m.release_date ? [{ label: "Sortie", value: rel.date, level: m.release_level ?? "editorial", url: releaseUrl }] : []),
     ...(support?.os_launch ? [{ label: "Système au lancement", value: support.os_launch, level: support.level ?? "communautaire", url: support.source_url ?? null }]
       : launch && typeof specs.os_initial === "string" ? [{ label: "Système au lancement", value: specs.os_initial, level: launch.level, url: launch.source_url }] : []),
-    ...(skinFor(m.brand_id, m.name) ? [{ label: "Interface (surcouche)", value: skinFor(m.brand_id, m.name)!, level: null, url: null }] : []),
+    ...(typeof specs.os_skin === "string" ? [{ label: "Interface (surcouche)", value: specs.os_skin, level: specRow("os_skin", "annonce")?.level ?? "editorial", url: specRow("os_skin", "annonce")?.source_url ?? null }]
+      : skinFor(m.brand_id, m.name) ? [{ label: "Interface (surcouche)", value: skinFor(m.brand_id, m.name)!, level: null, url: null }] : []),
     ...specValues.filter((x) => x.r.kind).map((x) => ({ label: x.label, value: String(x.r.value), level: x.r.level ?? "editorial", url: x.r.url, measured: x.r.kind === "mesure" })),
   ];
 

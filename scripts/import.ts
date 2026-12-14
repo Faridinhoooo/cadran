@@ -1414,6 +1414,43 @@ async function main() {
       console.log(`[Puce graphique] ${run.stats.updated} fiche(s)`);
     }
   }
+  // Gravure et cœurs du processeur (data/sources/puces-cpu.json), par libellé de puce, avec leur source.
+  {
+    const file = path.join(SRC, "puces-cpu.json");
+    if (fs.existsSync(file)) {
+      const run = startRun(db, "Gravure et cœurs du processeur (data/sources/puces-cpu.json)");
+      const map = new Map((JSON.parse(fs.readFileSync(file, "utf8")).puces as { libelle: string; gravure: string | null; cpu_ghz: number | null; cpu_coeurs: string | null; source_url: string | null }[])
+        .filter((p) => p.source_url).map((p) => [p.libelle, p]));
+      const set = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, ?, ?, 'annonce', ?, ?, ?, 'editorial')
+        ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url, checked_at=excluded.checked_at, level=excluded.level`);
+      for (const c of db.prepare("SELECT model_id, value FROM specs WHERE key='chip' AND kind='annonce'").all() as { model_id: string; value: string }[]) {
+        const p = map.get(JSON.parse(c.value));
+        if (!p) continue;
+        const cpu = p.cpu_coeurs ?? (p.cpu_ghz ? `jusqu'à ${String(p.cpu_ghz).replace(".", ",")} GHz` : null);
+        if (p.gravure) set.run(c.model_id, "chip_node", JSON.stringify(p.gravure), "Fiche du processeur (fabricant de la puce ou base technique)", p.source_url, "2026-12-14");
+        if (cpu) set.run(c.model_id, "cpu", JSON.stringify(cpu), "Fiche du processeur (fabricant de la puce ou base technique)", p.source_url, "2026-12-14");
+        if (p.gravure || cpu) run.stats.updated++;
+      }
+      run.finish();
+      console.log(`[Processeur] ${run.stats.updated} fiche(s)`);
+    }
+  }
+  // Densité de pixels : calculée à partir de la résolution et de la diagonale déjà sourcées (aucune donnée inventée).
+  {
+    const run = startRun(db, "Densité de pixels (calcul)");
+    const rows = db.prepare("SELECT r.model_id, r.value AS res, s.value AS inch FROM specs r JOIN specs s ON s.model_id = r.model_id AND s.key = 'screen_in' AND s.kind = 'annonce' WHERE r.key = 'resolution' AND r.kind = 'annonce'").all() as { model_id: string; res: string; inch: string }[];
+    const set = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, 'ppi', ?, 'annonce', 'Calcul PickJust : résolution et diagonale de la fiche', NULL, ?, 'editorial')
+      ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, checked_at=excluded.checked_at`);
+    for (const r of rows) {
+      const m = /^(\d{3,4})\s*[×x]\s*(\d{3,4})$/.exec(String(JSON.parse(r.res) ?? ""));
+      const inch = Number(JSON.parse(r.inch));
+      if (!m || !(inch > 3)) continue;
+      set.run(r.model_id, JSON.stringify(Math.round(Math.hypot(Number(m[1]), Number(m[2])) / inch)), "2026-12-14");
+      run.stats.updated++;
+    }
+    run.finish();
+    console.log(`[Densité de pixels] ${run.stats.updated} fiche(s)`);
+  }
   // Capacités vérifiées (data/sources/capacites-verifiees.json) : seulement pour un modèle qui n'a encore aucune capacité.
   // Ni mémoire vive, ni prix, ni EAN : seule la capacité est créée (identifiant « modèle-Go », même convention que les offres).
   {
