@@ -1,11 +1,13 @@
-// Run from the repository root with node --conditions=react-server --import tsx scripts/simulate-quiz.cjs
+// Run from the repository root with node --conditions=react-server --import tsx scripts/simulate-quiz.mjs
 // All prices and offers are synthetic, in memory only.
-const {parseAnswers,toParams} = require('../src/lib/answers.ts')
-const q = require('../src/lib/queries.ts')
-const e = require('../src/lib/engine.ts')
-const {catalogLeads} = require('../src/lib/pistes.ts')
-const {rankProfiles} = require('../src/lib/advice.ts')
-const db = require('../src/lib/db.ts').getDb()
+import {readFileSync} from 'node:fs'
+import {parseAnswers,toParams} from '../src/lib/answers.ts'
+import * as q from '../src/lib/queries.ts'
+import * as e from '../src/lib/engine.ts'
+import {catalogLeads} from '../src/lib/pistes.ts'
+import {rankProfiles} from '../src/lib/advice.ts'
+import {getDb} from '../src/lib/db.ts'
+const db = getDb()
 const pub = q.publicationSecurity()
 const today = new Date('2026-12-13T12:00:00Z')
 const enrich = m => ({...m, measured:q.specMap(q.specsFor(m.id),'mesure'), support:q.displaySupportFor(m.id,pub), reviews:q.pressReviewsFor(m.id)})
@@ -85,7 +87,7 @@ for(const pair of pairs)for(const p of ['fluidite','jeux','video','photo']){
 }
 stats.uniqueProfiles=unique.size
 if(process.argv[2]){
- const rules=JSON.parse(require('node:fs').readFileSync(process.argv[2],'utf8'))
+ const rules=JSON.parse(readFileSync(process.argv[2],'utf8'))
  stats.privateChecks=0
  for(const [first,second,criteria] of rules)for(const p of criteria){
   const pool=[first,second].map(find)
