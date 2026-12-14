@@ -2,15 +2,14 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Politique de sécurité du contenu : le site ne charge que ses propres ressources, plus les visuels
-// autorisés (Wikimedia Commons, Icecat) affichés en <img>. Aucun script tiers, aucun traceur.
+// La balise de mesure Google est chargée par Audience après consentement.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org https://images.icecat.biz",
   "font-src 'self'",
-  `connect-src 'self' https://cdn.jsdelivr.net${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cdn.jsdelivr.net${isDev ? " ws:" : ""}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

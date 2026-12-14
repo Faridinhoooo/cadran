@@ -1,3 +1,4 @@
+import { segmentOf } from "@/lib/chips";
 import { catalogPrice, inPriceBand } from "@/lib/catalog-price";
 import {Drops} from "@/components/Market";
 import Link from "next/link";
@@ -38,30 +39,6 @@ function Pictogram({ name }: { name: keyof typeof ICON }) {
 const lowest = (m: ModelSummary) => catalogPrice(m);
 const hasPhoto = (m: ModelSummary) => cardVisual(m.thumb, m.form_factor).type === "photo";
 
-/** Deux marques si possible. Complète avec un autre modèle de la gamme au besoin. */
-function diverse(list: ModelSummary[], limit: number, appearances: Map<string, number>) {
-  const ranked = [...list].sort((a, b) =>
-    (appearances.get(a.brand_id) ?? 0) - (appearances.get(b.brand_id) ?? 0) ||
-    Number(hasPhoto(b)) - Number(hasPhoto(a)),
-  );
-  const brands = new Set<string>();
-  const picks: ModelSummary[] = [];
-  for (const model of ranked) {
-    if (brands.has(model.brand_id)) continue;
-    brands.add(model.brand_id);
-    picks.push(model);
-    appearances.set(model.brand_id, (appearances.get(model.brand_id) ?? 0) + 1);
-    if (picks.length === limit) break;
-  }
-  for (const model of ranked) {
-    if (picks.length === limit) break;
-    if (picks.includes(model)) continue;
-    picks.push(model);
-    appearances.set(model.brand_id, (appearances.get(model.brand_id) ?? 0) + 1);
-  }
-  return picks;
-}
-
 export default function Home() {
   const updated = lastUpdate();
   const all = catalogSummaries();
@@ -71,7 +48,20 @@ export default function Home() {
   const appearances = new Map<string, number>();
   const ranges = RANGES.map((r) => {
     const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
-    const picks = diverse(band, 2, appearances);
+    const segment = r.key === "essentiel" ? "entree" : r.key === "equilibre" ? "milieu" : "haut";
+    const backups = all.filter(m => !Number.isFinite(lowest(m)) && !m.priceNote && segmentOf(m.specs) === segment);
+    const picks: ModelSummary[] = [];
+    const countFor = (m: ModelSummary) => appearances.get(m.brand_id) ?? 0;
+    for (const pool of [band, backups]) {
+      const sorted = [...pool].sort((a,b) => countFor(a)-countFor(b) || Number(hasPhoto(b))-Number(hasPhoto(a)) ||
+        (b.release_date ?? "").localeCompare(a.release_date ?? "") || a.id.localeCompare(b.id));
+      for (const m of sorted) {
+        if (picks.length === 2) break;
+        if (countFor(m) >= 2 || picks.some(x => x.brand_id === m.brand_id)) continue;
+        picks.push(m);
+        appearances.set(m.brand_id,countFor(m)+1);
+      }
+    }
     const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
     return { ...r, count: band.length, picks, others };
   });
@@ -203,25 +193,26 @@ export default function Home() {
         <ul className="grid md:grid-cols-3 gap-4 mt-8">
           {ranges.map((r) => (
             <li key={r.key} data-range={r.key}>
-              <Link href={r.href} className="pj-card group flex flex-col h-full overflow-hidden p-6">
+              <div className="pj-card group flex flex-col h-full overflow-hidden p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="display text-3xl">{r.label}</p>
-                  <p className="text-sm text-muted tabular-nums shrink-0">{r.count} modèle{r.count > 1 ? "s" : ""}</p>
+                  <p className="text-sm text-muted tabular-nums shrink-0">{r.count ? r.count+" avec prix" : "Sélection"}</p>
                 </div>
                 <p className="text-sm text-muted mt-1">{r.hint}</p>
                 <div className="range-pics grid grid-cols-3 gap-2 mt-6">
                   {r.picks.length ? r.picks.map((m) => (
-                    <div key={m.id}>
+                    <div key={m.id} className="relative"><Link href={"/telephone/"+m.id} className="block text-center hover:underline">
                       <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[100/136] rounded-2xl" />
-                      <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p>
+                      <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p><span className="text-xs font-semibold">{Number.isFinite(lowest(m)) ? "Dès "+euros(lowest(m)) : "Prix à vérifier"}</span></Link>
                     </div>
                   )) : <p className="col-span-3 py-8 text-center text-sm text-muted">Aucun prix vérifié dans cette gamme pour l’instant.</p>}
                 </div>
                 {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Autres marques · {r.others.join(", ")}</p>}
-                <p className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
-                  Voir les modèles <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                </p>
-              </Link>
+                {r.picks.some(m=>!Number.isFinite(lowest(m))) && <p className="mt-3 text-xs text-muted">Sans tarif, la gamme est estimée selon la puce. Le budget reste à vérifier.</p>}
+                <Link href={r.count ? r.href : "/catalogue"} className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
+                  {r.count ? "Voir les modèles avec prix" : "Explorer le catalogue"} <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

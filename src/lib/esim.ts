@@ -52,3 +52,10 @@ export function filterOffers(offers:Offer[], c:Criteria) {
     (o.dataGB==="unlimited"||o.dataGB>=c.minGB) && o.days>=c.minDays)
     .sort((a,b)=>a.priceCents-b.priceCents || b.days-a.days || a.provider.localeCompare(b.provider,"fr"));
 }
+
+export function simbyePrice(cents:number) {
+  return Math.round(cents*85/100);
+}
+export function travelGB(days:number, dailyMB:number) {
+  return Math.ceil(days*dailyMB/1000);
+}

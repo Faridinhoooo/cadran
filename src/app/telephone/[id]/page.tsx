@@ -1,3 +1,6 @@
+import { esimDevices } from "@/lib/queries";
+import { testNotes } from "@/lib/test-notes";
+import { aspectPhrase } from "@/lib/reviews";
 import {CurrentPhone, Favorite} from "@/components/StudioControls";
 import {allModels} from "@/lib/queries";
 import type { Metadata } from "next";
@@ -206,6 +209,11 @@ export default async function Page({ params, searchParams }: Params) {
   const policySource = support?.upgrade_commitment ? supportCommitmentSourceFor(id, support.upgrade_commitment) : undefined;
   const audit = auditFor(id);
   const press = pressReviewsFor(id);
+  const supported = specs.esim === true && esimDevices().some(d => d.id===id && d.verified && d.value===true);
+  const notes = testNotes(id,["photo","video","jeux"]);
+  const evidence = ASPECTS.filter(a => (press[a]?.count ?? 0)>=2);
+  const strengths = evidence.filter(a=>press[a]?.verdict==="tres_bon");
+  const limits = evidence.filter(a=>press[a]?.verdict==="faible" || press[a]?.verdict==="partage");
   const configs = configsFor(id);
   const media = mediaFor(id);
   const sel = configs.find((c) => String(c.storage_gb) === go) ?? configs.find((c) => c.offers.some((o) => isFresh(o, today))) ?? configs[0];
@@ -507,6 +515,22 @@ export default async function Page({ params, searchParams }: Params) {
       />
       {/* Puce sans mesure publiée : aucun argument de puissance tiré d'une estimation. */}
       <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} />
+      {(evidence.length>0 || notes.length>0) && <section className="pj-card mt-6 p-6 space-y-3">
+        <h2 className="display text-2xl">L’avis PickJust</h2>
+        <p>{strengths.length ? "À privilégier pour "+strengths.map(a=>a==="video"?"la vidéo":a==="photo"?"la photo":"l’autonomie").join(" et ")+"."
+          : "Les tests disponibles ne font pas ressortir de point fort décisif."}</p>
+        {limits.length>0 && <p><b>À surveiller · </b>{limits.map(a=>aspectPhrase(a,press[a]!.verdict)).join(" · ")}</p>}
+        {notes.map(n=><p key={n.topic}>{n.text} <a className="underline" href={n.url}>{n.source} ↗</a></p>)}
+        <details><summary className="cursor-pointer text-sm">Synthèse des tests et sources</summary>
+          {evidence.map(a=><p key={a} className="mt-2 text-sm">{aspectPhrase(a,press[a]!.verdict)} · {press[a]!.sources.map(r=><a key={r.url} href={r.url} className="underline mr-2">{r.source}</a>)}</p>)}
+        </details>
+      </section>}
+      {supported && <Link href="/esim" className="block mt-5 rounded-3xl bg-gradient-to-br from-slate-950 to-indigo-900 text-white p-6">
+        <span className="text-xs text-blue-200">Offre partenaire · Simbye</span>
+        <strong className="block text-xl my-2">Ce modèle accepte l’eSIM</strong>
+        Vérifie la référence avant ton départ. −15 % sur les eSIM avec le code PICKJUST.
+        <span className="block mt-3 font-semibold">Comparer les forfaits de voyage →</span>
+      </Link>}
       <Indices scores={[]} />
       {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
 

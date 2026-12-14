@@ -8,12 +8,12 @@ export const metadata: Metadata = { title: "Confidentialité et cookies", descri
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Confidentialité et cookies" updated="3 décembre 2026">
+    <LegalPage title="Confidentialité et cookies" updated="14 décembre 2026">
       <section>
         <h2>En bref</h2>
         <ul>
           <li>Aucun compte, aucune inscription, aucun formulaire de données personnelles.</li>
-          <li>Aucun cookie publicitaire ni outil de mesure d&apos;audience tiers : aucun bandeau de consentement n&apos;est donc nécessaire.</li>
+          <li>Aucun cookie publicitaire. Avec ton accord, Vercel Web Analytics et Google Analytics mesurent les visites et les pages vues. Google Analytics utilise des cookies configurés pour six mois. Tu peux refuser ou retirer ton accord en bas de page. Les statistiques agrégées de fréquentation peuvent être publiées sur Similarweb pour présenter notre audience aux partenaires. PickJust retire les paramètres de l’adresse de la page avant envoi. Ton choix est conservé dans ce navigateur et modifiable en bas de page. <a href="https://vercel.com/docs/analytics/privacy-policy" className="underline">Données traitées par Vercel</a> · <a href="https://policies.google.com/privacy?hl=fr" className="underline">Confidentialité Google</a></li>
           <li>Tes réponses au questionnaire restent dans ton navigateur et dans l&apos;adresse de la page de résultats.</li>
         </ul>
       </section>
