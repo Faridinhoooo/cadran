@@ -7876,6 +7876,28 @@
       "relu_le": "2026-12-14",
       "niveau": "officiel",
       "motif": "Mission fiches du 14-12-2026 : champ vide complété (sources ouvertes), appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "oneplus-12r",
+      "key": "esim",
+      "ancienne_valeur": null,
+      "relu_le": "2026-12-14",
+      "nouvelle_valeur": false,
+      "citation": "eSIM Non prise en charge",
+      "source_url": "https://www.oneplus.com/fr/12r/specs",
+      "niveau": "officiel",
+      "motif": "Mission fiches du 14-12-2026 : GSMArena indiquait un eSIM ; la fiche officielle française dit non, tranché par Farid."
+    },
+    {
+      "model_id": "vivo-x500-pro-max",
+      "key": "dual_sim",
+      "ancienne_valeur": null,
+      "relu_le": "2026-12-14",
+      "nouvelle_valeur": true,
+      "citation": "Double nano-SIM et prise en charge de l’eSIM (confirmé par Farid le 14-12-2026 ; eSIM indiqué sur la fiche officielle vivo)",
+      "source_url": "https://www.vivo.com/es/products/param/x500-pro-max",
+      "niveau": "editorial",
+      "motif": "Mission fiches du 14-12-2026 : double SIM confirmée par Farid."
     }
   ]
 }
