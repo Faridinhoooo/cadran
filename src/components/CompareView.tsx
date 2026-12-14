@@ -19,7 +19,7 @@ import { DiffTable, type DiffRow } from "@/components/DiffTable";
 const KEYS: [string, string, string][] = [
   ["Écran", "screen_in", "Diagonale"], ["Écran", "screen_tech", "Technologie"], ["Écran", "resolution", "Résolution"], ["Écran", "refresh_hz", "Fréquence"],
   ["Format", "height_mm", "Hauteur"], ["Format", "width_mm", "Largeur"], ["Format", "thickness_mm", "Épaisseur"], ["Format", "weight_g", "Poids"],
-  ["Performances", "chip", "Processeur"], ["Performances", "ram_gb", "RAM"], ["Performances", "expandable", "Extension microSD"],
+  ["Performances", "chip", "Processeur"], ["Performances", "gpu", "Puce graphique"], ["Performances", "ram_gb", "RAM"], ["Performances", "expandable", "Extension microSD"],
   ["Photo et vidéo", "cameras", "Appareils photo"], ["Photo et vidéo", "ois", "Stabilisation optique"], ["Photo et vidéo", "optical_zoom", "Zoom optique"], ["Photo et vidéo", "video", "Vidéo"],
   ["Batterie", "battery_mah", "Capacité"], ["Batterie", "charge_w", "Charge filaire"], ["Batterie", "wireless", "Sans fil"],
   ["Connectivité", "five_g", "5G"], ["Connectivité", "esim", "eSIM"], ["Connectivité", "nfc", "NFC"], ["Connectivité", "ip", "Indice de protection"],

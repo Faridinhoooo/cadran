@@ -1394,6 +1394,26 @@ async function main() {
     // Une puce ajoutée ou corrigée ici doit recevoir ses indices, calculés plus haut avant les corrections.
     if (r.applied.length) recomputeChipIndexes(db);
   }
+  // Puce graphique déduite du processeur (data/sources/puces-gpu.json) : une ligne par libellé de puce, avec sa source.
+  {
+    const file = path.join(SRC, "puces-gpu.json");
+    if (fs.existsSync(file)) {
+      const run = startRun(db, "Puce graphique (data/sources/puces-gpu.json)");
+      const map = new Map((JSON.parse(fs.readFileSync(file, "utf8")).puces as { libelle: string; gpu: string | null; source_url: string }[])
+        .filter((p) => p.gpu && p.source_url).map((p) => [p.libelle, p]));
+      const chips = db.prepare("SELECT model_id, value FROM specs WHERE key='chip' AND kind='annonce'").all() as { model_id: string; value: string }[];
+      const set = db.prepare(`INSERT INTO specs (model_id, key, value, kind, source_name, source_url, checked_at, level) VALUES (?, 'gpu', ?, 'annonce', ?, ?, ?, 'editorial')
+        ON CONFLICT(model_id, key, kind) DO UPDATE SET value=excluded.value, source_name=excluded.source_name, source_url=excluded.source_url, checked_at=excluded.checked_at, level=excluded.level`);
+      for (const c of chips) {
+        const p = map.get(JSON.parse(c.value));
+        if (!p) continue;
+        set.run(c.model_id, JSON.stringify(p.gpu), "Puce graphique du processeur (fabricant de la puce ou base technique)", p.source_url, "2026-12-14");
+        run.stats.updated++;
+      }
+      run.finish();
+      console.log(`[Puce graphique] ${run.stats.updated} fiche(s)`);
+    }
+  }
   // Capacités vérifiées (data/sources/capacites-verifiees.json) : seulement pour un modèle qui n'a encore aucune capacité.
   // Ni mémoire vive, ni prix, ni EAN : seule la capacité est créée (identifiant « modèle-Go », même convention que les offres).
   {

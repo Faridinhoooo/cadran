@@ -1,0 +1,575 @@
+{
+ "_about": "Puce graphique (GPU) intégrée à chaque processeur, par libellé de puce tel qu’il figure en base. Relevé du 14-12-2026 (listes Wikipedia Snapdragon et MediaTek, documentation des fabricants). Les puces Apple sont exclues : Apple vend une même puce avec un nombre de cœurs graphiques différent selon le modèle.",
+ "puces": [
+  {
+   "libelle": "Snapdragon 8 Gen 2",
+   "nom_propre": "Snapdragon 8 Gen 2",
+   "gpu": "Adreno 740",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Exynos 2200",
+   "nom_propre": "Samsung Exynos 2200",
+   "gpu": "Xclipse 920",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Exynos 2400",
+   "nom_propre": "Samsung Exynos 2400",
+   "gpu": "Xclipse 940",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 3",
+   "nom_propre": "Snapdragon 8 Gen 3",
+   "gpu": "Adreno 750",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Exynos 2400e",
+   "nom_propre": "Samsung Exynos 2400e",
+   "gpu": "Xclipse 940",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite",
+   "nom_propre": "Snapdragon 8 Elite",
+   "gpu": "Adreno 830",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Exynos 1380",
+   "nom_propre": "Samsung Exynos 1380",
+   "gpu": "Mali-G68 MP5",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "MediaTek Dimensity 1080",
+   "nom_propre": "MediaTek Dimensity 1080",
+   "gpu": "Mali-G68 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 1280",
+   "nom_propre": "Samsung Exynos 1280",
+   "gpu": "Mali-G68 MP4",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Exynos 1480",
+   "nom_propre": "Samsung Exynos 1480",
+   "gpu": "Xclipse 530",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Exynos 1330",
+   "nom_propre": "Samsung Exynos 1330",
+   "gpu": "Mali-G68 MP2",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 3",
+   "nom_propre": "Snapdragon 6 Gen 3",
+   "gpu": "Adreno 710",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Exynos 1580",
+   "nom_propre": "Samsung Exynos 1580",
+   "gpu": "Xclipse 540",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite for Galaxy",
+   "nom_propre": "Snapdragon 8 Elite for Galaxy",
+   "gpu": "Adreno 830",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Exynos 2500",
+   "nom_propre": "Samsung Exynos 2500",
+   "gpu": "Xclipse 950",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Tensor G2",
+   "nom_propre": "Google Tensor G2",
+   "gpu": "Mali-G710 MP7",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G3",
+   "nom_propre": "Google Tensor G3",
+   "gpu": "Immortalis-G715 MP10",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G4",
+   "nom_propre": "Google Tensor G4",
+   "gpu": "Mali-G715 MP7",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Tensor G5",
+   "nom_propre": "Google Tensor G5",
+   "gpu": "PowerVR DXT-48-1536",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Snapdragon 7+ Gen 2",
+   "nom_propre": "Snapdragon 7+ Gen 2",
+   "gpu": "Adreno 725",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8+ Gen 1",
+   "nom_propre": "Snapdragon 8+ Gen 1",
+   "gpu": "Adreno 730",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Puce haut de gamme Snapdragon 8s Gen 3",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gpu": "Adreno 735",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "haut de gamme Snapdragon 8s Gen 4",
+   "nom_propre": "Snapdragon 8s Gen 4",
+   "gpu": "Adreno 825",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 3 Mobile",
+   "nom_propre": "Snapdragon 8 Gen 3",
+   "gpu": "Adreno 750",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 5",
+   "nom_propre": "Snapdragon 8 Elite Gen 5",
+   "gpu": "Adreno 840",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 695 5G",
+   "nom_propre": "Snapdragon 695 5G",
+   "gpu": "Adreno 619",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 778G",
+   "nom_propre": "Snapdragon 778G",
+   "gpu": "Adreno 642L",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Dimensity 8300-Ultra",
+   "nom_propre": "MediaTek Dimensity 8300",
+   "gpu": "Mali-G615 MC6",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7300-Ultra",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 8400-Ultra",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gpu": "Mali-G720 MC7",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 8500-Ultra",
+   "nom_propre": "MediaTek Dimensity 8500",
+   "gpu": "Mali-G720 MC8",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9500s",
+   "nom_propre": "MediaTek Dimensity 9500s",
+   "gpu": "Immortalis-G925 MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 4",
+   "nom_propre": "Snapdragon 7 Gen 4",
+   "gpu": "Adreno 722",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 2",
+   "nom_propre": "Snapdragon 4 Gen 2",
+   "gpu": "Adreno 613",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "8 cœurs Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 5",
+   "nom_propre": "Snapdragon 4 Gen 5",
+   "gpu": "Adreno 629",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 1",
+   "nom_propre": "Snapdragon 4 Gen 1",
+   "gpu": "Adreno 619",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6080",
+   "nom_propre": "MediaTek Dimensity 6080",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 2",
+   "nom_propre": "Snapdragon 7s Gen 2",
+   "gpu": "Adreno 710",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7200-Ultra",
+   "nom_propre": "MediaTek Dimensity 7200",
+   "gpu": "Mali-G610 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300-Ultra",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400-Ultra",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen 4",
+   "nom_propre": "Snapdragon 4 Gen 4",
+   "gpu": "Adreno 613",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8 génération 2",
+   "nom_propre": "Snapdragon 8 Gen 2",
+   "gpu": "Adreno 740",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8300-Ultra",
+   "nom_propre": "MediaTek Dimensity 8300",
+   "gpu": "Mali-G615 MC6",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9300+",
+   "nom_propre": "MediaTek Dimensity 9300+",
+   "gpu": "Immortalis-G720 MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8400-Ultra",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gpu": "Mali-G720 MC7",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400+",
+   "nom_propre": "MediaTek Dimensity 9400+",
+   "gpu": "Immortalis-G925 MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8500-Ultra",
+   "nom_propre": "MediaTek Dimensity 8500",
+   "gpu": "Mali-G720 MC8",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gpu": "Mali-G1 Ultra MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek 6833",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 695 (SDM 695)",
+   "nom_propre": "Snapdragon 695 5G",
+   "gpu": "Adreno 619",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400",
+   "nom_propre": "MediaTek Dimensity 9400",
+   "gpu": "Immortalis-G925 MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9 500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gpu": "Mali-G1 Ultra MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7050",
+   "nom_propre": "MediaTek Dimensity 7050",
+   "gpu": "Mali-G68 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300-Energy",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 3",
+   "nom_propre": "Snapdragon 7 Gen 3",
+   "gpu": "Adreno 720",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8s Gen 3",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gpu": "Adreno 735",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 4 Gen4",
+   "nom_propre": "Snapdragon 4 Gen 4",
+   "gpu": "Adreno 613",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 7 Gen 1 Accelerated Edition",
+   "nom_propre": "Snapdragon 7 Gen 1 Accelerated Edition",
+   "gpu": "Adreno 662",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6020",
+   "nom_propre": "MediaTek Dimensity 6020",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 695",
+   "nom_propre": "Snapdragon 695 5G",
+   "gpu": "Adreno 619",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Mobile Platform",
+   "nom_propre": "Snapdragon 8 Elite",
+   "gpu": "Adreno 830",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 4",
+   "nom_propre": "Snapdragon 6 Gen 4",
+   "gpu": "Adreno 810",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Chipset Snapdragon 8S 3e gén.",
+   "nom_propre": "Snapdragon 8s Gen 3",
+   "gpu": "Adreno 735",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 7+ 3e gén.",
+   "nom_propre": "Snapdragon 7+ Gen 3",
+   "gpu": "Adreno 732",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Dimensity 7050",
+   "nom_propre": "MediaTek Dimensity 7050",
+   "gpu": "Mali-G68 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Chipset MediaTek Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Chipset Snapdragon 6 Gen 4",
+   "nom_propre": "Snapdragon 6 Gen 4",
+   "gpu": "Adreno 810",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "5G Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7300 Energy",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 2600",
+   "nom_propre": "Samsung Exynos 2600",
+   "gpu": "Xclipse 960",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Snapdragon 888",
+   "nom_propre": "Snapdragon 888",
+   "gpu": "Adreno 660",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Tensor",
+   "nom_propre": "Google Tensor",
+   "gpu": "Mali-G78 MP20",
+   "source_url": "https://en.wikipedia.org/wiki/Google_Tensor"
+  },
+  {
+   "libelle": "Exynos 2100",
+   "nom_propre": "Samsung Exynos 2100",
+   "gpu": "Mali-G78 MP14",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Dimensity 9200",
+   "nom_propre": "MediaTek Dimensity 9200",
+   "gpu": "Immortalis-G715 MC11",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 920",
+   "nom_propre": "MediaTek Dimensity 920",
+   "gpu": "Mali-G68 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 9000",
+   "nom_propre": "MediaTek Dimensity 9000",
+   "gpu": "Mali-G710 MC10",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 9500",
+   "nom_propre": "MediaTek Dimensity 9500",
+   "gpu": "Mali-G1 Ultra MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7400-Turbo",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 6300",
+   "nom_propre": "MediaTek Dimensity 6300",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7+ Gen 3",
+   "nom_propre": "Snapdragon 7+ Gen 3",
+   "gpu": "Adreno 732",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Snapdragon 8s Gen 4",
+   "nom_propre": "Snapdragon 8s Gen 4",
+   "gpu": "Adreno 825",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems-on-chip"
+  },
+  {
+   "libelle": "Dimensity 9400",
+   "nom_propre": "MediaTek Dimensity 9400",
+   "gpu": "Immortalis-G925 MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 8400 Max",
+   "nom_propre": "MediaTek Dimensity 8400",
+   "gpu": "Mali-G720 MC7",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 7300 Max",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 700",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 6100+",
+   "nom_propre": "MediaTek Dimensity 6100+",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7060",
+   "nom_propre": "MediaTek Dimensity 7060",
+   "gpu": "IMG BXM-8-256",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Unisoc T760",
+   "nom_propre": "Unisoc T760",
+   "gpu": "Mali-G57 MC4",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Unisoc_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7300",
+   "nom_propre": "MediaTek Dimensity 7300",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400",
+   "nom_propre": "MediaTek Dimensity 7400",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Dimensity 700",
+   "nom_propre": "MediaTek Dimensity 700",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  }
+ ]
+}

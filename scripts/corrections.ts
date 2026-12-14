@@ -29,7 +29,7 @@ export function readCorrections(root = process.cwd()): VerifiedCorrection[] {
   const dir = path.join(root, "data", "sources");
   const read = (f: string) => (fs.existsSync(path.join(dir, f)) ? (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).corrections as VerifiedCorrection[]) : []);
   // Archive mi.com : seules les valeurs vidées (inconnues vérifiées) ; les valeurs corrigées sont déjà dans l'archive.
-  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null && !c.levee), ...read("fiches-2026-12-13.json")];
+  return [...read("corrections-verifiees.json"), ...read("xiaomi-archive-corrections.json").filter((c) => c.nouvelle_valeur === null && !c.levee), ...read("fiches-2026-12-13.json"), ...read("fiches-2026-12-14.json")];
 }
 
 const TRUSTED = new Set(["officiel", "autorise"]);
