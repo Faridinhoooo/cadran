@@ -40,6 +40,18 @@ import { Advice, Battery, Fold, Glance, Indices, Performance, tierWord, type Gla
 import { chipMeasure, marketReference } from "@/lib/chip-measure";
 
 const hoursLabel = (h: number) => { const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? `${H} h ${String(M).padStart(2, "0")}` : `${H} h`; };
+/** Autonomie en un coup d'œil : avis des tests d'abord, sinon l'étiquette énergie UE, sinon la capacité (jamais présentée comme une mesure). */
+function autonomyGlance(rev: { verdict: "tres_bon" | "correct" | "faible" | "partage"; count: number } | undefined, eprel: number | null, mah: number | null): GlanceItem {
+  const base = { icon: "battery" as const, target: "autonomie", label: "Autonomie" };
+  const cap = mah ? ` · ${mah.toLocaleString("fr-FR")} mAh` : "";
+  if (rev) {
+    const value = { tres_bon: "Très bonne", correct: "Correcte", faible: "Faible", partage: "Avis partagés" }[rev.verdict];
+    return { ...base, value, note: `Selon ${rev.count} test${rev.count > 1 ? "s" : ""} de la presse${cap}` };
+  }
+  if (eprel) return { ...base, value: `${hoursLabel(eprel)} par charge`, note: `Étiquette énergie européenne${cap}` };
+  if (mah) return { ...base, value: `${mah.toLocaleString("fr-FR")} mAh`, note: "Capacité annoncée, pas encore testée" };
+  return { ...base, value: "Non communiquée", note: "Aucun test ni capacité publiés", muted: true };
+}
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const fr = (n: number) => n.toLocaleString("fr-FR");
 
@@ -447,7 +459,7 @@ export default async function Page({ params, searchParams }: Params) {
   const secValue = sec.state === "en_cours" ? untilPhrase(sec, true) : sec.state === "periode_terminee" ? "Terminés" : sec.ongoing ? "En cours" : "Date à confirmer";
   const glance: GlanceItem[] = [
     { icon: "chip", target: "perf", label: "Performances", value: typeof specs.chip === "string" ? specs.chip : "Non communiquée", note: tier ? tierWord(tier, !!cm?.estimated) : "Niveau non évalué", muted: typeof specs.chip !== "string" },
-    { icon: "battery", target: "autonomie", label: "Autonomie", value: "Non documentée", note: testsListed ? "Tests référencés, sans mesure quotidienne détaillée" : "Autonomie au quotidien non mesurée", muted: true },
+    autonomyGlance(press.autonomie, eprelH, num(specs.battery_mah)),
     { icon: "screen", target: "tout", row: "Diagonale", label: "Écran", value: screen ? `${String(screen).replace(".", ",")}″${hz ? ` · ${hz} Hz` : ""}` : "Non communiqué", note: typeof specs.screen_tech === "string" ? specs.screen_tech : "Taille et fluidité", muted: !screen },
     { icon: "camera", target: "tout", row: "Appareils photo arrière", label: "Photographie", value: typeof specs.cameras === "string" ? specs.cameras.replace(/ \+ /g, " + ") : "Non communiquée", note: specs.ois === true ? "Stabilisation optique" : "Configuration des capteurs", muted: typeof specs.cameras !== "string" },
     { icon: "memory", target: "tout", row: "Mémoire vive (RAM)", label: "Mémoire", value: [ram ? `${ram} Go` : null, configs.length ? configs.map((c) => storageLabel(c.storage_gb)).join(" / ") : null].filter(Boolean).join(" / ") || "Non communiquée", note: "RAM et stockage" },
