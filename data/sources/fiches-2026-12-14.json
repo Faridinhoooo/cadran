@@ -7898,6 +7898,17 @@
       "source_url": "https://www.vivo.com/es/products/param/x500-pro-max",
       "niveau": "editorial",
       "motif": "Mission fiches du 14-12-2026 : double SIM confirmée par Farid."
+    },
+    {
+      "model_id": "vivo-x500-pro-max",
+      "key": "expandable",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": false,
+      "citation": "Pas de lecteur microSD (confirmé par Farid le 14-12-2026 ; stockage 512 Go UFS 4.1 sans emplacement carte)",
+      "source_url": "https://www.vivo.com/es/products/param/x500-pro-max",
+      "relu_le": "2026-12-14",
+      "niveau": "editorial",
+      "motif": "Mission fiches du 14-12-2026 : microSD tranchée par Farid."
     }
   ]
 }
