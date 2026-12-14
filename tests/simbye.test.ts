@@ -16,3 +16,12 @@ it("conserve les pays, le débit réduit et une seule occurrence",()=>{
 it.each(["EUR","in_stock","107814","3184271","www.awin1.com","JP,KR","1 Mbps","7 days","simbye.com"])("écarte une ligne incohérente (%s)",key=>{
   expect(read(row.replace(key,"INVALID"))).toHaveLength(0);
 });
+it("ouvre directement le forfait choisi chez Simbye, seulement si la référence et le prix correspondent",async()=>{
+  const {withVariant}=await import("../src/lib/simbye");
+  const url="https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3184271&ued="+encodeURIComponent("https://simbye.com/products/esim-algeria");
+  const variants=[{id:111,sku:"T1_DZ_1GB_7",price:295},{id:222,sku:"T1_DZ_50GB_30",price:4495}];
+  expect(new URL(withVariant(url,"esim-algeria-T1_DZ_50GB_30",variants,4495)).searchParams.get("ued")).toBe("https://simbye.com/products/esim-algeria?variant=222");
+  expect(withVariant(url,"esim-algeria-T1_DZ_50GB_30",variants,4400)).toBe(url);
+  expect(withVariant(url,"esim-algeria-T1_DZ_99GB_30",variants,4495)).toBe(url);
+  expect(withVariant(url,"autre-T1_DZ_50GB_30",variants,4495)).toBe(url);
+});

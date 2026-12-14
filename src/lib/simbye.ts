@@ -58,3 +58,25 @@ export function parseSimbye(csv:string,checkedAt:string):Provider {
   }
   return provider;
 }
+
+export interface SimbyeVariant { id:number; sku:string; price:number }
+
+/**
+ * Lien direct vers le forfait choisi : la page produit Simbye regroupe tous les volumes d'un pays ;
+ * « ?variant= » ouvre le bon. Ajouté seulement si la référence (SKU) et le prix du flux correspondent.
+ */
+export function withVariant(url:string,offerId:string,variants:SimbyeVariant[],priceCents:number):string{
+  const awin=new URL(url);
+  const ued=awin.searchParams.get("ued")??"";
+  const handle=/^https:\/\/simbye\.com\/products\/([a-z0-9-]+)$/.exec(ued)?.[1];
+  if(!handle||!offerId.startsWith(handle+"-"))return url;
+  const sku=offerId.slice(handle.length+1);
+  const v=variants.find(x=>x.sku===sku&&x.price===priceCents&&Number.isSafeInteger(x.id)&&x.id>0);
+  if(!v)return url;
+  awin.searchParams.set("ued",ued+"?variant="+v.id);
+  return awin.href;
+}
+
+export function simbyeHandle(url:string):string|null{
+  return /^https:\/\/simbye\.com\/products\/([a-z0-9-]+)$/.exec(new URL(url).searchParams.get("ued")??"")?.[1]??null;
+}

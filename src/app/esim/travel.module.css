@@ -36,6 +36,9 @@
 .grid article{display:flex;flex-direction:column;align-items:flex-start;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
 .grid h3{font-size:20px;margin-top:12px}
 .grid strong{font-size:30px;margin-top:12px}
+.grid h3.plan{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;line-height:1.1}
+.plan b{font-size:34px;font-weight:780}
+.plan span{font-size:20px;font-weight:650;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
 .grid a{display:block;width:100%;border-radius:25px;padding:13px;font-weight:650;text-align:center;margin-top:14px}
 .page summary{cursor:pointer;font-weight:620;padding:16px 0}
 .about details{border-top:1px solid var(--line)}
