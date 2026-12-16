@@ -273,7 +273,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                   <PickCard key={p.offer.id} p={p} rank={i} today={today} answers={answers} />
                 ))}
                 {result.picks.length > 1 && (
-                  <Link href={`/comparer?ids=${result.picks.map((p) => `${p.model.id}:${p.config.storage_gb}`).join(",")}`} className="btn btn-secondary justify-self-start">
+                  <Link href={`/comparer?ids=${result.picks.map((p) => `${p.model.id}:${p.config.storage_gb}:${p.offer.condition}`).join(",")}&${toParams(answers)}`} className="btn btn-secondary justify-self-start">
                     Comparer ces {result.picks.length} modèles
                   </Link>
                 )}

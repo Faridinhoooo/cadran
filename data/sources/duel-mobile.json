@@ -1,0 +1,92 @@
+{
+  "samsung-galaxy-s24-ultra": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle devient très bruité dans le noir et les couleurs peuvent être trop vives.",
+      "source": "SamMobile",
+      "url": "https://www.sammobile.com/samsung/galaxy-s24-ultra/review",
+      "date": "2024-01-30"
+    }
+  ],
+  "apple-iphone-16-pro": [
+    {
+      "aspect": "photo",
+      "text": "Les trois appareils photo gardent des couleurs proches entre eux ; l’ultra-grand-angle reste correct sans être remarquable.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/reviews/apple-iphone-16-pro-review",
+      "date": "2024-09-17"
+    }
+  ],
+  "apple-iphone-16-pro-max": [
+    {
+      "aspect": "photo",
+      "text": "Les trois appareils photo gardent des couleurs proches entre eux ; l’ultra-grand-angle reste correct sans être remarquable.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/reviews/apple-iphone-16-pro-review",
+      "date": "2024-09-17"
+    }
+  ],
+  "google-pixel-9-pro": [
+    {
+      "aspect": "photo",
+      "text": "Le mode Nuit donne de très bons résultats ; l’ultra-grand-angle est moins convaincant pour la macrophotographie.",
+      "source": "Amateur Photographer",
+      "url": "https://amateurphotographer.com/review/google-pixel-9-pro-review/",
+      "date": "2024-08-21"
+    }
+  ],
+  "google-pixel-9-pro-xl": [
+    {
+      "aspect": "photo",
+      "text": "Le mode Nuit donne de très bons résultats ; l’ultra-grand-angle est moins convaincant pour la macrophotographie.",
+      "source": "Amateur Photographer",
+      "url": "https://amateurphotographer.com/review/google-pixel-9-pro-review/",
+      "date": "2024-08-21"
+    }
+  ],
+  "apple-iphone-17-pro": [
+    {
+      "aspect": "photo",
+      "text": "Les trois objectifs arrière donnent des photos détaillées aux couleurs naturelles et cohérentes, y compris en faible lumière.",
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2942715/apple-iphone-17-pro-review.html",
+      "date": "2025-09-17"
+    }
+  ],
+  "apple-iphone-17-pro-max": [
+    {
+      "aspect": "photo",
+      "text": "Les trois objectifs arrière donnent des photos détaillées aux couleurs naturelles et cohérentes, y compris en faible lumière.",
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2942715/apple-iphone-17-pro-review.html",
+      "date": "2025-09-17"
+    }
+  ],
+  "google-pixel-10-pro": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle reste bon même quand la lumière baisse ; les couleurs sont plutôt naturelles.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/google-pixel-10-pixel-10-pro-and-pixel-10-pro-xl/",
+      "date": "2025-08-20"
+    }
+  ],
+  "google-pixel-10-pro-xl": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle reste bon même quand la lumière baisse ; les couleurs sont plutôt naturelles.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/google-pixel-10-pixel-10-pro-and-pixel-10-pro-xl/",
+      "date": "2025-08-20"
+    }
+  ],
+  "samsung-galaxy-s26-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Les couleurs restent cohérentes entre les objectifs ; l’ultra-grand-angle garde du détail dans les lieux sombres et au crépuscule.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/samsung-galaxy-s26-ultra-review",
+      "date": "2026-03-10"
+    }
+  ]
+}

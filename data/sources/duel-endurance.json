@@ -1,0 +1,65 @@
+{
+  "google-pixel-10-pro-xl": {
+    "capacity": 5200,
+    "web": 1151,
+    "video": 1430,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 à 150 cd/m² et lecture locale Big Buck Bunny H.264 1080p ; runtimes mesurés dans le même laboratoire, distincts du protocole PhoneArena.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-XL-Smartphone-Review-Gorgeous-flagship-that-offers-a-great-Android-experience-with-one-Achilles-heel.1100253.0.html",
+    "date": "2025-09-30"
+  },
+  "google-pixel-9-pro-xl": {
+    "capacity": 5060,
+    "web": 996,
+    "video": 1992,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 à 150 cd/m² et lecture locale Big Buck Bunny H.264 1080p ; valeurs comparatives du tableau Notebookcheck, heures arrondies à 0,1 h.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-XL-Smartphone-Review-Gorgeous-flagship-that-offers-a-great-Android-experience-with-one-Achilles-heel.1100253.0.html",
+    "date": "2025-09-30"
+  },
+  "samsung-galaxy-s25-ultra": {
+    "capacity": 5000,
+    "web": 1332,
+    "video": 1938,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 à 150 cd/m² et lecture locale Big Buck Bunny H.264 1080p ; valeurs comparatives du tableau Notebookcheck, heures arrondies à 0,1 h.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-XL-Smartphone-Review-Gorgeous-flagship-that-offers-a-great-Android-experience-with-one-Achilles-heel.1100253.0.html",
+    "date": "2025-09-30"
+  },
+  "oneplus-13": {
+    "capacity": 6000,
+    "web": 1350,
+    "video": 2322,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 à 150 cd/m² et lecture locale Big Buck Bunny H.264 1080p ; valeurs comparatives du tableau Notebookcheck, heures arrondies à 0,1 h.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-XL-Smartphone-Review-Gorgeous-flagship-that-offers-a-great-Android-experience-with-one-Achilles-heel.1100253.0.html",
+    "date": "2025-09-30"
+  },
+  "xiaomi-15-ultra": {
+    "capacity": 5410,
+    "web": 1350,
+    "video": 1962,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 à 150 cd/m² et lecture locale Big Buck Bunny H.264 1080p ; valeurs comparatives du tableau Notebookcheck, heures arrondies à 0,1 h.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-XL-Smartphone-Review-Gorgeous-flagship-that-offers-a-great-Android-experience-with-one-Achilles-heel.1100253.0.html",
+    "date": "2025-09-30"
+  },
+  "oppo-find-x9-pro": {
+    "capacity": 7500,
+    "web": 2058,
+    "video": 2472,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 et lecture locale Big Buck Bunny H.264 1080p ; valeurs comparatives du tableau Notebookcheck, heures arrondies à 0,1 h. Appareil d'essai européen confirmé dans la revue.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/OnePlus-15-smartphone-review-Gaming-at-165fps-despite-being-slower-than-the-predecessor.1171622.0.html",
+    "date": "2025-11-25"
+  },
+  "oneplus-15": {
+    "capacity": 7300,
+    "web": 1842,
+    "video": 2191,
+    "protocol": "Notebookcheck : navigation Wi-Fi v1.3 et lecture locale Big Buck Bunny H.264 1080p ; runtimes mesurés dans le même laboratoire. La revue indique que la variante européenne partage la batterie de 7300 mAh.",
+    "source": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/OnePlus-15-smartphone-review-Gaming-at-165fps-despite-being-slower-than-the-predecessor.1171622.0.html",
+    "date": "2025-11-25"
+  }
+}

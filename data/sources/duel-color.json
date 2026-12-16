@@ -1,0 +1,59 @@
+{
+  "xiaomi-17-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Même le soir, les visages gardent des couleurs naturelles. En vidéo de nuit, l’ultra grand-angle donne une image plus sombre et plus granuleuse.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17-ultra-review",
+      "date": "2026-04-24"
+    }
+  ],
+  "oppo-find-x9-ultra": [
+    {
+      "aspect": "photo",
+      "text": "La lumière et les couleurs restent proches quand tu changes d’objectif. Le soir, l’ultra grand-angle perd un peu de détail.",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/04/23/oppo-find-x9-ultra-review-one-of-the-very-best-phones-for-photographers/",
+      "date": "2026-04-23"
+    },
+    {
+      "aspect": "photo",
+      "text": "Le test observe une bonne cohérence de ton et d’exposition entre les quatre caméras arrière, ultra grand-angle compris.",
+      "source": "Stuff",
+      "url": "https://www.stuff.tv/review/oppo-find-x9-ultra-review/",
+      "date": "2026-04-21"
+    }
+  ],
+  "vivo-x300-ultra": [
+    {
+      "aspect": "photo",
+      "text": "En plein jour, l’ultra grand-angle produit des images lumineuses avec des couleurs justes. Le test relève aussi de bonnes couleurs et beaucoup de détails sur les photos principales en faible lumière.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/vivo-x300-ultra-review-11634260",
+      "date": "2026-06-14"
+    },
+    {
+      "aspect": "photo",
+      "text": "L’essai vidéo indépendant teste séparément l’ultra grand-angle, la nuit et l’ultra grand-angle de nuit ; il décrit celui-ci comme l’un des meilleurs du segment en bonne lumière.",
+      "source": "GSMArena",
+      "url": "https://www.youtube.com/watch?v=4rWE4OWdO-A",
+      "date": "2026-05-08"
+    }
+  ],
+  "oneplus-15": [
+    {
+      "aspect": "photo",
+      "text": "Quand tu zoomes, les couleurs peuvent devenir plus pâles. Le même paysage peut aussi changer de teinte en passant au grand-angle.",
+      "source": "Android Central",
+      "url": "https://www.androidcentral.com/phones/oneplus/oneplus-15-camera-review",
+      "date": "2025-11-14"
+    },
+    {
+      "aspect": "photo",
+      "text": "Le testeur relève que le téléobjectif perd en justesse des couleurs en faible lumière et que l’ultra grand-angle reste moyen.",
+      "source": "Android Central",
+      "url": "https://www.androidcentral.com/phones/oneplus/oneplus-15-camera-review",
+      "date": "2025-11-14"
+    }
+  ]
+}

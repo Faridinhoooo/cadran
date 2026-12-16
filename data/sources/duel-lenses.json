@@ -1,0 +1,84 @@
+{
+  "samsung-galaxy-s26-ultra": [
+    {
+      "aspect": "photo",
+      "text": "En journée, les couleurs restent proches quand tu changes d’objectif. Le soir, l’ultra grand-angle perd des détails.",
+      "source": "AVForums",
+      "url": "https://www.avforums.com/reviews/samsung-galaxy-s26-ultra-smartphone-review.23425/",
+      "date": "2026-03-10"
+    },
+    {
+      "aspect": "photo",
+      "text": "Le test apprécie les couleurs cohérentes entre les objectifs et la bonne plage dynamique de l’ultra-grand-angle.",
+      "source": "Stuff",
+      "url": "https://www.stuff.tv/review/samsung-galaxy-s26-ultra-review/",
+      "date": "2026-03-10"
+    }
+  ],
+  "samsung-galaxy-s25-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Le test relève des différences visibles de rendu des couleurs et de balance des blancs ; le choix du rendu le plus agréable dépend des goûts.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/samsung-galaxy-s25-ultra-camera-test/",
+      "date": "2025-02-07"
+    }
+  ],
+  "samsung-galaxy-a56-5g": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle manque de détails, mais ses couleurs et sa teinte restent proches de l’objectif principal.",
+      "source": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/technology/phones/samsung-galaxy-a56-review",
+      "date": "2025-03-18"
+    },
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle dépanne en bonne lumière, mais donne de moins bons résultats quand il fait sombre.",
+      "source": "SamMobile",
+      "url": "https://www.sammobile.com/samsung/galaxy-a56/review/",
+      "date": "2025-03-27"
+    }
+  ],
+  "apple-iphone-17-pro": [
+    {
+      "aspect": "photo",
+      "text": "Les trois objectifs donnent des photos détaillées aux couleurs naturelles et cohérentes ; le mode Nuit se déclenche automatiquement quand il le faut.",
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2942715/apple-iphone-17-pro-review.html",
+      "date": "2025-09-17"
+    },
+    {
+      "aspect": "photo",
+      "text": "Le test souligne des couleurs et une température de couleur mieux accordées entre les appareils photo, avec un zoom entre objectifs plus fluide.",
+      "source": "Lux Camera",
+      "url": "https://www.lux.camera/iphone-17-pro-camera-review-rule-of-three/",
+      "date": "2025-09-17"
+    }
+  ],
+  "google-pixel-10-pro": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle reste très bon même quand la lumière baisse ; les couleurs du Pixel sont plutôt naturelles, avec moins de contraste que certains concurrents.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/google-pixel-10-pixel-10-pro-and-pixel-10-pro-xl/",
+      "date": "2025-08-20"
+    },
+    {
+      "aspect": "photo",
+      "text": "Dans les scènes sombres, le mode Nuit produit des images plus nettes et des couleurs plus justes que plusieurs rivaux testés.",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2025/sep/15/google-pixel-10-pro-review-one-very-best-smaller-phones",
+      "date": "2025-09-15"
+    }
+  ],
+  "google-pixel-10-pro-xl": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra-grand-angle garde de bons résultats en faible lumière, comparables à ceux d’un iPhone Pro testé par le même média.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/google-pixel-10-pixel-10-pro-and-pixel-10-pro-xl/",
+      "date": "2025-08-20"
+    }
+  ]
+}

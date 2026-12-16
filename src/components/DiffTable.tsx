@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 export interface DiffRow {
+  key?: string;
   group: string;
   label: string;
   values: string[];
@@ -24,6 +25,7 @@ export function DiffTable({ names, rows, colors = [] }: { names: string[]; rows:
   let lastGroup = "";
   return (
     <div>
+      <h2 className="display text-2xl sm:text-3xl mb-2">Caractéristiques</h2>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-3">
         <label className="flex items-center gap-3 min-h-[44px] font-semibold">
           <input type="checkbox" checked={onlyDiff} onChange={(e) => setOnlyDiff(e.target.checked)} className="w-5 h-5 accent-[#aa01ff]" />
@@ -43,14 +45,14 @@ export function DiffTable({ names, rows, colors = [] }: { names: string[]; rows:
         )}
       </div>
       <div className="sm:overflow-x-auto bg-panel rounded-3xl">
-        <table className="specs w-full text-sm sm:min-w-[560px] table-fixed sm:table-auto">
+        <table className="specs [overflow-wrap:anywhere] w-full text-sm sm:min-w-[560px] table-fixed sm:table-auto">
           <caption className="sr-only">Comparaison des caractéristiques</caption>
-          <thead className="sticky top-14 sm:static z-10">
+          <thead className="sticky top-20 sm:static z-10">
             <tr>
-              <th scope="col" className="w-[30%] sm:w-[28%] bg-panel">Caractéristique</th>
+              <th scope="col" className="w-[30%] sm:w-[28%] bg-panel">Critère</th>
               {names.map((n, i) => (
                 <th key={n} scope="col" className={`font-extrabold bg-panel ${cell(i)}`}>
-                  <span className="inline-flex items-center gap-2">{colors[i] && <span aria-hidden className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: colors[i] }} />}{n}</span>
+                  <span className="inline-flex max-w-full items-center gap-2 [overflow-wrap:anywhere]">{colors[i] && <span aria-hidden className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: colors[i] }} />}{n}</span>
                 </th>
               ))}
             </tr>

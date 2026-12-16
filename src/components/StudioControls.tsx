@@ -42,6 +42,7 @@ export function CurrentPhone({options,target}:{options:Model[];target?:string}){
  return <form className="pj-current" action="/comparer" method="get">
  <label><span>Ton téléphone actuel</span>
  <select required value={id} onChange={e=>set(e.target.value)}><option value="">Choisir un modèle du catalogue</option>{items.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
+ <input type="hidden" name="current" value={id}/>
  {!target&&<label><span>Le modèle qui t’intéresse</span><select required name="second" key={id} defaultValue=""><option value="">Choisir un modèle</option>{items.filter(m=>m.id!==id).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>}
  <input type="hidden" name="ids" value={target?id+","+target:id}/>
  <button className="btn btn-ghost" disabled={!id}>Comparer avec le mien</button></form>

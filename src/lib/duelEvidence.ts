@@ -1,0 +1,49 @@
+import east from "../../data/sources/duel-east2.json";
+import west from "../../data/sources/duel-west2.json";
+import galaxy from "../../data/sources/duel-galaxy2.json";
+import optics from "../../data/sources/duel-optics.json";
+import notebook from "../../data/sources/duel-endurance.json";
+import mobile from "../../data/sources/duel-mobile.json";
+import asia from "../../data/sources/duel-asia.json";
+import lab from "../../data/sources/duel-camera.json";
+import reviews from "../../data/sources/reviews.json";
+import color from "../../data/sources/duel-color.json";
+import lenses from "../../data/sources/duel-lenses.json";
+import video from "../../data/sources/duel-video.json";
+import photo from "../../data/sources/duel-photo.json";
+import battery from "../../data/sources/duel-battery.json";
+
+type Note = {aspect:string; text:string; source:string; url:string; date:string};
+type Battery = (typeof battery)[keyof typeof battery];
+// PhoneArena Camera Score, colonnes Photo et Video relevées le 16/12/2026.
+// Uniquement les modules photo. Les variantes de batterie sont traitées séparément.
+// Ordre des colonnes : photo, vidéo, ultra grand-angle photo, zoom photo, puis vidéo principale, ultra grand-angle vidéo et zoom vidéo.
+const scores: Record<string,number[]> = lab;
+type PressEntry={source:string;url:string;checked?:string;photo?:string;video?:string;autonomie?:string};
+export function evidence(id:string, capacity:unknown) {
+  const entries=(reviews.models as Record<string,PressEntry[]>)[id]??[];
+  const individual=(["photo","video","autonomie"] as const).flatMap(aspect=>{
+    const values=entries.filter(item=>item[aspect]);
+    if(values.length!==1) return [];
+    const item=values[0];
+    const label=({tres_bon:"très favorable",correct:"plutôt favorable",faible:"réservé"} as Record<string,string>)[item[aspect]!];
+    return label?[{aspect,source:item.source,url:item.url,date:item.checked??"",text:"Avis "+label+" de "+item.source+"."}]:[];
+  });
+  const additions=[mobile,asia,optics,east,west,galaxy].flatMap(data=>(data as Record<string,Note[]>)[id]??[]);
+  const notes = [photo,video].flatMap(data => (data as Record<string,Note[]>)[id] ?? []);
+  const observations = [color,lenses].flatMap(data => (data as Record<string,Note[]>)[id] ?? []);
+  notes.push(...additions.filter(n=>n.aspect==="video"));
+  observations.push(...additions.filter(n=>n.aspect==="photo"));
+  const colors=additions.filter(n=>n.aspect==="color");
+  // Seulement les essais qui décrivent le passage entre les objectifs.
+  if(["samsung-galaxy-a56-5g","samsung-galaxy-s26-ultra","apple-iphone-16-pro","apple-iphone-16-pro-max","apple-iphone-17-pro","apple-iphone-17-pro-max","oneplus-15","oppo-find-x9-pro","oppo-find-x9-ultra"].includes(id) && observations[0]){
+    colors.push({...observations.shift()!,aspect:"color"});
+  }
+  const test = (battery as Record<string,Battery>)[id];
+  // Samsung France publie les capacités minimales et typiques pour la même batterie.
+  const nominal:Record<string,number>={"samsung-galaxy-s26-ultra":4855,"samsung-galaxy-a57-5g":4905};
+  const endurance = test && (test.capacity===capacity || (test.capacity===5000 && typeof capacity==="number" && nominal[id]===capacity)) ? test : undefined;
+  const local=(notebook as Record<string,Battery>)[id];
+  const playback=local && local.capacity===capacity ? local : undefined;
+  return {colors, playback, notes, individual, observations, endurance, scores:scores[id]};
+}

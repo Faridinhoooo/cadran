@@ -381,6 +381,17 @@ table.specs td {
   background: linear-gradient(160deg, var(--visual-a), var(--visual-b));
 }
 
+/* Les téléphones restent directement sur la carte : aucune vitrine, bordure ou ombre de socle. */
+[data-art].bg-stage,
+[data-art].bg-visual,
+.premium .pj-stage[data-art] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+[data-art] > span[aria-hidden] { display: none; }
+
 /* Transition douce lors du changement de thème (pas au chargement). */
 html.theme-switching,
 html.theme-switching * {
@@ -870,4 +881,14 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 }
 .range-pics [data-art="drawing"] > img[src*="/pliable-"] {
   transform: scale(1.31);
+}
+
+.pj-duel select{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:24px;padding:8px 12px;min-height:44px;max-width:100%;font-size:14px}
+.pj-duel .pj-edge{color:#167344}
+.pj-duel .pj-advice{background:#eff7f2}
+[data-theme=dark] .pj-duel .pj-edge{color:#79dda6}
+[data-theme=dark] .pj-duel .pj-advice{background:#183229}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .pj-duel .pj-edge{color:#79dda6}
+  :root:not([data-theme=light]) .pj-duel .pj-advice{background:#183229}
 }

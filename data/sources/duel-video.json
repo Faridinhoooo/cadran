@@ -1,0 +1,104 @@
+{
+  "apple-iphone-15-pro": [
+    {
+      "aspect": "video",
+      "text": "En 4K à 60 images par seconde, le passage entre les objectifs est fluide. Au zoom 3×, tu perds du détail quand la lumière baisse.",
+      "source": "Xataka On",
+      "url": "https://www.xatakaon.com/reviews/iphone-15-pro-review-opinion-specs-price",
+      "date": "2023-09-26"
+    }
+  ],
+  "samsung-galaxy-s23-ultra": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation limite bien les secousses. Le soir, les zones sombres perdent du détail et la mise au point peut ralentir.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/samsung-galaxy-S23-ultra-camera-test/",
+      "date": "2023-02-17"
+    }
+  ],
+  "samsung-galaxy-s24-ultra": [
+    {
+      "aspect": "video",
+      "text": "Tu peux changer d’objectif en filmant en 4K à 60 images par seconde. Dans cet essai, le passage est très fluide.",
+      "source": "Neowin",
+      "url": "https://www.neowin.net/reviews/samsung-galaxy-s24-ultra-review/",
+      "date": "2024-02-10"
+    }
+  ],
+  "apple-iphone-17-pro": [
+    {
+      "aspect": "video",
+      "text": "En extérieur, l’ultra grand-angle garde des détails fins. Le téléobjectif est particulièrement utile à 4×.",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/i-took-the-iphone-17-pro-and-galaxy-s25-ultra-to-the-beach-for-a-video-camera-shootout-heres-the-winner",
+      "date": "2025-10-12"
+    },
+    {
+      "aspect": "video",
+      "text": "Dans son test caméra, DXOMARK juge les vidéos en faible lumière naturelles, bien rendues en couleur et en texture, avec une bonne maîtrise du bruit ; la compensation du mouvement à la marche produit une vidéo fluide.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/apple-iphone-17-pro-camera-test/",
+      "date": "2025-09-20"
+    }
+  ],
+  "samsung-galaxy-s25-ultra": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation amortit bien les pas quand tu filmes en marchant. En plein jour, le téléobjectif donne une image nette à 3×.",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/i-took-the-iphone-17-pro-and-galaxy-s25-ultra-to-the-beach-for-a-video-camera-shootout-heres-the-winner",
+      "date": "2025-10-12"
+    },
+    {
+      "aspect": "video",
+      "text": "Comparaison directe avec le S24 Ultra : le traitement Nightography apporte un léger gain de détails en vidéo peu éclairée, mais les deux générations conservent une image douce à cause de la réduction de bruit.",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2025/01/29/samsung-s25-ultra-review-it-smooths-out-the-rough-edges/",
+      "date": "2025-01-29"
+    }
+  ],
+  "apple-iphone-16-pro": [
+    {
+      "aspect": "video",
+      "text": "Pour zoomer librement en filmant, privilégie la 4K à 60 images par seconde. À 120, le choix se limite à 1× et 2×.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Apple-iPhone-16-Pro-smartphone-review-The-small-Pro-phone-with-the-big-display.899301.0.html",
+      "date": "2024-10-10"
+    }
+  ],
+  "apple-iphone-18-pro": [
+    {
+      "aspect": "video",
+      "text": "En 4K à 30 images par seconde avec HDR, le zoom reste fluide et les textures fines sont bien conservées.",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review",
+      "date": "2026-09-20"
+    }
+  ],
+  "apple-iphone-18-pro-max": [
+    {
+      "aspect": "video",
+      "text": "Le modèle Max partage les caméras du Pro. C’est sur le Pro que le testeur a observé un zoom fluide en 4K HDR.",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review",
+      "date": "2026-09-20"
+    }
+  ],
+  "samsung-galaxy-s26-ultra": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation est efficace, mais le cadrage peut bouger légèrement quand tu tournes le téléphone. Le soir, la mise au point est moins fiable.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/samsung-galaxy-s26-ultra-camera-test/",
+      "date": "2026-03-09"
+    },
+    {
+      "aspect": "video",
+      "text": "Dans le comparatif vidéo 4K/30 HDR de Tom’s Guide, le Galaxy S26 Ultra met un instant à retrouver la mise au point et l’iPhone 18 Pro offre un zoom plus fluide, mais le zoom du S26 est supérieur sur les très gros plans.",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-and-pro-max-review",
+      "date": "2026-09-20"
+    }
+  ]
+}

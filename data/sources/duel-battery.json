@@ -1,0 +1,668 @@
+{
+  "samsung-galaxy-s23-ultra": {
+    "capacity": 5000,
+    "web": 1137,
+    "video": 534,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/samsung-galaxy-s23-ultra_id12002",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a56-5g": {
+    "capacity": 5000,
+    "web": 1066,
+    "video": 549,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/Samsung-Galaxy-A56-5G_id12470",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s24-ultra": {
+    "capacity": 5000,
+    "web": 1206,
+    "video": 498,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/galaxy-s25-ultra-review_id6862",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s25-ultra": {
+    "capacity": 5000,
+    "web": 1249,
+    "video": 534,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "oneplus-13": {
+    "capacity": 6000,
+    "web": 1294,
+    "video": 552,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/oneplus-13-review_id6717",
+    "date": "2026-12-16"
+  },
+  "google-pixel-10-pro-xl": {
+    "capacity": 5200,
+    "web": 1181,
+    "video": 600,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/google-pixel-10-pro-xl-review_id7626",
+    "date": "2026-12-16"
+  },
+  "google-pixel-9-pro-xl": {
+    "capacity": 5060,
+    "web": 1132,
+    "video": 564,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/google-pixel-9-pro-xl-review_id6346",
+    "date": "2026-12-16"
+  },
+  "google-pixel-10-pro": {
+    "capacity": 4870,
+    "web": 1255,
+    "video": 618,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/pixel-10-pro-vs-galaxy-s25_id7272",
+    "date": "2026-12-16"
+  },
+  "google-pixel-10": {
+    "capacity": 4970,
+    "web": 1260,
+    "video": 600,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/reviews/google-pixel-10-review_id7661",
+    "date": "2026-12-16"
+  },
+  "oneplus-13r": {
+    "capacity": 6000,
+    "web": 1139,
+    "video": 609,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "oneplus-15": {
+    "capacity": 7300,
+    "web": 1806,
+    "video": 757,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/news/The-OnePlus-15-just-delivered-the-best-battery-life-weve-ever-measured_id175790",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a57-5g": {
+    "capacity": 5000,
+    "web": 813,
+    "video": 532,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "nothing-phone-4a-pro": {
+    "capacity": 5080,
+    "web": 982,
+    "video": 749,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s26-ultra": {
+    "capacity": 5000,
+    "web": 1210,
+    "video": 594,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "sony-xperia-1-viii": {
+    "capacity": 5000,
+    "web": 1285,
+    "video": 458,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "oneplus-15r": {
+    "capacity": 7400,
+    "web": 1090,
+    "video": 780,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "oppo-find-x9-pro": {
+    "capacity": 7500,
+    "web": 1534,
+    "video": 810,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "xiaomi-15t": {
+    "capacity": 5500,
+    "web": 992,
+    "video": 626,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "xiaomi-15t-pro": {
+    "capacity": 5500,
+    "web": 1489,
+    "video": 772,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "sony-xperia-1-vii": {
+    "capacity": 5000,
+    "web": 1237,
+    "video": 439,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s25-edge": {
+    "capacity": 3900,
+    "web": 1000,
+    "video": 464,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-9a": {
+    "capacity": 5100,
+    "web": 1179,
+    "video": 657,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a26-5g": {
+    "capacity": 5000,
+    "web": 674,
+    "video": 559,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a36-5g": {
+    "capacity": 5000,
+    "web": 1013,
+    "video": 480,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "nothing-phone-3a-pro": {
+    "capacity": 5000,
+    "web": 973,
+    "video": 626,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-16e": {
+    "capacity": 4005,
+    "web": 1047,
+    "video": 419,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s25": {
+    "capacity": 4000,
+    "web": 1109,
+    "video": 481,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s25-plus": {
+    "capacity": 4900,
+    "web": 1144,
+    "video": 536,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "asus-zenfone-12-ultra": {
+    "capacity": 5500,
+    "web": 963,
+    "video": 587,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "asus-rog-phone-9-pro": {
+    "capacity": 5800,
+    "web": 1105,
+    "video": 761,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "oppo-find-x8-pro": {
+    "capacity": 5910,
+    "web": 1402,
+    "video": 616,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s24-fe": {
+    "capacity": 4700,
+    "web": 939,
+    "video": 483,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-16": {
+    "capacity": 3561,
+    "web": 1008,
+    "video": 450,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-16-plus": {
+    "capacity": 4674,
+    "web": 1085,
+    "video": 624,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-16-pro": {
+    "capacity": 3582,
+    "web": 995,
+    "video": 509,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-16-pro-max": {
+    "capacity": 4685,
+    "web": 1359,
+    "video": 624,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-9-pro": {
+    "capacity": 4700,
+    "web": 1020,
+    "video": 611,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-9-pro-fold": {
+    "capacity": 4650,
+    "web": 985,
+    "video": 347,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "xiaomi-14t": {
+    "capacity": 5000,
+    "web": 1083,
+    "video": 563,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "xiaomi-14t-pro": {
+    "capacity": 5000,
+    "web": 1216,
+    "video": 574,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-9": {
+    "capacity": 4700,
+    "web": 1054,
+    "video": 508,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-8a": {
+    "capacity": 4492,
+    "web": 833,
+    "video": 514,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a35-5g": {
+    "capacity": 5000,
+    "web": 880,
+    "video": 495,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a55-5g": {
+    "capacity": 5000,
+    "web": 1027,
+    "video": 495,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "asus-rog-phone-8": {
+    "capacity": 5500,
+    "web": 1105,
+    "video": 761,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a25-5g": {
+    "capacity": 5000,
+    "web": 856,
+    "video": 447,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-8": {
+    "capacity": 4575,
+    "web": 939,
+    "video": 576,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-8-pro": {
+    "capacity": 5050,
+    "web": 951,
+    "video": 632,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-15": {
+    "capacity": 3349,
+    "web": 805,
+    "video": 471,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-15-plus": {
+    "capacity": 4383,
+    "web": 981,
+    "video": 674,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-15-pro": {
+    "capacity": 3274,
+    "web": 894,
+    "video": 414,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-15-pro-max": {
+    "capacity": 4422,
+    "web": 1160,
+    "video": 585,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-fold": {
+    "capacity": 4821,
+    "web": 818,
+    "video": 442,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-7a": {
+    "capacity": 4385,
+    "web": 927,
+    "video": 547,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a54-5g": {
+    "capacity": 5000,
+    "web": 971,
+    "video": 464,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s23": {
+    "capacity": 3900,
+    "web": 921,
+    "video": 486,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-s23-plus": {
+    "capacity": 4700,
+    "web": 997,
+    "video": 495,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a33-5g": {
+    "capacity": 5000,
+    "web": 926,
+    "video": 498,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "samsung-galaxy-a53-5g": {
+    "capacity": 5000,
+    "web": 945,
+    "video": 465,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-14": {
+    "capacity": 3279,
+    "web": 923,
+    "video": 515,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-14-plus": {
+    "capacity": 4325,
+    "web": 891,
+    "video": 653,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-14-pro": {
+    "capacity": 3200,
+    "web": 978,
+    "video": 554,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-14-pro-max": {
+    "capacity": 4323,
+    "web": 1145,
+    "video": 660,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-13": {
+    "capacity": 3227,
+    "web": 823,
+    "video": 495,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-13-pro": {
+    "capacity": 3095,
+    "web": 884,
+    "video": 506,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-13-pro-max": {
+    "capacity": 4352,
+    "web": 1132,
+    "video": 623,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-13-mini": {
+    "capacity": 2406,
+    "web": 753,
+    "video": 380,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-12": {
+    "capacity": 2815,
+    "web": 753,
+    "video": 398,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-12-pro": {
+    "capacity": 2815,
+    "web": 755,
+    "video": 408,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-12-pro-max": {
+    "capacity": 3687,
+    "web": 846,
+    "video": 517,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "apple-iphone-12-mini": {
+    "capacity": 2227,
+    "web": 656,
+    "video": 310,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-6a": {
+    "capacity": 4410,
+    "web": 831,
+    "video": 531,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-7": {
+    "capacity": 4355,
+    "web": 836,
+    "video": 553,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  },
+  "google-pixel-7-pro": {
+    "capacity": 5000,
+    "web": 859,
+    "video": 579,
+    "protocol": "PhoneArena Battery Test : navigation web automatisée et vidéo en streaming, luminosité égalisée à 200 nits, Wi-Fi ; valeurs publiées par PhoneArena.",
+    "source": "PhoneArena",
+    "url": "https://www.phonearena.com/phones/benchmarks/battery",
+    "date": "2026-12-16"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "oppo-reno13-pro": [
+    {
+      "aspect": "video",
+      "text": "Les vidéos sont bien stabilisées et le passage entre les objectifs est assez fluide. La nuit, le test conseille de garder la caméra principale.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/oppo-reno-13-pro-review",
+      "date": "2025-04-15"
+    }
+  ],
+  "oneplus-nord-5": [
+    {
+      "aspect": "video",
+      "text": "Le mode de stabilisation renforcée limite la vidéo à 1080p et 30 images/s ; la caméra ultra grand-angle est aussi limitée à 1080p.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/oneplus-nord-5-review-8838450",
+      "date": "2025-07-08"
+    }
+  ],
+  "oneplus-13r": [
+    {
+      "aspect": "video",
+      "text": "La vidéo 4K de jour est détaillée, mais les couleurs sont un peu renforcées. La nuit, l’image perd du détail ; la stabilisation peut trembler en courant ou en tournant.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/oneplus-13r-review-7443274",
+      "date": "2025-01-10"
+    }
+  ],
+  "poco-x7-pro": [
+    {
+      "aspect": "color",
+      "text": "L’ultra grand-angle donne souvent des couleurs différentes de la caméra principale.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/xiaomi-poco-x7-pro/",
+      "date": "2025-02-12"
+    },
+    {
+      "aspect": "video",
+      "text": "La caméra principale filme en 4K à 60 images/s. Le soir, le mode Nuit donne de meilleurs résultats si le téléphone reste immobile.",
+      "source": "WIRED",
+      "url": "https://www.wired.com/review/xiaomi-poco-x7-pro/",
+      "date": "2025-02-12"
+    }
+  ],
+  "xiaomi-14t-pro": [
+    {
+      "aspect": "video",
+      "text": "La vidéo est bien stabilisée, mais les couleurs peuvent paraître fades en plein jour et l’image perd du détail en intérieur ou la nuit.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/xiaomi-14t-pro-camera-test/",
+      "date": "2024-09-30"
+    }
+  ],
+  "oppo-find-x8-pro": [
+    {
+      "aspect": "video",
+      "text": "En zoom vidéo, le détail baisse nettement au téléobjectif, sauf avec le téléobjectif le plus long en pleine lumière.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/oppo-find-x8-pro-camera-test/",
+      "date": "2025-02-10"
+    }
+  ]
+}

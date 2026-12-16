@@ -1,0 +1,286 @@
+{
+  "nothing-phone-3a-pro": [
+    {
+      "aspect": "color",
+      "text": "Selon l’objectif choisi, une même scène peut paraître plus chaude ou plus froide.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/cameras/nothing-phone-3a-pro-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "nothing-phone-3": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs changent parfois nettement entre l’objectif principal et les autres.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/nothing-phone-3-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "text": "Les couleurs sont vives et la stabilisation atténue assez bien les secousses.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/nothing-phone-3-review_id7482",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "nothing-phone-4a-pro": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent assez proches. Sur un ciel bleu, le changement de teinte peut se voir.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/nothing-phone-4a-pro-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "nothing-phone-3a": [
+    {
+      "aspect": "color",
+      "text": "Les trois objectifs ne donnent pas toujours les mêmes couleurs, même sur une scène identique.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/nothing-phone-3a-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "motorola-edge-60-pro": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs changent en passant de l’objectif principal à l’ultra grand-angle.",
+      "source": "GadgetByte",
+      "url": "https://www.gadgetbytenepal.com/moto-edge-60-pro-review/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "text": "Quand tu marches en filmant, les secousses restent très visibles.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/motorola-edge-60-pro-review_id7281",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "motorola-edge-60-fusion": [
+    {
+      "aspect": "color",
+      "text": "Quand tu élargis le cadre, les couleurs peuvent changer.",
+      "source": "Smartprix",
+      "url": "https://www.smartprix.com/bytes/motorola-edge-60-fusion-review-as-good-as-its-predecessor/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "text": "Le téléphone gère bien les scènes où se côtoient ombre et forte lumière.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/motorola-edge-60-fusion-review_id7162",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "honor-magic-v5": [
+    {
+      "aspect": "color",
+      "text": "Le passage d’un objectif à l’autre peut modifier les couleurs et la teinte des blancs.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/honor-magic-v5-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "text": "La stabilisation rend les vidéos fluides, même quand tu utilises le téléobjectif.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/honor-magic-v5-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "honor-400": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent proches quand tu changes d’objectif.",
+      "source": "Absolute Geeks",
+      "url": "https://www.absolutegeeks.com/reviews/honor-400-review-midrange-might-with-a-side-of-ai-sorcery/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "text": "Les détails sont bons, mais la luminosité de la vidéo peut varier et les couleurs paraissent parfois peu naturelles.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/honor-400-5g-review_id7353",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "motorola-edge-50-fusion": [
+    {
+      "aspect": "video",
+      "text": "L’image reste stable si tu filmes sur place. Si tu bouges beaucoup, les secousses se voient.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/motorola-edge-50-fusion-review_id6331",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "motorola-edge-70": [
+    {
+      "aspect": "video",
+      "text": "Même les petits mouvements de la main peuvent faire trembler la vidéo.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/motorola-edge-70-review_id7843",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "honor-magic8-pro": [
+    {
+      "aspect": "video",
+      "text": "Malgré ses nombreux modes, le rendu varie d’une séquence à l’autre.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/honor-magic-8-pro-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "honor-600-pro": [
+    {
+      "aspect": "video",
+      "text": "Les mouvements restent fluides dans les séquences tournées en 4K à 60 images par seconde.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/honor-phones/honor-600-pro-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-s24-ultra": [
+    {
+      "aspect": "color",
+      "source": "Android Authority",
+      "text": "Les couleurs restent proches quand tu passes de la caméra principale à l’ultra grand-angle.",
+      "url": "https://www.androidauthority.com/galaxy-s24-ultra-camera-vs-3410311/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-s23-ultra": [
+    {
+      "aspect": "color",
+      "source": "Moneycontrol",
+      "text": "Les couleurs changent peu quand tu élargis le cadre. Les détails sont plus doux sur les bords.",
+      "url": "https://www.moneycontrol.com/news/technology/samsung-galaxy-s23-ultra-review-the-smartphone-that-truly-deserves-the-ultra-label-10175211.html",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-a55-5g": [
+    {
+      "aspect": "color",
+      "source": "Digital Citizen",
+      "text": "La teinte change légèrement entre la caméra principale et l’ultra grand-angle.",
+      "url": "https://www.digitalcitizen.life/samsung-galaxy-a55-review/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    },
+    {
+      "aspect": "video",
+      "source": "PhoneArena",
+      "text": "La caméra principale donne une image nette et limite bien les secousses.",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-a55-5g-review_id6162",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-a36-5g": [
+    {
+      "aspect": "color",
+      "source": "PC-Tablet",
+      "text": "Les couleurs peuvent changer un peu quand tu passes à l’ultra grand-angle.",
+      "url": "https://pc-tablet.com/samsung-galaxy-a36-full-review-display-camera-battery-tested/63225/",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-s24-fe": [
+    {
+      "aspect": "video",
+      "source": "PhoneArena",
+      "text": "La stabilisation semble mieux absorber les mouvements que sur le S23 FE.",
+      "url": "https://www.phonearena.com/reviews/galaxy-s24-fe-vs-galaxy-s23-fe_id6673",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-z-flip6": [
+    {
+      "aspect": "video",
+      "source": "PhoneArena",
+      "text": "Dans ce face-à-face, la vidéo tremble moins que sur le Razr de 2024.",
+      "url": "https://www.phonearena.com/reviews/Samsung-Galaxy-Z-Flip-6-vs-Motorola-Razr-2024-flipping-pancakes_id6397",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-z-flip7": [
+    {
+      "aspect": "video",
+      "source": "PhoneArena",
+      "text": "Même en plein jour, tu peux voir du grain dans les vidéos.",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-z-flip-7-review_id7536",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "samsung-galaxy-z-fold7": [
+    {
+      "aspect": "video",
+      "source": "Digital Camera World",
+      "text": "En 4K à 60 images par seconde, les vidéos restent nettes et bien stabilisées.",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/samsung-galaxy-z-fold-7-review",
+      "date": "2026-12-16",
+      "dateKind": "consultation"
+    }
+  ],
+  "apple-iphone-14-pro": [
+    {
+      "aspect": "color",
+      "text": "Sur la mire de test, les couleurs sont plus pâles en ultra grand-angle qu’avec l’objectif principal.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Apple-iPhone-14-Pro-review-The-Apple-smartphone-is-ready-for-the-island.659550.0.html",
+      "date": "2026-12-16"
+    }
+  ],
+  "google-pixel-8-pro": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs des autres objectifs restent très proches de celles de la caméra principale.",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/google-pixel-8-pro-review-3374117/",
+      "date": "2026-12-16"
+    }
+  ],
+  "google-pixel-7-pro": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent fidèles d’un objectif à l’autre, même si l’ultra grand-angle est moins performant.",
+      "source": "9to5Google",
+      "url": "https://9to5google.com/2023/04/14/google-pixel-7-pro-long-term-review/",
+      "date": "2026-12-16"
+    }
+  ],
+  "oneplus-13r": [
+    {
+      "aspect": "color",
+      "text": "Le rendu des couleurs est proche entre la caméra principale et l’ultra grand-angle.",
+      "source": "Beebom",
+      "url": "https://beebom.com/oneplus-13r-review/",
+      "date": "2026-12-16"
+    }
+  ]
+}

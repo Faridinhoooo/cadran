@@ -10,10 +10,10 @@ const metrics=[
  ["charge_w","Puissance de charge","W","Puissance réduite","Puissance supérieure"]
 ];
 const fmt=(n:number)=>n.toLocaleString("fr-FR",{maximumFractionDigits:2});
-export function Upgrade({phones}:{phones:Phone[]}){
- const [reverse,flip]=useState(false);
+export function Upgrade({phones,change}:{phones:Phone[];change:boolean}){
+
  const [focus,choose]=useState("weight_g");
- const [a,b]=reverse?[phones[1],phones[0]]:phones;
+ const [a,b]=phones;
  const rows=metrics.flatMap(([key,label,unit,less,more])=>{
   const before=a.data[key],after=b.data[key];
   if(!before||!after)return [];
@@ -23,8 +23,8 @@ export function Upgrade({phones}:{phones:Phone[]}){
  if(!rows.length)return null;
  const r=rows.find(x=>x.key===focus)??rows[0];
  return <section className="upgrade" aria-label="Diagnostic de changement">
-  <div className="up-top"><h2 className="display">Ça vaut le coup de changer ?</h2><button onClick={()=>flip(!reverse)} aria-label="Inverser les deux modèles">⇄ Inverser</button></div>
-  <div className="up-pair"><p><small>Ton téléphone</small>{a.name}</p><span aria-hidden>→</span><p><small>Modèle envisagé</small>{b.name}</p></div>
+  <div className="up-top"><h2 className="display">Écarts chiffrés</h2></div>
+  <div className="up-pair"><p><small>{change?"Ton téléphone":"Modèle 1"}</small>{a.name}</p><span aria-hidden>→</span><p><small>{change?"Modèle envisagé":"Modèle 2"}</small>{b.name}</p></div>
   <div className="up-tabs" role="group" aria-label="Ta priorité">{rows.map(x=><button key={x.key} aria-pressed={x.key===r.key} onClick={()=>choose(x.key)}>{x.label}</button>)}</div>
   <div className="up-read" aria-live="polite">
     <div><small>{r.label}</small><strong>{r.d===0?"Identique":(r.d>0?"+":"−")+fmt(Math.abs(r.d))+" "+r.unit}</strong>

@@ -1,13 +1,15 @@
-import {Upgrade} from "./Upgrade";
+import { evidence } from "@/lib/duelEvidence";
+import { Duel } from "./Duel";
+import { auditFor, pressReviewsFor } from "@/lib/queries";
 import {CurrentPhone} from "@/components/StudioControls";
 import {allModels} from "@/lib/queries";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, displaySupportFor } from "@/lib/queries";
-import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, isFresh, offerTotal, type Priority } from "@/lib/engine";
+import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, isFresh, offerTotal } from "@/lib/engine";
 import { parseAnswers, toParams } from "@/lib/answers";
 import { priceStatus, priceText } from "@/lib/price";
-import { NR, euros, releaseLabel, specText, storageLabel } from "@/lib/format";
+import { NR, euros, releaseLabel, storageLabel } from "@/lib/format";
 import { securityDeadline, securityHeadline, upgradesDeadline } from "@/lib/support";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
@@ -16,19 +18,7 @@ import { Radar, type RadarAxis } from "@/components/Radar";
 import { DiffTable, type DiffRow } from "@/components/DiffTable";
 
 
-const KEYS: [string, string, string][] = [
-  ["Écran", "screen_in", "Diagonale"], ["Écran", "screen_tech", "Technologie"], ["Écran", "resolution", "Résolution"], ["Écran", "refresh_hz", "Fréquence"], ["Écran", "ppi", "Densité de pixels"], ["Écran", "peak_nits", "Luminosité max."],
-  ["Format", "height_mm", "Hauteur"], ["Format", "width_mm", "Largeur"], ["Format", "thickness_mm", "Épaisseur"], ["Format", "weight_g", "Poids"],
-  ["Performances", "chip", "Processeur"], ["Performances", "gpu", "Puce graphique"], ["Performances", "ram_gb", "RAM"], ["Performances", "storage_ufs", "Stockage (type)"], ["Performances", "expandable", "Extension microSD"],
-  ["Photo et vidéo", "cameras", "Appareils photo"], ["Photo et vidéo", "ois", "Stabilisation optique"], ["Photo et vidéo", "optical_zoom", "Zoom optique"], ["Photo et vidéo", "video", "Vidéo"],
-  ["Batterie", "battery_mah", "Capacité"], ["Batterie", "charge_w", "Charge filaire"], ["Batterie", "wireless", "Sans fil"], ["Batterie", "wireless_w", "Sans fil (puissance)"],
-  ["Connectivité", "five_g", "5G"], ["Connectivité", "esim", "eSIM"], ["Connectivité", "nfc", "NFC"], ["Connectivité", "ip", "Indice de protection"],
-];
-
-/** Groupe de lignes affiché juste après le prix, selon la priorité principale. */
-const PRIORITY_GROUP: Partial<Record<Priority, string>> = {
-  photo: "Photo et vidéo", longevite: "Suivi logiciel", jeux: "Performances", une_main: "Format", autonomie: "Batterie",
-};
+import { comparisonSpecs, networkValue } from "@/lib/comparisonSpecs";
 
 /** Couleur de chaque modèle comparé (en-tête, radar, tableau). */
 export const COMPARE_COLORS = ["#aa01ff", "#4f8cff", "#ff5fd2"];
@@ -38,7 +28,7 @@ const toNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v 
 const AXES: { key: string; up: boolean; label: string; fmt: (v: number) => string; best: string }[] = [
   { key: "chip_score", up: true, label: "Puissance", fmt: (v) => `indice ${v}/100`, best: "Processeur le plus puissant" },
   { key: "battery_mah", up: true, label: "Batterie", fmt: (v) => `${v.toLocaleString("fr-FR")} mAh`, best: "Plus grande batterie" },
-  { key: "charge_w", up: true, label: "Charge", fmt: (v) => `${v} W`, best: "Charge filaire la plus rapide" },
+  { key: "charge_w", up: true, label: "Charge", fmt: (v) => `${v} W`, best: "Puissance de charge maximale la plus élevée" },
   { key: "refresh_hz", up: true, label: "Fluidité écran", fmt: (v) => `${v} Hz`, best: "Écran le plus fluide" },
   { key: "ram_gb", up: true, label: "Mémoire", fmt: (v) => `${v} Go de RAM`, best: "Plus de mémoire vive" },
   { key: "weight_g", up: false, label: "Légèreté", fmt: (v) => `${v} g`, best: "Le plus léger" },
@@ -72,7 +62,8 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     // Offre de référence : celle de l'état recommandé, sinon la moins chère des deux.
     const ref = cond === "neuf" ? neuf : cond === "reconditionne" ? reco
       : [neuf, reco].filter((o): o is NonNullable<typeof o> => !!o).sort((x, y) => priceStatus(x).amount - priceStatus(y).amount)[0] ?? null;
-    return { m, configs, sel, cond, specs: specMap(specsFor(id)), support: displaySupportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref };
+    const fields = specsFor(id);
+    return { m, configs, sel, cond, specs: specMap(fields), measured: specMap(fields,"mesure"), support: displaySupportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref };
   }).filter((x): x is NonNullable<typeof x> => !!x);
 
   const context = answers ? toParams(answers).toString() : "";
@@ -95,13 +86,12 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   const key = (it: (typeof items)[number], go?: number) => [it.m.id, go ?? it.sel?.storage_gb, it.cond].filter((x) => x !== undefined && x !== null).join(":");
   const param = (override: { id: string; go: number }) =>
     items.map((it) => (it.m.id === override.id ? key(it, override.go) : key(it))).join(",");
-  const href = (q: string) => `/comparer?ids=${q}${context ? `&${context}` : ""}`;
+  const href = (q: string) => `/comparer?ids=${q}${typeof sp.current==="string" ? "&current="+encodeURIComponent(sp.current) : ""}${context ? `&${context}` : ""}`;
   const ficheHref = (it: (typeof items)[number]) =>
     `/telephone/${it.m.id}?${new URLSearchParams({ ...(it.sel ? { go: String(it.sel.storage_gb) } : {}), ...(it.cond ? { etat: it.cond } : {}) })}`;
   const budget = answers?.budget ?? null;
 
   const priceRows: DiffRow[] = [
-    { group: "Prix", label: "Capacité", values: items.map((i) => (i.sel ? storageLabel(i.sel.storage_gb) : NR)) },
     ...(answers ? [{ group: "Prix", label: `Offre recommandée (budget ${euros(answers.budget)})`, values: items.map((i) => (i.ref ? `${priceText(i.ref, budget)} · ${CONDITION_LABELS[i.ref.condition]} · ${i.ref.seller}` : "Aucune offre récente")) }] : []),
     { group: "Prix", label: "Neuf", values: items.map((i) => (i.neuf ? `${priceText(i.neuf)} · ${i.neuf.seller}` : "Aucune offre récente")) },
     { group: "Prix", label: "Reconditionné", values: items.map((i) => (i.reco ? `${priceText(i.reco)} · ${i.reco.seller}` : "Aucune offre récente")) },
@@ -115,15 +105,13 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     { group: "Suivi logiciel", label: "Sortie", values: items.map((i) => { const r = releaseLabel(i.m); return r.note ? `${r.date} (mondiale)` : r.date; }) },
     { group: "Suivi logiciel", label: "Origine de la marque", values: items.map((i) => i.brand?.origin_country ?? NR) },
   ];
-  const specRows: DiffRow[] = KEYS.map(([group, k, label]) => ({
-    group, label,
-    values: items.map((i) => (k === "ram_gb" && i.sel?.ram_gb ? specText(k, i.sel.ram_gb)
-      : k === "ip" && i.specs.ip == null && i.specs.ip_aucun === true ? "Aucun indice IP déclaré" : specText(k, i.specs[k]))),
-  }));
-  // Prix d'abord, puis les lignes liées à la priorité (photo avant processeur, suivi en tête pour la longévité…).
-  const focus = answers ? PRIORITY_GROUP[answers.priorities[0]] : undefined;
-  const all = [...priceRows, ...followRows, ...specRows];
-  const rows = focus ? [...priceRows, ...all.filter((r) => r.group === focus), ...all.filter((r) => r.group !== "Prix" && r.group !== focus)] : all;
+  const specRows = comparisonSpecs(items.map(i=>({
+    ...i.specs,
+    five_g:networkValue(i.specs.five_g, i.specs.five_g==null ? auditFor(i.m.id) : undefined),
+    ram_gb:i.sel?.ram_gb ?? i.specs.ram_gb,
+    storage:i.sel?.storage_gb ? [i.sel.storage_gb] : i.configs.map(c=>c.storage_gb),
+  })));
+  const rows = [...specRows, ...followRows, ...priceRows];
 
   // Valeurs numériques connues de chaque modèle, pour le radar, les points forts et les meilleures valeurs du tableau.
   const valueOf = (i: (typeof items)[number], key: string) => key === "ram_gb" ? toNum(i.sel?.ram_gb) ?? toNum(i.specs.ram_gb) : toNum(i.specs[key]);
@@ -144,7 +132,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   });
   const directed: Record<string, boolean> = Object.fromEntries(AXES.filter((a) => a.key !== "chip_score").map((a) => [a.key, a.up]));
   for (const r of specRows) {
-    const ax = KEYS.find(([g, , l]) => g === r.group && l === r.label)?.[1];
+    const ax = r.key;
     if (ax && ax in directed) r.win = winners(items.map((i) => valueOf(i, ax)), directed[ax]);
   }
   for (const r of priceRows) {
@@ -166,7 +154,15 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           Tes {items.length} choix dans l&apos;ordre du classement · budget {euros(answers.budget)} · priorité : {PRIORITY_LABELS[answers.priorities[0]]}.
         </p>
       )}
-      {items.length===2 && items[0].m.id!==items[1].m.id && <Upgrade key={names.join("|")} phones={items.map(i=>({name:i.m.name,id:i.m.id,data:{...Object.fromEntries(["weight_g","refresh_hz","screen_in","width_mm","charge_w"].map(k=>[k,valueOf(i,k)])),storage:i.sel?.storage_gb??null}}))}/>}
+      <a href="#caracteristiques" className="inline-block underline mt-3">Aller aux caractéristiques ↓</a>
+      <Duel priority={answers?.priorities[0] ?? "general"} current={typeof sp.current==="string" ? sp.current : ""}
+        phones={items.map(i=>({
+          id:i.m.id, name:i.m.name, evidence:evidence(i.m.id,i.specs.battery_mah), visual:cardVisual(i.thumb,i.m.form_factor,i.m.brand_id,i.m.id),
+          specs:{...i.specs, autonomy_h:i.measured.autonomy_h}, reviews:pressReviewsFor(i.m.id),
+          months:securityDeadline(i.support,today).monthsLeft, storage:i.sel?.storage_gb ?? null,
+          price:i.ref ? offerTotal(i.ref) : null, condition:i.ref?.condition ?? null,
+          href:ficheHref(i)
+        }))}/>
             <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
         {items.map((i, n) => [
           n === 1 && items.length === 2 && (
@@ -176,9 +172,9 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           ),
           <li key={i.m.id} className="relative bg-panel rounded-3xl border border-line p-5 grid gap-4 content-start text-center overflow-hidden">
             <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: COMPARE_COLORS[n] }} />
-            <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="compare-art" data-brand={i.m.brand_id}>
+            {items.length===3 && <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="compare-art" data-brand={i.m.brand_id}>
               <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage showcase eager className="w-full h-full" />
-            </Link>
+            </Link>}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
@@ -194,7 +190,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
                 ))}
               </div>
             )}
-            {strengths[n].length > 0 && (
+            {items.length===3 && strengths[n].length > 0 && (
               <ul className="grid gap-1.5 text-sm text-left rounded-2xl bg-panel-2 p-3" aria-label={`Points forts du ${i.m.name}`}>
                 {strengths[n].map((t) => (
                   <li key={t} className="flex gap-2 items-start">
@@ -216,6 +212,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         ])}
       </ol>
       <p className="compare-note">Quand la photo du modèle manque, un visuel générique prend sa place. Les coloris peuvent varier.</p>
+      <div className="mt-8" id="caracteristiques" style={{scrollMarginTop:90}}><DiffTable names={names} rows={rows} colors={COMPARE_COLORS} /></div>
       {sizes.every(m=>m.h && m.w) && (
         <section className="pj-sizes mt-8 bg-panel rounded-3xl border border-line p-5 sm:p-8">
          <h2 className="display text-2xl sm:text-3xl">Les formats côte à côte</h2>
@@ -247,9 +244,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           <Radar axes={radar} names={names} colors={COMPARE_COLORS} />
         </section>
       )}
-      <div className="mt-8">
-        <DiffTable names={names} rows={rows} colors={COMPARE_COLORS} />
-      </div>
+
       <p className="text-xs text-muted mt-3">
         Caractéristiques annoncées par les fabricants. Prix pour la capacité choisie, offres relevées il y a moins de {OFFER_MAX_AGE_DAYS} jours.
         Une valeur « Information non vérifiée » n&apos;est jamais comptée comme un avantage.

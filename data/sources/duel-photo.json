@@ -1,0 +1,75 @@
+{
+  "xiaomi-17-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Son grand capteur principal de type 1 pouce peut capter davantage de lumière à ouverture et exposition égales. L’essai relève des photos de nuit détaillées, même avec des éclairages intenses.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/xiaomi-17-ultra-review",
+      "date": "2026-02-28"
+    },
+    {
+      "aspect": "video",
+      "text": "Quand tu zoomes en filmant, le passage entre les objectifs reste très fluide. La stabilisation est efficace.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17-ultra-review",
+      "date": "2026-04-24"
+    }
+  ],
+  "oppo-find-x9-ultra": [
+    {
+      "aspect": "photo",
+      "text": "En basse lumière, le test relève de bons résultats sur les quatre caméras ; le mode Nuit améliore surtout la netteté des sujets en mouvement.",
+      "source": "Amateur Photographer",
+      "url": "https://amateurphotographer.com/review/oppo-find-x9-ultra-review/",
+      "date": "2026-05-14"
+    },
+    {
+      "aspect": "video",
+      "text": "Un petit saut reste visible quand tu changes d’objectif en zoomant. Pour un mouvement plus doux, touche directement les niveaux de zoom prédéfinis.",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/oppo-find-x9-ultra-review-3661474/",
+      "date": "2026-05-21"
+    }
+  ],
+  "vivo-x300-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Les photos de nuit conservent beaucoup de détails et évitent souvent la pose longue ; le traitement peut toutefois accentuer les contours et éclaircir excessivement les ombres.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/vivo-x300-ultra-review",
+      "date": "2026-06-02"
+    },
+    {
+      "aspect": "video",
+      "text": "Les vidéos sont nettes et bien stabilisées. Les commandes manuelles permettent d’ajuster le rendu.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/vivo-x300-ultra-review",
+      "date": "2026-06-02"
+    }
+  ],
+  "xiaomi-18-pro": [
+    {
+      "aspect": "photo",
+      "text": "En photo de nuit, le rendu des couleurs reste cohérent et les détails sont généralement nets, avec un léger flou possible dans les zones les plus sombres.",
+      "source": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/technology/phones/xiaomi-18-pro-review",
+      "date": "2026-11-23"
+    }
+  ],
+  "xiaomi-18-pro-max": [
+    {
+      "aspect": "photo",
+      "text": "L’ultra grand-angle perd en qualité quand la lumière baisse.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review",
+      "date": "2026-11-17"
+    },
+    {
+      "aspect": "video",
+      "text": "La stabilisation et les micros donnent de bons résultats. Pour ralentir une scène en 4K à 120 images par seconde, utilise le capteur principal ou le téléobjectif.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review",
+      "date": "2026-11-17"
+    }
+  ]
+}

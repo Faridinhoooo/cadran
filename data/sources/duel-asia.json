@@ -1,0 +1,84 @@
+{
+  "xiaomi-15-ultra": [
+    {
+      "aspect": "photo",
+      "text": "Le passage entre les objectifs est fluide. L’ultra grand-angle donne de belles couleurs, mais perd du détail et prend du bruit quand la lumière baisse.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/xiaomi-15-ultra-camera-test/",
+      "date": "2025-03-03"
+    },
+    {
+      "aspect": "video",
+      "text": "En vidéo, les couleurs sont justes en pleine lumière. La stabilisation est moins efficace que chez certains concurrents.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/xiaomi-15-ultra-camera-test/",
+      "date": "2025-03-03"
+    }
+  ],
+  "oppo-find-x9-pro": [
+    {
+      "aspect": "photo",
+      "text": "Les couleurs restent cohérentes d’un objectif à l’autre, sauf parfois sous une lumière difficile. Le test trouve aussi les couleurs nocturnes assez fidèles.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/oppo-find-x9-pro-review",
+      "date": "2025-11-10"
+    },
+    {
+      "aspect": "photo",
+      "text": "Le test DXOMARK relève une exposition et des couleurs assez régulières, de l’ultra grand-angle au téléobjectif.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/oppo-find-x9-pro-camera-test/",
+      "date": "2026-01-15"
+    }
+  ],
+  "honor-magic7-pro": [
+    {
+      "aspect": "photo",
+      "text": "En Europe, le test mesure des couleurs naturelles en laboratoire. Les photos restent bonnes en faible lumière.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Honor-Magic7-Pro-review-A-powerful-camera-smartphone-with-lots-of-features.948829.0.html",
+      "date": "2025-01-17"
+    }
+  ],
+  "realme-gt-7-pro": [
+    {
+      "aspect": "photo",
+      "text": "La caméra principale garde de bons détails la nuit. L’ultra grand-angle est flou en faible lumière et manque de détails ; le zoom 2× devient lui aussi bien moins bon la nuit.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-7-pro-review-7110716",
+      "date": "2024-11-27"
+    },
+    {
+      "aspect": "video",
+      "text": "La stabilisation est bonne, avec quelques petits scintillements. En basse lumière, le 4K/60 donne le meilleur résultat selon le test ; l’ultra grand-angle ne filme pas en 4K.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-7-pro-review-7110716",
+      "date": "2024-11-27"
+    }
+  ],
+  "poco-f7-pro": [
+    {
+      "aspect": "photo",
+      "text": "En faible lumière, le mode Nuit améliore l’exposition et la balance des blancs. L’ultra grand-angle manque de détails et son contraste ne correspond pas toujours à celui de la caméra principale.",
+      "source": "HardwareZone",
+      "url": "https://www.hardwarezone.com.sg/mobile/smartphones/review-poco-f7-pro-phone-singapore-display-design-camera-benchmarks-battery-life-price",
+      "date": "2025-04-24"
+    }
+  ],
+  "redmi-note-14-pro-plus-5g": [
+    {
+      "aspect": "photo",
+      "text": "Le test relève des couleurs naturelles surtout dehors et une bonne exposition. En basse lumière, la balance des blancs peut tirer vers une teinte colorée.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/xiaomi-redmi-note-14-pro-plus-5g-camera-test/",
+      "date": "2025-01-22"
+    },
+    {
+      "aspect": "video",
+      "text": "En mouvement, l’autofocus peut hésiter et la stabilisation laisser des secousses visibles. Le test note aussi du bruit vidéo en intérieur et la nuit.",
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/xiaomi-redmi-note-14-pro-plus-5g-camera-test/",
+      "date": "2025-01-22"
+    }
+  ]
+}
