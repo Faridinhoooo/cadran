@@ -48,17 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-secondary">
           Aller au contenu
         </a>
-        <svg width="0" height="0" aria-hidden style={{position:"absolute"}}>
-          <defs>
-            <filter id="pj-matte" colorInterpolationFilters="sRGB">
-              <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -10 -10 -10 0 29.8" />
-              <feMorphology operator="dilate" radius="1" />
-              <feMorphology operator="erode" radius="2" />
-              <feGaussianBlur stdDeviation="0.45" result="silhouette" />
-              <feComposite in="SourceGraphic" in2="silhouette" operator="in" />
-            </filter>
-          </defs>
-        </svg>
         <header className="bg-page/95 backdrop-blur-xl sticky top-0 z-40">
           <div className="pj-header mx-auto max-w-7xl px-4 sm:px-6 flex items-center gap-x-1 sm:gap-x-3 xl:gap-x-6 h-14 sm:h-16">
             <Link href="/" aria-label="PICKJUST, accueil" className="shrink-0">

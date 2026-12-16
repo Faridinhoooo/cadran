@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "À propos", description: "Mission, m
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="À propos de PickJust" updated="3 décembre 2026">
+    <LegalPage title="À propos de PickJust" updated="16 décembre 2026">
       <section>
         <h2>Notre mission</h2>
         <p>
@@ -39,7 +39,8 @@ export default function Page() {
           applique les mêmes règles publiques à tous les modèles.{" "}
           {c.affiliate
             ? "Certains liens vers les vendeurs sont des liens d'affiliation, signalés comme tels : PickJust peut percevoir une commission si tu achètes après avoir cliqué, sans surcoût pour toi. Ces commissions n'influencent ni le classement, ni les avis, ni les alternatives proposées."
-            : "PickJust ne perçoit aujourd'hui aucune commission et n'affiche aucune publicité : les liens vers les vendeurs sont neutres."}
+            : "Les liens vers les vendeurs de smartphones ne rapportent actuellement aucune commission à PickJust."}{" "}
+          Pour les eSIM de voyage, PickJust peut recevoir une commission si tu passes par un lien partenaire ou utilises le code PICKJUST chez Simbye. Cela ne change pas le classement.
         </p>
       </section>
       <section>

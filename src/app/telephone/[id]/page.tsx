@@ -471,10 +471,10 @@ export default async function Page({ params, searchParams }: Params) {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-28">
       {jsonLd}
       {crumbs}
-      <div className="grid lg:grid-cols-[minmax(0,492px)_1fr] gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,492px)_minmax(0,1fr)] [&>*]:min-w-0 gap-8 lg:gap-12 items-start">
         <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} brandId={m.brand_id} seed={m.id} /><CurrentPhone target={m.id} options={allModels().map(({id,name})=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,"fr"))}/></div>
         <div>
-          <p className="eyebrow">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
+          <p className="text-sm font-medium text-muted">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
           <h1 className="display text-4xl sm:text-6xl mt-2">{m.name}</h1>
           <p className="mt-3 text-lg text-muted max-w-xl">{lead}</p>
           {configs.length > 1 && (
@@ -509,7 +509,7 @@ export default async function Page({ params, searchParams }: Params) {
             <p className="mt-4 rounded-2xl border border-line bg-panel p-4 text-sm"><span className="font-semibold">Modèle d&apos;importation.</span> Pas vendu officiellement par la marque en France : vérifie la version globale ou européenne, la garantie et le service après-vente.</p>
           )}
           <p className="text-xs text-muted mt-4">
-            {affiliate ? "Certains liens vers les vendeurs sont affiliés, sans effet sur le classement ni sur le prix payé." : "Classement et prix indépendants : PickJust ne touche aucune commission."}{" "}
+            {affiliate ? "Certains liens vers les vendeurs sont affiliés, sans effet sur le classement ni sur le prix payé." : "Classement et prix indépendants : PickJust ne touche aucune commission sur ces offres de smartphones."}{" "}
             <Link href="/classement" className="underline">Comment nous classons</Link>
           </p>
         </div>

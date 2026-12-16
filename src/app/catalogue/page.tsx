@@ -99,7 +99,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         <h1 className="display text-3xl sm:text-5xl">{brand ? brand.name : "Catalogue"}{serie ? <span className="text-muted"> · {serie.label}</span> : null}</h1>
         <p className="text-sm text-muted" aria-live="polite">{list.length} modèle{list.length > 1 ? "s" : ""}{q && <> pour « {q} »</>}</p>
       </div>
-      <Favorites /><p className="hidden sm:block text-sm text-muted mt-1 max-w-3xl">Smartphones vendus en France, encore suivis au moins 24 mois par des correctifs de sécurité démontrés. Un prix n&apos;apparaît que s&apos;il est fiable (en vente, en stock, relevé il y a moins de {OFFER_MAX_AGE_DAYS} jours, capacité précise).</p>
+      <Favorites /><p className="hidden sm:block text-sm text-muted mt-1 max-w-3xl">Ces modèles vendus en France bénéficient encore d’au moins deux ans de mises à jour de sécurité. Les prix affichés correspondent à des offres en stock vérifiées il y a moins de {OFFER_MAX_AGE_DAYS} jours pour la capacité indiquée.</p>
 
       {/* Recherche rapide et filtres : une seule ligne défilante sur mobile. */}
       <form key={JSON.stringify(sp)} action="/catalogue" method="get" role="search" className="mt-4 bg-panel rounded-2xl p-2.5 grid gap-2">
@@ -171,7 +171,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         {/* Menu sur ordinateur : marques puis gammes de la marque choisie, fixe pendant le défilement. */}
         <aside className="hidden lg:flex flex-col gap-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar text-sm">
           <nav aria-label="Marques" className="bg-panel/70 border border-line rounded-2xl p-2">
-            <h2 className="px-2.5 pt-1.5 pb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Marques</h2>
+            <h2 className="px-2.5 pt-1.5 pb-2 text-sm font-semibold text-muted">Marques</h2>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-0.5">
               <li><Link scroll={false} href={href({ marque: undefined, gamme: undefined })} aria-current={!sp.marque ? "true" : undefined} className={side(!sp.marque)}>
                 <Mono label="★" on={!sp.marque} /><span className="flex-1 min-w-0 truncate">Toutes</span>{filteredTotal>0 && <Count n={filteredTotal} on={!sp.marque} />}<Chevron />
@@ -238,7 +238,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             );
             if (!byRange) return grid(groups.flatMap((g) => g.gens.flatMap((x) => x.items)));
             return groups.map((g, gi) => (
-              <details key={g.key} open className="group/sec mb-3 border border-line rounded-2xl bg-panel/40 open:bg-transparent" id={g.famId ? `gamme-${g.famId}` : undefined}>
+              <details key={g.key} open className="group/sec mb-5 border-t border-line" id={g.famId ? `gamme-${g.famId}` : undefined}>
                 <summary className="list-none cursor-pointer select-none flex items-center justify-between gap-3 px-3 py-2.5 min-h-[44px] [&::-webkit-details-marker]:hidden">
                   <h2 id={`g-${gi}`} className="font-extrabold text-base sm:text-lg tracking-tight">
                     {(!sp.marque || g.brand !== brand?.name) && !startsWithBrand(g.family, g.brand) ? <span className="text-muted font-semibold">{g.brand} · </span> : null}{g.family}
@@ -310,16 +310,16 @@ function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSumma
         <div data-fly className={`w-[92px] h-[124px] ${visual.type === "photo" ? "rounded-xl overflow-hidden" : ""}`}>
           <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare eager={eager} />
         </div>
-        {score !== null && <ScoreRing value={score} />}
+        {score !== null && <span className="block text-center text-xs text-muted mt-1">Puissance <strong className="text-text tabular-nums">{score}/100</strong></span>}
       </div>
       <div className="min-w-0 flex-1 flex flex-col gap-1 pb-8">
         {/* Dans une section de gamme, marque et gamme sont déjà dans l'en-tête : pas de surtitre. */}
         {!inRange && (
-          <p className="text-[11px] text-text/65 uppercase tracking-wider font-semibold truncate pr-10">
+          <p className="text-xs text-muted font-semibold truncate pr-10">
             {fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : `${m.brand_name} · ${fam.label}`) : m.brand_name}
           </p>
         )}
-        <h4 className="font-extrabold text-[15px] leading-tight -mt-0.5 pr-9">
+        <h4 className="font-semibold text-base leading-tight -mt-0.5 pr-9">
           <Link href={`/telephone/${m.id}`} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
         </h4>
         <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 pr-10 ${SUB}`}>
@@ -332,7 +332,7 @@ function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSumma
           <ul className="flex flex-wrap gap-1.5 mt-0.5">
             {prices.map((b) => (
               <li key={b.l} className={`inline-flex items-baseline gap-1.5 border rounded-md px-1.5 py-0.5 ${b.cls}`} title={b.k === "total" ? "frais inclus" : b.k === "depart" ? "prix de départ" : "hors frais, livraison à vérifier"}>
-                <span className="text-[11px] uppercase tracking-wide text-text/65 font-semibold">{b.l}</span>
+                <span className="text-xs text-muted font-semibold">{b.l}</span>
                 <span className="text-sm font-extrabold tabular-nums text-[#4f8cff]">{euros(b.p)}</span>
                 {b.k !== "total" && <span className="text-[11px] text-warn font-semibold">{b.k === "depart" ? "dès" : "hors frais"}</span>}
               </li>
@@ -354,24 +354,6 @@ function shortRelease(d: string | null) {
   return `${MONTHS_SHORT[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 }
 
-
-/** Pastille de score (versus) : indice de puissance PickJust du processeur, sur 100. Absente si l'indice est inconnu. */
-function ScoreRing({ value }: { value: number }) {
-  const r = 17, c = 2 * Math.PI * r;
-  return (
-    <span title={`Indice de puissance PickJust : ${value}/100`} className="absolute -top-1.5 -left-1.5 w-11 h-11 rounded-full bg-page grid place-items-center shadow-md">
-      <svg viewBox="0 0 40 40" className="absolute inset-0 w-full h-full -rotate-90" aria-hidden>
-        <circle cx="20" cy="20" r={r} fill="none" stroke="var(--line)" strokeWidth="3.5" />
-        <circle cx="20" cy="20" r={r} fill="none" stroke="#4f8cff" strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(value / 100) * c} ${c}`} />
-      </svg>
-      <span className="relative text-center leading-none">
-        <span className="block text-[13px] font-extrabold tabular-nums">{value}</span>
-        <span className="block text-[7px] font-bold uppercase tracking-wide text-muted mt-px">Puiss.</span>
-      </span>
-      <span className="sr-only">Indice de puissance {value} sur 100</span>
-    </span>
-  );
-}
 
 const ICONS: Record<string, React.ReactNode> = {
   screen: <path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3" />,

@@ -456,7 +456,7 @@ export function Phone3D(p: Viewer) {
         if (!flip) phone.add(port);
         scene.add(assembly);
 
-        const camera = new THREE.PerspectiveCamera(30, W() / H(), 0.1, 200);
+        const camera = new THREE.PerspectiveCamera(30, W() / H());
         let folded = 0, animation = 0;
         draw.current = () => {
           assembly.rotation.y = angle.current;
@@ -470,6 +470,15 @@ export function Phone3D(p: Viewer) {
           const viewH = flip ? h*(2-folded) : h;
           const viewW = book ? w*(2-folded) : w;
           camera.position.z = Math.max(viewH,viewW/camera.aspect)*2.32 + (hinged ? Math.sin(folded*Math.PI)*4 + folded : 0);
+          // Le verre et le cadre noir sont séparés de 0,002 unité. Resserrer
+          // la plage de profondeur évite leur scintillement pendant la rotation.
+          // Garder de la marge pour la charnière et le bloc photo.
+          const near = camera.position.z * 0.4;
+          if (camera.near !== near) {
+            camera.near = near;
+            camera.far = camera.position.z * 1.6;
+            camera.updateProjectionMatrix();
+          }
           renderer.render(scene,camera);
         };
         foldTo.current = close => {
@@ -569,7 +578,7 @@ export function Phone3D(p: Viewer) {
         onPointerCancel={() => { gesture.current=null; }}>
         <div className={p.active && state==="pret" ? "invisible" : ""}>{p.children}</div>
         {p.active && <div ref={host} role="img" aria-label={`Maquette 3D du ${p.name}`}
-          className={`absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,#45526c,#111727_78%)] ${state==="pret" ? "" : "opacity-0"}`} />}
+          className={`absolute inset-0 phone-studio ${state==="pret" ? "" : "opacity-0"}`} />}
         <span className="pointer-events-none absolute bottom-2 right-3 rounded-full bg-black/70 text-white text-xs px-3 py-1">
           {p.active ? state==="pret" ? "Maquette 3D" : "Chargement 3D…" : "↔ Glisse pour tourner"}
         </span>

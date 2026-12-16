@@ -176,7 +176,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
               <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage showcase eager className="w-full h-full" />
             </Link>}
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
+              <p className="text-sm font-semibold" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
               {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p> : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>

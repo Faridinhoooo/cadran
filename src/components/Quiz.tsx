@@ -294,7 +294,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   return (
     <div className="pj-quiz mx-auto max-w-3xl px-4 sm:px-6 py-8">
       <div className="flex flex-wrap items-center gap-3 justify-between mb-4">
-        <p className="text-sm font-bold uppercase tracking-wider text-muted">
+        <p className="text-sm font-medium text-muted">
           Question {step + 1} sur {STEPS.length} <span className="font-semibold normal-case tracking-normal">· {KIND[current]}</span>
         </p>
         <label className="flex items-center gap-2 text-sm">
@@ -383,8 +383,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
               <button key={p.id} type="button" className={card} aria-pressed={on} onClick={() => togglePriority(p.id)}
                 aria-label={on ? `${p.label}, priorité ${rank + 1}` : p.label}>
                 <Tick on={on} text={String(rank + 1)} round />
-                <span className="block text-lg font-bold">{p.label}</span>
-                {p.help && <Help text={p.help} />}
+                <span className="min-w-0 break-words">
+                  <span className="block text-lg font-bold">{p.label}</span>
+                  {p.help && <Help text={p.help} />}
+                </span>
               </button>
             );
           })}

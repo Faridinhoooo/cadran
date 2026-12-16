@@ -8,17 +8,14 @@ export const metadata: Metadata = { title: "Mentions légales", description: "É
 export default function Page() {
   const c = siteConfig();
   return (
-    <LegalPage title="Mentions légales" updated="3 décembre 2026">
+    <LegalPage title="Mentions légales" updated="16 décembre 2026">
       <section>
         <h2>Éditeur du site</h2>
         <p>Site publié à l&apos;adresse <a href={c.url}>{c.url.replace(/^https?:\/\//, "")}</a>.</p>
         {c.nonProfessional ? (
           <>
             <p>
-              PickJust est un site d&apos;information gratuit, édité à titre non professionnel par un particulier, sans publicité ni
-              activité commerciale. Conformément à l&apos;article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans
-              l&apos;économie numérique, l&apos;éditeur a choisi de ne pas rendre publique son identité ; les éléments permettant de
-              l&apos;identifier ont été communiqués à l&apos;hébergeur.
+              PickJust est un site gratuit édité par un particulier. Les coordonnées de contact figurent ci-dessous.
             </p>
             <dl className="mt-3">
               <Field label="Contact" value={c.editor.email} missing={MISSING} />
@@ -59,7 +56,8 @@ export default function Page() {
         <p>
           {c.affiliate
             ? "Certains liens vers les vendeurs sont des liens d'affiliation, signalés comme tels : PickJust peut percevoir une commission si tu achètes après avoir cliqué, sans surcoût pour toi. Les commissions n'influencent ni le classement, ni les avis, ni les alternatives proposées."
-            : "PickJust ne perçoit aucune commission et n'affiche aucune publicité : les liens vers les vendeurs sont neutres."}{" "}
+            : "Les liens vers les vendeurs de smartphones ne rapportent actuellement aucune commission à PickJust."}{" "}
+          Pour les eSIM de voyage, PickJust peut recevoir une commission si tu passes par un lien partenaire ou utilises le code PICKJUST chez Simbye. Cela ne change pas le classement.{" "}
           Le détail des critères est publié sur la page <a href="/classement">Comment nous classons</a>.
         </p>
       </section>

@@ -106,9 +106,9 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
         setErr("La rotation 3D est indisponible sur cet appareil.");
       }}>{photo}</Phone3D> : photo}
       {photos.length > 1 && mode !== "3d" && !rotating && (
-        <div className="flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
+        <div className="relative flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
           {photos.map((p, i) => (
-            <button data-gallery={p.provider==="Icecat"?"studio":"other"} key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-text" : "border-transparent"}`}>
+            <button data-gallery={p.provider==="Icecat"?"studio":"other"} key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`relative shrink-0 w-16 h-16 bg-white/95 rounded-xl overflow-hidden border-2 ${i === idx ? "border-text" : "border-transparent"}`}>
               <img draggable={false} ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(-p.id) ? s : new Set(s).add(-p.id))))} src={webp(p.thumb_url ?? p.url, "s", noLocal.has(-p.id))} onError={() => setNoLocal((s) => new Set(s).add(-p.id))} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               <span className="sr-only">Afficher la vue {VIEW[p.view ?? "autre"]} {i + 1}</span>
             </button>

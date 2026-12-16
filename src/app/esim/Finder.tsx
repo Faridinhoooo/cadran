@@ -84,7 +84,7 @@ export default function Finder({offers,initial="",children}:{offers:Offer[];init
         const name=destinations.find(d=>d.code===code)!.name;
         return <button key={code} aria-pressed={selected?.code===code} onClick={()=>pick(selected?.code===code?"":name)}><Flag code={code}/>{name}</button>
       })}
-        {(query||gb||days||budget||daily)&&<button onClick={reset}>Réinitialiser</button>}
+        {(query||gb||days||budget||daily > 0)&&<button onClick={reset}>Réinitialiser</button>}
       </div>
       <details className="mt-5 border-t border-current/15 pt-4">
         <summary className="cursor-pointer font-semibold">Combien de Go prévoir pour mon voyage ?</summary>

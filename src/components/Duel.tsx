@@ -39,7 +39,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
       {change && <button className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-panel rounded-full border border-line min-h-11 min-w-11 px-2" onClick={()=>own(b.id)} aria-label="Inverser les téléphones">⇄ <span className="hidden sm:inline">Inverser</span></button>}
     </div>
     <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-      <h2 className="text-xl font-bold">Les différences qui comptent vraiment</h2>
+      <h2 className="text-xl font-bold">Ce qui change pour toi</h2>
       <select aria-label="Ta priorité" value={focus} onChange={e=>choose(e.target.value)}>
         {Object.entries(profiles).filter(([v])=>v.startsWith("film") ? !!(a.evidence?.scores && b.evidence?.scores) : v==="lenses" ? !!(a.evidence?.observations.length || b.evidence?.observations.length || (a.evidence?.scores && b.evidence?.scores && Math.abs(a.evidence.scores[2]-b.evidence.scores[2])>=3)) : v==="zoom" ? !!(a.specs.optical_zoom && b.specs.optical_zoom) : !v.startsWith("battery_") || (a.evidence?.endurance && b.evidence?.endurance) || (a.evidence?.playback && b.evidence?.playback)).map(([v,label])=><option key={v} value={v}>{label}</option>)}
       </select>
