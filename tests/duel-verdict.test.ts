@@ -41,3 +41,24 @@ it("resitue un ancien haut de gamme dans son année et n’oppose pas des avis d
   expect(result.rows.find(r=>r.title==="Photo")?.win).not.toBe(old.name);
   expect(result.advice).toContain("haut de gamme phares de 2023");
 });
+
+it("un modèle plus récent mais d’une gamme en dessous ne « répond » pas aux exigences d’un ancien haut de gamme",()=>{
+  const old=phone("apple-iphone-13-pro","2021-09",{});
+  const cheap=phone("samsung-galaxy-a15-5g","2024-01",{});
+  const advice=summary(old,cheap,"general",false).advice;
+  expect(advice).toContain("haut de gamme phares de 2021");
+  expect(advice).not.toContain("exigences plus élevées");
+  expect(advice).toMatch(/a15-5g est plus récent, mais c’est un modèle d’entrée de gamme de 2024/);
+});
+
+it("« exigences plus élevées » est réservé à un haut de gamme : un entrée de gamme récent est décrit tel qu’il est",()=>{
+  const a15=phone("samsung-galaxy-a15-5g","2024-01",{});
+  const a17=phone("samsung-galaxy-a17-5g","2026-01",{});
+  const low=summary(a15,a17,"general",false);
+  const text=low.advice+" "+low.rows.map(r=>r.body).join(" ");
+  expect(text).not.toMatch(/exigences|attentes d’aujourd’hui/);
+  expect(low.advice).toMatch(/a17-5g est un modèle d’entrée de gamme de 2026/);
+  const s23=phone("samsung-galaxy-s23","2023-02",{});
+  const s26=phone("samsung-galaxy-s26","2026-02",{});
+  expect(summary(s23,s26,"general",false).advice).toMatch(/haut de gamme de 2026, répond aux exigences plus élevées de son année/);
+});

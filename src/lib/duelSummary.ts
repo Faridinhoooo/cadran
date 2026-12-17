@@ -812,7 +812,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const high:"a"|"b"=posA.rank>posB.rank?"a":"b";
     const PH=high==="a"?posA:posB, PL=high==="a"?posB:posA;
     const H=better(high), L=better(high==="a"?"b":"a");
-    const level=(p:typeof PH)=>(p.top?"la version la plus haut de gamme de sa famille":"un "+p.label.toLowerCase())+(p.year?" ("+p.year+")":"");
+    const level=(p:typeof PH)=>(p.top?"la version la plus haut de gamme de sa famille":p.tier===0?"un modèle d’entrée de gamme":"un "+p.label.toLowerCase())+(p.year?" ("+p.year+")":"");
     const age=PH.year!==null && PL.year!==null ? PL.year-PH.year : 0;
     const spread=range ?? rangeGap(posA,posB,brandOf(a.id)===brandOf(b.id));
     const body=spread
@@ -850,10 +850,24 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       const note=eraNote(p.name,e,"en photo et en vidéo",excellent);
       const lead=shown.find(r=>r.key==="generation");
       if(lead) lead.body+=" "+note;
-      else shown.unshift({key:"generation",title:"Deux époques",side:null,benefit:"",body:note+" Le "+other.name+", sorti en "+o.year+", répond aux attentes d’aujourd’hui."});
-      advice+=e.tier===3
-        ? " Le "+p.name+" était l’un des haut de gamme phares de "+e.year+" et reste un très bon téléphone aujourd’hui. Le "+other.name+" répond aux exigences plus élevées de "+o.year+"."
-        : " Le "+p.name+" était un "+e.label.toLowerCase()+" de "+e.year+". Le "+other.name+" répond aux exigences plus élevées de "+o.year+".";
+      // Plus récent ne veut pas dire meilleur : un modèle d’une gamme en dessous ne « répond » pas aux exigences d’un haut de gamme.
+      const below=o.tier!==undefined && e.tier!==undefined && o.tier<e.tier;
+      const kind=(t:number|undefined)=>t===undefined?"":["un modèle d’entrée de gamme","un milieu de gamme","un milieu de gamme supérieur","un haut de gamme"][t];
+      // « Exigences plus élevées » : seulement pour un haut de gamme de l’année ; sinon, on dit simplement ce qu’il est.
+      const flagship=o.tier===3;
+      const today=below
+        ?" Le "+other.name+", sorti en "+o.year+", est plus récent, mais c’est "+kind(o.tier)+"."
+        :flagship?" Le "+other.name+", haut de gamme sorti en "+o.year+", répond aux exigences d’aujourd’hui."
+        :o.tier!==undefined?" Le "+other.name+" est "+kind(o.tier)+" sorti en "+o.year+".":" Le "+other.name+" est sorti en "+o.year+".";
+      if(!lead) shown.unshift({key:"generation",title:"Deux époques",side:null,benefit:"",body:note+today});
+      const then=e.tier===3
+        ? " Le "+p.name+" était l’un des haut de gamme phares de "+e.year+" et reste un très bon téléphone aujourd’hui."
+        : " Le "+p.name+" était "+kind(e.tier)+" de "+e.year+".";
+      advice+=then+(below
+        ? " Le "+other.name+" est plus récent, mais c’est "+kind(o.tier)+" de "+o.year+" : sa date de sortie ne compense pas l’écart de gamme."
+        : flagship ? " Le "+other.name+", haut de gamme de "+o.year+", répond aux exigences plus élevées de son année."
+        : o.tier!==undefined ? " Le "+other.name+" est "+kind(o.tier)+" de "+o.year+" : plus récent, il profite des progrès de sa gamme."
+        : " Le "+other.name+" est sorti en "+o.year+".");
     }
   }
   return {
