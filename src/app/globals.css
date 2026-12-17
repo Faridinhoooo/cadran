@@ -721,7 +721,7 @@ body:has(.pj-saved-panel[open]){overflow:hidden}
 .pj-reasons ul{margin:.5rem 0}
 .pj-why{border-top:1px solid var(--line);padding-top:.75rem}
 .pj-why span{display:block;margin-bottom:2px}
-.pj-why-up,.pj-why-down{padding-left:.75rem;border-left:3px solid var(--pj-blue)}
+.pj-why-up,.pj-why-down{padding-left:.75rem;border-left:3px solid var(--pj-blue);color:var(--muted)}
 .pj-why-down{border-left-color:var(--line)}
 .pj-skeleton{position:relative;display:grid;place-items:center}
 .pj-skeleton:before{content:"";height:76%;aspect-ratio:1/2;border-radius:18px;background:linear-gradient(140deg,var(--panel),color-mix(in srgb,var(--pj-blue) 18%,var(--panel)));border:2px solid var(--line);rotate:-6deg}
