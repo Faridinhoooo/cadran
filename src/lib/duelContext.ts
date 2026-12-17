@@ -31,6 +31,22 @@ export function rangeGap(a:ReturnType<typeof positioning>,b:ReturnType<typeof po
   return {high,gap,older};
 }
 
+// Un avis de presse juge un téléphone face aux modèles de son année. Au-delà de deux ans, on le resitue.
+export function era(id:string,release?:string|null,now=new Date()){
+  const p=positioning(id,release);
+  if(p.year===null || p.tier===undefined) return null;
+  const age=now.getFullYear()-p.year;
+  if(age<2) return null;
+  return {...p,age};
+}
+export function eraNote(name:string,e:NonNullable<ReturnType<typeof era>>,topic:string,excellent:boolean){
+  const when="À sa sortie en "+e.year;
+  if(e.tier===3) return excellent
+    ? when+", le "+name+" comptait parmi les meilleurs haut de gamme "+topic+". Il reste très bon aujourd’hui, mais les standards ont progressé depuis : les tests le jugeaient face aux modèles de son époque."
+    : when+", le "+name+" était un haut de gamme. Il reste un bon téléphone aujourd’hui, mais les standards ont progressé depuis : les tests le jugeaient face aux modèles de son époque.";
+  return "Les tests du "+name+" datent de sa sortie en "+e.year+", quand c’était un "+e.label.toLowerCase()+". Les attentes ont augmenté depuis.";
+}
+
 // Même lignée : identifiants identiques au numéro de génération près (Galaxy S25 Ultra → S26 Ultra, Redmi 15 → 17).
 export function lineage(idA:string,idB:string,releaseA?:string|null,releaseB?:string|null){
   const parse=(id:string)=>{const m=/^(.*?)(\d+)(.*)$/.exec(id.replace(/-5g$/,"")); return m?{family:m[1]+"#"+m[3],generation:Number(m[2])}:null;};

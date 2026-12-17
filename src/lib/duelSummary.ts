@@ -1,4 +1,4 @@
-import { positioning, transition, advantage, lineage, rangeGap } from "./duelContext";
+import { positioning, transition, advantage, lineage, rangeGap, era, eraNote } from "./duelContext";
 import { elide } from "./elide";
 export { elide };
 import { CONDITION_LABELS, video4k60 } from "./engine";
@@ -68,7 +68,9 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   const press = (aspect: Aspect) => {
     const [left, right] = [a.reviews[aspect], b.reviews[aspect]];
     const describe = (review: typeof left) => review && `${verdictLabel(review.verdict).toLowerCase()} d’après ${review.count} tests`;
-    const side = !different && left && right && left.verdict !== "partage" && right.verdict !== "partage"
+    // Deux ans d’écart ou plus : les avis ont été donnés face à des concurrents différents, on ne les oppose pas.
+    const apart = posA.year!==null && posB.year!==null && Math.abs(posA.year-posB.year)>=2;
+    const side = !different && !apart && left && right && left.verdict !== "partage" && right.verdict !== "partage"
       ? ahead(reviewSign(left.verdict), reviewSign(right.verdict)) : null;
     return { side, body: `Avis des tests pour ${pair(describe(left) ?? null, describe(right) ?? null)}` };
   };
@@ -786,6 +788,24 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     if(body) shown.unshift({key:"generation",title:spread && spread.gap<1?"Même famille, version supérieure":"Pas la même gamme",side:null,benefit:"",body});
     if(spread && spread.gap>=1 && !/même gamme/.test(advice))
       advice=advice.startsWith("Le "+H+" ") ? "Une gamme au-dessus, le "+H+" "+advice.slice(("Le "+H+" ").length) : "Le "+H+" joue dans une gamme au-dessus. "+advice;
+  }
+  // Resituer un ancien modèle dans son année : ses tests le comparaient aux téléphones de l’époque.
+  for(const [p,other] of [[a,b],[b,a]] as const){
+    const e=era(p.id,p.release), o=positioning(other.id,other.release);
+    if(!e || o.year===null || o.year-e.year!<2) continue;
+    const excellent=e.top || p.reviews.photo?.verdict==="tres_bon" || p.reviews.video?.verdict==="tres_bon";
+    for(const row of shown){
+      const aspect=row.key==="video"?"video":"photo";
+      if(!["photo","mainPhoto","video"].includes(row.key) || !(row.body.includes(p.name) || p.reviews[aspect])) continue;
+      row.body+="\nLes tests du "+p.name+" datent de sa sortie en "+e.year+" : ils le jugeaient face aux modèles de l’époque.";
+    }
+    if(focusKey==="general"){
+      const note=eraNote(p.name,e,"en photo et en vidéo",excellent);
+      const lead=shown.find(r=>r.key==="generation");
+      if(lead) lead.body+=" "+note;
+      else shown.unshift({key:"generation",title:"Deux époques",side:null,benefit:"",body:note+" Le "+other.name+", sorti en "+o.year+", répond aux attentes d’aujourd’hui."});
+      advice+=" Le "+p.name+" reste "+(e.tier===3?"un très bon téléphone":"un téléphone correct")+", mais il a été conçu pour les standards de "+e.year+".";
+    }
   }
   return {
     filtered: focusKey!=="general" && topic.length>0,

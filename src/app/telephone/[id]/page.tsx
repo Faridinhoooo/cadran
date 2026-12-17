@@ -10,6 +10,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ASPECTS, verdictLabel } from "@/lib/reviews";
+import { era, eraNote } from "@/lib/duelContext";
+import { elide } from "@/lib/elide";
 import { skinFor } from "@/lib/skins";
 import { auditFor, pressReviewsFor, configsFor, getBrand, getModel, marketFor, mediaFor, specsFor, specMap, displaySupportFor, supportCommitmentSourceFor, type OfferRow, type SpecRow } from "@/lib/queries";
 import { isFresh, OFFER_MAX_AGE_DAYS, offerTotal, shownPrice } from "@/lib/engine";
@@ -220,6 +222,7 @@ export default async function Page({ params, searchParams }: Params) {
   const policySource = support?.upgrade_commitment ? supportCommitmentSourceFor(id, support.upgrade_commitment) : undefined;
   const audit = auditFor(id);
   const press = pressReviewsFor(id);
+  const pressEra = era(id, m.release_date);
   const supported = specs.esim === true && esimDevices().some(d => d.id===id && d.verified && d.value===true);
   const notes = testNotes(id,["photo","video","jeux"]);
   const evidence = ASPECTS.filter(a => (press[a]?.count ?? 0)>=2);
@@ -397,7 +400,13 @@ export default async function Page({ params, searchParams }: Params) {
                 );
               })}
             </dl>
-          ) : (
+          ) : null}
+        {ASPECTS.some((a) => press[a]) && pressEra && (
+          <p className="text-sm text-muted mt-3">
+            {elide(eraNote(m.name, pressEra, "en photo et en vidéo", pressEra.top || press.photo?.verdict === "tres_bon" || press.video?.verdict === "tres_bon"))}
+          </p>
+        )}
+        {ASPECTS.some((a) => press[a]) ? null : (
             <p className="mt-3 text-muted">Pas encore assez de tests publiés pour ce modèle : seul l&apos;équipement annoncé est pris en compte.</p>
           )}
       </>

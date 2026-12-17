@@ -1,5 +1,6 @@
 import {it,expect} from "vitest";
 import {summary,type DuelPhone} from "../src/lib/duelSummary";
+import {era,eraNote} from "../src/lib/duelContext";
 
 function phone(id:string,release:string,specs:Record<string,unknown>,months:number|null=null):DuelPhone{
   return {id,name:id,release,months,specs:{weight_g:200,...specs},price:null,storage:null,condition:null,reviews:{}};
@@ -25,4 +26,18 @@ it("met en avant les gains concrets et jamais « non renseigné »",()=>{
   expect(result.advice).not.toMatch(/étiquette/);
   expect(result.rows.find(r=>r.title==="Lisibilité en plein soleil")?.win).toBe(neu.name);
   expect(result.rows.some(r=>r.title==="Prise en main")).toBe(false);
+});
+
+it("resitue un ancien haut de gamme dans son année et n’oppose pas des avis d’époques différentes",()=>{
+  const now=new Date("2026-12-17");
+  const e=era("apple-iphone-14-pro","2022-09",now)!;
+  expect(eraNote("iPhone 14 Pro",e,"en vidéo",true)).toContain("À sa sortie en 2022");
+  expect(era("apple-iphone-18-pro","2026-09",now)).toBeNull();
+  const old=phone("samsung-galaxy-s23","2023-02",{});
+  const neu=phone("samsung-galaxy-s26","2026-02",{});
+  old.reviews={photo:{verdict:"tres_bon",count:3,sources:[]}} as DuelPhone["reviews"];
+  neu.reviews={photo:{verdict:"correct",count:3,sources:[]}} as DuelPhone["reviews"];
+  const result=summary(old,neu,"general",false);
+  expect(result.rows.find(r=>r.title==="Photo")?.win).not.toBe(old.name);
+  expect(result.advice).toContain("standards de 2023");
 });
