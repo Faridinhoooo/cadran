@@ -690,6 +690,66 @@
    "nom_propre": "Samsung Exynos 1680 (S5E8865)",
    "gpu": "Xclipse 550",
    "source_url": "https://en.wikipedia.org/wiki/Exynos"
+  },
+  {
+   "libelle": "Dimensity 8350 Apex",
+   "nom_propre": "MediaTek Dimensity 8350 Apex",
+   "gpu": "Mali-G615 MC6",
+   "source_url": "https://www.91mobiles.com/processor/mediatek-dimensity-8350-apex-pdp"
+  },
+  {
+   "libelle": "Dimensity 6400 Turbo",
+   "nom_propre": "MediaTek Dimensity 6400 Turbo",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%206400%20Turbo%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "Dimensity 7360-Turbo",
+   "nom_propre": "MediaTek Dimensity 7360-Turbo",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%207360-Turbo%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "Dimensity 7025-Ultra",
+   "nom_propre": "MediaTek Dimensity 7025-Ultra",
+   "gpu": "IMG BXM-8-256",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%207025-Ultra%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7025-Ultra",
+   "nom_propre": "MediaTek Dimensity 7025-Ultra",
+   "gpu": "IMG BXM-8-256",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%207025-Ultra%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6360 MAX",
+   "nom_propre": "MediaTek Dimensity 6360 Max",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%206360%20Max%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8500 Extreme",
+   "nom_propre": "MediaTek Dimensity 8500 Extreme",
+   "gpu": "Mali-G720 MC8",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%208500%20Extreme%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7100 Elite",
+   "nom_propre": "MediaTek Dimensity 7100 Elite",
+   "gpu": "Mali-G610 MC2",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%207100%20Elite%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "Dimensity 8550 SUPER",
+   "nom_propre": "MediaTek Dimensity 8550 SUPER",
+   "gpu": "Mali-G720",
+   "source_url": "https://www.google.com/search?q=%22Dimensity%208550%20Super%22%20GPU&hl=fr"
+  },
+  {
+   "libelle": "Tensor G6",
+   "nom_propre": "Google Tensor G6",
+   "gpu": "IMG CXTP-48-1536",
+   "source_url": "https://www.notebookcheck.net/Google-Tensor-G6-Processor-Benchmarks-and-Specs.1406934.0.html"
   }
  ]
 }
