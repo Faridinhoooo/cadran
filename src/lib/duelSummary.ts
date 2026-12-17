@@ -122,7 +122,9 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
         : `Capacité annoncée pour ${facts("battery_mah", ba, bb)} L’endurance dépend aussi de la consommation du téléphone.`} ${autonomy.body}`,
       benefit: "plus d’autonomie" },
     { key: "jeux", title: "Jeux 3D", side: ahead(ga, gb, 4),
-      body: `Indice graphique PickJust sur 100 pour ${pair(ga === null ? null : String(ga), gb === null ? null : String(gb))} La fluidité en jeu dépend aussi des réglages et de la chauffe.`,
+      body: ga !== null && gb !== null && Math.abs(ga-gb) > 4
+        ? `Le ${ga > gb ? a.name : b.name} a plus de marge dans les jeux 3D : graphismes plus poussés et parties plus fluides.`
+        : "En jeu, les deux se valent.",
       benefit: "la puissance graphique en jeu" },
     { key: "prix", title: "Prix", side: comparable ? ahead(b.price, a.price) : null,
       body: `Offres relevées pour ${pair(formatOffer(a), formatOffer(b))} ${comparable
@@ -161,7 +163,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
 
   const [ra,rb]=specs("refresh_hz");
   const [ca,cb]=specs("chip_score");
-  if(priority==="fluidite") rows.push({key:priority,title:"Fluidité",side:ahead(ca,cb,9),body:"Indice de puissance PickJust sur 100 pour "+pair(ca?.toString()??null,cb?.toString()??null)+" Un écart se remarque surtout avec des applications exigeantes, moins pour les messages.",benefit:"la puissance pour les applications exigeantes"});
+  if(priority==="fluidite") rows.push({key:priority,title:"Fluidité",side:ahead(ca,cb,9),body:ca && cb && Math.abs(ca-cb)>9 ? "Le "+(ca>cb?a.name:b.name)+" est plus rapide avec les applications exigeantes. Pour les messages et le web, la différence se voit peu." : "Au quotidien, les deux sont aussi fluides l’un que l’autre.",benefit:"la puissance pour les applications exigeantes"});
   if(priority==="ecran") rows.push({key:priority,title:"Écran",side:null,body:"Fréquence maximale pour "+facts("refresh_hz",ra,rb)+" Elle joue sur le défilement, sans suffire à juger les couleurs ou la lisibilité au soleil.",benefit:"l’écran"});
   if(priority==="resistance") rows.push({key:priority,title:"Résistance",side:null,body:"Protection annoncée pour "+pair(str(a.specs.ip),str(b.specs.ip))+" Cet indice concerne l’eau et la poussière, pas les chutes.",benefit:"la résistance"});
   // Comparer les résultats d’un même banc d’essai, séparément par usage.
@@ -359,7 +361,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const fast=Math.max(qa,qb), slow=Math.min(qa,qb);
     const measuredCharge=str((side==="a"?a:b).specs.charge_measured);
     add("charge","Vitesse de charge",side,"une recharge plus rapide","se recharge plus vite ("+fast+" W contre "+slow+" W)",
-      "Le "+better(side)+" accepte jusqu’à "+fast+" W contre "+slow+" W : la recharge est nettement plus rapide, avec un chargeur compatible."
+      "Le "+better(side)+" accepte jusqu’à "+fast+" W contre "+slow+" W"+(fast>=65?" : en général, une charge complète prend moins d’une heure.":" : la recharge est nettement plus rapide.")+" Il faut un chargeur compatible."
       +(measuredCharge?" En pratique, "+measuredCharge.replace(/^env\./,"environ").replace(" · "," selon ")+".":""));
   }
   const [na,nb]=specs("peak_nits");
@@ -367,7 +369,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const side:Side=na>nb?"a":"b";
     const high=Math.max(na,nb), low=Math.min(na,nb);
     add("soleil","Lisibilité en plein soleil",side,"un écran plus lisible au soleil","reste plus lisible en plein soleil ("+high.toLocaleString("fr-FR")+" nits contre "+low.toLocaleString("fr-FR")+")",
-      "L’écran du "+better(side)+" monte jusqu’à "+high.toLocaleString("fr-FR")+" nits contre "+low.toLocaleString("fr-FR")+" (pics annoncés). Dehors, en plein soleil, il reste plus facile à lire.");
+      "L’écran du "+better(side)+" monte jusqu’à "+high.toLocaleString("fr-FR")+" nits contre "+low.toLocaleString("fr-FR")+(high>=2500?". Il reste lisible même en plein soleil.":". Dehors, il reste plus facile à lire."));
   }
   const selfie4k=(p:DuelPhone)=>{const v=str(p.specs.front_video); return v===null?null:/4K/i.test(v);};
   const [fa4,fb4]=[selfie4k(a),selfie4k(b)];
@@ -669,8 +671,11 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
           const [mine,other]=side==="a"?[ba,bb]:[bb,ba];
           return mine && other && mine>=other*1.1 ? "une plus grosse batterie ("+mine.toLocaleString("fr-FR")+" mAh contre "+other.toLocaleString("fr-FR")+")" : null;
         }
-        case "charge": return "une recharge plus rapide ("+Math.max(qa??0,qb??0)+" W contre "+Math.min(qa??0,qb??0)+" W)";
-        case "soleil": return "un écran plus lisible en plein soleil";
+        case "charge": {
+          const fast=Math.max(qa??0,qb??0), slow=Math.min(qa??0,qb??0);
+          return fast>=65 && fast>=slow*2 ? "une recharge très rapide ("+fast+" W contre "+slow+" W) : moins d’une heure pour une charge complète, en général" : "une recharge plus rapide ("+fast+" W contre "+slow+" W)";
+        }
+        case "soleil": return Math.max(na??0,nb??0)>=2500 ? "un écran lisible même en plein soleil" : "un écran plus lumineux dehors";
         case "defilement": return "un défilement plus fluide ("+Math.max(ra??0,rb??0)+" Hz contre "+Math.min(ra??0,rb??0)+" Hz)";
         case "contraste": return "un écran OLED aux noirs plus profonds";
         case "longevite": {
@@ -685,8 +690,11 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       }
     };
     const order=["photo","mainPhoto","video","power","fluidite","autonomie","charge","soleil","zoom","nuit","longevite","defilement","contraste","lenses","frontale","jeux","prix"];
+    const strong=(key:string)=>key==="charge" ? Math.max(qa??0,qb??0)>=Math.min(qa??0,qb??0)*2 && Math.max(qa??0,qb??0)>=65
+      : key==="soleil" ? Math.max(na??0,nb??0)>=2500 && Math.min(na??0,nb??0)<=1800 : false;
+    const weight=(key:string)=>strong(key)?2.5:key==="charge"?4.5:order.indexOf(key);
     const gainsOf=(side:"a"|"b")=>Array.from(new Set(ordered.filter(r=>r.side===side && order.includes(r.key))
-      .sort((x,y)=>order.indexOf(x.key)-order.indexOf(y.key)).map(phrase).filter((x):x is string=>!!x)));
+      .sort((x,y)=>weight(x.key)-weight(y.key)).map(phrase).filter((x):x is string=>!!x)));
     const [ga2,gb2]=[gainsOf("a"),gainsOf("b")];
     const powerRow=ordered.find(r=>(r.key==="power" || r.key==="fluidite") && r.side);
     const chipSentence=(owner:"a"|"b")=>{
@@ -797,14 +805,16 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     for(const row of shown){
       const aspect=row.key==="video"?"video":"photo";
       if(!["photo","mainPhoto","video"].includes(row.key) || !(row.body.includes(p.name) || p.reviews[aspect])) continue;
-      row.body+="\nLes tests du "+p.name+" datent de sa sortie en "+e.year+" : ils le jugeaient face aux modèles de l’époque.";
+      row.body+="\nLes avis sur le "+p.name+" datent de sa sortie, en "+e.year+".";
     }
     if(focusKey==="general"){
       const note=eraNote(p.name,e,"en photo et en vidéo",excellent);
       const lead=shown.find(r=>r.key==="generation");
       if(lead) lead.body+=" "+note;
       else shown.unshift({key:"generation",title:"Deux époques",side:null,benefit:"",body:note+" Le "+other.name+", sorti en "+o.year+", répond aux attentes d’aujourd’hui."});
-      advice+=" Le "+p.name+" reste "+(e.tier===3?"un très bon téléphone":"un téléphone correct")+", mais il a été conçu pour les standards de "+e.year+".";
+      advice+=e.tier===3
+        ? " Le "+p.name+" était l’un des haut de gamme phares de "+e.year+" et reste un très bon téléphone aujourd’hui. Le "+other.name+" répond aux exigences plus élevées de "+o.year+"."
+        : " Le "+p.name+" était un "+e.label.toLowerCase()+" de "+e.year+". Le "+other.name+" répond aux exigences plus élevées de "+o.year+".";
     }
   }
   return {

@@ -42,7 +42,7 @@ import { PriceWatchButton } from "@/components/PriceWatch";
 import { ShareButton } from "@/components/ShareButton";
 import { thumbnails } from "@/lib/queries";
 import { Advice, Battery, Fold, Glance, Indices, Performance, tierWord, type GlanceItem } from "@/components/Sheet";
-import { chipMeasure, marketReference } from "@/lib/chip-measure";
+import { chipMeasure } from "@/lib/chip-measure";
 
 const hoursLabel = (h: number) => { const H = Math.floor(h), M = Math.round((h - H) * 60); return M ? `${H} h ${String(M).padStart(2, "0")}` : `${H} h`; };
 /** Autonomie en un coup d'œil : avis des tests d'abord, sinon l'étiquette énergie UE, sinon la capacité (jamais présentée comme une mesure). */
@@ -524,7 +524,7 @@ export default async function Page({ params, searchParams }: Params) {
       </div>
 
       <Glance items={glance} />
-      <Performance chip={typeof specs.chip === "string" ? specs.chip : null} tier={tier} estimated={!!cm?.estimated} source={cm?.source ?? null} reference={marketReference()} />
+      <Performance chip={typeof specs.chip === "string" ? specs.chip : null} tier={tier} estimated={!!cm?.estimated} />
       <Battery
         tests={null}
         testsListed={testsListed}

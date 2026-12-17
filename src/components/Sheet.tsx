@@ -71,7 +71,7 @@ export const tierWord = (tier: number, estimated: boolean) => (estimated ? `${TI
  * Performances : un seul repère en cinq niveaux. Le curseur n'est placé que sur une mesure publiée ; une puce
  * estimée (pas de test comparable) n'a pas de position précise.
  */
-export function Performance({ chip, tier, estimated, source, reference }: { chip: string | null; tier: number | null; estimated: boolean; source: string | null; reference: string | null }) {
+export function Performance({ chip, tier, estimated }: { chip: string | null; tier: number | null; estimated: boolean }) {
   if (!chip) return null;
   const placed = tier !== null && !estimated;
   return (
@@ -96,12 +96,10 @@ export function Performance({ chip, tier, estimated, source, reference }: { chip
           {placed ? (
             <>
               <p>{TIER_TEXT[tier! - 1]}</p>
-              {source && <p>D&apos;après des mesures publiées ({source}). Un test de performance n&apos;est pas l&apos;usage réel : la chauffe et l&apos;optimisation comptent aussi.</p>}
             </>
           ) : (
-            <p>Aucune mesure comparable n&apos;est encore publiée pour cette puce : son niveau exact reste à confirmer. PICKJUST la positionnera dès qu&apos;un test documenté sera disponible.</p>
+            <p>Cette puce est encore récente : son niveau exact sera précisé dès les premiers tests.</p>
           )}
-          {reference && <p>Référence actuelle du marché (mesurée), toutes marques : {reference}.</p>}
         </div>
       </div>
     </section>

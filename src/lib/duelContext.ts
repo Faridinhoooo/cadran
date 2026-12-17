@@ -42,9 +42,9 @@ export function era(id:string,release?:string|null,now=new Date()){
 export function eraNote(name:string,e:NonNullable<ReturnType<typeof era>>,topic:string,excellent:boolean){
   const when="À sa sortie en "+e.year;
   if(e.tier===3) return excellent
-    ? when+", le "+name+" comptait parmi les meilleurs haut de gamme "+topic+". Il reste très bon aujourd’hui, mais les standards ont progressé depuis : les tests le jugeaient face aux modèles de son époque."
-    : when+", le "+name+" était un haut de gamme. Il reste un bon téléphone aujourd’hui, mais les standards ont progressé depuis : les tests le jugeaient face aux modèles de son époque.";
-  return "Les tests du "+name+" datent de sa sortie en "+e.year+", quand c’était un "+e.label.toLowerCase()+". Les attentes ont augmenté depuis.";
+    ? when+", le "+name+" comptait parmi les meilleurs haut de gamme "+topic+". Il reste un très bon téléphone aujourd’hui, même si les modèles récents placent la barre plus haut."
+    : when+", le "+name+" faisait partie des haut de gamme. Il reste un bon téléphone aujourd’hui, même si les modèles récents placent la barre plus haut.";
+  return when+", le "+name+" était un "+e.label.toLowerCase()+". Les modèles récents de cette gamme placent la barre plus haut.";
 }
 
 // Même lignée : identifiants identiques au numéro de génération près (Galaxy S25 Ultra → S26 Ultra, Redmi 15 → 17).

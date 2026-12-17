@@ -39,5 +39,5 @@ it("resitue un ancien haut de gamme dans son année et n’oppose pas des avis d
   neu.reviews={photo:{verdict:"correct",count:3,sources:[]}} as DuelPhone["reviews"];
   const result=summary(old,neu,"general",false);
   expect(result.rows.find(r=>r.title==="Photo")?.win).not.toBe(old.name);
-  expect(result.advice).toContain("standards de 2023");
+  expect(result.advice).toContain("haut de gamme phares de 2023");
 });

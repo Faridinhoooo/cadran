@@ -595,7 +595,8 @@ html.theme-switching * {
 .eyebrow:after{transform:rotate(180deg)}
 .premium .display { font-family: system-ui, sans-serif; font-weight: 600; letter-spacing: -.025em; }
 .home h2.display { font-size: clamp(28px, 3.6vw, 52px); line-height: 1.12; text-wrap: balance; }
-.studio h1.display{font-size:min(5vw,80px);letter-spacing:-.02em;line-height:1.07;margin-top:12px;font-weight:600}
+/* Titre d’accueil : Inter en gras, rendu identique sur Mac, Windows et mobile (proche du style Apple). */
+.studio h1.display{font-family:var(--font-body),system-ui,sans-serif;font-size:min(5vw,80px);letter-spacing:-.035em;line-height:1.07;margin-top:12px;font-weight:700}
 .home-method { color: var(--accent); display: inline-block; }
 .home-method:hover { text-decoration: underline; text-underline-offset: 3px; }
 .studio .pj-fade-text{background:none;color:var(--accent);-webkit-text-fill-color:currentColor}

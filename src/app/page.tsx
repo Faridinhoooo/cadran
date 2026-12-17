@@ -64,7 +64,7 @@ export default function Home() {
         <Link href="/esim#conditions-simbye" className="simbye-promo">
           <strong className="simbye-promo-discount">−15 %</strong>
           <span>
-            <span className="simbye-promo-label">Simbye · Commission possible</span>
+            <span className="simbye-promo-label">Simbye · Partenaire</span>
             <span className="block font-semibold">eSIM de voyage · Code <strong>PICKJUST</strong></span>
           </span>
           <span aria-hidden="true" className="simbye-promo-arrow">→</span>
