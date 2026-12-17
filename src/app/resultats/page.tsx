@@ -16,6 +16,7 @@ import { budgetInput } from "@/lib/money";
 import { PriceTag } from "@/components/PriceTag";
 import { scales } from "@/lib/scales";
 import { shopLinks, usedLinks } from "@/lib/shop-links";
+import { stepUpModel } from "@/lib/step-up";
 import { budgetSearchLinks, catalogLeads, segmentsForBudget } from "@/lib/pistes";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { keepYearsVerdict } from "@/lib/support";
@@ -476,15 +477,18 @@ function ElsewhereSection({ answers, general, catalog }: { answers: Answers; gen
 function OccasionAdvice({ answers, catalog, picks, used }: {
   answers: Answers;
   catalog: ReturnType<typeof catalogSummaries>;
-  picks: { id: string; name: string; brand_name: string }[];
+  picks: { id: string; name: string; brand_name: string; brand_id: string; release_date?: string | null }[];
   used: ReturnType<typeof usedMarketOptions>;
 }) {
   if (!picks.length && !used.length) return null;
   const alreadyUsed = answers.conditions.includes("occasion");
   // Exemple de recherche demandé pour ce budget, sans lui attribuer un prix de marché.
+  // Le N°1 est déjà proposé en neuf ou reconditionné : d'occasion, on vise la gamme au-dessus, jamais le même modèle.
+  const shown = new Set(picks.map(p => p.id));
+  const up = picks[0] ? stepUpModel(picks[0], catalog, shown) : null;
   const example = answers.budget >= 350 && answers.budget <= 400
-    ? catalog.find(m => m.name === "iPhone 14" && m.brand_id === "apple") : undefined;
-  const target = example ?? picks[0];
+    ? catalog.find(m => m.name === "iPhone 14" && m.brand_id === "apple" && !shown.has(m.id)) : undefined;
+  const target = up?.model ?? example;
   const search = target && usedLinks(target.brand_name, target.name, answers.minStorage, answers.budget).find(l => l.id === "leboncoin");
   return (
     <details className="my-6 rounded-3xl border border-line bg-panel px-5 sm:px-6">
@@ -495,6 +499,7 @@ function OccasionAdvice({ answers, catalog, picks, used }: {
       <div className="pb-5 text-sm grid gap-3">
         <p>Un ancien haut de gamme peut offrir plus de puissance pour le même budget. En contrepartie, la batterie peut être usée et le suivi logiciel plus court.</p>
         <p className="text-muted">Sur Leboncoin, regarde qui vend. Entre particuliers, la <a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11094">garantie légale de conformité</a> ne s’applique pas. Demande la facture, vérifie l’état de la batterie et teste le téléphone avant de payer.</p>
+        {up && picks[0] && <p>Le {picks[0].name} t’est déjà proposé plus haut, en neuf ou reconditionné. D’occasion, vise plutôt {up.why === "suivante" ? "sa génération suivante" : "sa version supérieure"}, le {up.model.name}, si une annonce passe sous tes {euros(answers.budget)}.</p>}
         {target && search && (
           <div>
             <a className="btn btn-ghost min-h-[44px] text-sm !whitespace-normal" href={search.url} target="_blank" rel="noopener noreferrer nofollow">
