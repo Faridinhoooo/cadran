@@ -9,7 +9,7 @@ import { Upgrade } from "./Upgrade";
 import { elide } from "@/lib/elide";
 
 type Phone = DuelPhone & { visual: Visual; href: string };
-const profiles = {general:"Vue d’ensemble",photo:"Photo",zoom:"Zoom de loin",colors:"Couleurs entre objectifs",lenses:"Ultra grand-angle",filmMain:"Vidéo au quotidien",filmZoom:"Filmer de loin",filmWide:"Filmer un groupe",video:"Vidéo",une_main:"Prise en main",longevite:"Garder longtemps",autonomie:"Autonomie",jeux:"Jeux",battery_video:"Autonomie en lecture vidéo",battery_web:"Autonomie sur le web",prix:"Prix",fluidite:"Fluidité",ecran:"Écran",resistance:"Résistance"};
+const profiles = {general:"Vue d’ensemble",photo:"Photo",zoom:"Zoom de loin",colors:"Couleurs entre objectifs",lenses:"Ultra grand-angle",filmMain:"Vidéo au quotidien",filmZoom:"Filmer de loin",filmWide:"Filmer un groupe",video:"Vidéo",une_main:"Prise en main",longevite:"Garder longtemps",autonomie:"Autonomie",jeux:"Jeux",battery_video:"Autonomie en vidéo",battery_web:"Autonomie sur Internet",prix:"Prix",fluidite:"Fluidité",ecran:"Écran",resistance:"Résistance"};
 
 export function Duel({ phones, current, priority }: { phones: Phone[]; current:string; priority:string }) {
   const [focus, choose] = useState(priority);
@@ -22,7 +22,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
   const camera = focus==="photo" || focus==="video" || focus==="colors" ? focus : null;
   const result = summary(a,b,focus,change);
   const sources = [a,b].map(phone=>Array.from(new Map(Object.values(phone.reviews).flatMap(r=>r.sources).map(s=>[s.url,s.source]))));
-  const prominent=(r:typeof result.rows[number])=>Number(!!r.win && r.title!=="Prise en main");
+  const prominent=(r:typeof result.rows[number])=>r.lead?2:Number(!!r.win && r.title!=="Prise en main");
   const displayed=result.filtered ? result.rows : [...result.rows].sort((x,y)=>prominent(y)-prominent(x));
   const renderRow=(row:typeof result.rows[number])=>{
     const level=row.label==="Avantage majeur"?3:row.label==="Net avantage"?2:1;

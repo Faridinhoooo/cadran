@@ -12,12 +12,20 @@ it("distingue gamme et année dans les deux sens",()=>{
   expect(transition(mid,positioning("samsung-galaxy-s23-ultra","2023"),true)).toContain("ancien");
   expect(positioning("inconnu").tier).toBeUndefined();
 });
-it("n’attribue aucun avantage avec la gamme seule",()=>{
+it("tranche la photo et la vidéo par l’écart de gamme quand aucun test ne les compare",()=>{
   const mid=phone("samsung-galaxy-a56-5g"), high=phone("samsung-galaxy-s25-ultra");
   mid.evidence=high.evidence=undefined;
-  expect(summary(mid,high,"general",true).rows.some(r=>r.win)).toBe(false);
+  const rows=summary(mid,high,"general",true).rows;
+  for(const title of ["Photo","Vidéo"]) expect(rows.find(r=>r.title===title)).toMatchObject({win:high.name,label:"Avantage majeur"});
+  expect(rows.find(r=>r.title==="Photo")?.body).toContain("Aucun test ne compare directement");
   expect(advantage(false)).toBe("");
   expect(advantage(false,2,4)).toBe("Très proches");
+});
+it("ne laisse pas un ancien haut de gamme écraser un modèle récent",()=>{
+  const old=phone("apple-iphone-12-pro"), recent=phone("apple-iphone-17e");
+  old.release="2020"; old.evidence=recent.evidence=undefined;
+  const rows=summary(old,recent,"general",false).rows;
+  expect(rows.find(r=>r.title==="Photo")?.win??"").toBe("");
 });
 it("compare les deux Samsung sur le même banc d’essai",()=>{
   const mid=phone("samsung-galaxy-a56-5g"), high=phone("samsung-galaxy-s25-ultra");
