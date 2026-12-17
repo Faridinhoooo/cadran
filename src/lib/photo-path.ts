@@ -17,7 +17,7 @@ const ICECAT = /^https:\/\/images\.icecat\.biz\/img\/[a-z_]+\/([0-9a-f]{16,64})\
 /** Chemin local du WebP pour une photo Icecat, ou null pour toute autre adresse (laissée telle quelle). */
 export function localPhoto(url: string | null | undefined, size: PhotoSize): string | null {
   const m = url ? ICECAT.exec(url) : null;
-  return m ? `/photos/${size}/${m[1].toLowerCase()}.webp` : null;
+  return m ? `/photos/transparent/${size}/${m[1].toLowerCase()}.webp` : null;
 }
 
 /**

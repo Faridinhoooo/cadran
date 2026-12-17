@@ -2,8 +2,24 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import sharp from "sharp";
+import { clearPhotoEdges } from "../src/lib/range-photo";
 import { localPhoto, PHOTO_MAX, type PhotoSize } from "../src/lib/photo-path";
 import { assertAllowed, botUserAgent } from "../src/lib/user-agent";
+
+/** Une seule conversion côté serveur, pour les fiches et les vignettes. */
+export async function studioWebp(input: Buffer, size: PhotoSize) {
+  const { data, info: { width, height } } = await sharp(input).rotate()
+    .resize({ width: PHOTO_MAX[size], height: PHOTO_MAX[size], fit: "inside", withoutEnlargement: true })
+    .toColourspace("srgb").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const pixels = new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength);
+  const removed = clearPhotoEdges({ data: pixels, width, height });
+  // Un appareil très clair ou vu de profil peut occuper très peu de place.
+  // En cas de détourage excessif, conserver l'image d'origine.
+  const source = removed >= width * height * .99
+    ? sharp(input).rotate().resize({ width, height, fit: "inside" })
+    : sharp(data, { raw: { width, height, channels: 4 } });
+  return source.webp({ quality: 82, effort: 5 }).toBuffer();
+}
 
 /**
  * Conversion des photos Open Icecat en WebP (voir src/lib/photo-path.ts).
@@ -33,9 +49,7 @@ export async function convertPhotos(db: DatabaseSync, root = process.cwd()) {
         const res = await fetch(src, { headers: { "User-Agent": ua }, signal: AbortSignal.timeout(20_000) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const input = Buffer.from(await res.arrayBuffer());
-        const webp = await sharp(input).rotate()
-          .resize({ width: PHOTO_MAX[size], height: PHOTO_MAX[size], fit: "inside", withoutEnlargement: true })
-          .webp({ quality: 82, effort: 5 }).toBuffer();
+        const webp = await studioWebp(input, size);
         fs.mkdirSync(path.dirname(out), { recursive: true });
         fs.writeFileSync(out, webp);
         stats.converted++; stats.before += input.length; stats.after += webp.length;

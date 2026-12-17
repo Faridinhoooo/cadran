@@ -1,4 +1,4 @@
-/** Retire uniquement le fond blanc accessible depuis les bords de la vignette.
+/** Retire uniquement le fond blanc accessible depuis les bords de la photo.
  * Les zones blanches entourées (écran, flash, logos) restent intactes. */
 export function clearPhotoEdges({ data, width, height }: Pick<ImageData, "data" | "width" | "height">) {
   const queue = new Uint32Array(width * height);
@@ -25,20 +25,4 @@ export function clearPhotoEdges({ data, width, height }: Pick<ImageData, "data" 
     if (i < width*(height-1)) visit(i+width);
   }
   return count;
-}
-
-export function rangeCutout(img: HTMLImageElement) {
-  const { naturalWidth: width, naturalHeight: height } = img;
-  if (!width || !height || width * height > 480 * 480) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  ctx.drawImage(img, 0, 0);
-  const pixels = ctx.getImageData(0, 0, width, height);
-  const removed = clearPhotoEdges(pixels);
-  if (!removed || removed >= width*height*.95) return;
-  ctx.putImageData(pixels, 0, 0);
-  return canvas.toDataURL();
 }

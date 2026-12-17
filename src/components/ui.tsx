@@ -61,7 +61,7 @@ export function NoVisual({ className = "" }: { className?: string }) {
 
 /** Cadre visuel homogène : détourage autorisé, sinon illustration locale (jamais une photo de magasin en miniature). */
 export function PhotoFrame({ media, brandId, seed, alt, form, className = "" }: { brandId?: string; seed?: string; media: MediaRow | null; alt: string; form?: string | null; className?: string }) {
-  return <PhoneVisual visual={cardVisual(media, form, brandId, seed)} alt={alt} stage range className={className} />;
+  return <PhoneVisual visual={cardVisual(media, form, brandId, seed)} alt={alt} stage className={className} />;
 }
 
 export function Thumb({ media, brandId, seed, alt, size = 96, form, refurb = false }: { brandId?: string; seed?: string; media: MediaRow | null; alt: string; size?: number; form?: string | null; refurb?: boolean }) {
