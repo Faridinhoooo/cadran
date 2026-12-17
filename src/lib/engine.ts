@@ -123,6 +123,7 @@ export interface ConfigLite {
 export interface CandidateModel {
   id: string;
   name: string;
+  release_date?: string | null;
   brand_id: string;
   brand_name: string;
   os: "ios" | "android" | null;

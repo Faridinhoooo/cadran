@@ -228,11 +228,12 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
                   <p className={`font-semibold leading-snug ${first ? "text-[1.05rem]" : ""}`}>{item.lead}</p>
                   <Tradeoffs a={answers} model={c.model} norms={c.norms} today={today} />
                   {item.tradeoff && !item.tradeoff.startsWith("moins bien placé") && !item.tradeoff.startsWith("le critère") && <p className="pj-limit"><strong>Compromis</strong> · {item.tradeoff}</p>}
-                  {(item.versus||item.press||item.limit)&&<details className="pj-reasons"><summary>Pourquoi ce classement ?</summary><ul className="grid gap-1.5 text-sm text-muted leading-snug">
-                    {item.versus && <li><span className="font-semibold text-text/80">{first ? "Face au N°2" : "Face au N°1"} · </span>{item.versus}</li>}
-                    {item.press && <li><span className="font-semibold text-text/80">Tests publiés · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</li>}
-                  </ul>
-                  {item.limit && <p className="text-xs text-muted leading-snug">{item.limit}</p>}</details>}
+                  {(item.versus||item.behind||item.press||item.limit)&&<div className="pj-why grid gap-2 text-sm leading-snug" aria-label="Pourquoi ce classement">
+                    {item.versus && <p className="pj-why-up"><span className="font-semibold text-text">{first ? "Pourquoi il est N°1" : "Pourquoi le choisir"}</span> {item.versus}</p>}
+                    {item.behind && <p className="pj-why-down"><span className="font-semibold text-text">Pourquoi il est N°{i + 1}</span> {item.behind}</p>}
+                    {item.press && <p className="text-muted"><span className="font-semibold text-text/80">Ce qu&apos;en dit la presse · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</p>}
+                    {item.limit && <p className="text-xs text-muted">{item.limit}</p>}
+                  </div>}
                 </div>
 
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
@@ -293,8 +294,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
         })}
       </Podium>
       <p className="text-xs text-muted">
-        Jauges : position du modèle entre le moins et le plus performant des smartphones du catalogue PickJust (hors téléphones gaming).
-        Puissance : indice PickJust de 0 à 100, calculé d&apos;après les scores AnTuTu publiés par des tests gratuits (garumax, 91mobiles), avec un indice jeux séparé tiré de la partie graphique. Batterie : capacité annoncée par le fabricant, pas une mesure d&apos;autonomie.
+        Les jauges situent chaque téléphone entre le moins et le plus performant de notre catalogue. La batterie indiquée est la capacité annoncée par le fabricant.
       </p>
     </section>
   );

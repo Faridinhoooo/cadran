@@ -8,13 +8,19 @@
 
 import { photoKnown, video4k60, type Answers, type Choice, type PhotoKey, type Priority } from "./engine";
 import { keepYearsVerdict, securityDeadline, untilPhrase, type Deadline } from "./support";
-import { aspectPhrase, type Aspect, type Level } from "./reviews";
+import { aspectPhrase, type Aspect } from "./reviews";
+import { summary, type DuelPhone } from "./duelSummary";
+import { evidence } from "./duelEvidence";
+import { era } from "./duelContext";
+import { elide } from "./elide";
 
 export interface ChoiceExplanation {
   /** Phrase affichée juste après le modèle et le prix : répond à la priorité du visiteur. */
   lead: string;
   /** Ce qui le départage du N°1 (pour le N°1 : du N°2), avec ce que coûte ou rapporte l'écart de prix. */
   versus: string | null;
+  /** Pour une alternative : pourquoi le N°1 passe devant. */
+  behind: string | null;
   /** Limite des données, en une phrase. */
   limit: string | null;
   /** Compromis principal, s'il est documenté. */
@@ -32,7 +38,6 @@ export interface ChoicesExplanation {
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const dec = (v: number) => String(v).replace(".", ",");
 const eur = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(2).replace(".", ",")} €`;
-const storage = (gb: number) => (gb >= 1024 ? `${gb / 1024} To` : `${gb} Go`);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** « le POCO X8 Pro », « l'iPhone 16e » */
 export const le = (name: string) => (/^[aeiouyéèh]/i.test(name) ? `l'${name}` : `le ${name}`);
@@ -45,8 +50,6 @@ function joinFr(parts: string[]) {
 const maker = (c: Choice) => (c.model.brand_id === "redmi" || c.model.brand_id === "poco" ? "Xiaomi" : c.model.brand_name);
 
 const amount = (c: Choice) => c.total ?? c.shown;
-/** « frais inclus » seulement si les deux coûts totaux sont connus. */
-const basis = (a: Choice, b: Choice) => (a.total !== null && b.total !== null ? "frais inclus" : "avant livraison");
 
 // ───────── Photo : équipement annoncé (mêmes éléments que le score photo) ─────────
 
@@ -79,8 +82,6 @@ function comparablePhoto(a: Choice, b: Choice) {
 }
 
 
-const tier = (c: Choice) => num(c.model.specs.chip_tier);
-const chipName = (c: Choice) => (typeof c.model.specs.chip === "string" ? c.model.specs.chip : "sa puce");
 
 // ───────── Suivi de sécurité ─────────
 
@@ -96,63 +97,6 @@ export function securityPhrase(d: Deadline, brand: string): string {
   return "période de correctifs de sécurité terminée";
 }
 
-/** Avantage de suivi de `a` sur `b`, si les données le démontrent. */
-function securityEdge(a: Choice, b: Choice, today: Date): string | null {
-  const da = sec(a, today);
-  const db = sec(b, today);
-  if (da.monthsLeft !== null && db.monthsLeft !== null) {
-    const diff = da.monthsLeft - db.monthsLeft;
-    return diff >= 12 ? `${diff} mois de correctifs de sécurité en plus` : null;
-  }
-  if (da.monthsLeft !== null && da.monthsLeft > 0 && db.monthsLeft === null && !db.announcedYears)
-    return `des correctifs annoncés ${untilPhrase(da)} (aucune durée publiée pour ${le(b.model.name)})`;
-  if (da.announcedYears && db.monthsLeft === null && !db.announcedYears)
-    return `${dec(da.announcedYears)} ans de correctifs de sécurité annoncés par ${maker(a)} (aucune durée publiée pour ${le(b.model.name)})`;
-  if (da.announcedYears && db.announcedYears && da.announcedYears - db.announcedYears >= 1)
-    return `${dec(da.announcedYears - db.announcedYears)} an${da.announcedYears - db.announcedYears >= 2 ? "s" : ""} de correctifs annoncés en plus`;
-  return null;
-}
-
-// ───────── Avantages concrets d'un modèle sur un autre ─────────
-
-function advantages(a: Choice, b: Choice, p0: Priority, today: Date): string[] {
-  const out: string[] = [];
-  const sa = a.model.specs;
-  const sb = b.model.specs;
-  if (p0 === "photo") {
-    const { fa, fb } = comparablePhoto(a, b);
-    const extra = minus(fa, fb);
-    if (extra.length) out.push(joinFr(extra.map((f) => f.label)));
-  }
-  const ta = tier(a), tb = tier(b);
-  if ((p0 === "photo" || p0 === "jeux") && ta !== null && tb !== null && ta > tb)
-    out.push(`une puce d'une gamme au-dessus (${chipName(a)}, niveau ${ta}/5 contre ${tb}/5)`);
-  const s = securityEdge(a, b, today);
-  if (p0 === "longevite" && s) out.unshift(s);
-  else if (s) out.push(s);
-  if (a.config.storage_gb > 0 && b.config.storage_gb > 0 && a.config.storage_gb > b.config.storage_gb)
-    out.push(`${storage(a.config.storage_gb)} de stockage au lieu de ${storage(b.config.storage_gb)}`);
-  if (p0 === "autonomie") {
-    const ma = num(a.model.measured.autonomy_h), mb = num(b.model.measured.autonomy_h);
-    if (ma !== null && mb !== null && ma - mb >= 2) out.unshift(`${dec(Math.round((ma - mb) * 10) / 10)} h d'autonomie en plus selon l'étiquette énergie européenne`);
-    else if (ma !== null && mb === null) out.unshift(`${dec(ma)} h d'autonomie selon l'étiquette énergie européenne (pas de mesure publiée pour ${le(b.model.name)})`);
-  }
-  if (p0 === "une_main") {
-    const wa = num(sa.width_mm), wb = num(sb.width_mm), ga = num(sa.weight_g), gb = num(sb.weight_g);
-    if (wa !== null && wb !== null && wb - wa >= 1.5) out.unshift(`${dec(Math.round((wb - wa) * 10) / 10)} mm plus étroit`);
-    if (ga !== null && gb !== null && gb - ga >= 10) out.push(`${Math.round(gb - ga)} g plus léger`);
-  }
-  const ba = num(sa.battery_mah), bb = num(sb.battery_mah);
-  if (p0 !== "autonomie" && ba !== null && bb !== null && ba >= bb * 1.15)
-    out.push(`une batterie annoncée plus grande (${ba.toLocaleString("fr-FR")} mAh contre ${bb.toLocaleString("fr-FR")}, pas une mesure d'autonomie)`);
-  const wa = num(sa.charge_w), wb = num(sb.charge_w);
-  if (wa !== null && wb !== null && wa >= wb * 1.5) out.push(`une charge annoncée plus rapide (${wa} W contre ${wb} W)`);
-  if (sa.esim === true && sb.esim !== true) out.push(sb.esim === false ? "l'eSIM" : `l'eSIM (non indiquée pour ${le(b.model.name)})`);
-  const ipa = typeof sa.ip === "string" ? sa.ip : "", ipb = typeof sb.ip === "string" ? sb.ip : "";
-  if (/IP68/.test(ipa) && !/IP68/.test(ipb)) out.push(ipb ? `une certification IP68 (${ipb} pour ${le(b.model.name)})` : "une certification IP68 annoncée");
-  return out.slice(0, 3);
-}
-
 // ───────── Critère principal : la phrase qui répond à la priorité ─────────
 
 function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
@@ -160,13 +104,13 @@ function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
   switch (p0) {
     case "photo": {
       const f = photoFeatures(s);
-      return f.length ? `Pour la photo, il réunit ${joinFr(f.map((x) => x.label))} (caractéristiques annoncées).` : null;
+      return f.length ? `Pour la photo, il réunit ${joinFr(f.map((x) => x.label))}.` : null;
     }
     case "longevite":
       return `${cap(securityPhrase(sec(c, today), maker(c)))}.`;
     case "autonomie": {
       const m = num(c.model.measured.autonomy_h);
-      if (m !== null) return `Autonomie selon l'étiquette énergie européenne : ${dec(m)} h (protocole commun à toutes les marques, valeur déclarée par le fabricant).`;
+      if (m !== null) return `${num(s.battery_mah) ? `Batterie de ${num(s.battery_mah)!.toLocaleString("fr-FR")} mAh, j` : "J"}usqu'à ${Math.round(m)} h annoncées sur l'étiquette européenne.`;
       const mah = num(s.battery_mah), inch = num(s.screen_in);
       return mah !== null && inch !== null ? `Batterie annoncée de ${mah.toLocaleString("fr-FR")} mAh pour un écran de ${dec(inch)}″.` : null;
     }
@@ -181,19 +125,19 @@ function priorityFact(p0: Priority, c: Choice, today: Date): string | null {
       return w !== null && g !== null ? `Pour l'utiliser à une main : ${dec(w)} mm de large et ${dec(g)} g.` : null;
     }
     case "fluidite": {
-      const sc = num(s.chip_score), hz = num(s.refresh_hz);
+      const hz = num(s.refresh_hz);
       return typeof s.chip === "string"
-        ? `Pour la fluidité, puce ${s.chip}${sc !== null ? ` (indice PickJust ${sc}/100)` : ""}${hz && hz >= 90 ? ` et écran ${hz} Hz` : ""}.`
+        ? `Pour la fluidité, puce ${s.chip}${hz && hz >= 90 ? ` et écran ${hz} Hz` : ""}.`
         : null;
     }
     case "video": {
       const f = [video4k60(s) ? "la vidéo 4K à 60 i/s" : null, s.ois === true ? "une stabilisation optique" : null].filter((x): x is string => !!x);
-      return f.length ? `Pour la vidéo, il réunit ${joinFr(f)} (caractéristiques annoncées).` : null;
+      return f.length ? `Pour la vidéo, il réunit ${joinFr(f)}.` : null;
     }
     case "ecran": {
       const tech = typeof s.screen_tech === "string" ? s.screen_tech : null, hz = num(s.refresh_hz);
       const f = [tech ? `dalle ${tech}` : null, hz ? `${hz} Hz` : null].filter((x): x is string => !!x);
-      return f.length ? `Écran : ${f.join(", ")} (caractéristiques annoncées).` : null;
+      return f.length ? `Écran : ${f.join(", ")}.` : null;
     }
     case "resistance": {
       const ip = typeof s.ip === "string" ? s.ip : null;
@@ -239,111 +183,10 @@ function tiedOnPriority(p0: Priority, a: Choice, b: Choice, today: Date): boolea
   }
 }
 
-/** Pourquoi le N°1 passe devant le N°2 : critère principal, sinon critère de départage réellement décisif. */
 /** Deux choix indiscernables pour le classement : même prix, même critère principal, même score. */
 function equivalent(p0: Priority, a: Choice, b: Choice, today: Date): boolean {
   const score = (c: Choice) => (c.parts ? c.parts.priorities + c.parts.usages + c.parts.profile : NaN);
   return Math.abs(amount(a) - amount(b)) < 1 && tiedOnPriority(p0, a, b, today) && Math.abs(score(a) - score(b)) < 0.005;
-}
-
-function firstVersusOthers(p0: Priority, choices: Choice[], answers: Answers, today: Date): string {
-  const a = choices[0];
-  const twins = choices.slice(1).filter((c) => equivalent(p0, a, c, today));
-  const other = choices.slice(1).find((c) => !twins.includes(c));
-  const tie = twins.length
-    ? `À égalité avec ${joinFr(twins.map((c) => le(c.model.name)))} pour notre classement (même prix, même résultat sur ta priorité) : l'ordre entre eux n'est pas significatif.`
-    : null;
-  if (!other) return [p0 === "photo" ? "Nos données ne permettent pas de départager leur qualité photo." : null, tie].filter(Boolean).join(" ");
-  return [firstVersusSecond(p0, a, other, answers, today), tie].filter(Boolean).join(" ");
-}
-
-function firstVersusSecond(p0: Priority, a: Choice, b: Choice, answers: Answers, today: Date): string {
-  const d = Math.round((amount(b) - amount(a)) * 100) / 100;
-  const priceBit = d >= 1 ? `Il coûte ${eur(d)} de moins que ${le(b.model.name)} ${basis(a, b)}.` : d <= -1 ? `Il coûte ${eur(-d)} de plus que ${le(b.model.name)} ${basis(a, b)}.` : null;
-  const bits: string[] = [];
-  const tied = tiedOnPriority(p0, a, b, today);
-  // Ce qui l'a réellement placé devant : la plus grande contribution au score (mêmes poids que le classement).
-  const dPrio = (a.parts?.priorities ?? 0) - (b.parts?.priorities ?? 0);
-  const dUsages = (a.parts?.usages ?? 0) - (b.parts?.usages ?? 0);
-  const dProfile = (a.parts?.profile ?? 0) - (b.parts?.profile ?? 0);
-  const decisive = dProfile > 0.02 && dProfile >= dUsages && dProfile >= dPrio ? "profil" : dUsages > 0.02 && dUsages > dPrio ? "usages" : "priorite";
-
-  if (p0 === "photo") {
-    const { fa, fb, unknown } = comparablePhoto(a, b);
-    const extra = minus(fa, fb);
-    const ta = tier(a), tb = tier(b);
-    const chipEdge = ta !== null && tb !== null && ta > tb;
-    if (extra.length) bits.push(`Parmi ses atouts photo, on retrouve ${joinFr(extra.map((f) => f.label))}.`);
-    else bits.push(chipEdge ? `Équipement photo équivalent à celui ${le(b.model.name).replace(/^le /, "du ").replace(/^la /, "de la ").replace(/^l'/, "de l'")} sur les critères publiés pour les deux.` : "Nos données ne permettent pas de départager leur qualité photo.");
-    if (unknown.length) bits.push(`Non compté dans le classement, faute de donnée publiée pour ${le(b.model.name)} : ${joinFr(unknown.map((f) => f.label))}.`);
-    const ra = reviewLevel(a, "photo"), rb = reviewLevel(b, "photo");
-    if (ra && rb && ra !== rb) bits.push(`Les tests publiés jugent sa photo ${LEVEL_FR[ra]}, contre ${LEVEL_FR[rb]} pour ${le(b.model.name)}.`);
-    if (!extra.length && ta !== null && tb !== null && ta > tb)
-      bits.push(decisive === "priorite"
-        ? `Il passe devant grâce à sa puce ${chipName(a)}, d'une gamme au-dessus (niveau ${ta}/5 contre ${tb}/5), que notre classement photo prend en compte pour le traitement des images.`
-        : `Sa puce ${chipName(a)} est d'une gamme au-dessus (niveau ${ta}/5 contre ${tb}/5).`);
-  } else if (p0 === "longevite") {
-    const e = securityEdge(a, b, today);
-    if (e) bits.push(`Face ${le(b.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")} : ${e}.`);
-    else if (tied) bits.push("Nos données ne permettent pas de départager leur suivi de sécurité.");
-  } else if (p0 !== "prix" && tied) {
-    bits.push(`À égalité avec ${le(b.model.name)} sur ce critère selon nos données.`);
-  }
-
-  if (decisive === "profil") {
-    const e = answers.keepYears ? securityEdge(a, b, today) : null;
-    if (e) bits.push(`Pour le garder ${answers.keepYears} an${answers.keepYears! > 1 ? "s" : ""}, il passe devant ${le(b.model.name)} grâce à ${e}.`);
-    else if (answers.size) bits.push("Il correspond mieux à la taille d'écran que tu as choisie.");
-    else if (answers.usage) bits.push("Il correspond mieux à l'intensité d'usage que tu as indiquée.");
-    else if (answers.forWho) bits.push(answers.forWho === "enfant" ? "Il est mieux adapté à un enfant ou un ado (résistance, prix)." : "Il est mieux adapté à un proche âgé (taille d'écran, batterie).");
-  }
-  if (priceBit) bits.push(priceBit);
-  if (decisive === "usages") bits.push("Il correspond mieux aux usages que tu as sélectionnés.");
-  return bits.join(" ");
-}
-
-/** Pourquoi préférer une alternative au N°1. */
-function altVersusFirst(p0: Priority, alt: Choice, first: Choice, today: Date): string {
-  const main = altReason(p0, alt, first, today);
-  if (equivalent(p0, first, alt, today)) return main;
-  const behind = advantages(first, alt, p0, today)[0];
-  return behind ? `${main} Classé derrière : le N°1 a ${behind}.` : main;
-}
-
-function altReason(p0: Priority, alt: Choice, first: Choice, today: Date): string {
-  const adv = advantages(alt, first, p0, today);
-  const d = Math.round((amount(alt) - amount(first)) * 100) / 100;
-  const b = basis(alt, first);
-  if (d >= 1)
-    return adv.length
-      ? `Pour ${eur(d)} de plus ${b}, il apporte ${joinFr(adv)}.`
-      : `Il coûte ${eur(d)} de plus ${b} sans avantage démontré par nos données pour ton profil.`;
-  if (d <= -1) return `À préférer pour payer ${eur(-d)} de moins ${b}${adv.length ? `, avec ${joinFr(adv)}` : ""}.`;
-  return adv.length ? `Au même prix, il apporte ${joinFr(adv)}.` : "Au même prix, nos données ne montrent pas d'avantage concret sur le N°1.";
-}
-
-/**
- * Alternative suivante : si elle partage les atouts de l'alternative précédente face au N°1, on le dit une fois
- * (« mêmes atouts que le N°2 »), puis on explique ce qui la sépare du N°2.
- */
-function laterAlt(p0: Priority, c: Choice, first: Choice, prev: Choice, i: number, today: Date): string {
-  const key = (x: string) => x.replace(/\s*\(.*\)/, "");
-  const theirs = new Set(advantages(prev, first, p0, today).map(key));
-  const common = advantages(c, first, p0, today).filter((x) => theirs.has(key(x)));
-  if (!common.length) return altVersusFirst(p0, c, first, today);
-  const dFirst = Math.round((amount(c) - amount(first)) * 100) / 100;
-  const dPrevFirst = Math.round((amount(prev) - amount(first)) * 100) / 100;
-  const dPrev = Math.round((amount(c) - amount(prev)) * 100) / 100;
-  const bits = [dFirst === dPrevFirst ? `Même prix et mêmes atouts que le N°${i} face au N°1.` : `Mêmes atouts que le N°${i} face au N°1.`];
-  const overPrev = advantages(c, prev, p0, today);
-  const behind = advantages(prev, c, p0, today);
-  const vsPrev = le(prev.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'");
-  if (overPrev.length)
-    bits.push(`Face ${vsPrev}, il apporte ${joinFr(overPrev)}${dPrev >= 1 ? `, pour ${eur(dPrev)} de plus` : dPrev <= -1 ? ` et coûte ${eur(-dPrev)} de moins` : ""}.`);
-  else if (dPrev <= -1) bits.push(`Il coûte ${eur(-dPrev)} de moins que ${le(prev.model.name)}.`);
-  if (behind.length) bits.push(`Il est classé derrière car ${le(prev.model.name)} a ${joinFr(behind)}.`);
-  if (!overPrev.length && dPrev > -1) bits.push(`Nos données ne montrent pas de raison de le préférer ${vsPrev}.`);
-  return bits.join(" ");
 }
 
 /** Compromis principal documenté (jamais une donnée inconnue présentée comme un défaut technique). */
@@ -369,6 +212,98 @@ const PRIORITY_LABELS_SHORT: Record<Priority, string> = {
   video: "la vidéo", fluidite: "la fluidité", ecran: "l'écran", resistance: "la résistance",
 };
 
+// ───────── Comparaison concrète (même moteur que le comparateur) ─────────
+
+function asDuel(c: Choice, today: Date): DuelPhone {
+  const m = c.model;
+  return {
+    id: m.id, name: m.name, release: m.release_date ?? null,
+    specs: { ...m.specs, autonomy_h: m.measured.autonomy_h, charge_measured: m.measured.charge_measured ?? m.specs.charge_measured },
+    months: sec(c, today).monthsLeft, reviews: m.reviews ?? {}, price: amount(c),
+    storage: c.config.storage_gb || null, condition: c.offer.condition, evidence: evidence(m.id, m.specs.battery_mah),
+  };
+}
+/** Ce que le comparateur ne voit pas : niveau de puce sans mesure, années de mises à jour annoncées, stockage. */
+function extras(x: Choice, y: Choice, today: Date, known: string[]): string[] {
+  const out: string[] = [];
+  const tx = num(x.model.specs.chip_tier), ty = num(y.model.specs.chip_tier);
+  const px = num(x.model.specs.chip_score), py = num(y.model.specs.chip_score);
+  const chip = typeof x.model.specs.chip === "string" ? x.model.specs.chip : null;
+  if (!known.some((t) => /puce|puissance/.test(t))) {
+    if (px !== null && py !== null && py > 0 && px / py >= 1.1)
+      out.push(`une puce${chip ? ` ${chip}` : ""} environ ${Math.round((px / py - 1) * 100)} % plus puissante`);
+    else if ((px === null || py === null) && tx !== null && ty !== null && tx > ty) out.push(`une puce plus puissante${chip ? ` (${chip})` : ""}`);
+  }
+  const rank = { tres_bon: 2, correct: 1, faible: 0 } as Record<string, number>;
+  const ax = x.model.reviews?.autonomie?.verdict, ay = y.model.reviews?.autonomie?.verdict;
+  if (ax && ay && rank[ax] !== undefined && rank[ay] !== undefined && rank[ax] > rank[ay] && !known.some((t) => /autonomie|tient/.test(t)))
+    out.push("une meilleure autonomie selon les tests");
+  const dx = sec(x, today), dy = sec(y, today);
+  if (!known.some((t) => /mises à jour/.test(t))) {
+    if (dx.announcedYears && dy.monthsLeft === null && !dy.announcedYears) out.push(`${dec(dx.announcedYears)} ans de mises à jour de sécurité annoncés par ${maker(x)}`);
+    else if (dx.announcedYears && dy.announcedYears && dx.announcedYears - dy.announcedYears >= 1) out.push(`${dec(dx.announcedYears - dy.announcedYears)} an${dx.announcedYears - dy.announcedYears >= 2 ? "s" : ""} de mises à jour en plus`);
+  }
+  if (x.config.storage_gb > 0 && y.config.storage_gb > 0 && x.config.storage_gb > y.config.storage_gb)
+    out.push(`${x.config.storage_gb >= 1024 ? x.config.storage_gb / 1024 + " To" : x.config.storage_gb + " Go"} de stockage au lieu de ${y.config.storage_gb >= 1024 ? y.config.storage_gb / 1024 + " To" : y.config.storage_gb + " Go"}`);
+  return out;
+}
+/** Ce que x apporte face à y, et l'inverse : phrases prêtes à lire, sans le prix (traité à part). */
+function gainsBetween(x: Choice, y: Choice, today: Date) {
+  const g = summary(asDuel(x, today), asDuel(y, today), "general", false).gains;
+  // Dans une liste, on garde l'essentiel : « une recharge très rapide (100 W contre 27 W) », sans la précision après « : ».
+  const clean = (list: string[]) => list.filter((t) => t !== "un prix plus bas").map((t) => elide(t.replace(/\s*:\s.*$/, "")));
+  const gx = clean(g.a), gy = clean(g.b);
+  return { x: [...gx, ...extras(x, y, today, gx)], y: [...gy, ...extras(y, x, today, gy)] };
+}
+/** Ce qui touche la priorité du visiteur passe en premier. */
+const FIRST: Partial<Record<Priority, RegExp>> = {
+  jeux: /puce|jeu/, fluidite: /puce|fluid/, autonomie: /autonomie|tient|batterie|recharge/, photo: /photo|nuit|zoom|téléobjectif/,
+  video: /vidéo|film/, ecran: /écran|soleil/, longevite: /mises à jour/, une_main: /main|léger|compact/,
+};
+function byPriority(list: string[], p0: Priority) {
+  const re = FIRST[p0];
+  return re ? [...list.filter((t) => re.test(t)), ...list.filter((t) => !re.test(t))] : list;
+}
+/** Pour le bloc « ajouter 50 ou 100 € » : ce que l'offre plus chère apporte, et ce qu'elle fait perdre. */
+export function upgradeGains(next: Choice, base: Choice, today: Date, p0?: Priority): { gains: string[]; losses: string[] } {
+  const g = gainsBetween(next, base, today);
+  const x = p0 ? byPriority(g.x, p0) : g.x, y = p0 ? byPriority(g.y, p0) : g.y;
+  return { gains: x.slice(0, 3), losses: y.slice(0, 2) };
+}
+const au = (name: string) => le(name).replace(/^le /, "au ").replace(/^l'/, "à l'");
+const money = (d: number) => eur(d);
+const incl = (a: Choice, b: Choice) => (a.total !== null && b.total !== null ? ", livraison comprise" : "");
+
+/** N°1 : ce qu'il apporte face au N°2, et ce que le N°2 fait mieux. */
+function leaderWhy(p0: Priority, a: Choice, b: Choice, today: Date): string {
+  const g = gainsBetween(a, b, today);
+  const x = byPriority(g.x, p0), y = byPriority(g.y, p0);
+  const d = Math.round((amount(b) - amount(a)) * 100) / 100;
+  const price = d >= 1 ? ` Il coûte aussi ${money(d)} de moins${incl(a, b)}.` : d <= -1 ? ` Il coûte ${money(-d)} de plus${incl(a, b)}.` : "";
+  const head = x.length
+    ? `Face ${au(b.model.name)}, il t'apporte ${joinFr(x.slice(0, 3))}.`
+    : `Il répond un peu mieux que ${le(b.model.name)} à ta priorité : ${PRIORITY_LABELS_SHORT[p0]}.`;
+  const other = y.length ? ` En face, ${le(b.model.name)} t'apporte ${joinFr(y.slice(0, 2))}.` : "";
+  return head + price + other;
+}
+
+/** Alternative : pourquoi la choisir, et pourquoi le N°1 reste devant. */
+function altWhy(p0: Priority, alt: Choice, first: Choice, today: Date): { why: string; behind: string } {
+  const g = gainsBetween(alt, first, today);
+  const x = byPriority(g.x, p0), y = byPriority(g.y, p0);
+  const d = Math.round((amount(alt) - amount(first)) * 100) / 100;
+  const gains = x.slice(0, 3);
+  const why = d <= -1
+    ? `Il coûte ${money(-d)} de moins que ${le(first.model.name)}${incl(alt, first)}${gains.length ? `, et il t'apporte ${joinFr(gains)}` : ""}.`
+    : d >= 1
+      ? gains.length ? `Pour ${money(d)} de plus${incl(alt, first)}, il t'apporte ${joinFr(gains)}.` : `Il coûte ${money(d)} de plus${incl(alt, first)}, sans gain net face ${au(first.model.name)}.`
+      : gains.length ? `Au même prix, il t'apporte ${joinFr(gains)}.` : `Au même prix, il fait jeu égal avec ${le(first.model.name)}.`;
+  const behind = y.length
+    ? `${cap(le(first.model.name))} t'apporte ${joinFr(y.slice(0, 2))}.`
+    : `${cap(le(first.model.name))} répond un peu mieux à ta priorité : ${PRIORITY_LABELS_SHORT[p0]}.`;
+  return { why, behind };
+}
+
 // ───────── Point d'entrée ─────────
 
 /** « Avis des tests (3) : photo très bonne, autonomie très bonne. » — la priorité du visiteur en premier. */
@@ -379,18 +314,13 @@ export function pressLine(p0: Priority, c: Choice): string | null {
   const known = order.filter((a) => r[a]);
   const missing = first.find((a) => !r[a]);
   const why = p0 === "photo" ? "sa photo" : "son autonomie réelle";
-  const note = missing === first[0] ? `Pas assez de tests publiés pour juger ${why} : classé sur ${p0 === "photo" ? "l'équipement annoncé" : "les mesures et la batterie annoncées"}.` : null;
-  if (!known.length) return note;
+  void missing; void why;
+  if (!known.length) return null;
   const n = new Set(known.flatMap((a) => r[a]!.sources.map((s) => s.source))).size;
-  const line = `Avis des tests (${n}) : ${known.map((a) => aspectPhrase(a, r[a]!.verdict)).join(", ")}.`;
-  return note ? `${line} ${note}` : line;
+  const old = era(c.model.id, c.model.release_date ?? null);
+  return `Avis des tests (${n}) : ${known.map((a) => aspectPhrase(a, r[a]!.verdict)).join(", ")}${old ? ` (tests de sa sortie, en ${old.year})` : ""}.`;
 }
 
-const reviewLevel = (c: Choice, a: Aspect): Level | null => {
-  const v = c.model.reviews?.[a]?.verdict;
-  return v && v !== "partage" ? v : null;
-};
-const LEVEL_FR: Record<Level, string> = { tres_bon: "très bonne", correct: "correcte", faible: "faible" };
 
 export function explainChoices(choices: Choice[], answers: Answers, today: Date): ChoicesExplanation {
   const p0 = answers.priorities[0];
@@ -405,7 +335,7 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
     const common = withData.length >= 2 ? lists[0].filter((f) => lists.every((l) => hasKey(l, f.key))) : [];
     if (common.length) {
       const who = withData.length === n ? (n === 2 ? "Les deux" : `Les ${n}`) : cap(joinFr(withData.map((c) => le(c.model.name))));
-      shared = `${who} disposent ${joinFr(common.map((f) => de(f.label)))} (caractéristiques annoncées).`;
+      shared = `${who} disposent ${joinFr(common.map((f) => de(f.label)))}.`;
       sharedKeys = common.map((f) => f.key);
       sharedIds = withData.map((c) => c.model.id);
     }
@@ -421,8 +351,6 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
     const fact = priorityFact(p0, c, today);
     // Donnée absente : la phrase principale le dit déjà, pas de répétition en « limite ».
     let limit: string | null = null;
-    if (p0 === "autonomie" && fact && num(c.model.measured.autonomy_h) === null)
-      limit = "Pas encore d'autonomie publiée sur l'étiquette énergie européenne : classé d'après la capacité de sa batterie, qui ne garantit pas la tenue réelle.";
     if (p0 === "longevite" && answers.keepYears) limit = keepYearsVerdict(answers.keepYears, sec(c, today)).text;
 
     // Phrase principale : on n'y répète pas ce qui est déjà dit une fois pour tous.
@@ -433,22 +361,30 @@ export function explainChoices(choices: Choice[], answers: Answers, today: Date)
       lead = i === 0 && n >= 2 ? ""
         : own.length
         ? `Sa fiche mentionne aussi ${joinFr(own.map((f) => f.label))}.`
-        : i > 0 && tiedOnPriority("photo", c, choices[0], today) ? "Les caractéristiques photo communes ne suffisent pas à le départager du N°1." : "";
+        : i > 0 && tiedOnPriority("photo", c, choices[0], today) ? "Même équipement photo que le N°1." : "";
     }
     if (p0 === "longevite" && shared) lead = "";
 
     if (p0 === "prix" && i > 0) lead = "";
     let versus: string | null = null;
-    if (i === 0 && n >= 2) versus = firstVersusOthers(p0, choices, answers, today);
-    else if (i === 1) versus = altVersusFirst(p0, c, choices[0], today);
-    else if (i > 1) versus = laterAlt(p0, c, choices[0], choices[i - 1], i, today);
+    let behind: string | null = null;
+    if (i === 0 && n >= 2) {
+      const twins = choices.slice(1).filter((o) => equivalent(p0, c, o, today));
+      versus = twins.length === n - 1
+        ? `À égalité avec ${joinFr(twins.map((o) => le(o.model.name)))} : même prix et même résultat sur ta priorité.`
+        : leaderWhy(p0, c, choices.find((o, k) => k > 0 && !twins.includes(o))!, today);
+    } else if (i >= 1) {
+      const r = altWhy(p0, c, choices[0], today);
+      versus = r.why;
+      behind = equivalent(p0, choices[0], c, today) ? null : r.behind;
+    }
     if (!lead) {
       // Première phrase en tête (mise en avant), la suite en détail.
       const m = (versus ?? "").match(/^([^]+?\.)\s+([^]+)$/);
       lead = m ? m[1] : versus ?? "";
       versus = m ? m[2] : null;
     }
-    return { lead, versus, limit, tradeoff: tradeoff(p0, c, answers, today), press: pressLine(p0, c) };
+    return { lead, versus, behind, limit, tradeoff: tradeoff(p0, c, answers, today), press: pressLine(p0, c) };
   });
   return { shared, items };
 }

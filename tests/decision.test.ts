@@ -78,25 +78,21 @@ describe("Explications : pourquoi le N°1 passe devant", () => {
     expect(ex.shared).toMatch(/Les 3 disposent d'une stabilisation optique/);
     for (const it of ex.items) expect(`${it.lead} ${it.versus ?? ""}`).not.toMatch(/stabilisation optique/);
   });
-  it("le N°1 : aucune qualité photo déduite, critère décisif et écart de 40 € avant livraison", () => {
+  it("le N°1 : ce qu'il apporte concrètement face au N°2, et l'écart de prix", () => {
     const t = `${ex.items[0].lead} ${ex.items[0].versus ?? ""}`;
-    // Équipement identique : la puce décide, sans phrase contradictoire « ne permettent pas de départager ».
-    expect(t).toMatch(/Équipement photo équivalent à celui du REDMI Note 15 Pro\+ 5G sur les critères publiés pour les deux/);
-    expect(t).not.toMatch(/ne permettent pas de départager/);
-    expect(t).toMatch(/niveau 4\/5 contre 3\/5/);
-    expect(t).toMatch(/40 € de moins que le REDMI Note 15 Pro\+ 5G avant livraison/);
-    expect(t).not.toMatch(/Mpx|mégapixel/i);
+    expect(t).toMatch(/Face au REDMI Note 15 Pro\+ 5G, il t'apporte une puce plus puissante/);
+    expect(t).toMatch(/Il coûte aussi 40 € de moins\./);
+    expect(t).toMatch(/En face, le REDMI Note 15 Pro\+ 5G t'apporte 6 ans de mises à jour de sécurité annoncés par Xiaomi/);
+    expect(t).not.toMatch(/Mpx|mégapixel|niveau \d\/5|indice/i);
   });
-  it("l'alternative à 399 € : ce que rapportent les 40 € de plus (6 ans annoncés)", () => {
-    const t = `${ex.items[1].lead} ${ex.items[1].versus ?? ""}`;
-    expect(t).toMatch(/Pour 40 € de plus avant livraison/);
-    expect(t).toMatch(/6 ans de correctifs de sécurité annoncés par Xiaomi/);
+  it("l'alternative à 399 € : ce que rapportent les 40 € de plus, et pourquoi elle est derrière", () => {
+    const it1 = ex.items[1];
+    expect(it1.versus).toMatch(/^Pour 40 € de plus, il t'apporte 6 ans de mises à jour de sécurité annoncés par Xiaomi\./);
+    expect(it1.behind).toMatch(/^Le POCO X8 Pro t'apporte une puce plus puissante/);
   });
-  it("le N°3 ne répète pas les atouts du N°2 et explique ce qui les sépare", () => {
-    const t = `${ex.items[2].lead} ${ex.items[2].versus ?? ""}`;
-    expect(t).toMatch(/mêmes atouts que le N°2/i);
-    expect(t).not.toMatch(/6 ans/);
-    expect(t).toMatch(/batterie annoncée plus grande .*pas une mesure d'autonomie/);
+  it("le N°3 dit aussi pourquoi le N°1 reste devant", () => {
+    expect(ex.items[2].behind).toMatch(/Le POCO X8 Pro t'apporte/);
+    expect(`${ex.items[2].lead} ${ex.items[2].versus}`).not.toMatch(/caractéristiques annoncées|pas une mesure/);
   });
   it("profil longévité : le suivi de sécurité vient en premier", () => {
     const a: Answers = { ...photo400, priorities: ["longevite"] };

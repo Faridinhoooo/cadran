@@ -8,6 +8,7 @@ import { dateFr, euros, storageLabel } from "@/lib/format";
 import { galaxyRange } from "@/lib/galaxy";
 import type { Choice } from "@/lib/engine";
 import { keepYearsVerdict, securityDeadline, untilPhrase } from "@/lib/support";
+import { le, upgradeGains } from "@/lib/explain";
 
 function labels(list: Priority[]) {
   return new Intl.ListFormat("fr").format(list.map(p => PRIORITY_LABELS[p]));
@@ -130,24 +131,29 @@ export function BudgetAdvice({ a, models, today, podium }: { a: Answers; models:
       </p> : <>
         {!base && <p className="text-muted mt-2">Ces offres dépassent ton plafond. Le prix des pistes du catalogue reste à vérifier.</p>}
         <div className="grid gap-4 mt-4 sm:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
-          {options.map(({ budget, next, gains, losses, unknown, security }) => (
+          {options.map(({ budget, next, gains, losses, unknown, security }) => {
+            const g = base ? upgradeGains(next, base, today, a.priorities[0]) : null;
+            const plain = !!g && g.gains.length > 0;
+            return (
             <div key={budget} className="bg-panel-2 rounded-2xl p-4 grid gap-2 text-sm">
               <p className="font-bold text-base">{next.model.name} · {storageLabel(next.config.storage_gb)} · {CONDITION_LABELS[next.offer.condition]}</p>
               <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} ↗</a> · relevé le {dateFr(next.offer.checked_at)}</p>
-              <p>{euros(next.total - a.budget)} au-dessus de ton plafond.</p>
+              <p>{base ? <>{euros(next.total - (base.total ?? base.shown))} de plus que ton N°1, soit {euros(next.total - a.budget)} au-dessus de ton budget.</> : <>{euros(next.total - a.budget)} au-dessus de ton budget.</>}</p>
+              {plain && <p><strong>Ce que tu gagnes</strong> face {le(base!.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")} : {new Intl.ListFormat("fr").format(g!.gains)}.</p>}
+              {plain && !!g!.losses.length && <p><strong>Ce que tu perds</strong> : {new Intl.ListFormat("fr").format(g!.losses)}.</p>}
               {base && galaxyRange(base.model)?.family === "S" && galaxyRange(next.model)?.family === "A" &&
                 <p>Tu passes de la gamme Galaxy S à la gamme Galaxy A. Le prix plus élevé ne garantit pas de meilleures performances.</p>}
-              {!!gains.length && <p>Avantage estimé face au {base.model.name} pour {labels(gains)}.</p>}
-              {!!losses.length && <p>En retrait face au {base.model.name} sur {labels(losses)}.</p>}
+              {!plain && !!gains.length && <p>Mieux placé que le {base.model.name} pour {labels(gains)}.</p>}
+              {!plain && !!losses.length && <p>Moins bien placé que le {base.model.name} pour {labels(losses)}.</p>}
               {[...gains, ...losses].includes("longevite") && <p className="text-muted">
                 Correctifs de sécurité annoncés {untilPhrase(securityDeadline(next.model.support, today))} pour le {next.model.name},
                 {" "}{untilPhrase(securityDeadline(base.model.support, today))} pour le {base.model.name}.
               </p>}
-              {!!unknown.length && <p>Comparaison impossible pour {labels(unknown)}.</p>}
+              {!plain && !!unknown.length && <p>Comparaison impossible pour {labels(unknown)}.</p>}
               {security && <p>{security.text}</p>}
-              <Link prefetch={false} href={`/resultats?${withPatch(a, { budget })}`} className="btn btn-ghost min-h-[44px] justify-self-start">Explorer à {euros(budget)}</Link>
+              <Link prefetch={false} href={`/resultats?${withPatch(a, { budget })}`} className="btn btn-ghost min-h-[44px] justify-self-start">Voir les choix à {euros(budget)}</Link>
             </div>
-          ))}
+          );})}
         </div>
       </>}
       <p className="text-xs text-muted mt-3 pb-5">Prix relevés chez les vendeurs suivis par PickJust. D’autres boutiques peuvent proposer moins cher. Ton budget reste inchangé.</p>

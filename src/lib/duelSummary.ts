@@ -651,6 +651,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     else advice="Pour "+(web?.side?web:film?.side?film:focus)!.benefit+", le "+better((web?.side?web:film?.side?film:focus)!.side)+" a l’avantage.";
   }
   const shown=(focusKey!=="general" && topic.length?topic:ordered.filter(row=>(row.key!=="une_main" || row===focus || !!(wa && wb && Math.abs(wa-wb)>=20)) && (row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb && Math.abs(wa-wb)>=20))));
+  // Gains concrets de chaque côté, réutilisés par la page de résultats.
+  const gainOut:{a:string[];b:string[]}={a:[],b:[]};
   // L’avis PickJust de la vue d’ensemble : les gains concrets de chaque côté, du plus parlant au moins parlant.
   if(focusKey==="general"){
     const pct=(x:number,y:number)=>{const r=Math.max(x,y)/Math.min(x,y); return r>=2.5?"environ "+Math.round(r)+" fois plus puissante":r>=1.9?"environ deux fois plus puissante":"environ "+Math.round((r-1)*100)+" % plus puissante";};
@@ -682,7 +684,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
           const g=a.months!==null && b.months!==null ? Math.abs(a.months-b.months) : 0;
           return g>=24?"environ "+Math.round(g/12)+" ans de mises à jour en plus":g?g+" mois de mises à jour en plus":"des mises à jour plus longtemps";
         }
-        case "lenses": return "un ultra grand-angle pour les photos de groupe";
+        case "lenses": return "de meilleures photos de groupe (ultra grand-angle)";
         case "frontale": return "une caméra frontale qui filme en 4K";
         case "prix": return "un prix plus bas";
         case "jeux": return rows.some(r=>r.key==="power" && r.side)?null:"plus de puissance en jeu";
@@ -708,6 +710,11 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     if(powerRow && powerRow.side!==lead2){
       const c=chipName(powerRow.side==="a"?a:b);
       (powerRow.side==="a"?ga2:gb2).splice(1,0,"plus de puissance"+(c?" (puce "+c+")":""));
+    }
+    gainOut.a=[...ga2]; gainOut.b=[...gb2];
+    if(powerRow && powerRow.side===lead2 && pa && pb){
+      const c=chipName(lead2==="a"?a:b);
+      gainOut[lead2].splice(1,0,"une puce"+(c?" "+c:"")+" "+pct(pa,pb));
     }
     if(change){
       advice=gb2.length
@@ -818,6 +825,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     }
   }
   return {
+    gains: gainOut,
     filtered: focusKey!=="general" && topic.length>0,
     rows: shown.map(({ title, side, body, key }) => ({ lead: key==="generation", label: (key==="mainPhoto" && mainA===mainB && (wideSide || zoomSide)) || key==="photo" && closePhoto && (wideSide || zoomSide) && !side ? "" : labelFor(key,side), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
     advice: elide(advice.trim()),

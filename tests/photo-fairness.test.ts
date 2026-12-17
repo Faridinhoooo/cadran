@@ -57,9 +57,9 @@ describe("Avis des tests publiés", async () => {
     b.model.reviews = rev("tres_bon");
     expect(rank(answers, [a, b], TODAY)[0].e.model.id).toBe("tres-bon-aux-tests");
   });
-  it("sans test retenu : ni bonus ni pénalité, et la carte le dit", () => {
+  it("sans test retenu : ni bonus ni pénalité, et la carte n'affiche pas de note technique", () => {
     const a = entry("sans-test", { cameras: cams, ois: true, chip_tier: 3 });
     const c = { model: a.model, config: a.config, offer: a.offer, total: 380, shown: 380, why: "" };
-    expect(pressLine("photo", c)).toMatch(/Pas assez de tests publiés pour juger sa photo/);
+    expect(pressLine("photo", c)).toBeNull();
   });
 });

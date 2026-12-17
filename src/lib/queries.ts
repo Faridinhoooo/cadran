@@ -304,7 +304,7 @@ export function candidates(): CandidateModel[] {
     const m = getModel(id)!;
     const sp = specsFor(id);
     return {
-      id, name: m.name, brand_id: m.brand_id, brand_name: m.brand_name, os: m.os, form_factor: m.form_factor,
+      id, name: m.name, brand_id: m.brand_id, brand_name: m.brand_name, os: m.os, form_factor: m.form_factor, release_date: m.release_date,
       image: thumbs.get(id)?.thumb_url ?? null, specs: specMap(sp), measured: specMap(sp, "mesure"),
       support: displaySupportFor(id, pub),
       net5g: net.get(id) === "oui" ? "oui" : net.get(id) === "non" ? "non" : null,
