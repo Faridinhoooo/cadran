@@ -392,10 +392,11 @@ table.specs td {
 }
 [data-art] > span[aria-hidden] { display: none; }
 
-/* Transition douce lors du changement de thème (pas au chargement). */
+/* Changement de thème instantané : aucune transition pendant la bascule. Une transition posée sur
+   tous les éléments figeait la page ~300 ms sur les grandes listes (catalogue). */
 html.theme-switching,
 html.theme-switching * {
-  transition: background-color 0.25s, color 0.25s, border-color 0.25s !important;
+  transition: none !important;
 }
 
 /* Icône du bouton de thème avant l'hydratation : soleil en sombre, lune en clair. */

@@ -33,8 +33,10 @@ export function ThemeToggle() {
     } catch {
       /* stockage indisponible : le choix vaut pour cette page seulement */
     }
+    // Recalcule les styles tant que les transitions sont coupées, puis les rétablit : bascule immédiate.
+    void getComputedStyle(root).color;
+    root.classList.remove("theme-switching");
     setTheme(next);
-    window.setTimeout(() => root.classList.remove("theme-switching"), 300);
   }
 
   const dark = theme !== "light";
