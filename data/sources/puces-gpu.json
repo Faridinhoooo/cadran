@@ -1,5 +1,5 @@
 {
- "_about": "Puce graphique (GPU) intégrée à chaque processeur, par libellé de puce tel qu’il figure en base. Relevé du 14-12-2026 (listes Wikipedia Snapdragon et MediaTek, documentation des fabricants). Les puces Apple sont exclues : Apple vend une même puce avec un nombre de cœurs graphiques différent selon le modèle.",
+ "_about": "Puce graphique (GPU) intégrée à chaque processeur, par libellé de puce tel qu’il figure en base. Relevé du 14-12-2026, complété le 17-12-2026 (listes Wikipedia Snapdragon et MediaTek, documentation des fabricants). Les puces Apple sont exclues : Apple vend une même puce avec un nombre de cœurs graphiques différent selon le modèle.",
  "puces": [
   {
    "libelle": "Snapdragon 8 Gen 2",
@@ -570,6 +570,126 @@
    "nom_propre": "MediaTek Dimensity 700",
    "gpu": "Mali-G57 MC2",
    "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 1",
+   "nom_propre": "Qualcomm Snapdragon 6 Gen 1 (SM6450)",
+   "gpu": "Adreno 710",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 3",
+   "nom_propre": "Qualcomm Snapdragon 7s Gen 3 (SM7635)",
+   "gpu": "Adreno 810",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Gen 5",
+   "nom_propre": "Qualcomm Snapdragon 8 Gen 5 (SM8845)",
+   "gpu": "Adreno 829",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 7s Gen 4",
+   "nom_propre": "Qualcomm Snapdragon 7s Gen 4 (SM7635-AC)",
+   "gpu": "Adreno 810",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6s Gen 4",
+   "nom_propre": "Qualcomm Snapdragon 6s Gen 4 (SM6435-AA)",
+   "gpu": "Adreno 710",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8350",
+   "nom_propre": "MediaTek Dimensity 8350",
+   "gpu": "Mali-G615 MC6",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8350"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Extreme Gen 6",
+   "nom_propre": "Qualcomm Snapdragon 8 Elite Extreme Gen 6 (SM8975)",
+   "gpu": "Adreno 850",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6s Gen 3",
+   "nom_propre": "Qualcomm Snapdragon 6s Gen 3 (SM6375-AC)",
+   "gpu": "Adreno 619",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 6400",
+   "nom_propre": "MediaTek Dimensity 6400",
+   "gpu": "Mali-G57 MC2",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6400"
+  },
+  {
+   "libelle": "Dimensity 9600 Pro",
+   "nom_propre": "MediaTek Dimensity 9600 Pro (MT6995)",
+   "gpu": "Mali-G2 Ultra NX MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 6",
+   "nom_propre": "Qualcomm Snapdragon 8 Elite Gen 6 (SM8950)",
+   "gpu": "Adreno 845",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 8 Elite Gen 5 V Series",
+   "nom_propre": "Qualcomm Snapdragon 8 Elite Gen 5 V Series (SM8850-1-AB)",
+   "gpu": "Adreno 840 (8 CU)",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "Snapdragon 6 Gen 5",
+   "nom_propre": "Qualcomm Snapdragon 6 Gen 5 (SM6850)",
+   "gpu": "Adreno 812",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Qualcomm_Snapdragon_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9600M",
+   "nom_propre": "MediaTek Dimensity 9600M",
+   "gpu": "Mali-G1 Ultra",
+   "source_url": "https://www.mediatek.com/products/smartphones/dimensity-9600m"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9600 Pro",
+   "nom_propre": "MediaTek Dimensity 9600 Pro (MT6995)",
+   "gpu": "Mali-G2 Ultra NX MC12",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 9400e",
+   "nom_propre": "MediaTek Dimensity 9400e",
+   "gpu": "Immortalis-G720 MC12",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400e"
+  },
+  {
+   "libelle": "MediaTek Dimensity 8450",
+   "nom_propre": "MediaTek Dimensity 8450",
+   "gpu": "Mali-G720 MC7",
+   "source_url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8450"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7450X",
+   "nom_propre": "MediaTek Dimensity 7450X",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "MediaTek Dimensity 7400X",
+   "nom_propre": "MediaTek Dimensity 7400X (MT6878V/TFZA)",
+   "gpu": "Mali-G615 MC2",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips"
+  },
+  {
+   "libelle": "Exynos 1680",
+   "nom_propre": "Samsung Exynos 1680 (S5E8865)",
+   "gpu": "Xclipse 550",
+   "source_url": "https://en.wikipedia.org/wiki/Exynos"
   }
  ]
 }

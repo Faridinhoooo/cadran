@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Swatch } from "@/lib/colors";
 import type { phoneShape } from "@/lib/phone-shape";
 import type * as T from "three";
+import { elide } from "@/lib/elide";
 
 export interface Phone3DProps {
   shape: ReturnType<typeof phoneShape>;
@@ -577,7 +578,7 @@ export function Phone3D(p: Viewer) {
         onLostPointerCapture={() => { gesture.current=null; }}
         onPointerCancel={() => { gesture.current=null; }}>
         <div className={p.active && state==="pret" ? "invisible" : ""}>{p.children}</div>
-        {p.active && <div ref={host} role="img" aria-label={`Maquette 3D du ${p.name}`}
+        {p.active && <div ref={host} role="img" aria-label={elide(`Maquette 3D du ${p.name}`)}
           className={`absolute inset-0 phone-studio ${state==="pret" ? "" : "opacity-0"}`} />}
         <span className="pointer-events-none absolute bottom-2 right-3 rounded-full bg-black/70 text-white text-xs px-3 py-1">
           {p.active ? state==="pret" ? "Maquette 3D" : "Chargement 3D…" : "↔ Glisse pour tourner"}

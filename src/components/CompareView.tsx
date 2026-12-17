@@ -19,9 +19,10 @@ import { DiffTable, type DiffRow } from "@/components/DiffTable";
 
 
 import { comparisonSpecs, networkValue } from "@/lib/comparisonSpecs";
+import { elide } from "@/lib/elide";
 
 /** Couleur de chaque modèle comparé (en-tête, radar, tableau). */
-export const COMPARE_COLORS = ["#aa01ff", "#4f8cff", "#ff5fd2"];
+export const COMPARE_COLORS = ["var(--cmp-violet)", "#4f8cff", "#ff5fd2"];
 
 const toNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
 /** Axes du radar : caractéristique, sens (plus haut = mieux ?), libellé, mise en forme. */
@@ -181,7 +182,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
               {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p> : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
             {i.configs.length > 0 && (
-              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={`Capacité du ${i.m.name}`}>
+              <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={elide(`Capacité du ${i.m.name}`)}>
                 {i.configs.map((c) => (
                   <Link key={c.id} href={href(param({ id: i.m.id, go: c.storage_gb }))} aria-current={c.id === i.sel?.id ? "true" : undefined}
                     className={`px-3 py-1 min-h-[36px] grid place-items-center text-sm border rounded-full font-semibold ${c.id === i.sel?.id ? "border-text/70 bg-panel-2" : "border-line text-muted"}`}>
@@ -191,7 +192,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
               </div>
             )}
             {items.length===3 && strengths[n].length > 0 && (
-              <ul className="grid gap-1.5 text-sm text-left rounded-2xl bg-panel-2 p-3" aria-label={`Points forts du ${i.m.name}`}>
+              <ul className="grid gap-1.5 text-sm text-left rounded-2xl bg-panel-2 p-3" aria-label={elide(`Points forts du ${i.m.name}`)}>
                 {strengths[n].map((t) => (
                   <li key={t} className="flex gap-2 items-start">
                     <svg aria-hidden viewBox="0 0 16 16" width="16" height="16" className="shrink-0 mt-0.5"><circle cx="8" cy="8" r="8" fill={COMPARE_COLORS[n]} /><path d="m4.6 8.2 2.2 2.2 4.6-4.8" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>

@@ -4,6 +4,7 @@ import { summary, type DuelPhone } from "@/lib/duelSummary";
 import type { Visual } from "@/lib/visual";
 import { PhoneVisual } from "./PhoneVisual";
 import { Upgrade } from "./Upgrade";
+import { elide } from "@/lib/elide";
 
 type Phone = DuelPhone & { visual: Visual; href: string };
 const profiles = {general:"Vue d’ensemble",photo:"Photo",zoom:"Zoom de loin",colors:"Couleurs entre objectifs",lenses:"Ultra grand-angle",filmMain:"Vidéo au quotidien",filmZoom:"Filmer de loin",filmWide:"Filmer un groupe",video:"Vidéo",une_main:"Usage quotidien",longevite:"Garder longtemps",autonomie:"Autonomie",jeux:"Jeux",battery_video:"Autonomie en lecture vidéo",battery_web:"Autonomie sur le web",prix:"Prix",fluidite:"Fluidité",ecran:"Écran",resistance:"Résistance"};
@@ -34,7 +35,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
           <PhoneVisual visual={p.visual} alt={p.name} stage showcase eager className="mx-auto w-2/3 max-w-32 aspect-[100/136] my-2"/>
           {p.name}
         </a>
-        {!change && <button className="text-sm underline min-h-11" onClick={()=>own(p.id)} aria-label={"Je possède le "+p.name}>C’est le mien</button>}
+        {!change && <button className="text-sm underline min-h-11" onClick={()=>own(p.id)} aria-label={elide("Je possède le "+p.name)}>C’est le mien</button>}
       </div>)}
       {change && <button className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-panel rounded-full border border-line min-h-11 min-w-11 px-2" onClick={()=>own(b.id)} aria-label="Inverser les téléphones">⇄ <span className="hidden sm:inline">Inverser</span></button>}
     </div>

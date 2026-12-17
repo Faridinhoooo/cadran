@@ -1,3 +1,5 @@
+import { elide } from "./elide";
+export { elide };
 import { CONDITION_LABELS, video4k60 } from "./engine";
 import { euros, specText, storageLabel } from "./format";
 import { reviewSign, verdictLabel, type Aspect, type PressReviews } from "./reviews";
@@ -113,7 +115,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     rows[4].body=`Le ${a.name} embarque ${ba.toLocaleString("fr-FR")} mAh et le ${b.name} ${bb.toLocaleString("fr-FR")} mAh.`+
       (autonomy.side ? " Les essais sont plus favorables au "+better(autonomy.side)+", sans durée directement comparable." : " L’écran et la consommation changent la donne. Les essais disponibles ne permettent pas de chiffrer l’écart en heures.");
   }
-  if(!measured && ba && ba===bb) rows[4].body="Les deux batteries affichent "+ba.toLocaleString("fr-FR")+" mAh. Sans mesures comparables, difficile de dire laquelle tiendra le plus longtemps avec ton usage.";
+  if(!measured && ba && ba===bb) rows[4].body="Les deux batteries affichent "+ba.toLocaleString("fr-FR")+" mAh. Sans mesures comparables, difficile de dire laquelle tiendra le plus longtemps à l’usage.";
 
   const [ra,rb]=specs("refresh_hz");
   const [ca,cb]=specs("chip_score");
@@ -161,7 +163,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   }
   if(measured){
     const hours=(value:number)=>Math.round(value)+" h";
-    rows[4].body="Dans le même test européen, le "+a.name+" tient "+hours(ha)+" et le "+b.name+" "+hours(hb)+". Ce test alterne activité et repos. Ton autonomie dépendra de ton usage.";
+    rows[4].body="Dans le même test européen, le "+a.name+" tient "+hours(ha)+" et le "+b.name+" "+hours(hb)+". Ce test alterne activité et repos. L’autonomie réelle dépendra de l’utilisation.";
   }
   const streaming=!!(a.evidence?.endurance && b.evidence?.endurance);
   const baTest=streaming?a.evidence?.endurance:a.evidence?.playback, bbTest=streaming?b.evidence?.endurance:b.evidence?.playback;
@@ -278,7 +280,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
 
   if(focusKey==="colors") advice=colorEvidence.length===2?"Si tu changes souvent de cadrage, regarde surtout si les visages gardent la même teinte. Ces essais séparés ne suffisent pas à classer les deux téléphones.":"Les essais sont trop incomplets pour choisir sur les couleurs seules." ;
   return {
-    rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ strong: (key==="zoom" && !!side && Math.min(za!,zb!)===1 && Math.max(za!,zb!)>=3) || key==="photo" && !!side && (labA && labB ? Math.abs(labA[0]-labB[0])>=10 : side===photo.side && side===zoomSide && Math.abs((za??0)-(zb??0))>=2), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body })),
-    advice: advice.trim(),
+    rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ strong: (key==="zoom" && !!side && Math.min(za!,zb!)===1 && Math.max(za!,zb!)>=3) || key==="photo" && !!side && (labA && labB ? Math.abs(labA[0]-labB[0])>=10 : side===photo.side && side===zoomSide && Math.abs((za??0)-(zb??0))>=2), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
+    advice: elide(advice.trim()),
   };
 }
+

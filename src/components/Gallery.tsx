@@ -5,6 +5,7 @@ import { createElement, useState } from "react";
 import { illustrationFor, illustrationTint } from "@/lib/visual";
 import { failedBeforeHydration, localPhoto } from "@/lib/photo-path";
 import { Phone3D, type Phone3DProps } from "./Phone3D";
+import { elide } from "@/lib/elide";
 
 export interface GalleryMedia {
   id: number;
@@ -76,7 +77,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
         {mode === "3d" && model3d ? (
           createElement("model-viewer", {
             src: model3d.url,
-            alt: `Modèle 3D du ${name}`,
+            alt: elide(`Modèle 3D du ${name}`),
             "camera-controls": "",
             "touch-action": "pan-y",
             style: { width: "100%", height: "100%" },
