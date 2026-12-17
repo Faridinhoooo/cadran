@@ -296,7 +296,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   if(lensNotes.length) rows.push({key:"lenses",title:"Ultra grand-angle",side:wideSide,benefit:"les photos de groupe",body:"L’ultra grand-angle permet de faire entrer plus de monde dans la photo sans reculer.\n"+lensNotes.join("\n")});
   if(priority!=="fluidite" && ca && cb && Math.abs(ca-cb)>=10){
     const side=ahead(ca,cb);
-    rows.push({key:"power",title:"Performances",side,benefit:"les applications exigeantes",body:"Le "+better(side)+" a plus de puissance pour les jeux et le montage vidéo. Pour les messages et le web, tu verras moins de différence."});
+    rows.push({key:"power",title:"Performances",side,benefit:"les applications exigeantes",body:"Le "+better(side)+" a plus de puissance pour les jeux et le montage vidéo."});
   }
   // Décrire les usages séparément, sans déduire la qualité d'image du prix ou de la marque.
   const strengths: Record<"a"|"b", {key:string; phrase:string}[]> = {a:[],b:[]};
@@ -350,9 +350,22 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       strengths[side].push({key:power.key,phrase});
     } else add("power","Performances",side,"les applications exigeantes",phrase,"Le "+better(side)+" "+phrase+".");
   }
-  if(ra && ra===rb && ra>=90 && rows.some(r=>r.key==="power" && r.side)){
-    const power=rows.find(r=>r.key==="power")!;
-    power.body+=" Les deux écrans montent à "+ra+" Hz. Cette fréquence ne dit pas à quelle vitesse les applications se lancent.";
+  // Fluidité au quotidien (navigation, réseaux sociaux, applications) : déduite de l’écart de puissance, à système égal.
+  {
+    const power=rows.find(r=>r.key==="power" || r.key==="fluidite");
+    const sys=(p:DuelPhone)=>p.id.startsWith("apple-")?"ios":"android";
+    const sameOs=sys(a)===sys(b);
+    const ratio=pa && pb?Math.max(pa,pb)/Math.min(pa,pb):null;
+    const big=ratio!==null && (benchmarkA && benchmarkB ? ratio>=1.6 : Math.abs(pa!-pb!)>=25);
+    const strong=Math.min(ca??0,cb??0)>=50 || Math.min(ra??0,rb??0)>=90;
+    const hz=ra && ra===rb && ra>=90?" Les deux écrans montent à "+ra+" Hz.":"";
+    let daily="";
+    if(power?.side && big && sameOs) daily=" Au quotidien aussi, le "+better(power.side)+" est plus fluide : les applications s’ouvrent plus vite, et la navigation comme le passage d’une application à l’autre sont plus réactifs.";
+    else if(!sameOs && power?.side) daily=" Pour la navigation et les réseaux sociaux, la fluidité ressentie dépend aussi du système (iOS ou Android) : les deux restent agréables au quotidien.";
+    else if(power) daily=strong
+      ? " En navigation, sur les réseaux sociaux et dans les applications du quotidien, les deux restent très fluides : pas de grande différence."+hz
+      : " En navigation et sur les réseaux sociaux, les deux se valent : pas de grande différence au quotidien.";
+    if(power && daily) power.body+=daily;
   }
   // Ce qui change vraiment au quotidien : charge, lisibilité au soleil, caméra frontale, photo de nuit.
   const [qa,qb]=specs("charge_w");
@@ -754,13 +767,18 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       const field=row.key==="video"?"video":"photo";
       const why=evolution[field];
       const lead=typeof x==="number" && typeof y==="number" ? (x===y?null:x>y?"a":"b") : undefined;
+      const close=typeof x==="number" && typeof y==="number" && Math.abs(x-y)<4;
       const note=evolution.regression
         ? "Fait rare, le "+recent+" fait des concessions ("+joinList(evolution.down.map(d=>d.replace(/ \(.*\)$/,"")))+"). Ne compte pas sur un progrès en "+(field==="video"?"vidéo":"photo")+" par rapport au "+previous+"."
         : lead===newer
           ? "Le "+recent+" garde une petite avance, logique pour "+(family.steps>1?"un modèle plus récent":"la génération suivante")+(why.length?" : il a "+joinList(why):"")+". L’écart reste difficile à voir à l’œil nu."
+          : lead===older && !close
+            ? "Dans ce test, le "+previous+" fait un peu mieux"+(why.length?", même si le "+recent+" a "+joinList(why):"")+"."
           : why.length
-            ? "La progression n’est pas flagrante dans ce test, mais le "+recent+" a "+joinList(why)+"."
-            : "Malgré "+(gap||"une génération")+" d’écart, la progression n’est pas flagrante dans ce test.";
+            ? "Le "+recent+" garde quand même une légère avance : il a "+joinList(why)+". La différence se voit peu à l’œil nu."
+            : "Comme souvent d’une génération à l’autre, le "+recent+" garde une légère avance, difficile à voir à l’œil nu.";
+      // Même lignée, sans concession : à résultats proches, le plus récent garde la légère avance.
+      if(!evolution.regression && (lead!==older || close)){ row.side=newer; progressed.add(row.key); }
       const lines=row.body.split("\n").filter(Boolean);
       // Ne jamais coller la phrase à un avis attribué à un testeur.
       row.body=(lines.length && !lines[0].includes(" — ") ? [lines[0]+" "+note,...lines.slice(1)] : [note,...lines]).join("\n");
@@ -810,6 +828,11 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     if(spread && spread.gap>=1 && !/même gamme/.test(advice))
       advice=advice.startsWith("Le "+H+" ") ? "Une gamme au-dessus, le "+H+" "+advice.slice(("Le "+H+" ").length) : "Le "+H+" joue dans une gamme au-dessus. "+advice;
   }
+  if(family && evolution && !evolution.regression && (focusKey==="video" || focusKey==="photo") && /pas d’avantage clair/.test(advice)
+     && shown.some(r=>progressed.has(r.key) && r.side===family.newer)){
+    const aspect=focusKey==="video"?"en vidéo":"en photo";
+    advice="Le "+better(family.newer)+" garde une légère avance "+aspect+", comme souvent d’une génération à l’autre. Au quotidien, l’écart se voit peu.";
+  }
   // Resituer un ancien modèle dans son année : ses tests le comparaient aux téléphones de l’époque.
   for(const [p,other] of [[a,b],[b,a]] as const){
     const e=era(p.id,p.release), o=positioning(other.id,other.release);
@@ -818,7 +841,10 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     for(const row of shown){
       const aspect=row.key==="video"?"video":"photo";
       if(!["photo","mainPhoto","video"].includes(row.key) || !(row.body.includes(p.name) || p.reviews[aspect])) continue;
-      row.body+="\nLes avis sur le "+p.name+" datent de sa sortie, en "+e.year+".";
+      const critic=row.body.includes(other.name+" — ") && (family || positioning(other.id,other.release).tier!>=e.tier!);
+      row.body+=critic
+        ? "\nChaque test juge un téléphone face aux modèles de son époque : ceux du "+p.name+" datent de "+e.year+". Les réserves sur le "+other.name+" sont formulées face aux meilleurs de "+o.year+" ; sur ces points, le "+p.name+", plus ancien, ne fait en général pas mieux."
+        : "\nLes avis sur le "+p.name+" datent de sa sortie, en "+e.year+".";
     }
     if(focusKey==="general"){
       const note=eraNote(p.name,e,"en photo et en vidéo",excellent);
