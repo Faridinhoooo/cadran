@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { rangeCutout } from "@/lib/range-photo";
 import { useState } from "react";
 import type { Crop, Visual } from "@/lib/visual";
 import { failedBeforeHydration, localPhoto } from "@/lib/photo-path";
@@ -25,13 +26,21 @@ function stageCropStyle(c: Crop): React.CSSProperties {
  * « Illustration » pour ne jamais passer pour une photo du produit.
  * Si l'image distante ne charge pas, l'illustration locale prend le relais.
  */
-export function PhoneVisual({ visual, alt, className = "", caption = true, refurb = false, stage = false, bare = false, showcase = false, eager = false }: { visual: Visual; alt: string; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean; showcase?: boolean; eager?: boolean }) {
+export function PhoneVisual({ visual, alt, range = false, className = "", caption = true, refurb = false, stage = false, bare = false, showcase = false, eager = false }: { visual: Visual; alt: string; range?: boolean; className?: string; caption?: boolean; refurb?: boolean; stage?: boolean; bare?: boolean; showcase?: boolean; eager?: boolean }) {
   const [broken, setBroken] = useState(false);
   // WebP servi par le site (src/lib/photo-path.ts) ; s'il manque, l'adresse d'origine, puis l'illustration.
   const [noLocal, setNoLocal] = useState(false);
   const local = visual.type === "photo" && !noLocal ? localPhoto(visual.src, "s") : null;
   const showIllustration = visual.type === "illustration" || broken;
   const src = visual.type === "photo" && !broken ? local ?? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
+  const [cutout, setCutout] = useState<{ src: string; url: string }>();
+  function preparePhoto(img: HTMLImageElement) {
+    if (!range || !local || showIllustration || cutout?.src === src || img.getAttribute("src") !== local) return;
+    try {
+      const url = rangeCutout(img);
+      if (url) setCutout({ src, url });
+    } catch { /* Si le navigateur bloque le canvas, conserver la photo. */ }
+  }
   const wide = src.includes("/pliable");
   const cropped = stage && !showIllustration && visual.type === "photo" && !!visual.crop;
   // `bare` : illustration posée directement sur la carte (sans vitrine ni légende visible, le texte reste dans alt).
@@ -43,12 +52,16 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
       {/* Vitrine : ombre portée douce sous le téléphone. */}
       {stage && !naked && <span aria-hidden className="absolute left-[26%] right-[26%] bottom-[7%] h-[4%] rounded-[50%] bg-black/20 blur-[5px]" />}
       <img
-        src={src}
+        src={range && cutout?.src === src ? cutout.url : src}
+        onLoad={range ? e => preparePhoto(e.currentTarget) : undefined}
         alt={showIllustration ? `Illustration indicative (${alt})` : alt}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         decoding="async"
-        ref={(el) => failedBeforeHydration(el, () => setNoLocal(true))}
+        ref={(el) => {
+          failedBeforeHydration(el, () => setNoLocal(true));
+          if (el?.complete && el.naturalWidth) preparePhoto(el);
+        }}
         onError={() => (local ? setNoLocal(true) : setBroken(true))}
         style={cropped ? stageCropStyle(visual.crop!) : showIllustration && visual.tint ? { filter: visual.tint + (flat ? " drop-shadow(0 8px 10px rgba(0,0,0,.24))" : "") } : undefined}
         className={cropped ? "absolute max-w-none mix-blend-multiply" : flat ? `absolute inset-0 w-full h-full object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)] ${showcase ? "p-[3%]" : naked ? "p-[4%] pb-[14%]" : stage ? "px-[8%] pt-[6%] pb-[13%]" : "px-[10%] pt-[6%] pb-[16%]"}` : `absolute inset-0 w-full h-full ${stage && showIllustration && !naked ? "object-cover" : "object-contain"} ${naked ? "scale-[1.35] drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]" : stage ? (showIllustration ? (wide ? "pb-[8%] scale-[1.08]" : "pt-0 pb-[14%] scale-[1.12] origin-[50%_40%]") : "px-[7%] pt-[7%] pb-[12%] mix-blend-multiply") : showIllustration ? (caption ? "px-[10%] pt-[8%] pb-[16%]" : "p-[10%] pb-[18%]") : "p-[6%] mix-blend-multiply"}`}
