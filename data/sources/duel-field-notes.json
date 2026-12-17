@@ -1,0 +1,604 @@
+{
+  "samsung-galaxy-s26-plus": [
+    {
+      "aspect": "color",
+      "text": "L’ultra grand-angle garde des couleurs proches de la caméra principale. Les bords de la photo sont un peu moins nets.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/3086975_test-du-samsung-galaxy-s26-plus-le-smartphone-qui-ne-devait-pas-exister",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-s25": [
+    {
+      "aspect": "color",
+      "text": "En journée, le zoom 3× donne de bons résultats. Quand la lumière baisse, les couleurs peuvent changer en zoomant.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2492280_test-du-samsung-galaxy-s25-sans-surprise-mais-pas-sans-saveur",
+      "date": "2026-12-17"
+    }
+  ],
+  "google-pixel-10": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent proches quand tu changes d’objectif, même dans une scène très contrastée.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/google/2767939_test-du-google-pixel-10-plus-polyvalent-que-jamais-mais-pas-sans-concessions",
+      "date": "2026-12-17"
+    }
+  ],
+  "apple-iphone-17": [
+    {
+      "aspect": "color",
+      "text": "En passant à l’ultra grand-angle, les teintes peuvent changer. L’objectif principal est plus fidèle dans cet essai.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2811765_test-de-liphone-17-le-meilleur-moment-pour-passer-chez-apple",
+      "date": "2026-12-17"
+    }
+  ],
+  "apple-iphone-18-pro": [
+    {
+      "aspect": "video",
+      "text": "En filmant, la luminosité et les couleurs restent proches quand tu passes d’un objectif à l’autre.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/3254233_test-iphone-18-pro",
+      "date": "2026-12-17",
+      "axes": "TCER"
+    }
+  ],
+  "apple-iphone-16": [
+    {
+      "aspect": "color",
+      "text": "Même la nuit, les couleurs de l’ultra grand-angle restent proches de celles de l’objectif principal. Les détails sont moins fins.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2362376_test-de-liphone-16-un-bon-smartphone-mais-pas-pour-tout-le-monde",
+      "date": "2026-12-17"
+    }
+  ],
+  "xiaomi-17t": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent proches en ultra grand-angle, mais la photo perd en netteté sur les bords.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3132757_xiaomi-17t-jai-teste-le-moins-cher-des-smartphones-avec-un-zoom-optique-x5",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "Les pas sont bien amortis, même si on distingue encore de légères secousses.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3132757_xiaomi-17t-jai-teste-le-moins-cher-des-smartphones-avec-un-zoom-optique-x5",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "samsung-galaxy-s22-ultra": [
+    {
+      "aspect": "color",
+      "text": "Le rendu est assez uniforme sur les quatre objectifs. L’ultra grand-angle tire un peu plus vers le jaune.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1227781_test-samsung-galaxy-s22-ultra-smartphone",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-z-fold4": [
+    {
+      "aspect": "color",
+      "text": "La nuit, les couleurs peuvent beaucoup varier d’un objectif à l’autre.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1437589_test-samsung-galaxy-z-fold-4",
+      "date": "2026-12-17"
+    }
+  ],
+  "apple-iphone-15-pro-max": [
+    {
+      "aspect": "color",
+      "text": "L’ultra grand-angle garde des couleurs proches des autres objectifs, mais il capte moins de détails.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/1811397_test-iphone-15-pro-max",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-z-fold6": [
+    {
+      "aspect": "color",
+      "text": "En élargissant le cadre, les couleurs restent assez proches de celles de la caméra principale. Les détails fins se perdent davantage.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2081048_test-samsung-galaxy-z-fold-6",
+      "date": "2026-12-17"
+    }
+  ],
+  "google-pixel-9": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent proches quand tu passes de la caméra principale à l’ultra grand-angle.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/google/2314040_test-du-google-pixel-9-un-7-10-qui-ne-demande-qua-devenir-un-8-10",
+      "date": "2026-12-17"
+    }
+  ],
+  "google-pixel-9-pro-fold": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs de l’ultra grand-angle sont proches de celles de l’objectif principal. Les bords sont peu déformés.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2325188_test-google-pixel-9-pro-fold",
+      "date": "2026-12-17"
+    }
+  ],
+  "xiaomi-15": [
+    {
+      "aspect": "color",
+      "text": "Les photos gardent un rendu cohérent entre objectifs, en intérieur comme au soleil.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2540339_test-xiaomi-15",
+      "date": "2026-12-17"
+    }
+  ],
+  "realme-gt-7": [
+    {
+      "aspect": "color",
+      "text": "En ultra grand-angle, les couleurs et les zones très claires restent assez proches de la photo à 1×. Les détails sont moins fins.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/2629897_test-du-realme-gt-7-le-smartphone-qui-casse-les-codes-de-lautonomie",
+      "date": "2026-12-17"
+    }
+  ],
+  "redmi-note-15-5g": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs restent assez proches de celles de la caméra principale, mais l’ultra grand-angle perd en détail.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2932663_test-du-xiaomi-redmi-note-15-5g-il-serait-le-smartphone-presque-parfait-a-moins-de-300-e-sil-netait-pas-un-vrai-sapin-de-noel",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "photo",
+      "text": "Sous les éclairages de rue, les textures sont parfois trop lissées pour masquer le grain de l’image.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2932663_test-du-xiaomi-redmi-note-15-5g-il-serait-le-smartphone-presque-parfait-a-moins-de-300-e-sil-netait-pas-un-vrai-sapin-de-noel",
+      "date": "2026-12-17"
+    }
+  ],
+  "honor-magic-v6": [
+    {
+      "aspect": "color",
+      "text": "Une même scène peut changer de teinte quand tu passes d’un objectif à l’autre.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/honor/3152329_jai-teste-le-honor-magic-v6-ce-smartphone-peut-faire-mal-a-samsung",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-a54-5g": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs de l’ultra grand-angle sont proches de celles de l’objectif principal, malgré quelques défauts de netteté.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1648285_test-samsung-galaxy-a54-smartphone",
+      "date": "2026-12-17"
+    }
+  ],
+  "xiaomi-14": [
+    {
+      "aspect": "color",
+      "text": "Le zoom 3,2× garde un rendu proche de l’objectif principal. La netteté varie selon la lumière et la distance.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1954942_test-xiaomi-14",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "L’image est stable avec la caméra principale et le zoom. L’ultra grand-angle ne bénéficie pas de la même stabilisation.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1954942_test-xiaomi-14",
+      "date": "2026-12-17",
+      "axes": "SZ"
+    }
+  ],
+  "apple-iphone-17-pro": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation et les couleurs sont convaincantes. Entre deux niveaux de zoom optique, les textures perdent en précision.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2798809_test-iphone-17-pro",
+      "date": "2026-12-17",
+      "axes": "SRZD"
+    }
+  ],
+  "apple-iphone-12-pro": [
+    {
+      "aspect": "video",
+      "text": "La vidéo est stable et le sujet reste net quand il bouge. Le son est correct et les écarts de lumière sont bien gérés.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/789479_test-iphone-12-pro",
+      "date": "2026-12-17",
+      "axes": "SFAE"
+    }
+  ],
+  "asus-rog-phone-9-pro": [
+    {
+      "aspect": "photo",
+      "text": "Le testeur relève des différences de rendu entre les objectifs et des limites en faible lumière.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/asus/2400930_test-du-asus-rog-phone-9-pro-lalliance-de-la-puissance-et-du-fun",
+      "date": "2026-12-17"
+    }
+  ],
+  "google-pixel-10-pro": [
+    {
+      "aspect": "video",
+      "text": "Dans cet essai, les mouvements se voient davantage qu’avec l’iPhone 16 Pro Max.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/google/2769555_test-du-google-pixel-10-pro-le-smartphone-android-le-plus-abouti",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "samsung-galaxy-s26-fe": [
+    {
+      "aspect": "video",
+      "text": "Le verrouillage de l’horizon aide à garder l’image droite quand le téléphone s’incline.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/3247257_test-samsung-galaxy-s26-fe-un-galaxy-s26-light-qui-en-donne-beaucoup-pour-son-prix",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "samsung-galaxy-a33-5g": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation de la caméra principale fonctionne bien dans cet essai.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1352985_test-samsung-galaxy-a33",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "xiaomi-14-ultra": [
+    {
+      "aspect": "video",
+      "text": "En marchant, l’image reste exploitable, avec quelques petites secousses.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/1983486_test-du-xiaomi-14-ultra-ce-telephone-cache-un-appareil-photo",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "oneplus-13r": [
+    {
+      "aspect": "video",
+      "text": "À 60 images par seconde, le testeur dispose de la stabilisation en Full HD mais pas en 4K.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oneplus/2451566_test-du-oneplus-13r-une-evolution-significative-pour-ce-smartphone-de-milieu-de-gamme",
+      "date": "2026-12-17",
+      "axes": "SM"
+    }
+  ],
+  "google-pixel-11": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation standard fonctionne en 4K. Pour le mode renforcé, il faut passer en Full HD à 30 images par seconde.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/produits-android/smartphone/3211239_test-google-pixel-11-pleins-feux-sur-lia-mais-un-equipement-qui-stagne",
+      "date": "2026-12-17",
+      "axes": "SM"
+    }
+  ],
+  "nothing-phone-3a-pro": [
+    {
+      "aspect": "video",
+      "text": "Le rendu reste correct jusqu’à 3×. À 8×, beaucoup de grain apparaît à l’image.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/nothing/2521355_test-du-nothing-phone-3a-pro-gros-coup-de-pression-sur-les-champions-du-milieu-de-gamme",
+      "date": "2026-12-17",
+      "axes": "ZD"
+    }
+  ],
+  "apple-iphone-15-pro": [
+    {
+      "aspect": "video",
+      "text": "La stabilisation est particulièrement efficace avec le mode Action.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/1821899_test-apple-iphone-15-pro",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "apple-iphone-17-pro-max": [
+    {
+      "aspect": "video",
+      "text": "L’image est bien stabilisée. La double capture permet de filmer la scène et ta réaction en même temps.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2820811_test-iphone-17-pro-max",
+      "date": "2026-12-17",
+      "axes": "SM"
+    }
+  ],
+  "apple-iphone-16-pro": [
+    {
+      "aspect": "photo",
+      "text": "Le zoom 5× garde un bon niveau de détail, même en faible lumière.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2345252_test-iphone-16-pro",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-a35-5g": [
+    {
+      "aspect": "video",
+      "text": "En 4K, ce modèle prend en charge la stabilisation et le HDR.",
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1988154_test-du-samsung-galaxy-a35",
+      "date": "2026-12-17",
+      "axes": "SM"
+    }
+  ],
+  "samsung-galaxy-s25-ultra": [
+    {
+      "aspect": "color",
+      "text": "Dans ce test, les couleurs sont très vives en ultra grand-angle et à 2×, puis plus neutres à 3× et 10×.",
+      "source": "Android Authority",
+      "url": "https://www.androidauthority.com/how-phone-cameras-see-differently-3584873/",
+      "date": "2026-12-17"
+    }
+  ],
+  "xiaomi-17-ultra": [
+    {
+      "aspect": "color",
+      "text": "Les couleurs sont souvent proches. Sur un paysage, le passage au téléobjectif a toutefois rendu le ciel plus sombre et les teintes plus froides.",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/xiaomi-17-ultra-review",
+      "date": "2026-12-17"
+    }
+  ],
+  "motorola-moto-g05": [
+    {
+      "aspect": "photo",
+      "text": "Les photos conviennent pour un affichage sur téléphone. Quand tu les agrandis, les détails manquent et les ombres restent sombres.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Motorola-Moto-G05-smartphone-review-The-most-attractive-budget-phone-now-with-a-50-MP-camera.978351.0.html",
+      "date": "2026-12-17"
+    }
+  ],
+  "motorola-moto-g06": [
+    {
+      "aspect": "photo",
+      "text": "Avec peu de lumière, les zones éclairées restent assez nettes mais les détails dans l’ombre disparaissent.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Motorola-Moto-G06-smartphone-test-Large-discount-phone-with-a-premium-look.1164713.0.html",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-a18": [
+    {
+      "aspect": "video",
+      "text": "Les détails restent assez nets, mais la mise au point pourrait être plus rapide.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Samsung-Galaxy-A18-4G-smartphone-review-A-very-affordable-phone-with-an-AMOLED-screen-and-a-wide-angle-camera.1473088.0.html",
+      "date": "2026-12-17",
+      "axes": "DF"
+    }
+  ],
+  "samsung-galaxy-a14": [
+    {
+      "aspect": "video",
+      "text": "La caméra principale fait le point rapidement. Il faut garder la main stable pour éviter les secousses.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Samsung-Galaxy-A14-LTE-smartphone-review-Is-this-an-update.735590.0.html",
+      "date": "2026-12-17",
+      "axes": "FS"
+    }
+  ],
+  "samsung-galaxy-a05s": [
+    {
+      "aspect": "photo",
+      "text": "Les couleurs sont vives mais les détails fins manquent, même en plein jour. Le zoom et la photo de nuit sont les points faibles.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Samsung-Galaxy-A05s-review-Bargain-smartphone-with-90-Hz-screen.862088.0.html",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "Comme en photo, les vidéos de la caméra principale manquent de netteté et de détails fins.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Samsung-Galaxy-A05s-review-Bargain-smartphone-with-90-Hz-screen.862088.0.html",
+      "date": "2026-12-17",
+      "axes": "D"
+    }
+  ],
+  "redmi-note-14": [
+    {
+      "aspect": "photo",
+      "text": "Le testeur relève des limites quand tu zoomes ou que tu prends des photos avec peu de lumière.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-14-LTE-smartphone-review-More-power-and-stamina.959325.0.html",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "La mise au point et la luminosité s’ajustent assez bien, mais la qualité vidéo globale reste moyenne dans cet essai.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-14-LTE-smartphone-review-More-power-and-stamina.959325.0.html",
+      "date": "2026-12-17",
+      "axes": "FE"
+    }
+  ],
+  "redmi-15": [
+    {
+      "aspect": "photo",
+      "text": "En journée, les couleurs sont assez fidèles et l’objectif principal se défend aussi en faible lumière. Il manque un ultra grand-angle.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Outstanding-battery-life-for-EUR150-Xiaomi-Redmi-15-4G-review.1212514.0.html",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "À l’avant comme à l’arrière, la vidéo est limitée au Full HD à 30 images par seconde.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Outstanding-battery-life-for-EUR150-Xiaomi-Redmi-15-4G-review.1212514.0.html",
+      "date": "2026-12-17",
+      "axes": "M"
+    }
+  ],
+  "redmi-note-14-pro": [
+    {
+      "aspect": "video",
+      "text": "L’image est stable. La mise au point et la luminosité s’ajustent rapidement et de façon fiable.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-Note-14-Pro-LTE-smartphone-review-Is-this-already-a-Pro.966090.0.html",
+      "date": "2026-12-17",
+      "axes": "SFE"
+    }
+  ],
+  "samsung-galaxy-a17-5g": [
+    {
+      "aspect": "video",
+      "text": "La mise au point prend parfois du temps, mais le rendu global reste correct pour ce testeur.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Can-you-go-wrong-with-updates-until-2031-at-a-low-price-Samsung-Galaxy-A17-5G-smartphone-review.1123889.0.html",
+      "date": "2026-12-17",
+      "axes": "F"
+    }
+  ],
+  "motorola-moto-e15": [
+    {
+      "aspect": "photo",
+      "text": "Sur les photos, les bords de l’image manquent parfois de netteté.",
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2823464/motorola-moto-e15-review.html",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "La vidéo tremble beaucoup dès que la main bouge.",
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2823464/motorola-moto-e15-review.html",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "motorola-moto-g06-power": [
+    {
+      "aspect": "photo",
+      "text": "Les photos manquent de netteté et de détails fins, surtout si tu les agrandis.",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/motorola-phones/motorola-moto-g06-power-review",
+      "date": "2026-12-17"
+    }
+  ],
+  "motorola-moto-g17-power": [
+    {
+      "aspect": "video",
+      "text": "Les vidéos sont limitées au Full HD à 30 images par seconde et la stabilisation est peu efficace.",
+      "source": "Computer Bild",
+      "url": "https://www.computerbild.de/artikel/Tests-Handy-Test-Motorola-Moto-G17-Power-Schick-aber-nicht-empfehlenswert-559d502-41012311.html",
+      "date": "2026-12-17",
+      "axes": "SM"
+    }
+  ],
+  "motorola-moto-g37": [
+    {
+      "aspect": "photo",
+      "text": "Les photos peuvent suffire pour les réseaux sociaux en plein jour. Il manque un ultra grand-angle pour cadrer plus large.",
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/No-4K-no-wide-angle-How-good-is-the-Moto-G37-s-camera.1356634.0.html",
+      "date": "2026-12-17"
+    }
+  ],
+  "nothing-phone-3a-lite": [
+    {
+      "aspect": "photo",
+      "text": "Quand la lumière baisse, la caméra principale préserve les couleurs mais du grain apparaît en arrière-plan. L’ultra grand-angle perd des détails.",
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/nothing-phone-3a-lite-review-9825351",
+      "date": "2026-12-17"
+    }
+  ],
+  "oppo-a7-pro-5g": [
+    {
+      "aspect": "photo",
+      "text": "Les photos et les selfies conviennent au quotidien. Tu perds du détail en zoomant beaucoup ou quand la lumière baisse.",
+      "source": "YugaTech",
+      "url": "https://www.yugatech.com/gadget-reviews/oppo-a7-pro-5g-review/",
+      "date": "2026-12-17"
+    }
+  ],
+  "oppo-reno15-fs": [
+    {
+      "aspect": "photo",
+      "text": "En journée, les photos sont détaillées et les couleurs légèrement accentuées. Le soir, le grain augmente et les détails fins disparaissent.",
+      "source": "ITC.ua",
+      "url": "https://itc.ua/articles/obzor-oppo-reno15-fs-smartfon-bez-kompleksov/",
+      "date": "2026-12-17"
+    }
+  ],
+  "poco-c81-pro": [
+    {
+      "aspect": "photo",
+      "text": "Le grain est visible quand tu prends des photos dans un endroit sombre.",
+      "source": "Carisinyal",
+      "url": "https://carisinyal.com/review-poco-c81-pro/",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "Le testeur a filmé en marchant. Les pas font nettement bouger l’image.",
+      "source": "Carisinyal",
+      "url": "https://carisinyal.com/review-poco-c81-pro/",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
+  ],
+  "poco-c85": [
+    {
+      "aspect": "photo",
+      "text": "Les photos sont nettes en pleine lumière. Le mode nuit aide surtout si le sujet ne bouge pas.",
+      "source": "GIZGUIDE",
+      "url": "https://www.gizguide.com/2025/10/poco-c85-review-philippines.html",
+      "date": "2026-12-17"
+    }
+  ],
+  "realme-note-50": [
+    {
+      "aspect": "photo",
+      "text": "En journée, les détails ressortent bien mais les couleurs ne sont pas toujours fidèles.",
+      "source": "GIZGUIDE",
+      "url": "https://www.gizguide.com/2024/01/realme-note-50-review.html",
+      "date": "2026-12-17"
+    },
+    {
+      "aspect": "video",
+      "text": "Les détails restent visibles, mais les vidéos tremblent et présentent du grain.",
+      "source": "GIZGUIDE",
+      "url": "https://www.gizguide.com/2024/01/realme-note-50-review.html",
+      "date": "2026-12-17",
+      "axes": "SD"
+    }
+  ],
+  "redmi-17": [
+    {
+      "aspect": "photo",
+      "text": "En portrait, la version 4G garde des teintes de peau plus naturelles et davantage de texture que la version 5G dans ce test.",
+      "source": "GadgetByte Nepal",
+      "url": "https://www.gadgetbytenepal.com/redmi-17-review/",
+      "date": "2026-12-17"
+    }
+  ],
+  "redmi-note-17": [
+    {
+      "aspect": "photo",
+      "text": "Les photos de jour sont correctes, mais le manque de détails se voit dès que tu agrandis l’image.",
+      "source": "GadgetByte Nepal",
+      "url": "https://www.gadgetbytenepal.com/redmi-note-17-4g-and-5g-review/",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-a07": [
+    {
+      "aspect": "photo",
+      "text": "En bonne lumière, les détails et les couleurs ressortent bien avec la caméra principale.",
+      "source": "detikINET",
+      "url": "https://inet.detik.com/review-produk/d-8144442/review-samsung-galaxy-a07-4g-hp-sejutaan-yang-ringan-dan-praktis",
+      "date": "2026-12-17"
+    }
+  ]
+}

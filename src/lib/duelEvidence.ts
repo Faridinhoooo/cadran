@@ -1,3 +1,6 @@
+import fieldNotes from "../../data/sources/duel-field-notes.json";
+import { testFlaws } from "./test-flaws";
+import primary from "../../data/sources/duel-main-photo.json";
 import east from "../../data/sources/duel-east2.json";
 import west from "../../data/sources/duel-west2.json";
 import galaxy from "../../data/sources/duel-galaxy2.json";
@@ -34,12 +37,15 @@ export function evidence(id:string, capacity:unknown) {
     const label=({tres_bon:"très favorable",correct:"plutôt favorable",faible:"réservé"} as Record<string,string>)[item[aspect]!];
     return label?[{aspect,source:item.source,url:item.url,date:item.checked??"",text:"Avis "+label+" de "+item.source+"."}]:[];
   });
+  const fresh=(fieldNotes as Record<string,Note[]>)[id]??[];
   const additions=[mobile,asia,optics,east,west,galaxy].flatMap(data=>(data as Record<string,Note[]>)[id]??[]);
   const notes = [photo,video].flatMap(data => (data as Record<string,Note[]>)[id] ?? []);
   const observations = [color,lenses].flatMap(data => (data as Record<string,Note[]>)[id] ?? []);
+  notes.push(...fresh.filter(n=>n.aspect!=="color"));
   notes.push(...additions.filter(n=>n.aspect==="video"));
   observations.push(...additions.filter(n=>n.aspect==="photo"));
-  const colors=additions.filter(n=>n.aspect==="color");
+  const colors=[...fresh,...additions].filter(n=>n.aspect==="color");
+  for(const n of notes) if(n.aspect==="video" && n.axes?.includes("C") && !colors.some(c=>c.url===n.url)) colors.push({...n,aspect:"color",text:"En vidéo, "+n.text[0].toLowerCase()+n.text.slice(1)});
   // Seulement les essais qui décrivent le passage entre les objectifs.
   if(["samsung-galaxy-a56-5g","samsung-galaxy-s26-ultra","apple-iphone-16-pro","apple-iphone-16-pro-max","apple-iphone-17-pro","apple-iphone-17-pro-max","oneplus-15","oppo-find-x9-pro","oppo-find-x9-ultra"].includes(id) && observations[0]){
     colors.push({...observations.shift()!,aspect:"color"});
@@ -50,5 +56,7 @@ export function evidence(id:string, capacity:unknown) {
   const endurance = test && (test.capacity===capacity || (test.capacity===5000 && typeof capacity==="number" && nominal[id]===capacity)) ? test : undefined;
   const local=(notebook as Record<string,Battery>)[id];
   const playback=local && local.capacity===capacity ? local : undefined;
-  return {benchmarks:phoneTests[id],colors, playback, notes, individual, observations, endurance, scores:scores[id]};
+  const mainPhoto=(primary as Record<string,number>)[id] ?? phoneTests[id]?.mainPhoto;
+  const limits=testFlaws(id).filter(f=>f.aspect);
+  return {limits,mainPhoto,benchmarks:phoneTests[id],colors, playback, notes, individual, observations, endurance, scores:scores[id]};
 }

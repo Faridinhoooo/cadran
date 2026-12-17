@@ -41,7 +41,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     return { side, body: `Avis des tests pour ${pair(describe(left) ?? null, describe(right) ?? null)}` };
   };
   const [za, zb] = specs("optical_zoom");
-  const hasLens=(p:DuelPhone)=>p.id==="samsung-galaxy-s25-ultra" || /téléobjectif|périscop/i.test(String(p.specs.cameras));
+  const hasLens=(p:DuelPhone)=>["samsung-galaxy-s25-ultra","samsung-galaxy-s23-plus","samsung-galaxy-s23"].includes(p.id) || /téléobjectif|périscop/i.test(String(p.specs.cameras));
   const zoomSide = (za && za>1 && !hasLens(a)) || (zb && zb>1 && !hasLens(b)) ? null : ahead(za, zb,0.2);
   const photo = press("photo");
   const video = press("video");
@@ -145,7 +145,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   for(const [index,aspect] of ["photo","video"].entries()){
     const examples=[a,b].flatMap(p=>{
       const note=p.evidence?.notes.find(n=>n.aspect===aspect);
-      return note?[p.name+" — "+note.text]:[];
+      return note?[p.name+" — "+note.text+(note.text.includes(note.source)?"":" ("+note.source+")")]:[];
     });
     if(examples.length){
       if(index===1 && !(labA && labB)) rows[index].body=video.side?"Les avis de presse favorisent le "+better(video.side)+".":"";
@@ -209,7 +209,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   if(priority==="zoom" && !rows.some(r=>r.key==="zoom")) rows.push({key:"zoom",title:"Portée du zoom",side:null,benefit:"les photos de loin",body:"Les données disponibles ne permettent pas de comparer les deux zooms optiques avec assez de précision."});
   const colorEvidence = [a,b].flatMap(p=>{
     const note=p.evidence?.colors[0];
-    return note ? [p.name+" — "+note.text] : [];
+    return note ? [p.name+" — "+note.text+" ("+note.source+")"] : [];
   });
   if(colorEvidence.length || priority==="colors"){
     const missing = colorEvidence.length===1 ? "Pour l’autre modèle, il manque un essai du même type." : "";
@@ -420,6 +420,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   }
   function labelFor(key:string,side:Side){
     const win=!!side;
+    if(key==="mainPhoto" && mainA && mainB) return advantage(win,Math.abs(mainA-mainB),4,10,20);
     if(key==="photo" && benchmarkA && benchmarkB) return advantage(win,Math.abs(benchmarkA.mainPhoto-benchmarkB.mainPhoto),4,10,20);
     if((key==="photo" || key==="video") && labA && labB){
       const i=key==="photo"?0:1;
@@ -432,8 +433,69 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     return advantage(win);
   }
   if(focusKey==="colors") advice=colorEvidence.length===2?"Si tu changes souvent de cadrage, regarde surtout si les visages gardent la même teinte. Ces essais séparés ne suffisent pas à classer les deux téléphones.":"Les essais sont trop incomplets pour choisir sur les couleurs seules." ;
+  // Les vues thématiques restent indépendantes de la sélection des lignes du résumé.
+  const groups:Record<string,string[]>={
+    photo:["photo","zoom","zoom_quality","lenses","colors"],
+    video:["video","transition","filmMain","filmWide","filmZoom"],
+    autonomie:["autonomie","battery_web","battery_video","offline"],
+    zoom:["zoom","zoom_quality"], ecran:["ecran","contraste","defilement"],
+    fluidite:["fluidite","defilement"], jeux:["jeux","power"]
+  };
+  const keys=groups[focusKey]??[focusKey];
+  const topic=ordered.filter(r=>keys.includes(r.key));
+  if(focusKey==="photo" && !colorEvidence.length)topic.push({
+    key:"colors",title:"Couleurs entre objectifs",side:null,benefit:"les couleurs",
+    body:"Aucun essai retenu ne permet de dire si les couleurs restent aussi fidèles sur les deux téléphones quand tu changes d’objectif."
+  });
+  const mainA=a.evidence?.mainPhoto,mainB=b.evidence?.mainPhoto;
+  const closePhoto=labA && labB && Math.abs(labA[0]-labB[0])<=4;
+  if(closePhoto && (wideSide || zoomSide)){
+    const row=rows.find(r=>r.key==="photo")!;
+    row.title="Photo";
+    const main=mainA && mainB && mainA===mainB
+      ?"À 1×, les deux appareils obtiennent la même note chez PhoneArena."
+      :"Les notes photo globales sont proches chez PhoneArena, mais elles regroupent plusieurs objectifs.";
+    row.body=[main,zoomSide?"Pour photographier de loin, le "+better(zoomSide)+" offre une plus grande portée optique.":"",
+      wideSide?"Le "+better(wideSide)+" fait mieux en ultra grand-angle dans ce test.":""].filter(Boolean).join(" ");
+    if(focusKey==="photo" && mainA && mainB){
+      row.key="mainPhoto";
+      row.benefit="les photos à 1×";
+      row.title="Objectif principal · 1×";
+      row.body=mainA===mainB?"À 1×, les deux appareils obtiennent la même note chez PhoneArena ("+mainA+" points). Les différences apparaissent quand tu changes de cadrage.":"PhoneArena donne "+mainA+" points au "+a.name+" et "+mainB+" au "+b.name+". C’est la caméra utilisée par défaut.";
+      row.side=ahead(mainA,mainB,4);
+    }
+  }
+  if(focusKey==="photo" && mainA && mainB && !topic.some(r=>r.title.includes("1×") || r.title.includes("objectif principal"))){
+    const side=ahead(mainA,mainB,4);
+    topic.splice(1,0,{key:"mainPhoto",title:"Objectif principal · 1×",side,benefit:"les photos à 1×",
+      body:(side?"À 1×, le "+better(side)+" obtient le meilleur résultat chez PhoneArena.":"À 1×, les résultats sont proches chez PhoneArena.")+" "+pair(mainA+" points",mainB+" points")});
+  }
+  if((focusKey==="photo" || focusKey==="lenses") && !topic.some(r=>r.key==="lenses") && labA && labB)
+    topic.push({key:"lenses",title:"Ultra grand-angle",side:null,benefit:"les photos de groupe",body:"Les résultats sont proches sur cet objectif dans les tests de PhoneArena."});
+  if(focusKey==="lenses" && !topic.length) topic.push({key:"lenses",title:"Ultra grand-angle",side:null,benefit:"les photos de groupe",body:"Il manque des essais comparables pour cet objectif."});
+  if(focusKey==="video" && va && vb && focus?.title==="Vidéo" && (labA && labB || focus.body.includes(" — "))){
+    focus.body+="\n"+a.name+" — "+va+"\n"+b.name+" — "+vb;
+  }
+  if(focusKey!=="general" && focusKey!=="colors" && focusKey!=="autonomie"){
+    const lead=topic.find(r=>r.side);
+    if(focusKey==="photo" && zoomSide && wideSide===zoomSide){
+      advice="Choisis le "+better(zoomSide)+" si tu photographies souvent des sujets éloignés ou des groupes. Son zoom optique te rapproche du sujet et son ultra grand-angle donne de meilleurs résultats dans ce test.";
+    } else if(lead?.side){
+      advice="Pour "+lead.benefit+", le "+better(lead.side)+" a l’avantage.";
+      const tradeoff=topic.find(r=>r.side && r.side!==lead.side);
+      if(tradeoff)advice+=" Pour "+tradeoff.benefit+", le "+better(tradeoff.side)+" fait mieux.";
+    } else advice="Sur ce point, les données disponibles ne donnent pas d’avantage clair à l’un des deux téléphones.";
+  }
+  if(focusKey==="autonomie"){
+    const web=topic.find(r=>r.key==="battery_web"),film=topic.find(r=>r.key==="battery_video");
+    if(web?.side && film?.side && web.side!==film.side)
+      advice="Le "+better(web.side)+" tient plus longtemps sur le Web. Pour regarder des vidéos, le "+better(film.side)+" tient plus longtemps.";
+    else if(!focus?.side && !web?.side && !film?.side)advice="La capacité en mAh ne suffit pas pour départager ces téléphones en autonomie.";
+    else advice="Pour "+(web?.side?web:film?.side?film:focus)!.benefit+", le "+better((web?.side?web:film?.side?film:focus)!.side)+" a l’avantage.";
+  }
   return {
-    rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ label: labelFor(key,side), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
+    filtered: focusKey!=="general" && topic.length>0,
+    rows: (focusKey!=="general" && topic.length?topic:ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb))).map(({ title, side, body, key }) => ({ label: (key==="mainPhoto" && mainA===mainB && (wideSide || zoomSide)) || key==="photo" && closePhoto && (wideSide || zoomSide) && !side ? "" : labelFor(key,side), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
     advice: elide(advice.trim()),
   };
 }

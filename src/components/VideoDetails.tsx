@@ -18,7 +18,7 @@ export function VideoDetails({ data }: { data?: ReturnType<typeof evidence> }) {
     </div>)}
     {scores && <p>Indices vidéo du laboratoire <a className="underline" href="https://www.phonearena.com/phones/benchmarks/camera">PhoneArena</a> (16/12/2026)
       {" · "}objectif principal {scores[4]} · ultra grand-angle {scores[5]} · zoom {scores[6]}. Compare chaque indice avec celui du même objectif sur un autre téléphone.</p>}
-    {!notes.length && !scores && <p>Nous n’avons pas encore de test détaillé à présenter pour cette version du téléphone.</p>}
-    {missing.length > 0 && <p className="text-muted"><strong>Points non vérifiés dans cette sélection</strong><br/>{missing.map(k=>criteria[k]).join(" · ")}</p>}
+    {!notes.length && !scores && !data?.limits?.some(f=>f.aspect==="video") && <p>Nous n’avons pas encore de test détaillé à présenter pour cette version du téléphone.</p>}
+    {missing.length > 0 && <p className="text-muted"><strong>Points sans observation détaillée</strong><br/>{missing.map(k=>criteria[k]).join(" · ")}</p>}
   </div>;
 }

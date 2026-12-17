@@ -1,7 +1,7 @@
 import data from "../../data/sources/defauts-tests.json";
 
 /** Point faible cité par au moins un test publié, reformulé, avec ses sources. */
-export type TestFlaw = { texte: string; sources: { source: string; url: string }[] };
+export type TestFlaw = { aspect?: "photo" | "video"; texte: string; sources: { source: string; url: string }[] };
 
 const models = (data as { models: Record<string, TestFlaw[]> }).models;
 

@@ -387,5 +387,25 @@
       "date": "2026-12-17",
       "axes": "SD"
     }
+  ],
+  "samsung-galaxy-a17-5g": [
+    {
+      "aspect": "video",
+      "text": "PhoneArena trouve la stabilisation correcte, mais les détails manquent et le passage de 1× à 0,5× est brusque.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-a17-5g-review_id7827",
+      "date": "2026-12-17",
+      "axes": "SDT"
+    }
+  ],
+  "samsung-galaxy-s23-plus": [
+    {
+      "aspect": "video",
+      "text": "PhoneArena souligne que la stabilisation numérique rend les mouvements plus fluides.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-s23-plus-review_id5605",
+      "date": "2026-12-17",
+      "axes": "S"
+    }
   ]
 }

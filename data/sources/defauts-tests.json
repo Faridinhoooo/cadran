@@ -62,6 +62,7 @@
    },
    {
     "texte": "Peu de progrès photo face au modèle précédent",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -91,6 +92,7 @@
    },
    {
     "texte": "Appareil photo sans relief",
+    "aspect": "photo",
     "sources": [
      {
       "source": "TechRadar",
@@ -111,6 +113,7 @@
    },
    {
     "texte": "Ultra grand-angle sans autofocus ni 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -149,6 +152,7 @@
    },
    {
     "texte": "Vidéo 4K seulement sur le capteur principal",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -178,6 +182,7 @@
    },
    {
     "texte": "Rendu photo irrégulier",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -222,6 +227,7 @@
   "vivo-v70": [
    {
     "texte": "Ultra grand-angle décevant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -231,6 +237,7 @@
    },
    {
     "texte": "Pas de vidéo HDR ni mode vidéo pro",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -280,6 +287,7 @@
    },
    {
     "texte": "Ultra grand-angle photo faible, sans autofocus",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -309,6 +317,7 @@
    },
    {
     "texte": "Pas de stabilisation vidéo en 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -362,6 +371,7 @@
    },
    {
     "texte": "Pas de téléobjectif dédié",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -377,6 +387,7 @@
   "poco-f9-ultra": [
    {
     "texte": "Appareil photo principal en recul",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Notebookcheck",
@@ -473,6 +484,7 @@
    },
    {
     "texte": "Ultra grand-angle décevant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -561,6 +573,7 @@
   "oppo-reno16": [
    {
     "texte": "Photo de nuit difficile en zoom numérique",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -599,6 +612,7 @@
    },
    {
     "texte": "Pas de zoom, ultra grand-angle faible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Notebookcheck",
@@ -656,6 +670,7 @@
    },
    {
     "texte": "Couleurs photo exagérées",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Labo Fnac",
@@ -696,6 +711,7 @@
    },
    {
     "texte": "Photo de nuit un peu en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "01net",
@@ -707,6 +723,7 @@
   "oppo-find-x10-pro-max": [
    {
     "texte": "Ultra grand-angle en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Clubic",
@@ -760,6 +777,7 @@
    },
    {
     "texte": "Ultra grand-angle faiblard",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -800,6 +818,7 @@
   "samsung-galaxy-z-fold8": [
    {
     "texte": "Pas de téléobjectif dédié",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -833,6 +852,7 @@
   "samsung-galaxy-z-fold8-ultra": [
    {
     "texte": "Téléobjectif faible de nuit",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -909,6 +929,7 @@
    },
    {
     "texte": "Ultra grand-angle peu homogène",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -949,6 +970,7 @@
    },
    {
     "texte": "Ultra grand-angle 8 Mpx peu défini",
+    "aspect": "photo",
     "sources": [
      {
       "source": "LesMobiles",
@@ -1027,6 +1049,7 @@
    },
    {
     "texte": "Pas de téléobjectif",
+    "aspect": "photo",
     "sources": [
      {
       "source": "TechRadar",
@@ -1067,6 +1090,7 @@
   "samsung-galaxy-a37-5g": [
    {
     "texte": "Pas de zoom dédié, macro 5 Mpx peu utile",
+    "aspect": "photo",
     "sources": [
      {
       "source": "SamMobile",
@@ -1116,6 +1140,7 @@
    },
    {
     "texte": "Vidéo limitée à 1080p 30 i/s",
+    "aspect": "video",
     "sources": [
      {
       "source": "Tech Advisor",
@@ -1127,6 +1152,7 @@
   "honor-600": [
    {
     "texte": "Pas de téléobjectif",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1194,6 +1220,7 @@
    },
    {
     "texte": "Photos ultra grand-angle floues la nuit",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1218,6 +1245,7 @@
    },
    {
     "texte": "Photos ultra grand-angle faibles la nuit",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1247,6 +1275,7 @@
    },
    {
     "texte": "Photos de nuit floues en ultra grand-angle",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1276,6 +1305,7 @@
    },
    {
     "texte": "Stabilisation vidéo principale décevante",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1334,6 +1364,7 @@
    },
    {
     "texte": "Photo faible en basse lumière",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Sitegeek",
@@ -1367,6 +1398,7 @@
    },
    {
     "texte": "Ultra grand-angle décevant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1409,6 +1441,7 @@
    },
    {
     "texte": "Selfies et ultra grand-angle faibles la nuit",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1429,6 +1462,7 @@
    },
    {
     "texte": "Stabilisation vidéo et ultra grand-angle faibles",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1449,6 +1483,7 @@
   "motorola-edge-70-fusion": [
    {
     "texte": "Photos de nuit décevantes",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1467,6 +1502,7 @@
    },
    {
     "texte": "Pas de zoom optique",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -1478,6 +1514,7 @@
   "oppo-reno15": [
    {
     "texte": "Qualité vidéo peu inspirante",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1542,6 +1579,7 @@
   "honor-magic8-lite": [
    {
     "texte": "Stabilisation vidéo faible",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1619,6 +1657,7 @@
   "motorola-signature": [
    {
     "texte": "Ultra grand-angle en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -1699,6 +1738,7 @@
    },
    {
     "texte": "Photo en retrait du reste",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Presse-citron",
@@ -1739,6 +1779,7 @@
    },
    {
     "texte": "Appareil photo en retrait face à la concurrence",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1759,6 +1800,7 @@
   "poco-m8": [
    {
     "texte": "Pas de stabilisation en 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1768,6 +1810,7 @@
    },
    {
     "texte": "Pas d'ultra grand-angle",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1788,6 +1831,7 @@
    },
    {
     "texte": "Ultra grand-angle et selfie médiocres",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1808,6 +1852,7 @@
    },
    {
     "texte": "Pas de téléobjectif dédié",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1817,6 +1862,7 @@
    },
    {
     "texte": "Ultra grand-angle basique",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1828,6 +1874,7 @@
   "oneplus-15r": [
    {
     "texte": "Ultra grand-angle sacrifié",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -1846,6 +1893,7 @@
    },
    {
     "texte": "Pas de téléobjectif",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1874,6 +1922,7 @@
    },
    {
     "texte": "Ultra grand-angle moyen",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -1912,6 +1961,7 @@
    },
    {
     "texte": "Qualité photo perfectible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -1952,6 +2002,7 @@
    },
    {
     "texte": "Vidéo de nuit en dessous",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -1972,6 +2023,7 @@
    },
    {
     "texte": "Plage dynamique photo limitée",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Journal du Geek",
@@ -1983,6 +2035,7 @@
   "motorola-edge-70": [
    {
     "texte": "Ultra grand-angle perfectible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -2090,6 +2143,7 @@
   "apple-iphone-17-air": [
    {
     "texte": "Un seul capteur photo",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Notebookcheck",
@@ -2132,6 +2186,7 @@
    },
    {
     "texte": "Zoom moins bon en basse lumière",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -2172,6 +2227,7 @@
   "xiaomi-15t-pro": [
    {
     "texte": "Ultra grand-angle perfectible de nuit",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -2245,6 +2301,7 @@
   "oppo-a6-pro-5g": [
    {
     "texte": "Capteur photo secondaire passable",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Labo Fnac",
@@ -2256,6 +2313,7 @@
   "redmi-15-5g": [
    {
     "texte": "Un seul capteur photo peu net",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Notebookcheck",
@@ -2332,6 +2390,7 @@
    },
    {
     "texte": "Photos de nuit trop claires",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -2430,6 +2489,7 @@
   "oppo-reno14-f": [
    {
     "texte": "Pas de vidéo en ultra grand-angle",
+    "aspect": "video",
     "sources": [
      {
       "source": "Absolute Geeks",
@@ -2479,6 +2539,7 @@
    },
    {
     "texte": "Ultra grand-angle décevant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2517,6 +2578,7 @@
    },
    {
     "texte": "Ultra grand-angle et selfie moyens",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2528,6 +2590,7 @@
   "realme-12-plus-5g": [
    {
     "texte": "Ultra grand-angle et macro peu convaincants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "91mobiles",
@@ -2566,6 +2629,7 @@
    },
    {
     "texte": "Appareils photo médiocres",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Trusted Reviews",
@@ -2586,6 +2650,7 @@
    },
    {
     "texte": "Téléobjectif plutôt mou",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2626,6 +2691,7 @@
   "realme-gt-7": [
    {
     "texte": "Ultra grand-angle sans autofocus ni vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2666,6 +2732,7 @@
   "honor-400-lite": [
    {
     "texte": "Appareils photo secondaires assez faibles",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Expert Reviews",
@@ -2686,6 +2753,7 @@
    },
    {
     "texte": "Pas de stabilisation en vidéo",
+    "aspect": "video",
     "sources": [
      {
       "source": "Trusted Reviews",
@@ -2697,6 +2765,7 @@
   "motorola-edge-60-fusion": [
    {
     "texte": "Mise au point instable en vidéo grand-angle",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2715,6 +2784,7 @@
    },
    {
     "texte": "Application photo parfois lente",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2744,6 +2814,7 @@
    },
    {
     "texte": "Photo quasi inchangée par rapport à l'an dernier",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2793,6 +2864,7 @@
    },
    {
     "texte": "Ultra grand-angle sans autofocus ni vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2822,6 +2894,7 @@
    },
    {
     "texte": "Ultra grand-angle sans vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2831,6 +2904,7 @@
    },
    {
     "texte": "Selfies moyens, vidéo selfie en 1080p",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2860,6 +2934,7 @@
    },
    {
     "texte": "Zoom sans vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2880,6 +2955,7 @@
    },
    {
     "texte": "Pas d'autofocus sur l'ultra grand-angle",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -2953,6 +3029,7 @@
    },
    {
     "texte": "Ultra grand-angle peu convaincant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -2962,6 +3039,7 @@
    },
    {
     "texte": "Pas d'enregistrement vidéo en 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -2973,6 +3051,7 @@
   "redmi-note-14-pro-5g": [
    {
     "texte": "Ultra grand-angle perfectible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -3020,6 +3099,7 @@
    },
    {
     "texte": "Stabilisation vidéo moyenne en marchant",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3060,6 +3140,7 @@
   "oppo-reno13": [
    {
     "texte": "Qualité photo arrière décevante",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3080,6 +3161,7 @@
    },
    {
     "texte": "Pas de zoom périscopique",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Notebookcheck",
@@ -3147,6 +3229,7 @@
    },
    {
     "texte": "Partie photo perfectible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -3171,6 +3254,7 @@
    },
    {
     "texte": "Ultra grand-angle médiocre",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -3200,6 +3284,7 @@
    },
    {
     "texte": "Ultra grand-angle faible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Journal du Geek",
@@ -3211,6 +3296,7 @@
   "poco-f8-pro": [
    {
     "texte": "Appareil photo en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3231,6 +3317,7 @@
    },
    {
     "texte": "Ultra grand-angle sans autofocus",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3251,6 +3338,7 @@
   "realme-gt-7-pro": [
    {
     "texte": "Stabilisation vidéo peu convaincante",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3260,6 +3348,7 @@
    },
    {
     "texte": "Selfies et vidéo selfie moyens",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3289,6 +3378,7 @@
    },
    {
     "texte": "Ultra grand-angle et selfies moyens",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3309,6 +3399,7 @@
    },
    {
     "texte": "Vidéo selfie et télé limitée à 1080p",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3329,6 +3420,7 @@
    },
    {
     "texte": "Vidéo selfie et télé limitée à 1080p",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3358,6 +3450,7 @@
    },
    {
     "texte": "Téléobjectif sans mise au point proche",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3407,6 +3500,7 @@
    },
    {
     "texte": "Appareils photo peu convaincants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Tech Advisor",
@@ -3456,6 +3550,7 @@
    },
    {
     "texte": "Téléobjectif sans stabilisation optique",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3476,6 +3571,7 @@
    },
    {
     "texte": "Vidéo ultra grand-angle décevante",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3516,6 +3612,7 @@
   "motorola-edge-50-neo": [
    {
     "texte": "Application photo lente et saccadée",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3525,6 +3622,7 @@
    },
    {
     "texte": "Traitement photo irrégulier d'une prise à l'autre",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3558,6 +3656,7 @@
    },
    {
     "texte": "Application photo lente",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3591,6 +3690,7 @@
    },
    {
     "texte": "Selfie et ultra grand-angle en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3604,6 +3704,7 @@
    },
    {
     "texte": "Pas de stabilisation vidéo en 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3615,6 +3716,7 @@
   "realme-gt-6t": [
    {
     "texte": "Pas de stabilisation vidéo en 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3624,6 +3726,7 @@
    },
    {
     "texte": "Ultra grand-angle peu convaincant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3657,6 +3760,7 @@
    },
    {
     "texte": "Ultra grand-angle peu convaincant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3677,6 +3781,7 @@
   "realme-gt-6": [
    {
     "texte": "Selfie et ultra grand-angle décevants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3719,6 +3824,7 @@
    },
    {
     "texte": "Ultra grand-angle 8 Mpx moyen",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3730,6 +3836,7 @@
   "motorola-edge-50-fusion": [
    {
     "texte": "Application photo lente, vidéos saccadées",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3759,6 +3866,7 @@
   "honor-200-lite": [
    {
     "texte": "Stabilisation vidéo peu efficace",
+    "aspect": "video",
     "sources": [
      {
       "source": "DXOMARK",
@@ -3770,6 +3878,7 @@
   "samsung-galaxy-a15-5g": [
    {
     "texte": "Vidéo peu détaillée en faible lumière",
+    "aspect": "video",
     "sources": [
      {
       "source": "DXOMARK",
@@ -3781,6 +3890,7 @@
   "realme-12-pro-plus-5g": [
    {
     "texte": "Pas de stabilisation en vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3830,6 +3940,7 @@
   "oneplus-12r": [
    {
     "texte": "Vidéo et stabilisation moyennes",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3848,6 +3959,7 @@
    },
    {
     "texte": "Pas de zoom dédié, ultra grand-angle sans autofocus",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3859,6 +3971,7 @@
   "oneplus-12": [
    {
     "texte": "Vidéo de jour peu convaincante",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -3879,6 +3992,7 @@
   "samsung-galaxy-xcover7": [
    {
     "texte": "Vidéo limitée à la Full HD",
+    "aspect": "video",
     "sources": [
      {
       "source": "TechRadar",
@@ -3908,6 +4022,7 @@
   "redmi-note-13-5g": [
    {
     "texte": "Photo médiocre en basse lumière",
+    "aspect": "photo",
     "sources": [
      {
       "source": "DXOMARK",
@@ -3928,6 +4043,7 @@
    },
    {
     "texte": "Ultra grand-angle et selfie décevants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -3939,6 +4055,7 @@
   "poco-x6-pro-5g": [
    {
     "texte": "Stabilisation vidéo moyenne",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -4006,6 +4123,7 @@
    },
    {
     "texte": "Vidéo en retrait de la photo",
+    "aspect": "video",
     "sources": [
      {
       "source": "DXOMARK",
@@ -4171,6 +4289,7 @@
    },
    {
     "texte": "Pas de téléobjectif",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -4318,6 +4437,7 @@
   "poco-f5": [
    {
     "texte": "Photo de nuit perfectible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4347,6 +4467,7 @@
    },
    {
     "texte": "Photo de nuit moyenne, ultra grand-angle faible",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4376,6 +4497,7 @@
    },
    {
     "texte": "Modules photo décevants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "01net",
@@ -4387,6 +4509,7 @@
   "redmi-note-12-5g": [
    {
     "texte": "Pas d'enregistrement vidéo 4K",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -4405,6 +4528,7 @@
    },
    {
     "texte": "Ultra grand-angle et selfie décevants",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4543,6 +4667,7 @@
    },
    {
     "texte": "Pas de vidéo 4K, stabilisation faible",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -4554,6 +4679,7 @@
   "poco-x5-pro-5g": [
    {
     "texte": "Photos de nuit faibles",
+    "aspect": "photo",
     "sources": [
      {
       "source": "01net",
@@ -4601,6 +4727,7 @@
    },
    {
     "texte": "Pas d'ultra grand-angle",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4630,6 +4757,7 @@
    },
    {
     "texte": "Photo en retrait, macro inutile",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Frandroid",
@@ -4670,6 +4798,7 @@
    },
    {
     "texte": "Stabilisation vidéo limitée au Full HD",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -4770,6 +4899,7 @@
    },
    {
     "texte": "Pas de mode nuit photo",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4975,6 +5105,7 @@
    },
    {
     "texte": "Ultra grand-angle sans autofocus",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -4995,6 +5126,7 @@
    },
    {
     "texte": "Ultra grand-angle sans autofocus",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -5044,6 +5176,7 @@
    },
    {
     "texte": "Appareil photo décevant pour le prix",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -5102,6 +5235,7 @@
    },
    {
     "texte": "Capteur photo principal décevant",
+    "aspect": "photo",
     "sources": [
      {
       "source": "Les Numériques",
@@ -5213,6 +5347,7 @@
   "vivo-x300-fe": [
    {
     "texte": "Netteté vidéo moyenne",
+    "aspect": "video",
     "sources": [
      {
       "source": "GSMArena",
@@ -5222,6 +5357,7 @@
    },
    {
     "texte": "Ultra grand-angle en retrait",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -5242,6 +5378,7 @@
    },
    {
     "texte": "Zoom faible, pas de téléobjectif",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -5251,6 +5388,7 @@
    },
    {
     "texte": "Appareil photo principal inégal de jour",
+    "aspect": "photo",
     "sources": [
      {
       "source": "GSMArena",
@@ -5271,6 +5409,7 @@
    },
    {
     "texte": "Photos bruitées et peu nettes",
+    "aspect": "photo",
     "sources": [
      {
       "source": "91mobiles",
@@ -5280,6 +5419,7 @@
    },
    {
     "texte": "Pas d'ultra grand-angle",
+    "aspect": "photo",
     "sources": [
      {
       "source": "91mobiles",

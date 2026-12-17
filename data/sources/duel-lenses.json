@@ -80,5 +80,23 @@
       "url": "https://www.wired.com/review/google-pixel-10-pixel-10-pro-and-pixel-10-pro-xl/",
       "date": "2025-08-20"
     }
+  ],
+  "samsung-galaxy-a17-5g": [
+    {
+      "aspect": "photo",
+      "text": "PhoneArena a constaté un délai en passant à l’ultra grand-angle. La nuit, ses photos sont très sombres et manquent de détails.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-a17-5g-review_id7827",
+      "date": "2026-12-17"
+    }
+  ],
+  "samsung-galaxy-s23-plus": [
+    {
+      "aspect": "photo",
+      "text": "PhoneArena trouve les couleurs de l’ultra grand-angle plus naturelles que sur le modèle précédent.",
+      "source": "PhoneArena",
+      "url": "https://www.phonearena.com/reviews/samsung-galaxy-s23-plus-review_id5605",
+      "date": "2026-12-17"
+    }
   ]
 }

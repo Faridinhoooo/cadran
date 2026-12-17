@@ -1,5 +1,5 @@
 "use client";
-import { VideoDetails } from "./VideoDetails";
+import { CameraTests } from "./CameraTests";
 import { positioning } from "@/lib/duelContext";
 import { useState } from "react";
 import { summary, type DuelPhone } from "@/lib/duelSummary";
@@ -9,7 +9,7 @@ import { Upgrade } from "./Upgrade";
 import { elide } from "@/lib/elide";
 
 type Phone = DuelPhone & { visual: Visual; href: string };
-const profiles = {general:"Vue d’ensemble",photo:"Photo",zoom:"Zoom de loin",colors:"Couleurs entre objectifs",lenses:"Ultra grand-angle",filmMain:"Vidéo au quotidien",filmZoom:"Filmer de loin",filmWide:"Filmer un groupe",video:"Vidéo",une_main:"Usage quotidien",longevite:"Garder longtemps",autonomie:"Autonomie",jeux:"Jeux",battery_video:"Autonomie en lecture vidéo",battery_web:"Autonomie sur le web",prix:"Prix",fluidite:"Fluidité",ecran:"Écran",resistance:"Résistance"};
+const profiles = {general:"Vue d’ensemble",photo:"Photo",zoom:"Zoom de loin",colors:"Couleurs entre objectifs",lenses:"Ultra grand-angle",filmMain:"Vidéo au quotidien",filmZoom:"Filmer de loin",filmWide:"Filmer un groupe",video:"Vidéo",une_main:"Prise en main",longevite:"Garder longtemps",autonomie:"Autonomie",jeux:"Jeux",battery_video:"Autonomie en lecture vidéo",battery_web:"Autonomie sur le web",prix:"Prix",fluidite:"Fluidité",ecran:"Écran",resistance:"Résistance"};
 
 export function Duel({ phones, current, priority }: { phones: Phone[]; current:string; priority:string }) {
   const [focus, choose] = useState(priority);
@@ -19,6 +19,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
   if (!first || !second || first.id===second.id) return null;
   const [a,b] = owned===second.id ? [second,first] : [first,second];
   const change = owned===a.id;
+  const camera = focus==="photo" || focus==="video" || focus==="colors" ? focus : null;
   const result = summary(a,b,focus,change);
   const sources = [a,b].map(phone=>Array.from(new Map(Object.values(phone.reviews).flatMap(r=>r.sources).map(s=>[s.url,s.source]))));
   const renderRow=(row:typeof result.rows[number])=><div key={row.title} className="border-t border-line py-4">
@@ -45,22 +46,25 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
     <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
       <h2 className="text-xl font-bold">Ce qui change pour toi</h2>
       <select aria-label="Ta priorité" value={focus} onChange={e=>choose(e.target.value)}>
-        {Object.entries(profiles).filter(([v])=>v.startsWith("film") ? !!(a.evidence?.scores && b.evidence?.scores) : v==="lenses" ? !!(result.rows.some(r=>r.title==="Photos de groupe") || a.evidence?.observations.length || b.evidence?.observations.length || (a.evidence?.scores && b.evidence?.scores && Math.abs(a.evidence.scores[2]-b.evidence.scores[2])>=3)) : v==="zoom" ? !!(a.specs.optical_zoom && b.specs.optical_zoom) : !v.startsWith("battery_") || (a.evidence?.endurance && b.evidence?.endurance) || (a.evidence?.playback && b.evidence?.playback)).map(([v,label])=><option key={v} value={v}>{label}</option>)}
+        {Object.entries(profiles).filter(([v])=>v.startsWith("film") ? !!(a.evidence?.scores && b.evidence?.scores) : v==="lenses" ? !!((a.evidence?.benchmarks && b.evidence?.benchmarks) || result.rows.some(r=>r.title==="Photos de groupe") || a.evidence?.observations.length || b.evidence?.observations.length || (a.evidence?.scores && b.evidence?.scores && Math.abs(a.evidence.scores[2]-b.evidence.scores[2])>=3)) : v==="zoom" ? !!(a.specs.optical_zoom && b.specs.optical_zoom) : !v.startsWith("battery_") || (a.evidence?.endurance && b.evidence?.endurance) || (a.evidence?.playback && b.evidence?.playback)).map(([v,label])=><option key={v} value={v}>{label}</option>)}
       </select>
     </div>
+    {result.filtered && <button className="underline text-sm min-h-11" onClick={()=>choose("general")}>Retour à la vue d’ensemble</button>}
     <div aria-live="polite">
-      {result.rows.slice(0,4).map(renderRow)}
+      {(result.filtered ? result.rows : result.rows.slice(0,4)).map(renderRow)}
       <div className="pj-advice rounded-xl p-4"><h3 className="font-bold">L’avis PickJust</h3><p className="mt-1">{result.advice}</p></div>
     </div>
-    {(focus==="video" || focus?.startsWith("film")) && <details className="mt-4">
-      <summary className="cursor-pointer font-semibold">Voir les tests vidéo en détail</summary>
-      <div className="grid gap-5 mt-4 md:grid-cols-2">{[a,b].map(p=><div key={p.name}><h3 className="font-bold mb-3">{p.name}</h3><VideoDetails data={p.evidence}/></div>)}</div>
+    {camera && <details key={camera} className="mt-4">
+      <summary className="cursor-pointer font-semibold">Voir les tests {camera==="photo"?"photo":camera==="video"?"vidéo":"sur les couleurs"} en détail</summary>
+      <div className="grid gap-5 mt-4 md:grid-cols-2">{[a,b].map(p=><CameraTests key={p.id} phone={p} aspect={camera}/>)}</div>
+      {camera!=="colors" && <p className="text-sm text-muted mt-3">Compare les indices d’un même objectif entre téléphones. Chaque objectif a son propre barème.</p>}
     </details>}
-    {result.rows.length>4 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Voir les autres différences ({result.rows.length-4})</summary>{result.rows.slice(4).map(renderRow)}</details>}
+    {!result.filtered && result.rows.length>4 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Voir les autres différences ({result.rows.length-4})</summary>{result.rows.slice(4).map(renderRow)}</details>}
     <details className="mt-4 text-sm text-muted"><summary className="cursor-pointer">Sources et limites</summary>
       <p>Les gammes sont une estimation de PickJust selon la famille à sa sortie. Un bon avis dans une gamme ne suffit pas à battre un autre téléphone. Les écarts indiqués reposent sur des mesures comparables ou des fonctions précises. Les illustrations sont indicatives lorsqu’une photo manque. Les avis groupés résument au moins deux médias. Les observations individuelles sont attribuées à leur testeur. Les mesures européennes et les tests en continu sont présentés séparément.</p>
       {[a,b].map(p=><div key={p.id} className="mt-3">
         {p.evidence?.benchmarks && <a className="underline block" href={p.evidence.benchmarks.url}>{p.name} · PhoneArena · Geekbench 6 multicœur {p.evidence.benchmarks.multi} · photo principale {p.evidence.benchmarks.mainPhoto} · relevé du 17/12/2026</a>}
+        {p.evidence?.mainPhoto && !p.evidence.benchmarks && <a className="underline block" href="https://www.phonearena.com/phones/benchmarks/camera">{p.name} · PhoneArena · photo à 1× {p.evidence.mainPhoto} · relevé du 17/12/2026</a>}
         {p.evidence?.scores && <a className="underline block" href="https://www.phonearena.com/phones/benchmarks/camera">{p.name} · PhoneArena · photo {p.evidence.scores[0]}, vidéo {p.evidence.scores[1]} · ultra grand-angle {p.evidence.scores[2]} · zoom {p.evidence.scores[3]} · vidéo (principal, ultra grand-angle, zoom) {p.evidence.scores.slice(4).join(", ")} · relevé du 16/12/2026</a>}
         {[...new Map([...(p.evidence?.colors??[]),...(p.evidence?.notes??[]),...(p.evidence?.observations??[]),...(p.evidence?.individual??[])].map(n=>[n.url+n.aspect,n])).values()].map(note=><a className="underline block" key={note.url+note.aspect} href={note.url}>{p.name} · {note.aspect==="color"?"couleurs":note.aspect} · {note.source} · {note.date==="2026-12-16"?"consulté le ":""}{note.date}</a>)}
         {p.evidence?.playback && <a className="underline block" href={p.evidence.playback.url}>{p.name} · Notebookcheck · navigation et film téléchargé · {p.evidence.playback.date}</a>}
@@ -72,8 +76,8 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
       {[a,b].map((p,i)=><p key={p.id} className="mt-2"><a className="underline" href={p.href}>Fiche et sources du {p.name}</a>{sources[i].map(([url,name])=><a className="underline ml-3" key={url} href={url}>{name}</a>)}</p>)}
     </details>
     {change && <button className="underline text-sm min-h-11" onClick={()=>own("")}>Comparer sans téléphone actuel</button>}
-    <details className="mt-2"><summary className="cursor-pointer">Voir les écarts chiffrés</summary>
+    {!result.filtered && <details className="mt-2"><summary className="cursor-pointer">Voir les écarts chiffrés</summary>
       <Upgrade phones={[a,b].map(p=>({id:p.id,name:p.name,data:{...Object.fromEntries(["weight_g","refresh_hz","screen_in","width_mm","charge_w"].map(k=>[k,typeof p.specs[k]==="number"?p.specs[k]:null])),storage:p.storage}}))} change={change}/>
-    </details>
+    </details>}
   </section>;
 }
