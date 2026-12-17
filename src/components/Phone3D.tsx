@@ -299,7 +299,10 @@ export function Phone3D(p: Viewer) {
         offs = offs.map(([x, y]) => [x - ext.cx, y - ext.cy] as [number, number]);
         const pad = lensR * 1.35;
         let iw = ext.x + pad * 2, ih = ext.y + pad * 2;
-        if (L.island === "square") iw = ih = Math.max(iw, ih);
+        // Galaxy A33/A53 : îlot rectangulaire vertical (3 objectifs en colonne, un 4e et le flash à côté).
+        const plusIsland = L.island === "square" && arrange === "column-plus" && offs.length === 4;
+        if (L.island === "square" && arrange === "column-plus") { iw = ext.x + pad * 2.5; ih = ext.y + pad * 2.1; }
+        else if (L.island === "square") iw = ih = Math.max(iw, ih);
         if (L.island === "circle") iw = ih = L.position === "tc" ? w*(xiaomi15 ? .805 : /ultra|vivo/.test(id) ? .76 : .61) : Math.max(ext.x, ext.y) + pad * 2.6;
         const margin = w * 0.06;
         // Plateau Apple : bord à bord ; bandeau Pixel (îlot sombre) : en retrait des bords et un peu plus bas.
@@ -380,7 +383,7 @@ export function Phone3D(p: Viewer) {
         const rise = inset ? .018 : .16;
         for (const [ox, oy] of offs) {
           const bx = groupCx + ox, by = islandCy + oy;
-          const r = xiaomi15 ? lensR*(oy>0 ? 1.21 : Math.abs(ox)<.5 ? 1.17 : .88) : ultra && ox > 0 ? lensR*.65 : lensR;
+          const r = xiaomi15 ? lensR*(oy>0 ? 1.21 : Math.abs(ox)<.5 ? 1.17 : .88) : ultra && ox > 0 ? lensR*.65 : plusIsland && ox > 0 ? lensR*.6 : lensR;
           const ring = new THREE.Mesh(new THREE.CylinderGeometry(r,r,rise,48), pixel || inset ? dark : ringMat);
           ring.rotation.x = Math.PI / 2;
           ring.position.set(-bx, by, zBase - rise/2);
@@ -399,8 +402,11 @@ export function Phone3D(p: Viewer) {
         const flash = new THREE.Mesh(new THREE.CircleGeometry(lensR * 0.28, 20), new THREE.MeshBasicMaterial({ color: "#f3efe2" }));
         flash.rotation.y = Math.PI;
         const flashInGrid = arrange === "grid" && n === 3;
-        const fx = apple && (pro || diagonal) ? (L.island === "bar" ? barW/2-.6 : groupCx+.8) : ultra ? groupCx+ext.x/2 : L.island === "bar" ? barW / 2 - w * 0.1 : L.island === "circle" ? islandCx + iw * 0.3 : flashInGrid ? groupCx - 0.5 * gap : groupCx + ext.x / 2 + lensR * 1.9;
-        const fy = apple && (pro || diagonal) ? islandCy+ih/2-.48 : ultra ? islandCy-.4 : L.island === "bar" ? islandCy : L.island === "circle" ? islandCy - iw * 0.3 : flashInGrid ? islandCy - 0.5 * gap : islandCy + ext.y / 2;
+        // Galaxy A33/A53 : petit objectif à droite, flash juste en dessous.
+        const side4 = plusIsland ? offs[3] : null;
+        if (side4) flash.scale.setScalar(1.35);
+        const fx = side4 ? groupCx + side4[0] : apple && (pro || diagonal) ? (L.island === "bar" ? barW/2-.6 : groupCx+.8) : ultra ? groupCx+ext.x/2 : L.island === "bar" ? barW / 2 - w * 0.1 : L.island === "circle" ? islandCx + iw * 0.3 : flashInGrid ? groupCx - 0.5 * gap : groupCx + ext.x / 2 + lensR * 1.9;
+        const fy = side4 ? islandCy + side4[1] - gap * .78 : apple && (pro || diagonal) ? islandCy+ih/2-.48 : ultra ? islandCy-.4 : L.island === "bar" ? islandCy : L.island === "circle" ? islandCy - iw * 0.3 : flashInGrid ? islandCy - 0.5 * gap : islandCy + ext.y / 2;
         // Flash posé sur l'îlot s'il tombe dans ses limites (sinon il serait caché dessous), sinon sur la coque.
         const onIsland = L.island === "bar" || L.island === "circle" || (L.island !== "none" && Math.abs(fx - islandCx) < iw / 2 && Math.abs(fy - islandCy) < ih / 2);
         if (xiaomi15) {
