@@ -960,3 +960,28 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 /* Violet du premier modèle comparé : plus doux que l'ancien violet électrique, lisible dans les deux thèmes. */
 :root { --cmp-violet: #7457c9; }
 :root[data-theme="dark"] { --cmp-violet: #a48fe6; }
+
+/* Comparateur : distinguer le niveau d’avantage du modèle concerné. */
+.pj-duel {--pj-ink:#10633e;--pj-tint:#e7f6ec;--pj-wash:#f2f8f4}
+[data-theme=dark] .pj-duel {--pj-ink:#86e4b1;--pj-tint:#163c2e;--pj-wash:#132a22}
+.pj-criterion {padding:22px 0;border-top:1px solid var(--line)}
+.pj-criterion-heading,.pj-verdict,.pj-badge,.pj-meter,.pj-duel .pj-advice h3 {display:flex;align-items:center}
+.pj-criterion-heading {justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.pj-criterion-heading h3,.pj-duel .pj-advice h3 {font-size:17px;font-weight:650;letter-spacing:-.025em;line-height:1.35}
+.pj-verdict {gap:6px 10px;flex-wrap:wrap}
+.pj-badge {gap:7px;color:var(--pj-ink);background:var(--pj-tint);border-radius:24px;font-size:13px;font-weight:600;line-height:1.35;padding:5px 10px;white-space:nowrap}
+.pj-meter {gap:2px}
+.pj-meter i {width:6px;height:4px;border-radius:2px;background:currentColor;opacity:.22}
+.pj-meter .filled {opacity:1}
+.pj-winner {font-size:14px;font-weight:550;letter-spacing:-.01em;line-height:1.4}
+.pj-criterion p,.pj-duel .pj-advice p {font-size:15px;line-height:1.6;margin-top:9px;color:color-mix(in srgb,currentColor 85%,var(--muted))}
+.premium .pj-duel .pj-advice {background:var(--pj-wash);border:1px solid color-mix(in srgb,var(--pj-ink) 15%,transparent);margin-top:5px;border-radius:16px}
+.pj-duel .pj-advice h3 {gap:8px;color:var(--pj-ink)}
+@media(max-width:640px){
+ .pj-criterion {padding:18px 0}
+ .pj-criterion-heading {align-items:flex-start;flex-direction:column;gap:8px}
+ .pj-verdict {gap:5px 8px}
+ .pj-badge {font-size:12px;padding:4px 8px;gap:5px}
+ .pj-winner {font-size:13px}
+ .premium .pj-duel .pj-advice {padding:16px}
+}

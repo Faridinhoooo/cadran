@@ -22,11 +22,24 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
   const camera = focus==="photo" || focus==="video" || focus==="colors" ? focus : null;
   const result = summary(a,b,focus,change);
   const sources = [a,b].map(phone=>Array.from(new Map(Object.values(phone.reviews).flatMap(r=>r.sources).map(s=>[s.url,s.source]))));
-  const renderRow=(row:typeof result.rows[number])=><div key={row.title} className="border-t border-line py-4">
-        <div className="flex flex-wrap gap-x-3 justify-between items-baseline"><h3 className="font-bold">{row.title}</h3>
-          {row.label && <strong className={row.win?"pj-edge text-sm":"text-muted text-sm"}>{row.label} {row.win}</strong>}</div>
-        <p className="mt-1 leading-relaxed whitespace-pre-line">{row.body}</p>
-      </div>;
+  const prominent=(r:typeof result.rows[number])=>Number(!!r.win && r.title!=="Prise en main");
+  const displayed=result.filtered ? result.rows : [...result.rows].sort((x,y)=>prominent(y)-prominent(x));
+  const renderRow=(row:typeof result.rows[number])=>{
+    const level=row.label==="Avantage majeur"?3:row.label==="Net avantage"?2:1;
+    return <div key={row.title} className="pj-criterion">
+      <div className="pj-criterion-heading">
+        <h3>{row.title}</h3>
+        {row.win ? <div className="pj-verdict">
+          <span className="pj-badge">
+            <span className="pj-meter" aria-hidden="true">{[1,2,3].map(n=><i key={n} className={n<=level?"filled":""}/>)}</span>
+            {row.label}
+          </span>
+          <span className="pj-winner">{row.win}</span>
+        </div> : row.label && <span className="text-muted text-sm">{row.label}</span>}
+      </div>
+      <p className="whitespace-pre-line">{row.body}</p>
+    </div>;
+  };
   return <section className="pj-duel mx-auto my-6 max-w-3xl bg-panel rounded-3xl border border-line p-4 sm:p-6">
     {phones.length===3 && <select aria-label="Duo à examiner" value={pair} onChange={e=>{select(e.target.value); own(""); choose(priority)}}>
       {["01","02","12"].map(p=><option key={p} value={p}>{p.split("").map(n=>phones[Number(n)].name).join(" ou ")}</option>)}
@@ -51,15 +64,15 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
     </div>
     {result.filtered && <button className="underline text-sm min-h-11" onClick={()=>choose("general")}>Retour à la vue d’ensemble</button>}
     <div aria-live="polite">
-      {(result.filtered ? result.rows : result.rows.slice(0,4)).map(renderRow)}
-      <div className="pj-advice rounded-xl p-4"><h3 className="font-bold">L’avis PickJust</h3><p className="mt-1">{result.advice}</p></div>
+      {(result.filtered ? result.rows : displayed.slice(0,4)).map(renderRow)}
+      <div className="pj-advice rounded-xl p-4"><h3 className="font-bold"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>L’avis PickJust</h3><p className="mt-1">{result.advice}</p></div>
     </div>
     {camera && <details key={camera} className="mt-4">
       <summary className="cursor-pointer font-semibold">Voir les tests {camera==="photo"?"photo":camera==="video"?"vidéo":"sur les couleurs"} en détail</summary>
       <div className="grid gap-5 mt-4 md:grid-cols-2">{[a,b].map(p=><CameraTests key={p.id} phone={p} aspect={camera}/>)}</div>
       {camera!=="colors" && <p className="text-sm text-muted mt-3">Compare les indices d’un même objectif entre téléphones. Chaque objectif a son propre barème.</p>}
     </details>}
-    {!result.filtered && result.rows.length>4 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Voir les autres différences ({result.rows.length-4})</summary>{result.rows.slice(4).map(renderRow)}</details>}
+    {!result.filtered && result.rows.length>4 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Voir les autres différences ({result.rows.length-4})</summary>{displayed.slice(4).map(renderRow)}</details>}
     <details className="mt-4 text-sm text-muted"><summary className="cursor-pointer">Sources et limites</summary>
       <p>Les gammes sont une estimation de PickJust selon la famille à sa sortie. Un bon avis dans une gamme ne suffit pas à battre un autre téléphone. Les écarts indiqués reposent sur des mesures comparables ou des fonctions précises. Les illustrations sont indicatives lorsqu’une photo manque. Les avis groupés résument au moins deux médias. Les observations individuelles sont attribuées à leur testeur. Les mesures européennes et les tests en continu sont présentés séparément.</p>
       {[a,b].map(p=><div key={p.id} className="mt-3">

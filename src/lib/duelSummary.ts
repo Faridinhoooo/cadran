@@ -101,7 +101,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     ? "Les deux filment en 4K à 60 images par seconde. Le débit, le traitement de l’image et la stabilisation peuvent changer le rendu, surtout en mouvement ou le soir."
     : va && vb && fastA !== fastB ? `Le ${fastA?a.name:b.name} propose la 4K à 60 images par seconde ou plus. Ce mode est utile pour filmer du sport ou ralentir un mouvement. Il ne garantit pas une meilleure image.`
     : va && vb ? (va===vb ? "Les deux annoncent le même mode vidéo ("+va+"). La stabilisation et le traitement de l’image peuvent pourtant varier." : `Modes annoncés pour ${pair(va,vb)}`)
-    : "Les modes vidéo des deux appareils ne sont pas assez documentés pour les comparer.")
+    : "Les modes vidéo ne sont pas tous renseignés.")
     + (video.side ? " Les tests vidéo sont globalement plus favorables au "+better(video.side)+"."
       : " Les tests disponibles ne permettent pas de départager la qualité d’image.");
   if (weightSide && wa && wb) {
@@ -254,12 +254,12 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   if(da && db && da!==db){
     const side=da==="OLED"?"a":"b";
     add("contraste","Contraste de l’écran",side,"des noirs plus profonds","affiche des noirs plus profonds grâce à son écran OLED",
-      "Sur le "+better(side)+", les pixels noirs s’éteignent complètement. Dans les scènes sombres, les noirs sont plus profonds que sur l’écran LCD de l’autre téléphone.");
+      "Dans les scènes sombres, l’écran OLED affiche des noirs plus profonds que l’écran LCD.");
   }
   if(ra && rb && Math.abs(ra-rb)>=30){
     const side=ahead(ra,rb);
     add("defilement","Fluidité de l’écran",side,"un défilement plus fluide","affiche un défilement plus fluide ("+Math.max(ra,rb)+" Hz contre "+Math.min(ra,rb)+" Hz)",
-      "L’écran du "+better(side)+" monte à "+Math.max(ra,rb)+" Hz contre "+Math.min(ra,rb)+" Hz. Tu le remarques surtout en faisant défiler une page.");
+      "Avec une fréquence maximale de "+Math.max(ra,rb)+" Hz contre "+Math.min(ra,rb)+" Hz, le défilement peut être plus fluide.");
   }
   if(priority==="ecran" && rows.some(r=>["contraste","defilement"].includes(r.key))) rows.splice(rows.findIndex(r=>r.key==="ecran"),1);
   if(fastA!==fastB && va && vb && (fastA?vb:va).match(/4K[^;]*?30\s*(i\/s|fps|ips|images)/i)){
@@ -287,7 +287,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const power=rows.find(r=>r.key==="power" || r.key==="fluidite");
     if(power){
       power.side=side;
-      power.body="Le "+better(side)+" "+phrase+". Pour les messages ou le web, la différence est moins visible.";
+      power.body=chip?"Sa puce "+chip+" fait surtout la différence dans les jeux et le montage vidéo.": "Le "+better(side)+" "+phrase+".";
       strengths[side].push({key:power.key,phrase});
     } else add("power","Performances",side,"les applications exigeantes",phrase,"Le "+better(side)+" "+phrase+".");
   }
