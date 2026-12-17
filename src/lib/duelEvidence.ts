@@ -13,13 +13,18 @@ import video from "../../data/sources/duel-video.json";
 import photo from "../../data/sources/duel-photo.json";
 import battery from "../../data/sources/duel-battery.json";
 
-type Note = {aspect:string; text:string; source:string; url:string; date:string};
+type Note = {axes?:string; aspect:string; text:string; source:string; url:string; date:string};
 type Battery = (typeof battery)[keyof typeof battery];
 // PhoneArena Camera Score, colonnes Photo et Video relevées le 16/12/2026.
 // Uniquement les modules photo. Les variantes de batterie sont traitées séparément.
 // Ordre des colonnes : photo, vidéo, ultra grand-angle photo, zoom photo, puis vidéo principale, ultra grand-angle vidéo et zoom vidéo.
 const scores: Record<string,number[]> = lab;
 type PressEntry={source:string;url:string;checked?:string;photo?:string;video?:string;autonomie?:string};
+// Geekbench 6 multicœur, même protocole sur les deux appareils.
+const cpuTests:Record<string,{multi:number;url:string}>={
+  "apple-iphone-17e":{multi:9054,url:"https://www.phonearena.com/reviews/apple-iphone-17e-review_id7908"},
+  "samsung-galaxy-a26-5g":{multi:2821,url:"https://www.phonearena.com/reviews/samsung-galaxy-a26-review_id7069"}
+};
 export function evidence(id:string, capacity:unknown) {
   const entries=(reviews.models as Record<string,PressEntry[]>)[id]??[];
   const individual=(["photo","video","autonomie"] as const).flatMap(aspect=>{
@@ -45,5 +50,5 @@ export function evidence(id:string, capacity:unknown) {
   const endurance = test && (test.capacity===capacity || (test.capacity===5000 && typeof capacity==="number" && nominal[id]===capacity)) ? test : undefined;
   const local=(notebook as Record<string,Battery>)[id];
   const playback=local && local.capacity===capacity ? local : undefined;
-  return {colors, playback, notes, individual, observations, endurance, scores:scores[id]};
+  return {cpu:cpuTests[id],colors, playback, notes, individual, observations, endurance, scores:scores[id]};
 }

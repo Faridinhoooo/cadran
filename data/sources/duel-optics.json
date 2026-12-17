@@ -24,7 +24,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/nothing-phone-3-review_id7482",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "RS"
     }
   ],
   "nothing-phone-4a-pro": [
@@ -62,7 +63,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/motorola-edge-60-pro-review_id7281",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "S"
     }
   ],
   "motorola-edge-60-fusion": [
@@ -80,7 +82,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/motorola-edge-60-fusion-review_id7162",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "H"
     }
   ],
   "honor-magic-v5": [
@@ -98,7 +101,8 @@
       "source": "Digital Camera World",
       "url": "https://www.digitalcameraworld.com/tech/android-phones/honor-magic-v5-review",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "SZ"
     }
   ],
   "honor-400": [
@@ -116,7 +120,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/honor-400-5g-review_id7353",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "DER"
     }
   ],
   "motorola-edge-50-fusion": [
@@ -126,7 +131,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/motorola-edge-50-fusion-review_id6331",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "S"
     }
   ],
   "motorola-edge-70": [
@@ -136,7 +142,8 @@
       "source": "PhoneArena",
       "url": "https://www.phonearena.com/reviews/motorola-edge-70-review_id7843",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "S"
     }
   ],
   "honor-magic8-pro": [
@@ -146,7 +153,8 @@
       "source": "Digital Camera World",
       "url": "https://www.digitalcameraworld.com/tech/android-phones/honor-magic-8-pro-review",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": ""
     }
   ],
   "honor-600-pro": [
@@ -156,7 +164,8 @@
       "source": "TechRadar",
       "url": "https://www.techradar.com/phones/honor-phones/honor-600-pro-review",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "M"
     }
   ],
   "samsung-galaxy-s24-ultra": [
@@ -194,7 +203,8 @@
       "text": "La caméra principale donne une image nette et limite bien les secousses.",
       "url": "https://www.phonearena.com/reviews/samsung-galaxy-a55-5g-review_id6162",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "DS"
     }
   ],
   "samsung-galaxy-a36-5g": [
@@ -214,7 +224,8 @@
       "text": "La stabilisation semble mieux absorber les mouvements que sur le S23 FE.",
       "url": "https://www.phonearena.com/reviews/galaxy-s24-fe-vs-galaxy-s23-fe_id6673",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-z-flip6": [
@@ -224,7 +235,8 @@
       "text": "Dans ce face-à-face, la vidéo tremble moins que sur le Razr de 2024.",
       "url": "https://www.phonearena.com/reviews/Samsung-Galaxy-Z-Flip-6-vs-Motorola-Razr-2024-flipping-pancakes_id6397",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-z-flip7": [
@@ -234,7 +246,8 @@
       "text": "Même en plein jour, tu peux voir du grain dans les vidéos.",
       "url": "https://www.phonearena.com/reviews/samsung-galaxy-z-flip-7-review_id7536",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "D"
     }
   ],
   "samsung-galaxy-z-fold7": [
@@ -244,7 +257,8 @@
       "text": "En 4K à 60 images par seconde, les vidéos restent nettes et bien stabilisées.",
       "url": "https://www.digitalcameraworld.com/tech/android-phones/samsung-galaxy-z-fold-7-review",
       "date": "2026-12-16",
-      "dateKind": "consultation"
+      "dateKind": "consultation",
+      "axes": "DMS"
     }
   ],
   "apple-iphone-14-pro": [

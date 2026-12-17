@@ -71,10 +71,10 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     { key: "une_main", title: "Prise en main", side: formatSide,
       body: `Poids pour ${facts("weight_g", wa, wb)} Largeur pour ${facts("width_mm", xa, xb)}`
         + (weightSide && widthSide && weightSide !== widthSide ? " Le modèle le plus étroit est aussi le plus lourd." : ""),
-      benefit: widthSide ? "un boîtier plus étroit à tenir" : "un téléphone plus léger en main" },
+      benefit: widthSide ? "un téléphone moins large" : "un téléphone plus léger en main" },
     { key: "longevite", title: "Mises à jour de sécurité", side: ahead(a.months, b.months, 5),
       body: `Suivi restant pour ${pair(a.months === null ? null : `${a.months} mois`, b.months === null ? null : `${b.months} mois`)}`,
-      benefit: "un suivi de sécurité plus long" },
+      benefit: "des mises à jour de sécurité plus longtemps" },
     { key: "autonomie", title: "Autonomie", side: measured ? ahead(ha, hb, 1) : null,
       body: `${measured ? `Autonomie selon l’étiquette énergie UE pour ${pair(`${ha} h`, `${hb} h`)}`
         : `Capacité annoncée pour ${facts("battery_mah", ba, bb)} L’endurance dépend aussi de la consommation du téléphone.`} ${autonomy.body}`,
@@ -235,10 +235,76 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const side=ahead(ca,cb);
     rows.push({key:"power",title:"Performances",side,benefit:"les applications exigeantes",body:"Le "+better(side)+" a plus de puissance pour les jeux et le montage vidéo. Pour les messages et le web, tu verras moins de différence."});
   }
+  // Décrire les usages séparément, sans déduire la qualité d'image du prix ou de la marque.
+  const strengths: Record<"a"|"b", {key:string; phrase:string}[]> = {a:[],b:[]};
+  const add = (key:string,title:string,side:Side,benefit:string,phrase:string,body:string) => {
+    if(!side) return;
+    strengths[side].push({key,phrase});
+    rows.push({key,title,side,benefit,body});
+  };
+  const display = (p:DuelPhone) => {
+    const tech=str(p.specs.screen_tech)??"";
+    return /oled/i.test(tech)?"OLED":/lcd|ips|pls/i.test(tech)?"LCD":null;
+  };
+  const da=display(a),db=display(b);
+  if(da && db && da!==db){
+    const side=da==="OLED"?"a":"b";
+    add("contraste","Contraste de l’écran",side,"des noirs plus profonds","affiche des noirs plus profonds grâce à son écran OLED",
+      "Sur le "+better(side)+", les pixels noirs s’éteignent complètement. Dans les scènes sombres, les noirs sont plus profonds que sur l’écran LCD de l’autre téléphone.");
+  }
+  if(ra && rb && Math.abs(ra-rb)>=30){
+    const side=ahead(ra,rb);
+    add("defilement","Fluidité de l’écran",side,"un défilement plus fluide","affiche un défilement plus fluide ("+Math.max(ra,rb)+" Hz contre "+Math.min(ra,rb)+" Hz)",
+      "L’écran du "+better(side)+" monte à "+Math.max(ra,rb)+" Hz contre "+Math.min(ra,rb)+" Hz. Tu le remarques surtout en faisant défiler une page.");
+  }
+  if(priority==="ecran" && rows.some(r=>["contraste","defilement"].includes(r.key))) rows.splice(rows.findIndex(r=>r.key==="ecran"),1);
+  if(fastA!==fastB && va && vb && (fastA?vb:va).match(/4K[^;]*?30\s*(i\/s|fps|ips|images)/i)){
+    const side=fastA?"a":"b";
+    if(!rows[1].side || rows[1].side===side) strengths[side].push({key:"video",phrase:"filme les mouvements de façon plus fluide en 4K"});
+    const mode="En 4K, le "+better(side)+" filme à 60 images par seconde contre 30 pour le "+(fastA?b.name:a.name)+". La différence se voit surtout quand tu filmes du sport.";
+    if(!rows[1].side && !(labA && labB)){
+      rows[1].title="Fluidité en 4K";
+      rows[1].side=side;
+      rows[1].benefit="la fluidité en 4K";
+      rows[1].body=mode+(rows[1].body.includes(" — ")? "\n"+rows[1].body.split("\n").filter(x=>x.includes(" — ")).join("\n"):"");
+    }
+  }
+  const benchmarkA=a.evidence?.cpu,benchmarkB=b.evidence?.cpu;
+  const [pa,pb]=benchmarkA && benchmarkB?[benchmarkA.multi,benchmarkB.multi]:[ca,cb];
+  if(pa && pb && Math.abs(pa-pb)>=(benchmarkA && benchmarkB?Math.min(pa,pb)*.25:15)){
+    const side=pa>pb?"a":"b";
+    const chip=str((side==="a"?a:b).specs.chip)?.replace(/ \(.*$/,"");
+    const phrase="est plus rapide pour les jeux et le montage vidéo"+(chip?" grâce à sa puce "+chip:"");
+    const power=rows.find(r=>r.key==="power" || r.key==="fluidite");
+    if(power){
+      power.side=side;
+      power.body="Le "+better(side)+" "+phrase+". Pour les messages ou le web, la différence est moins visible.";
+      strengths[side].push({key:power.key,phrase});
+    } else add("power","Performances",side,"les applications exigeantes",phrase,"Le "+better(side)+" "+phrase+".");
+  }
+  const wifi=(p:DuelPhone)=>Number(/^Wi[-‑ ]?Fi ([4567])(?:E)?$/i.exec(str(p.specs.wifi)??"")?.[1]);
+  const fa=wifi(a),fb=wifi(b);
+  if(fa && fb && fa!==fb){
+    const side=fa>fb?"a":"b";
+    add("wifi","Wi-Fi",side,"une connexion Wi-Fi plus récente","prend en charge le Wi-Fi "+Math.max(fa,fb),
+      "Le "+better(side)+" accepte le Wi-Fi "+Math.max(fa,fb)+" contre le Wi-Fi "+Math.min(fa,fb)+". Pour en profiter, ta box doit aussi être compatible.");
+  }
+  const os=(p:DuelPhone)=>/^iOS/i.test(String(p.specs.os_initial))?"iOS":/^Android/i.test(String(p.specs.os_initial))?"Android":null;
+  if(os(a) && os(b) && os(a)!==os(b)) rows.push({key:"os",title:"Système",side:null,benefit:"le système",body:a.name+" — "+os(a)+"\n"+b.name+" — "+os(b)+"\nSi tu changes de système, vérifie que tes applications et ta montre sont compatibles."});
+  const hasWide=(p:DuelPhone)=>/ultra[ -]?grand[ -]?angle/i.test(str(p.specs.cameras)??"");
+  const singleLens=(p:DuelPhone)=>/^\d+ (Mpx|MP) principal$/i.test(str(p.specs.cameras)??"");
+  if((hasWide(a) && singleLens(b)) || (hasWide(b) && singleLens(a))){
+    const side=hasWide(a)?"a":"b";
+    const note="Le "+better(side)+" a un ultra grand-angle. Tu peux faire entrer tout le groupe dans la photo sans reculer.";
+    const lens=rows.find(r=>r.key==="lenses");
+    if(lens){lens.body=note+"\n"+lens.body; lens.side=side;}
+    else rows.push({key:"lenses",title:"Photos de groupe",side,benefit:"les photos de groupe",body:note});
+    strengths[side].push({key:"lenses",phrase:"permet de cadrer plus large grâce à son ultra grand-angle"});
+  }
   const focusKey = ({ format: "une_main", suivi: "longevite" } as Record<string, string>)[priority] ?? priority;
-  const order=["photo","zoom","video","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","une_main","longevite","power","jeux","prix"];
+  const order=["photo","video","power","contraste","defilement","zoom","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","une_main","longevite","jeux","wifi","os","prix"];
   rows.sort((x,y)=>order.indexOf(x.key)-order.indexOf(y.key));
-  const focus = rows.find(row => row.key === focusKey);
+  const focus = focusKey==="ecran" ? rows.find(r=>["contraste","defilement","ecran"].includes(r.key)) : rows.find(row => row.key === focusKey);
   const visible = rows.filter(r=>r!==focus);
   const ordered = focus ? [focus, ...visible.sort((x,y)=>focusKey==="autonomie"?Number(y.key.startsWith("battery_"))-Number(x.key.startsWith("battery_")):0)] : rows;
   const primary = focus?.key==="video" && !focus.side ? rows.find(r=>r.key==="transition") ?? focus : focus ?? ordered.find(row => row.side);
@@ -261,9 +327,14 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       advice = `Garde ton ${a.name} si ta priorité reste ${focus.benefit}. `
         + (gain ? `Le ${b.name} peut t’intéresser si tu recherches surtout ${gain.benefit}.` : "");
     } else if (gain && (!focus || focus.side === "b")) {
-      advice = `Passer au ${b.name} a du sens si tu cherches ${gain.benefit}. `
-        + (loss ? `Sur ton ${a.name}, tu gardes l’avantage pour ${loss.benefit}.`
-          : `Si ton ${a.name} te convient déjà au quotidien, tu peux le garder.`);
+      const reason = gain.key === "longevite"
+        ? `Le ${b.name} devrait recevoir des mises à jour de sécurité plus longtemps que ton ${a.name}.`
+        : `Le ${b.name} peut t’intéresser si tu recherches surtout ${gain.benefit}.`;
+      const keep = loss?.key === "une_main" && widthSide === "a"
+        ? `Ton ${a.name} est plus facile à tenir d’une main car il est moins large.`
+        : loss ? `Ton ${a.name} garde un avantage pour ${loss.benefit}.`
+          : `Si ton ${a.name} te convient déjà au quotidien, tu peux le garder.`;
+      advice = reason + " " + keep;
     } else {
       advice = `Si ton ${a.name} répond encore à tes besoins, garde-le. `
         + (gain ? `Le ${b.name} vaut surtout le détour si tu cherches ${gain.benefit}.`
@@ -278,6 +349,36 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       : "Les données disponibles départagent mal les deux modèles. Le choix dépend surtout de ta prise en main et des offres comparables.";
   }
 
+  if(priority==="general" || priority==="video" && focus?.benefit==="la fluidité en 4K"){
+    for(const side of ["a","b"] as const){
+      const features=strengths[side];
+
+      const byKey:Record<string,string> = {
+        photo:"prend de meilleures photos dans les tests",
+        longevite:"devrait recevoir des mises à jour de sécurité plus longtemps",
+        autonomie:"tient plus longtemps selon les mesures européennes",
+        une_main:widthSide===side?"est moins large et plus facile à tenir d’une main":"est plus léger",
+        zoom:"permet de photographier de plus loin grâce au zoom optique",
+        video:"obtient de meilleurs résultats vidéo dans les tests",
+        power:"a plus de puissance pour les applications exigeantes"
+      };
+      for(const row of ordered) if(row.side===side && byKey[row.key] && !features.some(f=>f.key===row.key)
+        && (row.key!=="autonomie" || measured) && (row.key!=="photo" || photo.side===side || labA && labB))
+          features.push({key:row.key,phrase:byKey[row.key]});
+    }
+    const rank=["video","power","contraste","photo","autonomie","defilement","lenses","longevite","zoom","une_main","wifi"];
+    const describe=(side:"a"|"b",max:number)=>{
+      const list=strengths[side].sort((x,y)=>rank.indexOf(x.key)-rank.indexOf(y.key)).slice(0,max);
+      if(!list.length) return "";
+      const subject=side==="a" && change?"Ton "+a.name:"Le "+better(side);
+      return subject+" "+list.map(x=>x.phrase).join(". Il ")+".";
+    };
+    const first=focus?.side ?? (strengths.b.length>strengths.a.length || (strengths.b.length===strengths.a.length && change)?"b":"a");
+    const second=first==="a"?"b":"a";
+    if(strengths[first].length>=1 && (strengths[first].length>=2 || strengths[second].length || focus?.side)){
+      advice=[describe(first,2),describe(second,2)].filter(Boolean).join(" ");
+    }
+  }
   if(focusKey==="colors") advice=colorEvidence.length===2?"Si tu changes souvent de cadrage, regarde surtout si les visages gardent la même teinte. Ces essais séparés ne suffisent pas à classer les deux téléphones.":"Les essais sont trop incomplets pour choisir sur les couleurs seules." ;
   return {
     rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ strong: (key==="zoom" && !!side && Math.min(za!,zb!)===1 && Math.max(za!,zb!)>=3) || key==="photo" && !!side && (labA && labB ? Math.abs(labA[0]-labB[0])>=10 : side===photo.side && side===zoomSide && Math.abs((za??0)-(zb??0))>=2), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),

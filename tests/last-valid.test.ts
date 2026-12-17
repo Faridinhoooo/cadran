@@ -153,3 +153,14 @@ describe("calcul dynamique entre deux déploiements", () => {
     for (const f of files) expect(fs.readFileSync(path.join(process.cwd(), "src", "app", f), "utf8"), f).toContain('export const dynamic = "force-dynamic"');
   });
 });
+
+it("conserve la date des offres manuelles et refuse les dates absentes ou futures", () => {
+  const d = db();
+  const checkedAt = "2026-01-03T10:00:00.000Z";
+  for (const date of [checkedAt, checkedAt, undefined, "2099-01-01T00:00:00.000Z"]) {
+    const run = stats();
+    saveOffers(d, "manuel", [offer({ checkedAt: date, price: date === checkedAt ? 149 : 99 })], run);
+  }
+  expect(d.prepare("SELECT price,checked_at FROM offers").all()).toEqual([{price:149,checked_at:checkedAt}]);
+  d.close();
+});

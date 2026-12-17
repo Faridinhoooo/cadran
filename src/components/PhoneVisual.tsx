@@ -30,8 +30,8 @@ export function PhoneVisual({ visual, alt, className = "", caption = true, refur
   // WebP servi par le site (src/lib/photo-path.ts) ; s'il manque, l'adresse d'origine, puis l'illustration.
   const [noLocal, setNoLocal] = useState(false);
   const local = visual.type === "photo" && !noLocal ? localPhoto(visual.src, "s") : null;
-  const showIllustration = visual.type === "illustration" || broken;
-  const src = visual.type === "photo" && !broken ? local ?? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
+  const showIllustration = visual.type === "illustration" || broken || (noLocal && !!localPhoto(visual.src,"s"));
+  const src = visual.type === "photo" && !showIllustration ? local ?? visual.src : visual.type === "photo" ? visual.fallback : visual.src;
   const wide = src.includes("/pliable");
   const cropped = stage && !showIllustration && visual.type === "photo" && !!visual.crop;
   // `bare` : illustration posée directement sur la carte (sans vitrine ni légende visible, le texte reste dans alt).

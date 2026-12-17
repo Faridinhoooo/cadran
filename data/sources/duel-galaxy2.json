@@ -5,7 +5,8 @@
       "text": "La stabilisation reste efficace en marchant et en courant ; quelques petits à-coups d’image peuvent apparaître.",
       "source": "DXOMARK",
       "url": "https://www.dxomark.com/samsung-galaxy-S23-ultra-camera-test/",
-      "date": "2023-02-17"
+      "date": "2023-02-17",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-s24-ultra": [
@@ -14,7 +15,8 @@
       "text": "La stabilisation optique de la caméra principale aide à garder des vidéos stables à main levée.",
       "source": "PetaPixel",
       "url": "https://petapixel.com/2024/01/20/the-samsung-galaxy-s24-ultra-review-for-photographers/",
-      "date": "2024-01-20"
+      "date": "2024-01-20",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-z-fold6": [
@@ -23,7 +25,8 @@
       "text": "Le test de stabilisation vidéo juge le résultat assez efficace.",
       "source": "DXOMARK",
       "url": "https://www.dxomark.com/samsung-galaxy-z-fold6-camera-test/",
-      "date": "2024-08-01"
+      "date": "2024-08-01",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-s25": [
@@ -32,7 +35,8 @@
       "text": "Le test juge la vidéo solide dans l’ensemble et relève une meilleure stabilisation en mode Super Steady.",
       "source": "Digital Trends",
       "url": "https://www.digitaltrends.com/phones/samsung-galaxy-s25-review/",
-      "date": "2025-02-07"
+      "date": "2025-02-07",
+      "axes": "S"
     }
   ],
   "samsung-galaxy-a36-5g": [
@@ -41,7 +45,8 @@
       "text": "Le test confirme la vidéo jusqu’en 4K à 30 images par seconde, ou en Full HD à 60 images par seconde.",
       "source": "Tech Advisor",
       "url": "https://www.techadvisor.com/article/2798989/samsung-galaxy-a36-5g-review.html",
-      "date": "2025-06-05"
+      "date": "2025-06-05",
+      "axes": "M"
     }
   ]
 }

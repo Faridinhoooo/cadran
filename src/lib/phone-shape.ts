@@ -46,3 +46,15 @@ export function phoneShape(id: string, layout: CameraLayout) {
     supported: !!(legacy || profile || layout.verified || /^1[56]-pro/.test(model)),
   };
 }
+
+/** Le moteur dessine le téléphone ouvert. Les proportions génériques ne sont jamais publiées comme mesures. */
+export function drawingGeometry(shape: ReturnType<typeof phoneShape>, specs: Record<string,unknown>, form: string | null) {
+  const [h,w,t] = shape.size ?? [Number(specs.height_mm), Number(specs.width_mm), Number(specs.thickness_mm)];
+  const closed = (form==="clapet" && h<120) || (form==="pliable" && w<100);
+  if (!closed && [h,w,t].every(v=>Number.isFinite(v) && v>0))
+    return {heightMm:h,widthMm:w,thicknessMm:t,approximate:false};
+  const book = form==="pliable", flip = form==="clapet";
+  return {heightMm:closed && flip ? h*2 : h || (flip?170:160),
+    widthMm:closed && book ? w*2 : w || (book?145:74),
+    thicknessMm:closed ? t/2 || 7 : t || 8, approximate:true};
+}

@@ -1,3 +1,5 @@
+import { VideoDetails } from "@/components/VideoDetails";
+import { evidence as phoneEvidence } from "@/lib/duelEvidence";
 import { esimDevices } from "@/lib/queries";
 import { testNotes } from "@/lib/test-notes";
 import { testFlaws } from "@/lib/test-flaws";
@@ -19,7 +21,7 @@ import { Gallery } from "@/components/Gallery";
 import { ShopLinks, UsedLinks } from "@/components/ShopLinks";
 import { swatches } from "@/lib/colors";
 import { cameraLayout } from "@/lib/camera-layout";
-import { phoneShape } from "@/lib/phone-shape";
+import { drawingGeometry, phoneShape } from "@/lib/phone-shape";
 import { describe } from "@/components/KeySpecs";
 import { MoreSpecsButton } from "@/components/MoreSpecsButton";
 import { segmentOf } from "@/lib/chips";
@@ -209,14 +211,10 @@ export default async function Page({ params, searchParams }: Params) {
   const specRows = specsFor(id);
   const specs = specMap(specRows);
   const measured = specMap(specRows, "mesure");
-  // Maquette 3D : seulement si les trois dimensions sont connues (sinon aucune proportion réelle à montrer).
   const shape = phoneShape(m.id, cameraLayout(m.id));
-  const [dimH, dimW, dimT] = shape.size ?? [Number(specs.height_mm), Number(specs.width_mm), Number(specs.thickness_mm)];
   const sw = swatches(specs.colors);
   const layout3d = shape.camera;
-  const mock3d = shape.supported && dimH > 0 && dimW > 0 && dimT > 0
-    ? { shape, name: m.name, heightMm: dimH, widthMm: dimW, thicknessMm: dimT, form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d }
-    : null;
+  const mock3d = { shape, name: m.name, ...drawingGeometry(shape, specs, m.form_factor), form: m.form_factor, lenses: layout3d.rings ?? (typeof specs.cameras === "string" ? (specs.cameras.match(/\d+ ?(?:Mpx|MP)/gi)?.length || 1) : (layout3d.lenses ?? 2)), swatches: sw.list, officialColors: sw.official, layout: layout3d };
   // Échéance de sécurité alignée sur celle qui a autorisé la publication (même date, même source).
   const support = displaySupportFor(id);
   const policySource = support?.upgrade_commitment ? supportCommitmentSourceFor(id, support.upgrade_commitment) : undefined;
@@ -570,6 +568,9 @@ export default async function Page({ params, searchParams }: Params) {
             </span>
           ) : <span>Aucune source publiée pour le suivi de ce modèle.</span>} /></div>
           <p className="text-sm text-muted mt-4"><Link href="/couverture" className="underline">Sources et méthode</Link> · <Link href="/classement" className="underline">Comment nous classons</Link></p>
+        </Fold>
+        <Fold id="video" title="Filmer au quotidien">
+          <VideoDetails data={phoneEvidence(m.id, undefined)} />
         </Fold>
         <Fold id="tests" title="Avis des tests publiés">
           <p className="text-sm text-muted">Résumé par PickJust des tests de la presse spécialisée (au moins deux tests pour un verdict). Un avis n&apos;est pas une mesure.</p>

@@ -73,7 +73,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
   }
 
   const photo = (
-      <div data-gallery={cur?.provider==="Icecat" && mode!=="3d" ? "studio":"other"} className="relative aspect-[4/3] sm:aspect-square bg-visual grid place-items-center overflow-hidden cut">
+      <div data-gallery={cur?.provider==="Icecat" && mode!=="3d" ? "studio":"other"} className="relative aspect-[4/3] sm:aspect-square bg-transparent grid place-items-center overflow-hidden cut">
         {mode === "3d" && model3d ? (
           createElement("model-viewer", {
             src: model3d.url,
@@ -86,7 +86,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
               setMode("photo");
             },
           })
-        ) : cur && !broken.has(cur.id) ? (
+        ) : cur && !broken.has(cur.id) && !(cur.provider==="Icecat" && noLocal.has(cur.id)) ? (
           <img draggable={false} ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(cur.id) ? s : new Set(s).add(cur.id))))} src={webp(large(cur), "l", noLocal.has(cur.id))} alt={`${name} — ${VIEW[cur.view ?? "autre"]?.toLowerCase() ?? "vue"}`} fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-contain p-[3%]"
             onError={() => (!noLocal.has(cur.id) && localPhoto(large(cur), "l") ? setNoLocal((s) => new Set(s).add(cur.id)) : setBroken((b) => new Set(b).add(cur.id)))} />
         ) : (
@@ -94,7 +94,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
           // sans légende visible ; le texte « Illustration indicative » reste dans alt.
           <img draggable={false} style={{filter: illustrationTint(brandId, seed)}} src={illustrationFor(form, brandId, seed)} alt={`Illustration indicative (${name})`} fetchPriority="high" className="absolute inset-0 w-full h-full object-contain p-[7%] drop-shadow-[0_14px_18px_rgba(0,0,0,0.3)]" />
         )}
-        {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-white/80 text-black font-bold" role="status">Chargement de la vue 3D…</p>}
+        {mode === "chargement" && <p className="absolute inset-0 grid place-items-center bg-transparent text-text font-bold" role="status">Chargement de la vue 3D…</p>}
       </div>
 
   );
@@ -108,7 +108,7 @@ export function Gallery({ name, media, form, mock, brandId, seed }: { name: stri
       }}>{photo}</Phone3D> : photo}
       {photos.length > 1 && mode !== "3d" && !rotating && (
         <div className="relative flex gap-2 mt-3 overflow-x-auto sm:flex-wrap pb-1" role="group" aria-label="Vues disponibles">
-          {photos.map((p, i) => (
+          {photos.map((p, i) => p.provider==="Icecat" && noLocal.has(-p.id) ? null : (
             <button data-gallery={p.provider==="Icecat"?"studio":"other"} key={p.id} type="button" onClick={() => setIdx(i)} aria-pressed={i === idx} className={`relative shrink-0 w-16 h-16 bg-transparent rounded-xl overflow-hidden border-2 ${i === idx ? "border-[var(--pj-blue)]" : "border-transparent"}`}>
               <img draggable={false} ref={(el) => failedBeforeHydration(el, () => setNoLocal((s) => (s.has(-p.id) ? s : new Set(s).add(-p.id))))} src={webp(p.thumb_url ?? p.url, "s", noLocal.has(-p.id))} onError={() => setNoLocal((s) => new Set(s).add(-p.id))} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
               <span className="sr-only">Afficher la vue {VIEW[p.view ?? "autre"]} {i + 1}</span>

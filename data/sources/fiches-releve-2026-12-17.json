@@ -3817,6 +3817,61 @@
       "relu_le": "2026-12-17",
       "niveau": "editorial",
       "motif": "Relevé des fiches techniques du 17-12-2026 : champ vide complété (sources ouvertes), appliqué seulement si le champ est encore vide."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "height_mm",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": 146.7,
+      "citation": "Hauteur : 146,7 mm",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-17",
+      "niveau": "officiel",
+      "motif": "Fiche Apple France, complément des champs vides."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "width_mm",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": 71.5,
+      "citation": "Largeur : 71,5 mm",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-17",
+      "niveau": "officiel",
+      "motif": "Fiche Apple France, complément des champs vides."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "thickness_mm",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": 7.8,
+      "citation": "Épaisseur : 7,8 mm",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-17",
+      "niveau": "officiel",
+      "motif": "Fiche Apple France, complément des champs vides."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "video",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": "4K à 24/25/30/60 i/s Dolby Vision",
+      "citation": "Enregistrement vidéo Dolby Vision 4K à 24 ips, 25 ips, 30 ips ou 60 ips",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-17",
+      "niveau": "officiel",
+      "motif": "Fiche Apple France, complément des champs vides."
+    },
+    {
+      "model_id": "apple-iphone-17e",
+      "key": "ois",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": true,
+      "citation": "Stabilisation optique de l’image pour la vidéo",
+      "source_url": "https://www.apple.com/fr/iphone-17e/specs/",
+      "relu_le": "2026-12-17",
+      "niveau": "officiel",
+      "motif": "Fiche Apple France, complément des champs vides."
     }
   ]
 }

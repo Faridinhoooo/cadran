@@ -13,6 +13,7 @@ export interface Phone3DProps {
   heightMm: number;
   widthMm: number;
   thicknessMm: number;
+  approximate?: boolean;
   form: string | null;
   lenses: number;
   swatches: Swatch[];
@@ -607,8 +608,8 @@ export function Phone3D(p: Viewer) {
           ))}
         </div>
         <p className="text-xs text-muted mt-2">
-          {p.shape.source ? <a href={p.shape.source} target="_blank" rel="noopener noreferrer" className="underline">{dims}</a> : dims}
-          {hinged && " (ouvert)"}{" · "}Maquette simplifiée, détails et teintes {p.officialColors ? "approximatifs" : "indicatifs"}.
+          {p.approximate ? "Proportions indicatives" : p.shape.source ? <a href={p.shape.source} target="_blank" rel="noopener noreferrer" className="underline">{dims}</a> : dims}
+          {hinged && " (ouvert)"}{" · "}{p.shape.supported ? "Maquette simplifiée" : "Illustration 3D générique, bloc photo indicatif"}, détails et teintes {p.officialColors ? "approximatifs" : "indicatifs"}.
         </p>
       </>}
     </div>

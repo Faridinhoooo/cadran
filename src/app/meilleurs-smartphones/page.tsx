@@ -7,7 +7,7 @@ import { euros } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Meilleurs smartphones par budget",
-  description: "Quel smartphone acheter à 150, 200, 300, 400, 500 € ou plus ? Sélections par usage d'après les prix relevés en France.",
+  description: "Quel smartphone acheter à 150, 200, 250, 300, 350, 400, 500 € ou plus ? Sélections par usage d'après les prix relevés en France.",
   alternates: { canonical: "/meilleurs-smartphones" },
 };
 
@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <h1 className="display text-4xl sm:text-6xl">Meilleurs smartphones <span className="text-red">par budget</span></h1>
-      <p className="text-muted mt-3 max-w-3xl">Pour chaque budget : le moins cher, le meilleur pour la photo, l&apos;autonomie, les jeux, la prise en main et le suivi logiciel, recalculés à partir des prix du jour.</p>
+      <p className="text-muted mt-3 max-w-3xl">Pour chaque budget : le moins cher, le meilleur pour la photo, l&apos;autonomie, les jeux, la prise en main et le suivi logiciel, recalculés à partir des offres récentes.</p>
       <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
         {GUIDE_BUDGETS.map((b) => {
           const g = budgetGuide(b, models, today);

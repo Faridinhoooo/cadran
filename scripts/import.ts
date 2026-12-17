@@ -534,6 +534,8 @@ async function importMedia(db: DatabaseSync) {
 
 // ───────────────────────── Offres ─────────────────────────
 export interface OfferInput {
+  /** Date ISO du relevé initial, obligatoire pour les offres manuelles. */
+  checkedAt?: string;
   id: string;
   modelId: string;
   /** 0 = capacité non précisée par la source (prix de départ) : jamais attribuée à une capacité. */
@@ -577,11 +579,16 @@ export function saveOffers(db: DatabaseSync, source: string, offers: OfferInput[
   // Rejeu du dernier relevé valide (opts.asOf) : ajout seulement, à la date de ce relevé, offres indisponibles (aucun prix
   // affiché), jamais d'écrasement d'une offre ou d'une preuve plus récente.
   const replay = opts.asOf;
-  const stamp = replay ?? now();
+  const collectedAt = replay ?? now();
   // Les offres de la source non revues dans ce relevé réussi passent indisponibles.
   if (!replay) db.prepare("UPDATE offers SET available=0 WHERE source=? AND is_test=0").run(source);
   const shippingPolicy = loadShippingPolicies()[source];
   for (const raw of offers) {
+    const stamp = source === "manuel" ? raw.checkedAt : collectedAt;
+    if (!stamp || (source === "manuel" && (!Number.isFinite(Date.parse(stamp)) || new Date(stamp).toISOString() !== stamp || stamp > collectedAt))) {
+      stats.notes.push("Date de relevé invalide ou absente : " + raw.id);
+      continue;
+    }
     const o = applyShippingPolicy(raw, shippingPolicy);
     if (o.create && isExcludedBrand(o.create.brand)) continue;
     const model = db.prepare("SELECT id, brand_id FROM models WHERE id=?").get(o.modelId) as { id: string; brand_id: string } | undefined;
@@ -815,7 +822,7 @@ async function importSamsung(db: DatabaseSync) {
 }
 
 /** Offres vérifiées manuellement (data/sources/offers-manual.json), même format que OfferInput. */
-function importManualOffers(db: DatabaseSync) {
+export function importManualOffers(db: DatabaseSync) {
   const f = path.join(SRC, "offers-manual.json");
   if (!fs.existsSync(f)) return;
   const run = startRun(db, "offres saisies manuellement");
@@ -1171,7 +1178,7 @@ async function verifyOffers(db: DatabaseSync) {
     const text = cache.get(r.url);
     if (text === null || text === undefined) { run.stats.notes.push(`page inaccessible : ${r.url}`); continue; }
     const priceStr = Number.isInteger(r.price) ? String(r.price) : r.price.toFixed(2).replace(".", ",");
-    const priceOk = text.replace(/\s/g, "").includes(priceStr.replace(/\s/g, "")) || text.includes(String(r.price));
+    const priceOk = text.replace(/\s/g, "").replace(/(\d)(?:€|&euro;)(\d{2})(?!\d)/g, "$1,$2").includes(priceStr.replace(/\s/g, "")) || text.includes(String(r.price));
     const cap = r.storage_gb >= 1024 ? [`${r.storage_gb / 1024} To`, `${r.storage_gb / 1024}TB`, `${r.storage_gb / 1024} TB`] : [`${r.storage_gb} Go`, `${r.storage_gb}GB`, `${r.storage_gb} GB`, `${r.storage_gb}go`, `${r.storage_gb}gb`];
     const capOk = r.capacity_status === "prix_de_depart" || cap.some((c) => text.toLowerCase().includes(c.toLowerCase())) || r.url.toLowerCase().includes(`${r.storage_gb}gb`);
     // Page dont les prix sont chargés par script (aucun prix « € » dans le HTML) : contrôle impossible sans navigateur.

@@ -955,8 +955,7 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
   .premium main .chip,.pj-quiz .choice { transition:none; }
 }
 
-.phone-studio { background:#e9ecf1; }
-[data-theme=dark] .phone-studio { background:#303642; }
+.phone-studio, .premium [data-gallery] { background:transparent; }
 
 /* Violet du premier modèle comparé : plus doux que l'ancien violet électrique, lisible dans les deux thèmes. */
 :root { --cmp-violet: #7457c9; }

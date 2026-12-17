@@ -12,7 +12,8 @@
       "text": "En vidéo, les couleurs sont justes en pleine lumière. La stabilisation est moins efficace que chez certains concurrents.",
       "source": "DXOMARK",
       "url": "https://www.dxomark.com/xiaomi-15-ultra-camera-test/",
-      "date": "2025-03-03"
+      "date": "2025-03-03",
+      "axes": "RS"
     }
   ],
   "oppo-find-x9-pro": [
@@ -53,7 +54,8 @@
       "text": "La stabilisation est bonne, avec quelques petits scintillements. En basse lumière, le 4K/60 donne le meilleur résultat selon le test ; l’ultra grand-angle ne filme pas en 4K.",
       "source": "Gadgets 360",
       "url": "https://www.gadgets360.com/mobiles/reviews/realme-gt-7-pro-review-7110716",
-      "date": "2024-11-27"
+      "date": "2024-11-27",
+      "axes": "SNM"
     }
   ],
   "poco-f7-pro": [
@@ -78,7 +80,8 @@
       "text": "En mouvement, l’autofocus peut hésiter et la stabilisation laisser des secousses visibles. Le test note aussi du bruit vidéo en intérieur et la nuit.",
       "source": "DXOMARK",
       "url": "https://www.dxomark.com/xiaomi-redmi-note-14-pro-plus-5g-camera-test/",
-      "date": "2025-01-22"
+      "date": "2025-01-22",
+      "axes": "FSN"
     }
   ]
 }

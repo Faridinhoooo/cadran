@@ -12,7 +12,8 @@
       "text": "Quand tu zoomes en filmant, le passage entre les objectifs reste très fluide. La stabilisation est efficace.",
       "source": "TechRadar",
       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-17-ultra-review",
-      "date": "2026-04-24"
+      "date": "2026-04-24",
+      "axes": "TS"
     }
   ],
   "oppo-find-x9-ultra": [
@@ -28,7 +29,8 @@
       "text": "Un petit saut reste visible quand tu changes d’objectif en zoomant. Pour un mouvement plus doux, touche directement les niveaux de zoom prédéfinis.",
       "source": "Android Authority",
       "url": "https://www.androidauthority.com/oppo-find-x9-ultra-review-3661474/",
-      "date": "2026-05-21"
+      "date": "2026-05-21",
+      "axes": "TZ"
     }
   ],
   "vivo-x300-ultra": [
@@ -44,7 +46,8 @@
       "text": "Les vidéos sont nettes et bien stabilisées. Les commandes manuelles permettent d’ajuster le rendu.",
       "source": "Digital Camera World",
       "url": "https://www.digitalcameraworld.com/tech/android-phones/vivo-x300-ultra-review",
-      "date": "2026-06-02"
+      "date": "2026-06-02",
+      "axes": "DSM"
     }
   ],
   "xiaomi-18-pro": [
@@ -69,7 +72,8 @@
       "text": "La stabilisation et les micros donnent de bons résultats. Pour ralentir une scène en 4K à 120 images par seconde, utilise le capteur principal ou le téléobjectif.",
       "source": "TechRadar",
       "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-18-pro-max-review",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "axes": "SAM"
     }
   ]
 }
