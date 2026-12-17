@@ -58,7 +58,9 @@ export function lineage(idA:string,idB:string,releaseA?:string|null,releaseB?:st
   const years=ya!==null && yb!==null ? Math.abs(ya-yb) : null;
   // Un numéro plus élevé mais une sortie plus ancienne : on ne parle pas de génération.
   if(ya!==null && yb!==null && ya!==yb && (ya>yb?"a":"b")!==newer) return null;
-  return {newer,years};
+  // Générations intermédiaires (S24 → S26 : le S25 entre les deux).
+  const [lo,hi]=[Math.min(x.generation,y.generation),Math.max(x.generation,y.generation)];
+  return {newer,years,steps:hi-lo,between:Array.from({length:hi-lo-1},(_,k)=>lo+1+k),generation:hi};
 }
 
 type Position=ReturnType<typeof positioning>;

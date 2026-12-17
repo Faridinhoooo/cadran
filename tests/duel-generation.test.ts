@@ -7,7 +7,7 @@ function phone(id:string,release:string,specs:Record<string,unknown>={}):DuelPho
 }
 
 it("reconnaît deux générations d’une même gamme",()=>{
-  expect(lineage("samsung-galaxy-s26-ultra","samsung-galaxy-s25-ultra","2026-02-01","2025-02-01")).toEqual({newer:"a",years:1});
+  expect(lineage("samsung-galaxy-s26-ultra","samsung-galaxy-s25-ultra","2026-02-01","2025-02-01")).toMatchObject({newer:"a",years:1,steps:1,between:[]});
   expect(lineage("apple-iphone-17-pro","apple-iphone-18-pro","2025-09-01","2026-09-01")?.newer).toBe("b");
   expect(lineage("redmi-17","redmi-15","2026-06-01","2025-06-01")?.newer).toBe("a");
   expect(lineage("samsung-galaxy-s26-ultra","samsung-galaxy-s26")).toBeNull();
@@ -40,4 +40,10 @@ it("décrit la progression sans test et repère un successeur en retrait",()=>{
   expect(retreat[0].body).toContain("moins de mémoire vive");
   expect(retreat.find(r=>r.title==="Photo")?.win??"").toBe("");
   expect(lineage("samsung-galaxy-a15","samsung-galaxy-a16-5g","2023","2024")?.newer).toBe("b");
+});
+
+it("deux générations d'écart : nomme le modèle intermédiaire au lieu de parler de relève", () => {
+  const l = lineage("samsung-galaxy-s26-ultra", "samsung-galaxy-s24-ultra", "2026-02-25", "2024-01-31");
+  expect(l?.steps).toBe(2);
+  expect(l?.between).toEqual([25]);
 });

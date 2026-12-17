@@ -463,8 +463,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       row.benefit=index===0?"la photo":"la vidéo";
       const why=evolution[field];
       const lead=why.length
-        ? (leap ? "Avec "+family.years+" ans d’écart, le "+N.name+" progresse nettement : il a "+joinList(why)+"." : "Génération suivante oblige, le "+N.name+" progresse un peu : il a "+joinList(why)+". Aucun test ne mesure encore l’écart, qui ne devrait pas être flagrant.")
-        : (leap ? "Avec "+family.years+" ans d’écart, le "+N.name+" progresse, même si aucun test ne mesure encore l’écart." : "Génération suivante oblige, le "+N.name+" progresse un peu, sans que l’écart soit flagrant. Aucun test ne le mesure encore.");
+        ? (leap ? "Avec "+family.years+" ans d’écart, le "+N.name+" progresse nettement : il a "+joinList(why)+"." : (family.steps>1?"Avec "+family.steps+" générations d’écart, le ":"Génération suivante oblige, le ")+N.name+" progresse un peu : il a "+joinList(why)+". Aucun test ne mesure encore l’écart, qui ne devrait pas être flagrant.")
+        : (leap ? "Avec "+family.years+" ans d’écart, le "+N.name+" progresse, même si aucun test ne mesure encore l’écart." : (family.steps>1?"Avec "+family.steps+" générations d’écart, le ":"Génération suivante oblige, le ")+N.name+" progresse un peu, sans que l’écart soit flagrant. Aucun test ne le mesure encore.");
       row.body=[lead,...row.body.split("\n").filter(l=>l.includes(" — "))].join("\n");
     }
     strengths[family.newer].push({key:"photo",phrase:"progresse un peu en photo et en vidéo, comme souvent d’une génération à l’autre"});
@@ -757,7 +757,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       const note=evolution.regression
         ? "Fait rare, le "+recent+" fait des concessions ("+joinList(evolution.down.map(d=>d.replace(/ \(.*\)$/,"")))+"). Ne compte pas sur un progrès en "+(field==="video"?"vidéo":"photo")+" par rapport au "+previous+"."
         : lead===newer
-          ? "Le "+recent+" garde une petite avance, logique pour la génération suivante"+(why.length?" : il a "+joinList(why):"")+". L’écart reste difficile à voir à l’œil nu."
+          ? "Le "+recent+" garde une petite avance, logique pour "+(family.steps>1?"un modèle plus récent":"la génération suivante")+(why.length?" : il a "+joinList(why):"")+". L’écart reste difficile à voir à l’œil nu."
           : why.length
             ? "La progression n’est pas flagrante dans ce test, mais le "+recent+" a "+joinList(why)+"."
             : "Malgré "+(gap||"une génération")+" d’écart, la progression n’est pas flagrante dans ce test.";
@@ -771,17 +771,23 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       const gains=(side:"a"|"b")=>Array.from(new Set(shown.filter(r=>r.side===side && !skip.includes(r.key)).map(r=>topic(r.title))));
       const up=gains(newer).slice(0,4), down=gains(older).slice(0,3);
       const retreat=evolution.regression || down.length>up.length;
-      const intro="Le "+recent+" prend la relève du "+previous+(gap?", sorti "+gap+" plus tôt dans la même gamme":" dans la même gamme")+".";
+      // Plusieurs générations d’écart : on nomme les modèles intermédiaires, ce n’est pas une relève directe.
+      const middle=family.between.map(g=>recent.replace(new RegExp("(^|\\D)"+family.generation+"(?=\\D|$)"),"$1"+g)).filter(n=>n!==recent);
+      const skipped=family.steps>1 && middle.length===family.steps-1;
+      const intro=skipped
+        ? "Le "+recent+" n’est pas le successeur direct du "+previous+" : entre les deux, il y a eu "+joinList(middle.map(n=>"le "+n))+". Il arrive "+(family.steps===2?"deux":family.steps===3?"trois":String(family.steps))+" générations plus tard"+(gap?", "+gap+" après":"")+"."
+        : "Le "+recent+" prend la relève du "+previous+(gap?", sorti "+gap+" plus tôt dans la même gamme":" dans la même gamme")+".";
       const body=retreat
         ? intro+" Fait rare, le modèle le plus récent fait des concessions"+(evolution.down.length?" : "+joinList(evolution.down):" : "+joinList(down))+". Ce n’est pas une simple mise à jour, la marque a fait d’autres choix."
-        : intro+((family.years??0)>=3?" En "+family.years+" ans, il progresse nettement":" Comme souvent d’une génération à l’autre, il progresse par petites touches")+(up.length?" : "+joinList(up):"")+"."
+        : intro+((family.years??0)>=3?" En "+family.years+" ans, il progresse nettement":skipped?" Les progrès s’additionnent d’une génération à l’autre, mais restent souvent mesurés":" Comme souvent d’une génération à l’autre, il progresse par petites touches")+(up.length?" : "+joinList(up):"")+"."
           +(down.length?" Le "+previous+" garde l’avantage sur ce point : "+joinList(down)+".":"")
           +((family.years??0)>=3?"":" Au quotidien, beaucoup de ces écarts se voient peu à l’œil nu.");
       const own="Le "+recent+" ";
       advice=retreat?"Plus récent, le "+recent+" n’est pas meilleur partout que le "+previous+". "+advice
+        :skipped?(advice.startsWith(own)?(family.steps===2?"Deux":"Plusieurs")+" générations après le "+previous+", le "+recent+" "+advice.slice(own.length):"Le "+recent+" arrive "+(family.steps===2?"deux":"plusieurs")+" générations après le "+previous+". "+advice)
         :advice.startsWith(own)?"Successeur du "+previous+", le "+recent+" "+advice.slice(own.length)
         :"Le "+recent+" succède au "+previous+". "+advice;
-      shown.unshift({key:"generation",title:retreat?"Un successeur en retrait":family.years && family.years>1?family.years+" ans d’écart dans la même gamme":"Une génération d’écart",side:null,benefit:"",body});
+      shown.unshift({key:"generation",title:retreat?"Un successeur en retrait":skipped?(family.steps===2?"Deux":family.steps===3?"Trois":family.steps)+" générations d’écart":family.years && family.years>1?family.years+" ans d’écart dans la même gamme":"Une génération d’écart",side:null,benefit:"",body});
     }
   }
   if(!family && focusKey==="general" && posA.rank!==undefined && posB.rank!==undefined && posA.rank!==posB.rank){
