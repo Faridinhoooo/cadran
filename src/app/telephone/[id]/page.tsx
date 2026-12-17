@@ -1,5 +1,6 @@
 import { esimDevices } from "@/lib/queries";
 import { testNotes } from "@/lib/test-notes";
+import { testFlaws } from "@/lib/test-flaws";
 import { aspectPhrase } from "@/lib/reviews";
 import {CurrentPhone, Favorite} from "@/components/StudioControls";
 import {allModels} from "@/lib/queries";
@@ -527,7 +528,7 @@ export default async function Page({ params, searchParams }: Params) {
         eprelHours={eprelH ? hoursLabel(eprelH) : null}
       />
       {/* Puce sans mesure publiée : aucun argument de puissance tiré d'une estimation. */}
-      <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} />
+      <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} flaws={testFlaws(id)} />
       {(evidence.length>0 || notes.length>0) && <section className="pj-card mt-6 p-6 space-y-3">
         <h2 className="display text-2xl">L’avis PickJust</h2>
         <p>{strengths.length ? "À privilégier pour "+strengths.map(a=>a==="video"?"la vidéo":a==="photo"?"la photo":"l’autonomie").join(" et ")+"."

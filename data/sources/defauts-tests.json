@@ -1,0 +1,5438 @@
+{
+ "_about": "Points faibles relevés dans des tests publiés (presse spécialisée). Chaque défaut est reformulé par PickJust en quelques mots, sans recopier le test, et renvoie aux tests qui le citent. Il informe le visiteur et ne modifie pas le classement.",
+ "models": {
+  "samsung-galaxy-s24-fe": [
+   {
+    "texte": "Chauffe gênante après 45 minutes de jeu",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2372794_test-samsung-s24-fe-une-belle-porte-dentree-chez-les-s24-mais-qui-arrive-un-peu-tard"
+     }
+    ]
+   },
+   {
+    "texte": "Charge rapide limitée à 25 W",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2372794_test-samsung-s24-fe-une-belle-porte-dentree-chez-les-s24-mais-qui-arrive-un-peu-tard"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s24_fe-review-2755p6.php"
+     }
+    ]
+   }
+  ],
+  "xiaomi-15t": [
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-15t-review"
+     }
+    ]
+   },
+   {
+    "texte": "Chargeur absent dans de nombreux pays",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/xiaomi-phones/xiaomi-15t-review"
+     }
+    ]
+   }
+  ],
+  "redmi-note-15-pro-5g": [
+   {
+    "texte": "Performances peu compétitives pour la catégorie",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_15_pro_5g-review-2915p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Peu de progrès photo face au modèle précédent",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_15_pro_5g-review-2915p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-f7": [
+   {
+    "texte": "Grand et lourd",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/poco-phones/xiaomi-poco-f7-review"
+     }
+    ]
+   },
+   {
+    "texte": "Interface HyperOS peu appréciée",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/poco-phones/xiaomi-poco-f7-review"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil photo sans relief",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/poco-phones/xiaomi-poco-f7-review"
+     }
+    ]
+   }
+  ],
+  "oneplus-13r": [
+   {
+    "texte": "Chargeur absent dans la plupart des pays",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13r-review-2778p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans autofocus ni 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13r-review-2778p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Caméra selfie décevante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13r-review-2778p6.php"
+     }
+    ]
+   }
+  ],
+  "nothing-phone-3a": [
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a-review-2811p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Résistance IP64 inférieure à la concurrence",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a-review-2811p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo 4K seulement sur le capteur principal",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a-review-2811p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-60": [
+   {
+    "texte": "Puce moins puissante que la concurrence au même prix",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60-review-2831p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge sans fil supprimée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60-review-2831p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Rendu photo irrégulier",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60-review-2831p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno14": [
+   {
+    "texte": "Autonomie décevante pour une batterie de 6000 mAh",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oppo/2787425_test-de-loppo-reno-14-5g-un-smartphone-polyvalent-solide-et-pas-sans-defauts"
+     }
+    ]
+   },
+   {
+    "texte": "Beaucoup d'applications préinstallées",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oppo/2787425_test-de-loppo-reno-14-5g-un-smartphone-polyvalent-solide-et-pas-sans-defauts"
+     },
+     {
+      "source": "FoneArena",
+      "url": "https://www.fonearena.com/blog/457380/oppo-reno-14-review.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oppo/2787425_test-de-loppo-reno-14-5g-un-smartphone-polyvalent-solide-et-pas-sans-defauts"
+     }
+    ]
+   }
+  ],
+  "vivo-v70": [
+   {
+    "texte": "Ultra grand-angle décevant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70-review-2936p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de vidéo HDR ni mode vidéo pro",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70-review-2936p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur pas au niveau des meilleurs",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70-review-2936p6.php"
+     }
+    ]
+   }
+  ],
+  "realme-14-pro-5g": [
+   {
+    "texte": "Performances un peu justes",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/616455-test-labo-du-realme-14-pro-un-milieu-de-gamme-qui-en-veut/"
+     }
+    ]
+   },
+   {
+    "texte": "Connexion réseau pas toujours stable",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/616455-test-labo-du-realme-14-pro-un-milieu-de-gamme-qui-en-veut/"
+     }
+    ]
+   }
+  ],
+  "xiaomi-15": [
+   {
+    "texte": "Chauffe et baisse de performance sous charge",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15-review-2803p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle photo faible, sans autofocus",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15-review-2803p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Peu de nouveautés face au modèle précédent",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15-review-2803p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a26-5g": [
+   {
+    "texte": "Autonomie décevante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a26-review-2816p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de stabilisation vidéo en 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a26-review-2816p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur ni de haut-parleurs stéréo",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a26-review-2816p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g86-5g": [
+   {
+    "texte": "Mises à jour Android limitées à 2 ans",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/2826519_test-du-motorola-moto-g86-5g-design-soigne-bonnes-performances-mais-autonomie-et-perennite-limitees"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie limitée en usage bureautique",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/2826519_test-du-motorola-moto-g86-5g-design-soigne-bonnes-performances-mais-autonomie-et-perennite-limitees"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-duo": [
+   {
+    "texte": "Poids élevé pour un pliant",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/apple-iphone-duo-p78852/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/3299589_jai-teste-liphone-duo-un-produit-qui-eblouit-pour-faire-oublier-ses-compromis"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de téléobjectif dédié",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/apple-iphone-duo-p78852/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/3299589_jai-teste-liphone-duo-un-produit-qui-eblouit-pour-faire-oublier-ses-compromis"
+     }
+    ]
+   }
+  ],
+  "poco-f9-ultra": [
+   {
+    "texte": "Appareil photo principal en recul",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Poco-F9-Ultra-Review-The-battery-giant-with-high-end-ambitions.1413644.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement quatre mises à jour Android",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Poco-F9-Ultra-Review-The-battery-giant-with-high-end-ambitions.1413644.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Publicités dans le système",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Poco-F9-Ultra-Review-The-battery-giant-with-high-end-ambitions.1413644.0.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-17-5g": [
+   {
+    "texte": "Puce trop poussive",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-17-5g-p78893/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3233989_test-du-xiaomi-redmi-note-17-5g-plus-cher-moins-bien-la-douche-froide"
+     }
+    ]
+   },
+   {
+    "texte": "Écran moins lumineux qu'avant",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-17-5g-p78893/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3233989_test-du-xiaomi-redmi-note-17-5g-plus-cher-moins-bien-la-douche-froide"
+     }
+    ]
+   },
+   {
+    "texte": "Équipement photo simplifié, plus de vidéo 4K",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-17-5g-p78893/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3233989_test-du-xiaomi-redmi-note-17-5g-plus-cher-moins-bien-la-douche-froide"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip8": [
+   {
+    "texte": "Chauffe vite",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-flip-8-p78600/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/3189885_jai-teste-le-samsung-z-flip-8-le-petit-smartphone-pliant-se-bonifie-comme-le-bon-vin-tres-lentement"
+     }
+    ]
+   },
+   {
+    "texte": "Charge filaire lente",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-flip-8-p78600/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/3189885_jai-teste-le-samsung-z-flip-8-le-petit-smartphone-pliant-se-bonifie-comme-le-bon-vin-tres-lentement"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle décevant",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-flip-8-p78600/test.html"
+     }
+    ]
+   }
+  ],
+  "google-pixel-11-pro-fold": [
+   {
+    "texte": "Chauffe en longues sessions de jeu",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-fold-p78619/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie insuffisante face à la concurrence",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-fold-p78619/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Design un peu daté",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-fold-p78619/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/google/3209367_jai-eu-du-mal-a-mextasier-devant-le-pixel-11-pro-fold-malgre-de-belles-evolutions-voici-ma-prise-en-main"
+     }
+    ]
+   }
+  ],
+  "nothing-phone-4b": [
+   {
+    "texte": "Pas d'eSIM",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Nice-affordable-but-holding-back-Nothing-Phone-4b-review.1400098.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Wi-Fi lent",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Nice-affordable-but-holding-back-Nothing-Phone-4b-review.1400098.0.html"
+     }
+    ]
+   }
+  ],
+  "honor-magic-v6": [
+   {
+    "texte": "Chauffe rapide et bridage des performances",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-v6-p78493/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/honor/3152329_jai-teste-le-honor-magic-v6-ce-smartphone-peut-faire-mal-a-samsung"
+     }
+    ]
+   },
+   {
+    "texte": "Logiciel chargé d'applications inutiles",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-v6-p78493/test.html"
+     }
+    ]
+   }
+  ],
+  "oppo-reno16": [
+   {
+    "texte": "Photo de nuit difficile en zoom numérique",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oppo/3182267_test-de-loppo-reno-16-250-euros-de-plus-que-le-reno-15-pour-des-evolutions-minimes"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oppo/3182267_test-de-loppo-reno-16-250-euros-de-plus-que-le-reno-15-pour-des-evolutions-minimes"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-70-max": [
+   {
+    "texte": "Chauffe importante à pleine charge",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Motorola-Edge-70-Max-smartphone-review-Record-breaking-battery-life-and-flagship-features-at-a-low-price.1430009.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi des mises à jour peu clair et court",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Motorola-Edge-70-Max-smartphone-review-Record-breaking-battery-life-and-flagship-features-at-a-low-price.1430009.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de zoom, ultra grand-angle faible",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Motorola-Edge-70-Max-smartphone-review-Record-breaking-battery-life-and-flagship-features-at-a-low-price.1430009.0.html"
+     }
+    ]
+   }
+  ],
+  "xiaomi-17t-pro": [
+   {
+    "texte": "Performances bridées pour limiter la chauffe",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-17t-pro-p78323/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3102259_test-xiaomi-17t-pro-carton-plein-pour-ce-smartphone-haut-de-gamme-dote-dun-teleobjectif-qui-porte-loin-et-dune-batterie-infatigable"
+     }
+    ]
+   },
+   {
+    "texte": "Mises à jour limitées à 5 ans",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-17t-pro-p78323/test.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3102259_test-xiaomi-17t-pro-carton-plein-pour-ce-smartphone-haut-de-gamme-dote-dun-teleobjectif-qui-porte-loin-et-dune-batterie-infatigable"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées gênantes",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3102259_test-xiaomi-17t-pro-carton-plein-pour-ce-smartphone-haut-de-gamme-dote-dun-teleobjectif-qui-porte-loin-et-dune-batterie-infatigable"
+     }
+    ]
+   }
+  ],
+  "realme-16-5g": [
+   {
+    "texte": "Performances décevantes en jeu",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/681538-test-labo-du-realme-16-5g-un-smartphone-ambitieux-dote-dune-formidable-autonomie/"
+     }
+    ]
+   },
+   {
+    "texte": "Couleurs photo exagérées",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/681538-test-labo-du-realme-16-5g-un-smartphone-ambitieux-dote-dune-formidable-autonomie/"
+     }
+    ]
+   }
+  ],
+  "poco-x8s": [
+   {
+    "texte": "Jeux exigeants : graphismes à baisser",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Xiaomi-Poco-X8s-Tests-et-Caracteristiques.1478055.0.html"
+     }
+    ]
+   }
+  ],
+  "oppo-find-x10": [
+   {
+    "texte": "Recharge un peu lente",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-find-x10-avis.html"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées envahissantes",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-find-x10-avis.html"
+     }
+    ]
+   },
+   {
+    "texte": "Photo de nuit un peu en retrait",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-find-x10-avis.html"
+     }
+    ]
+   }
+  ],
+  "oppo-find-x10-pro-max": [
+   {
+    "texte": "Ultra grand-angle en retrait",
+    "sources": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/test-produit-636682-test-oppo-find-x10-pro-max.html"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées envahissantes",
+    "sources": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/test-produit-636682-test-oppo-find-x10-pro-max.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe sous forte charge",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oppo-find-x10-pro-max-p79030/test.html"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-18-pro-max": [
+   {
+    "texte": "Poids franchement élevé",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/apple-iphone-18-pro-max-p78846/test.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-17-pro-5g": [
+   {
+    "texte": "Logiciel chargé d'applications préinstallées",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-redmi-note-17-pro-5g-smartphones.html"
+     },
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-17-pro-p78860/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle faiblard",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-17-pro-p78860/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement du Wi-Fi 5",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-redmi-note-17-pro-5g-smartphones.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-17-pro-max-5g": [
+   {
+    "texte": "Assez lourd",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/redmi_note_17_pro_max-review-2993p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Stockage UFS 3.x seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/redmi_note_17_pro_max-review-2993p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-fold8": [
+   {
+    "texte": "Pas de téléobjectif dédié",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-fold-8-p78596/test.html"
+     },
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_fold8-review-2984p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe et baisse de perfs prolongées",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_fold8-review-2984p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de Flex Mode",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-fold-8-p78596/test.html"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-fold8-ultra": [
+   {
+    "texte": "Téléobjectif faible de nuit",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-fold-8-ultra-p78597/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Étanchéité limitée à IP48",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-fold-8-ultra-p78597/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Stylet S Pen non compatible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-z-fold-8-ultra-p78597/test.html"
+     }
+    ]
+   }
+  ],
+  "google-pixel-11-pro": [
+   {
+    "texte": "Chauffe rapide",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-p78617/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie en retrait face à la concurrence",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-p78617/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Couleurs du téléobjectif de nuit",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-pro-p78617/test.html"
+     }
+    ]
+   }
+  ],
+  "google-pixel-11": [
+   {
+    "texte": "Autonomie encore juste",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-p78616/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Charge peu rapide",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-p78616/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle peu homogène",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-11-p78616/test.html"
+     }
+    ]
+   }
+  ],
+  "redmi-17-5g": [
+   {
+    "texte": "Écran HD+ peu lumineux au soleil",
+    "sources": [
+     {
+      "source": "Sotactile",
+      "url": "https://www.sotactile.fr/xiaomi-redmi-17-5g/"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement 4 Go de RAM, multitâche limité",
+    "sources": [
+     {
+      "source": "Sotactile",
+      "url": "https://www.sotactile.fr/xiaomi-redmi-17-5g/"
+     }
+    ]
+   }
+  ],
+  "oppo-reno16-f": [
+   {
+    "texte": "Un seul haut-parleur, peu de graves",
+    "sources": [
+     {
+      "source": "LesMobiles",
+      "url": "https://www.lesmobiles.com/test/test-du-oppo-reno16-f-5g-l-accessible-de-la-gamme-mise-tout-sur-l-autonomie"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle 8 Mpx peu défini",
+    "sources": [
+     {
+      "source": "LesMobiles",
+      "url": "https://www.lesmobiles.com/test/test-du-oppo-reno16-f-5g-l-accessible-de-la-gamme-mise-tout-sur-l-autonomie"
+     }
+    ]
+   }
+  ],
+  "oppo-reno16-fs": [
+   {
+    "texte": "Processeur faible pour le prix",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Test-de-l-Oppo-Reno-16-FS-excellent-appareil-photo-mais-performances-a-probleme.1407608.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe sensiblement en charge",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Test-de-l-Oppo-Reno-16-FS-excellent-appareil-photo-mais-performances-a-probleme.1407608.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Scintillement de l'écran à faible luminosité",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Test-de-l-Oppo-Reno-16-FS-excellent-appareil-photo-mais-performances-a-probleme.1407608.0.html"
+     }
+    ]
+   }
+  ],
+  "oppo-reno16-pro": [
+   {
+    "texte": "Autonomie réelle sous les attentes de la fiche",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-reno-16-pro"
+     }
+    ]
+   },
+   {
+    "texte": "Assez épais pour sa catégorie",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-reno-16-pro"
+     }
+    ]
+   }
+  ],
+  "motorola-razr-70-plus": [
+   {
+    "texte": "Seulement 3 ans de mises à jour Android",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/motorola-phones/motorola-razr-plus-2026-review"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur ancien pour le prix",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/motorola-phones/motorola-razr-plus-2026-review"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de téléobjectif",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/motorola-phones/motorola-razr-plus-2026-review"
+     }
+    ]
+   }
+  ],
+  "vivo-x300-ultra": [
+   {
+    "texte": "Chauffe forte et processeur bridé",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Vivo-X300-Ultra-Review-Best-2026-camera-smartphone-with-a-surprising-number-of-weaknesses.1293093.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs médiocres",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Vivo-X300-Ultra-Review-Best-2026-camera-smartphone-with-a-surprising-number-of-weaknesses.1293093.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de bouton photo dédié",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_ultra-review-2957p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a37-5g": [
+   {
+    "texte": "Pas de zoom dédié, macro 5 Mpx peu utile",
+    "sources": [
+     {
+      "source": "SamMobile",
+      "url": "https://www.sammobile.com/samsung/galaxy-a37/review"
+     }
+    ]
+   },
+   {
+    "texte": "Performances perfectibles",
+    "sources": [
+     {
+      "source": "SamMobile",
+      "url": "https://www.sammobile.com/samsung/galaxy-a37/review"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-70-pro": [
+   {
+    "texte": "Dos en plastique",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-edge-70-pro"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g87": [
+   {
+    "texte": "Performances en baisse face au modèle précédent",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/3170687/motorola-moto-g87-review.html"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées gênantes",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/3170687/motorola-moto-g87-review.html"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo limitée à 1080p 30 i/s",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/3170687/motorola-moto-g87-review.html"
+     }
+    ]
+   }
+  ],
+  "honor-600": [
+   {
+    "texte": "Pas de téléobjectif",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_600-review-2964p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs peu convaincants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_600-review-2964p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Trop d'applications préinstallées",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/phones/android/honor-600-review"
+     }
+    ]
+   }
+  ],
+  "honor-600-pro": [
+   {
+    "texte": "Charge plus lente que la génération précédente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_600_pro-review-2960p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Fréquence d'écran élevée parfois bugguée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_600_pro-review-2960p6.php"
+     }
+    ]
+   }
+  ],
+  "realme-16-pro-5g": [
+   {
+    "texte": "Charge filaire pas très rapide",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/2983241_test-realme-16-pro-endurant-et-bourre-de-fonctions-originales-ce-smartphone-de-milieu-de-gamme-a-de-quoi-convaincre"
+     }
+    ]
+   },
+   {
+    "texte": "Gestion confuse du 144 Hz",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/2983241_test-realme-16-pro-endurant-et-bourre-de-fonctions-originales-ce-smartphone-de-milieu-de-gamme-a-de-quoi-convaincre"
+     }
+    ]
+   },
+   {
+    "texte": "Photos ultra grand-angle floues la nuit",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/2983241_test-realme-16-pro-endurant-et-bourre-de-fonctions-originales-ce-smartphone-de-milieu-de-gamme-a-de-quoi-convaincre"
+     }
+    ]
+   }
+  ],
+  "nothing-phone-4a": [
+   {
+    "texte": "Seulement trois ans de mises à jour",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/nothing/2998037_test-nothing-phone-4a-zoom-periscopique-top-smartphone-milieu-gamme"
+     },
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Bargain-potential-and-stylish-design-Nothing-Phone-4a-review.1294915.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Photos ultra grand-angle faibles la nuit",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/nothing/2998037_test-nothing-phone-4a-zoom-periscopique-top-smartphone-milieu-gamme"
+     }
+    ]
+   },
+   {
+    "texte": "Performances en jeu moyennes",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/nothing/2998037_test-nothing-phone-4a-zoom-periscopique-top-smartphone-milieu-gamme"
+     }
+    ]
+   }
+  ],
+  "motorola-razr-70": [
+   {
+    "texte": "Mises à jour Android limitées à 3 ans",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3102267_test-motorola-razr-70-ce-smartphone-pliant-seduit-davantage-par-sa-richesse-fonctionnelle-que-par-sa-fiche-technique"
+     }
+    ]
+   },
+   {
+    "texte": "Photos de nuit floues en ultra grand-angle",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3102267_test-motorola-razr-70-ce-smartphone-pliant-seduit-davantage-par-sa-richesse-fonctionnelle-que-par-sa-fiche-technique"
+     }
+    ]
+   },
+   {
+    "texte": "Performances modestes",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3102267_test-motorola-razr-70-ce-smartphone-pliant-seduit-davantage-par-sa-richesse-fonctionnelle-que-par-sa-fiche-technique"
+     }
+    ]
+   }
+  ],
+  "motorola-razr-70-ultra": [
+   {
+    "texte": "Forte chauffe et bridage du processeur",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_70_ultra-review-2972p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Stabilisation vidéo principale décevante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_70_ultra-review-2972p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs moins bons que l'an dernier",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_70_ultra-review-2972p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x8-pro": [
+   {
+    "texte": "Beaucoup d'applications préinstallées",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3009991_test-xiaomi-poco-x8-pro-le-plus-puissant-des-smartphones-pas-chers-se-dote-de-leds-rgb-pour-combler-les-gamers"
+     }
+    ]
+   },
+   {
+    "texte": "Mises à jour un peu courtes",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3009991_test-xiaomi-poco-x8-pro-le-plus-puissant-des-smartphones-pas-chers-se-dote-de-leds-rgb-pour-combler-les-gamers"
+     }
+    ]
+   },
+   {
+    "texte": "Dos qui marque facilement",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3009991_test-xiaomi-poco-x8-pro-le-plus-puissant-des-smartphones-pas-chers-se-dote-de-leds-rgb-pour-combler-les-gamers"
+     }
+    ]
+   }
+  ],
+  "oppo-a6-5g": [
+   {
+    "texte": "Beaucoup d'applications préinstallées",
+    "sources": [
+     {
+      "source": "Sitegeek",
+      "url": "https://www.sitegeek.fr/article-technologie/mobilite/test-oppo-a6-5g-avis/"
+     }
+    ]
+   },
+   {
+    "texte": "Photo faible en basse lumière",
+    "sources": [
+     {
+      "source": "Sitegeek",
+      "url": "https://www.sitegeek.fr/article-technologie/mobilite/test-oppo-a6-5g-avis/"
+     }
+    ]
+   },
+   {
+    "texte": "Quelques saccades en navigation",
+    "sources": [
+     {
+      "source": "Sitegeek",
+      "url": "https://www.sitegeek.fr/article-technologie/mobilite/test-oppo-a6-5g-avis/"
+     }
+    ]
+   }
+  ],
+  "xiaomi-17": [
+   {
+    "texte": "Chauffe excessive et bridage",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3044949_jai-teste-le-xiaomi-17-et-il-netait-pas-pret-pour-autant-de-puissance"
+     },
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_17-review-2934p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle décevant",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3044949_jai-teste-le-xiaomi-17-et-il-netait-pas-pret-pour-autant-de-puissance"
+     },
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_17-review-2934p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées en trop",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/3044949_jai-teste-le-xiaomi-17-et-il-netait-pas-pret-pour-autant-de-puissance"
+     }
+    ]
+   }
+  ],
+  "xiaomi-17-ultra": [
+   {
+    "texte": "Chauffe importante du processeur",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2981687_test-xiaomi-17-ultra"
+     }
+    ]
+   },
+   {
+    "texte": "Stabilisation vidéo principale en marchant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies et ultra grand-angle faibles la nuit",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2981687_test-xiaomi-17-ultra"
+     }
+    ]
+   }
+  ],
+  "realme-16-pro-plus-5g": [
+   {
+    "texte": "Haut-parleurs peu convaincants",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/3027871_test-realme-16-pro-plus"
+     }
+    ]
+   },
+   {
+    "texte": "Stabilisation vidéo et ultra grand-angle faibles",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_16_pro_plus-review-2919p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées en trop",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/realme/3027871_test-realme-16-pro-plus"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-70-fusion": [
+   {
+    "texte": "Photos de nuit décevantes",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3056679_test-motorola-edge-70-fusion-un-beau-milieu-de-gamme-equilibre-mais-pas-foudroyant"
+     }
+    ]
+   },
+   {
+    "texte": "Mises à jour Android limitées à 3 ans",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3056679_test-motorola-edge-70-fusion-un-beau-milieu-de-gamme-equilibre-mais-pas-foudroyant"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de zoom optique",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/motorola/3056679_test-motorola-edge-70-fusion-un-beau-milieu-de-gamme-equilibre-mais-pas-foudroyant"
+     }
+    ]
+   }
+  ],
+  "oppo-reno15": [
+   {
+    "texte": "Qualité vidéo peu inspirante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno15-review-2924p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Téléphones plus rapides au même prix",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno15-review-2924p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno15-pro": [
+   {
+    "texte": "Performances qui chutent en jeu intensif",
+    "sources": [
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-oppo-reno15-pro.html"
+     },
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Oppo-Reno15-Pro-Trois-faiblesses-qui-nuisent-a-son-aspect-premium.1261992.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Oppo-Reno15-Pro-Trois-faiblesses-qui-nuisent-a-son-aspect-premium.1261992.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs de qualité médiocre",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Oppo-Reno15-Pro-Trois-faiblesses-qui-nuisent-a-son-aspect-premium.1261992.0.html"
+     }
+    ]
+   }
+  ],
+  "oppo-reno15-f": [
+   {
+    "texte": "Performances faibles pour le prix",
+    "sources": [
+     {
+      "source": "Gadget Guy",
+      "url": "https://www.gadgetguy.com.au/oppo-reno-15-f-review-a-mid-range-battler-that-powers-on/"
+     }
+    ]
+   }
+  ],
+  "honor-magic8-lite": [
+   {
+    "texte": "Stabilisation vidéo faible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic8_lite-review-2908p6.php"
+     },
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-honor-magic8-lite-la-solidite-et-lendurance-suffisent-ils-face-au-redmi-note-15-pro.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ralentissements, performances modestes",
+    "sources": [
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-honor-magic8-lite-la-solidite-et-lendurance-suffisent-ils-face-au-redmi-note-15-pro.html"
+     }
+    ]
+   },
+   {
+    "texte": "Livré sous Android 15",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-8-lite-p77683/test.html"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g77": [
+   {
+    "texte": "Performances insuffisantes pour le prix",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/675251-test-labo-du-motorola-moto-g77-un-milieu-de-gamme-contrarie/"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g67": [
+   {
+    "texte": "Performances en berne",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-motorola-moto-g67-de-lentree-de-gamme-qui-manque-de-peps-et-darguments.html"
+     },
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/672607-test-labo-du-motorola-moto-g67-un-smartphone-endurant-qui-rate-la-marche-sur-les-performances/"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi logiciel minimal",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-motorola-moto-g67-de-lentree-de-gamme-qui-manque-de-peps-et-darguments.html"
+     }
+    ]
+   },
+   {
+    "texte": "Écran sans HDR, Wi-Fi 5 seulement",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-motorola-moto-g67-de-lentree-de-gamme-qui-manque-de-peps-et-darguments.html"
+     }
+    ]
+   }
+  ],
+  "motorola-signature": [
+   {
+    "texte": "Ultra grand-angle en retrait",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/motorola-signature-p77718/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Écran moins lumineux qu'attendu",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/motorola-signature-p77718/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe et baisse de performances en charge",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_signature-review-2932p6.php"
+     }
+    ]
+   }
+  ],
+  "redmi-note-15-5g": [
+   {
+    "texte": "Interface chargée de publicités et d'applis",
+    "sources": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/test-produit-594874-test-du-xiaomi-redmi-note-15-5g-un-pro-qui-masque-bien-son-jeu.html"
+     },
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-15-5g-p77716/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Performances limitées",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-xiaomi-redmi-note-15-5g-avis-smartphones.html"
+     }
+    ]
+   },
+   {
+    "texte": "Livré sous Android 15",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-15-5g-p77716/test.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-15-pro-plus-5g": [
+   {
+    "texte": "Publicités dans l'interface",
+    "sources": [
+     {
+      "source": "Presse-citron",
+      "url": "https://www.presse-citron.net/test-xiaomi-redmi-note-15-pro-plus-5g/"
+     }
+    ]
+   },
+   {
+    "texte": "Mises à jour limitées dans le temps",
+    "sources": [
+     {
+      "source": "Presse-citron",
+      "url": "https://www.presse-citron.net/test-xiaomi-redmi-note-15-pro-plus-5g/"
+     }
+    ]
+   },
+   {
+    "texte": "Photo en retrait du reste",
+    "sources": [
+     {
+      "source": "Presse-citron",
+      "url": "https://www.presse-citron.net/test-xiaomi-redmi-note-15-pro-plus-5g/"
+     }
+    ]
+   }
+  ],
+  "sony-xperia-1-viii": [
+   {
+    "texte": "Baisse de performances sous charge (chauffe)",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_1_viii-review-2963p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge lente pour un haut de gamme",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_1_viii-review-2963p6.php"
+     }
+    ]
+   }
+  ],
+  "sony-xperia-10-viii": [
+   {
+    "texte": "Charge très lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_10_viii-review-2992p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil photo en retrait face à la concurrence",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_10_viii-review-2992p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement 128 Go de stockage",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_10_viii-review-2992p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-m8": [
+   {
+    "texte": "Pas de stabilisation en 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_m8_5g-review-2928p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'ultra grand-angle",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_m8_5g-review-2928p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-m8-pro": [
+   {
+    "texte": "Beaucoup de publicités dans le système",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_m8_pro-review-2918p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle et selfie médiocres",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_m8_pro-review-2918p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x8-pro-max": [
+   {
+    "texte": "Assez lourd",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x8_pro_max-review-2944p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de téléobjectif dédié",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x8_pro_max-review-2944p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle basique",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x8_pro_max-review-2944p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-15r": [
+   {
+    "texte": "Ultra grand-angle sacrifié",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-15r-p77612/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi logiciel en retrait",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-15r-p77612/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de téléobjectif",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_15r-review-2923p6.php"
+     },
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-oneplus-15r.html"
+     }
+    ]
+   }
+  ],
+  "realme-gt-8-pro": [
+   {
+    "texte": "Perd beaucoup de puissance en jeu prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_8_pro-review-2903p6.php"
+     },
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-realme-gt-8-pro.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle moyen",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/realme-gt-8-pro-p77381/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées en trop",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/realme-gt-8-pro-p77381/test.html"
+     }
+    ]
+   }
+  ],
+  "oneplus-15": [
+   {
+    "texte": "Chauffe excessive",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-15-p77357/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi logiciel en retrait",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-15-p77357/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Qualité photo perfectible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_15-review-2898p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g57-power": [
+   {
+    "texte": "Mises à jour logicielles limitées",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.biz/Test-du-Motorola-Moto-G57-Power-batterie-enorme-et-design-elegant-est-ce-suffisant-face-a-Xiaomi-et-autres.1223502.0.html"
+     }
+    ]
+   }
+  ],
+  "vivo-x300-pro": [
+   {
+    "texte": "Batterie réduite en Europe",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_pro-review-2896p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Baisse de puissance en usage prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_pro-review-2896p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo de nuit en dessous",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_pro-review-2896p7.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno14-fs-5g": [
+   {
+    "texte": "Résolution d'écran un peu juste",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/664716-test-labo-du-oppo-reno14-fs-5g-un-milieu-de-gamme-tres-performant/"
+     }
+    ]
+   },
+   {
+    "texte": "Plage dynamique photo limitée",
+    "sources": [
+     {
+      "source": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/test/test-oppo-reno14-fs-5g-quelles-evolutions-si-tot-apres-son-predecesseur/"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-70": [
+   {
+    "texte": "Ultra grand-angle perfectible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/motorola-edge-70-p77337/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Écran sans LTPO, 60 Hz minimum",
+    "sources": [
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-motorola-edge-70.html"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur milieu de gamme",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_70-review-2899p6.php"
+     }
+    ]
+   }
+  ],
+  "google-pixel-10-pro-fold": [
+   {
+    "texte": "Chauffe perceptible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-10-pro-fold-p76977/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Puissance graphique faible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-10-pro-fold-p76977/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Endurance moyenne",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/google-pixel-10-pro-fold-p76977/test.html"
+     }
+    ]
+   }
+  ],
+  "oppo-find-x9": [
+   {
+    "texte": "Ralentit fortement en usage prolongé",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Oppo-Find-X9-smartphone-review-High-end-for-under-900-but-with-SoC-problems.1173149.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Châssis qui chauffe après un moment",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Oppo-Find-X9-smartphone-review-High-end-for-under-900-but-with-SoC-problems.1173149.0.html"
+     }
+    ]
+   }
+  ],
+  "oppo-find-x9-pro": [
+   {
+    "texte": "Logiciel avec applications imposées",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oppo-find-x9-pro-p77304/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi logiciel moins généreux",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oppo-find-x9-pro-p77304/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Baisse de puissance en usage prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_find_x9_pro-review-2894p7.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-17-air": [
+   {
+    "texte": "Un seul capteur photo",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Apple-iPhone-Air-review-The-thinnest-smartphone-packs-a-ton-of-power.1152091.0.html"
+     },
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/apple-iphone-17-air-p76292/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "USB limité à la vitesse USB 2",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Apple-iPhone-Air-review-The-thinnest-smartphone-packs-a-ton-of-power.1152091.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe en jeu, autonomie qui baisse",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/apple-iphone-17-air-p76292/test.html"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-17-pro-max": [
+   {
+    "texte": "Lourd et épais pour un iPhone",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2820811_test-iphone-17-pro-max"
+     }
+    ]
+   },
+   {
+    "texte": "Zoom moins bon en basse lumière",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/apple/2820811_test-iphone-17-pro-max"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-60-neo": [
+   {
+    "texte": "Performances modestes",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Stylish-bargain-smartphone-with-a-premium-feel-Motorola-Edge-60-Neo-review.1179325.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "USB 2.0 seulement",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Stylish-bargain-smartphone-with-a-premium-feel-Motorola-Edge-60-Neo-review.1179325.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Basses faibles au haut-parleur",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Stylish-bargain-smartphone-with-a-premium-feel-Motorola-Edge-60-Neo-review.1179325.0.html"
+     }
+    ]
+   }
+  ],
+  "xiaomi-15t-pro": [
+   {
+    "texte": "Ultra grand-angle perfectible de nuit",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2796363_test-xiaomi-15t-pro-un-vrai-smartphone-haut-de-gamme-compet-et-performant-sans-le-prix-qui-va-generalement-avec"
+     }
+    ]
+   }
+  ],
+  "sony-xperia-10-vii": [
+   {
+    "texte": "USB 2.0 seulement",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Small-light-smartphone-changes-identity-Sony-Xperia-10-VII-review.1189984.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Performances système modestes",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Small-light-smartphone-changes-identity-Sony-Xperia-10-VII-review.1189984.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Écran OLED un peu juste en luminosité",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Small-light-smartphone-changes-identity-Sony-Xperia-10-VII-review.1189984.0.html"
+     }
+    ]
+   }
+  ],
+  "redmi-15c-5g": [
+   {
+    "texte": "Seulement 4 Go de RAM",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Up-to-speed-with-5G-Xiaomi-Redmi-15C-5G-keeps-the-classic-headphone-jack.1126350.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées et publicités",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Up-to-speed-with-5G-Xiaomi-Redmi-15C-5G-keeps-the-classic-headphone-jack.1126350.0.html"
+     },
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2826023_test-du-xiaomi-redmi-15c-un-grand-ecran-a-prix-mini-lentree-de-gamme-xiaomi-reste-droit-dans-ses-bottes"
+     }
+    ]
+   },
+   {
+    "texte": "Écran peu lumineux",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/xiaomi/2826023_test-du-xiaomi-redmi-15c-un-grand-ecran-a-prix-mini-lentree-de-gamme-xiaomi-reste-droit-dans-ses-bottes"
+     }
+    ]
+   }
+  ],
+  "oppo-a6-pro-5g": [
+   {
+    "texte": "Capteur photo secondaire passable",
+    "sources": [
+     {
+      "source": "Labo Fnac",
+      "url": "https://leclaireur.fnac.com/test/661549-test-labo-du-oppo-a6-pro-5g-un-smartphone-a-prix-doux-qui-rame-un-peu/"
+     }
+    ]
+   }
+  ],
+  "redmi-15-5g": [
+   {
+    "texte": "Un seul capteur photo peu net",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-15-5G-smartphone-review-A-hot-candidate-for-the-runtime-throne.1144382.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Beaucoup d'applications préinstallées",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-15-5G-smartphone-review-A-hot-candidate-for-the-runtime-throne.1144382.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleur mono médiocre",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Redmi-15-5G-smartphone-review-A-hot-candidate-for-the-runtime-throne.1144382.0.html"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a17-5g": [
+   {
+    "texte": "Performances minimales",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2770815_test-samsung-galaxy-a17-5g-arrivee-timide-lia-mais-aucune-evolution-technique-significative"
+     }
+    ]
+   },
+   {
+    "texte": "Écran peu lumineux",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2770815_test-samsung-galaxy-a17-5g-arrivee-timide-lia-mais-aucune-evolution-technique-significative"
+     }
+    ]
+   },
+   {
+    "texte": "Pas étanche, grosses bordures",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/2770815_test-samsung-galaxy-a17-5g-arrivee-timide-lia-mais-aucune-evolution-technique-significative"
+     }
+    ]
+   }
+  ],
+  "honor-magic-v5": [
+   {
+    "texte": "Module photo très protubérant",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/honor/2769107_test-du-honor-magic-v5-grandes-qualites-petits-defauts-et-belle-bataille"
+     }
+    ]
+   },
+   {
+    "texte": "Bordures épaisses autour de l'écran",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/honor/2769107_test-du-honor-magic-v5-grandes-qualites-petits-defauts-et-belle-bataille"
+     }
+    ]
+   },
+   {
+    "texte": "Photos de nuit trop claires",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/honor/2769107_test-du-honor-magic-v5-grandes-qualites-petits-defauts-et-belle-bataille"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-fold7": [
+   {
+    "texte": "Charge 25 W trop lente",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2732711_test-du-samsung-galaxy-z-fold-7"
+     }
+    ]
+   },
+   {
+    "texte": "Écran qui semble vite se rayer",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/2732711_test-du-samsung-galaxy-z-fold-7"
+     }
+    ]
+   },
+   {
+    "texte": "Batterie relativement petite",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/The-market-leader-strikes-back-Samsung-Galaxy-Z-Fold7-review.1093384.0.html"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip7": [
+   {
+    "texte": "Charge très lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7-review-2857p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ralentit fortement en charge prolongée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7-review-2857p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe fortement, même au repos",
+    "sources": [
+     {
+      "source": "PCMag",
+      "url": "https://www.pcmag.com/reviews/samsung-galaxy-z-flip-7"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip7-fe": [
+   {
+    "texte": "Charge très lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7_fe-review-2861p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ralentit fortement sous charge",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7_fe-review-2861p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie moyenne face à la concurrence",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7_fe-review-2861p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno14-f": [
+   {
+    "texte": "Pas de vidéo en ultra grand-angle",
+    "sources": [
+     {
+      "source": "Absolute Geeks",
+      "url": "https://www.absolutegeeks.com/reviews/oppo-reno14-f-review-a-mid-range-all-rounder-with-style-and-stamina/"
+     }
+    ]
+   }
+  ],
+  "nothing-phone-3": [
+   {
+    "texte": "Chauffe et ralentit sous charge",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3-review-2853p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie et charge moyennes",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3-review-2853p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran sans LTPO, rafraîchissement limité",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3-review-2853p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-nord-5": [
+   {
+    "texte": "Pas de chargeur fourni, batterie réduite en Europe",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_5-review-2849p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle décevant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_5-review-2849p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'eSIM",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_5-review-2849p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-nord-ce5": [
+   {
+    "texte": "Un seul haut-parleur, pas de stéréo",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_ce5-review-2855p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ralentit fortement sous charge prolongée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_ce5-review-2855p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle et selfie moyens",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_ce5-review-2855p6.php"
+     }
+    ]
+   }
+  ],
+  "realme-12-plus-5g": [
+   {
+    "texte": "Ultra grand-angle et macro peu convaincants",
+    "sources": [
+     {
+      "source": "91mobiles",
+      "url": "https://www.91mobiles.com/reviews/realme-12-plus-review/"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées en trop",
+    "sources": [
+     {
+      "source": "91mobiles",
+      "url": "https://www.91mobiles.com/reviews/realme-12-plus-review/"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g86-power-5g": [
+   {
+    "texte": "Haut-parleurs peu convaincants",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-moto-g86-power"
+     }
+    ]
+   },
+   {
+    "texte": "Peu adapté au jeu",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-moto-g86-power"
+     }
+    ]
+   },
+   {
+    "texte": "Appareils photo médiocres",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-moto-g86-power"
+     }
+    ]
+   }
+  ],
+  "sony-xperia-1-vii": [
+   {
+    "texte": "Charge lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_1_vii-review-2828p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Téléobjectif plutôt mou",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_1_vii-review-2828p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement 256 Go de stockage interne",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/sony_xperia_1_vii-review-2828p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g56-5g": [
+   {
+    "texte": "Seulement deux mises à jour majeures d'Android",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Affordable-mid-range-with-solid-selling-points-Motorola-Moto-G56-smartphone-review.1064628.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "GPS imprécis et Wi-Fi 5 seulement",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Affordable-mid-range-with-solid-selling-points-Motorola-Moto-G56-smartphone-review.1064628.0.html"
+     }
+    ]
+   }
+  ],
+  "realme-gt-7": [
+   {
+    "texte": "Ultra grand-angle sans autofocus ni vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_7-review-2833p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies sans éclat",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_7-review-2833p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-xcover7-pro": [
+   {
+    "texte": "Processeur ancien pour ce prix",
+    "sources": [
+     {
+      "source": "ZDNet",
+      "url": "https://www.zdnet.fr/guide-achat/test-samsung-galaxy-xcover7-pro-sur-le-terrain-les-pros-prefereront-sans-doute-ce-smartphone-durci-aux-modeles-stars-de-la-marque-476326.htm"
+     }
+    ]
+   },
+   {
+    "texte": "Stockage interne limité à 128 Go",
+    "sources": [
+     {
+      "source": "ZDNet",
+      "url": "https://www.zdnet.fr/guide-achat/test-samsung-galaxy-xcover7-pro-sur-le-terrain-les-pros-prefereront-sans-doute-ce-smartphone-durci-aux-modeles-stars-de-la-marque-476326.htm"
+     }
+    ]
+   }
+  ],
+  "honor-400-lite": [
+   {
+    "texte": "Appareils photo secondaires assez faibles",
+    "sources": [
+     {
+      "source": "Expert Reviews",
+      "url": "https://www.expertreviews.co.uk/technology/phones/honor-400-lite-review"
+     }
+    ]
+   }
+  ],
+  "oppo-reno13-fs-5g": [
+   {
+    "texte": "Beaucoup d'applications préinstallées inutiles",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-reno-13-fs-5g"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de stabilisation en vidéo",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-reno-13-fs-5g"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-60-fusion": [
+   {
+    "texte": "Mise au point instable en vidéo grand-angle",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60_fusion-review-2820p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur modeste pour le prix",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60_fusion-review-2820p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Application photo parfois lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_60_fusion-review-2820p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-razr-60": [
+   {
+    "texte": "Autonomie sous la moyenne",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_2025_razr_60-review-2842p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur en retrait",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_2025_razr_60-review-2842p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Photo quasi inchangée par rapport à l'an dernier",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_2025_razr_60-review-2842p6.php"
+     }
+    ]
+   }
+  ],
+  "xiaomi-15-ultra": [
+   {
+    "texte": "Chauffe en charge prolongée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15_ultra-review-2802p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge rapide capricieuse selon le chargeur",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15_ultra-review-2802p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Étanchéité IP68 seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_15_ultra-review-2802p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-f7-pro": [
+   {
+    "texte": "Pas d'eSIM",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_pro-review-2813p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans autofocus ni vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_pro-review-2813p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies sans éclat",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_pro-review-2813p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-f7-ultra": [
+   {
+    "texte": "Pas d'eSIM",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_ultra-review-2810p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_ultra-review-2810p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies moyens, vidéo selfie en 1080p",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f7_ultra-review-2810p6.php"
+     }
+    ]
+   }
+  ],
+  "nothing-phone-3a-pro": [
+   {
+    "texte": "Étanchéité IP64 seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a_pro-review-2809p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a_pro-review-2809p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Zoom sans vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/nothing_phone_3a_pro-review-2809p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s25-plus": [
+   {
+    "texte": "Charge lente, pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s25_plus-review-2795p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'autofocus sur l'ultra grand-angle",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s25_plus-review-2795p6.php"
+     }
+    ]
+   }
+  ],
+  "asus-zenfone-12-ultra": [
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/asus_zenfone_12_ultra-review-2796p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement deux grosses mises à jour Android",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Fast-smartphone-with-plenty-of-AI-power-Asus-Zenfone-12-Ultra-review.998630.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe fortement sous forte charge",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Fast-smartphone-with-plenty-of-AI-power-Asus-Zenfone-12-Ultra-review.998630.0.html"
+     }
+    ]
+   }
+  ],
+  "motorola-razr-60-ultra": [
+   {
+    "texte": "Chauffe et ralentit en jeu prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_razr_60_ultra-review-2824p6.php"
+     },
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/motorola-razr-60-ultra-p76452/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Seulement 3 ans de mises à jour majeures",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/motorola-razr-60-ultra-p76452/test.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-14-5g": [
+   {
+    "texte": "Pas de chargeur fourni en Europe",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_14_5g-review-2797p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle peu convaincant",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-14-5g-p76128/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'enregistrement vidéo en 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_14_5g-review-2797p6.php"
+     }
+    ]
+   }
+  ],
+  "redmi-note-14-pro-5g": [
+   {
+    "texte": "Ultra grand-angle perfectible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-14-pro-5g-p76129/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie un peu juste",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/xiaomi-redmi-note-14-pro-5g-p76129/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Charge plus lente que le modèle précédent, plus de prise jack",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_14_pro_5g-review-2784p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x7": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Poco-X7-smartphone-review-Top-display-and-great-suitability-for-everyday-use-at-a-fair-price.962164.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Publicités dans certaines applications",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Xiaomi-Poco-X7-smartphone-review-Top-display-and-great-suitability-for-everyday-use-at-a-fair-price.962164.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Stabilisation vidéo moyenne en marchant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x7-review-2783p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x7-pro": [
+   {
+    "texte": "Pas de chargeur fourni en Europe",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x7_pro-review-2785p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie moyenne pour 6000 mAh",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x7_pro-review-2785p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Suivi logiciel timide",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/poco-x7-pro-p76052/test.html"
+     }
+    ]
+   }
+  ],
+  "oppo-reno13": [
+   {
+    "texte": "Qualité photo arrière décevante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno13-review-2807p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno13-pro": [
+   {
+    "texte": "Chauffe forte du boîtier sous charge",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Is-this-the-new-flagship-killer-Oppo-Reno-13-Pro-5G-smartphone-review.1042371.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de zoom périscopique",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Is-this-the-new-flagship-killer-Oppo-Reno-13-Pro-5G-smartphone-review.1042371.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Scintillement de l'écran (PWM)",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Is-this-the-new-flagship-killer-Oppo-Reno-13-Pro-5G-smartphone-review.1042371.0.html"
+     }
+    ]
+   }
+  ],
+  "honor-magic7-pro": [
+   {
+    "texte": "Pas de chargeur fourni en Europe, batterie réduite",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic7_pro-review-2786p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Applications préinstallées envahissantes",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-7-pro-p75756/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Bloc photo qui alourdit le haut",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-7-pro-p75756/test.html"
+     }
+    ]
+   }
+  ],
+  "honor-magic7-lite": [
+   {
+    "texte": "Processeur ancien",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-7-lite-p76050/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Performances 3D faibles en jeu",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-7-lite-p76050/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Partie photo perfectible",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-7-lite-p76050/test.html"
+     }
+    ]
+   }
+  ],
+  "realme-14-pro-plus-5g": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_14_pro_plus-review-2791p6.php"
+     },
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/realme-14-pro-5g-p76368/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle médiocre",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/realme-14-pro-5g-p76368/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Performances peu compétitives pour le segment",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_14_pro_plus-review-2791p6.php"
+     }
+    ]
+   }
+  ],
+  "realme-gt-7t": [
+   {
+    "texte": "Chargeur non fourni en Europe",
+    "sources": [
+     {
+      "source": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/test/test-realme-gt-7-et-gt-7t-le-choc-des-faux-jumeaux-qui-veulent-manger-les-rois/"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle faible",
+    "sources": [
+     {
+      "source": "Journal du Geek",
+      "url": "https://www.journaldugeek.com/test/test-realme-gt-7-et-gt-7t-le-choc-des-faux-jumeaux-qui-veulent-manger-les-rois/"
+     }
+    ]
+   }
+  ],
+  "poco-f8-pro": [
+   {
+    "texte": "Appareil photo en retrait",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f8_pro-review-2907p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-f8-ultra": [
+   {
+    "texte": "Ralentit fortement en chauffant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f8_ultra-review-2906p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans autofocus",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f8_ultra-review-2906p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran sans LTPO",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f8_ultra-review-2906p6.php"
+     }
+    ]
+   }
+  ],
+  "realme-gt-7-pro": [
+   {
+    "texte": "Stabilisation vidéo peu convaincante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_7_pro-review-2763p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies et vidéo selfie moyens",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_7_pro-review-2763p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de eSIM",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_7_pro-review-2763p6.php"
+     }
+    ]
+   }
+  ],
+  "vivo-x200-pro": [
+   {
+    "texte": "Vitesse de charge moyenne",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x200_pro-review-2759p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle et selfies moyens",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x200_pro-review-2759p7.php"
+     }
+    ]
+   }
+  ],
+  "asus-rog-phone-9": [
+   {
+    "texte": "Seulement deux mises à jour Android prévues",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo selfie et télé limitée à 1080p",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php"
+     }
+    ]
+   }
+  ],
+  "asus-rog-phone-9-pro": [
+   {
+    "texte": "Seulement deux mises à jour Android prévues",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo selfie et télé limitée à 1080p",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-13": [
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13-review-2777p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Luminosité d'écran peu compétitive",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13-review-2777p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Téléobjectif sans mise au point proche",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_13-review-2777p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a16-5g": [
+   {
+    "texte": "Ralentissements et saccades au quotidien",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran peu lumineux, pas de HDR",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Un seul haut-parleur mono",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a16_5g-review-2758p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g75-5g": [
+   {
+    "texte": "Écran décevant",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2563643/motorola-moto-g75-review.html"
+     }
+    ]
+   },
+   {
+    "texte": "Appareils photo peu convaincants",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2563643/motorola-moto-g75-review.html"
+     }
+    ]
+   }
+  ],
+  "google-pixel-9-pro": [
+   {
+    "texte": "Dos glissant et salissant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_9_pro-review-2745p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Puce peu performante en usage prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_9_pro-review-2745p6.php"
+     }
+    ]
+   }
+  ],
+  "xiaomi-14t": [
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_14t-review-2748p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie perfectible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_14t-review-2748p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Téléobjectif sans stabilisation optique",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_14t-review-2748p6.php"
+     }
+    ]
+   }
+  ],
+  "honor-magic-v3": [
+   {
+    "texte": "Autonomie moyenne sur l'écran pliable",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic_v3-review-2742p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo ultra grand-angle décevante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic_v3-review-2742p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Chargeur absent de la boîte",
+    "sources": [
+     {
+      "source": "Presse-citron",
+      "url": "https://www.presse-citron.net/test-honor-magic-v3/"
+     }
+    ]
+   }
+  ],
+  "motorola-moto-g35-5g": [
+   {
+    "texte": "Charge lente",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-moto-g35-5g"
+     }
+    ]
+   },
+   {
+    "texte": "Limité en multitâche",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/motorola-moto-g35-5g"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-50-neo": [
+   {
+    "texte": "Application photo lente et saccadée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_neo-review-2754p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Traitement photo irrégulier d'une prise à l'autre",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_neo-review-2754p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Performances juste correctes pour le prix",
+    "sources": [
+     {
+      "source": "Clubic",
+      "url": "https://www.clubic.com/test-produit-536882-test-motorola-edge-50-neo-une-reussite-presque-totale-sous-la-barre-des-500-euros.html"
+     },
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_neo-review-2754p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-50": [
+   {
+    "texte": "Processeur daté, performances limitées",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50-review-2764p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Application photo lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50-review-2764p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'affichage permanent (Always On)",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50-review-2764p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-nord-4": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_4-review-2724p6.php"
+     },
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oneplus-nord-4.html"
+     }
+    ]
+   },
+   {
+    "texte": "Selfie et ultra grand-angle en retrait",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_4-review-2724p6.php"
+     },
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oneplus-nord-4.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de stabilisation vidéo en 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_nord_4-review-2724p5.php"
+     }
+    ]
+   }
+  ],
+  "realme-gt-6t": [
+   {
+    "texte": "Pas de stabilisation vidéo en 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_6t-review-2730p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle peu convaincant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_6t-review-2730p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de eSIM",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_6t-review-2730p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-reno12-pro": [
+   {
+    "texte": "Chargeur absent ou en option",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno12_pro-review-2716p6.php"
+     },
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-reno-12-pro-smartphones.html"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle peu convaincant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno12_pro-review-2716p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Manque de puissance",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-reno-12-pro-smartphones.html"
+     }
+    ]
+   }
+  ],
+  "realme-gt-6": [
+   {
+    "texte": "Selfie et ultra grand-angle décevants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_gt_6-review-2712p6.php"
+     },
+     {
+      "source": "Nomade Urbain",
+      "url": "https://www.nomadeurbain.fr/test-du-realme-gt-6-un-tueur-de-flagship-killer/"
+     }
+    ]
+   },
+   {
+    "texte": "Performances bridées après 20 minutes de jeu",
+    "sources": [
+     {
+      "source": "Nomade Urbain",
+      "url": "https://www.nomadeurbain.fr/test-du-realme-gt-6-un-tueur-de-flagship-killer/"
+     }
+    ]
+   },
+   {
+    "texte": "Nombreuses applications préinstallées",
+    "sources": [
+     {
+      "source": "Nomade Urbain",
+      "url": "https://www.nomadeurbain.fr/test-du-realme-gt-6-un-tueur-de-flagship-killer/"
+     }
+    ]
+   }
+  ],
+  "poco-f6": [
+   {
+    "texte": "Autonomie perfectible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f6-review-2706p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle 8 Mpx moyen",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f6-review-2706p6.php"
+     }
+    ]
+   }
+  ],
+  "motorola-edge-50-fusion": [
+   {
+    "texte": "Application photo lente, vidéos saccadées",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_fusion-review-2709p5.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de HDR sur l'écran",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_fusion-review-2709p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de sortie vidéo filaire USB-C",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/motorola_edge_50_fusion-review-2709p6.php"
+     }
+    ]
+   }
+  ],
+  "honor-200-lite": [
+   {
+    "texte": "Stabilisation vidéo peu efficace",
+    "sources": [
+     {
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/fr/smartphones/Honor/200-Lite"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a15-5g": [
+   {
+    "texte": "Vidéo peu détaillée en faible lumière",
+    "sources": [
+     {
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/fr/smartphones/Samsung/Galaxy-A15-5G"
+     }
+    ]
+   }
+  ],
+  "realme-12-pro-plus-5g": [
+   {
+    "texte": "Pas de stabilisation en vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_12_pro_plus-review-2668p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil principal moins bon que la concurrence",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/realme_12_pro_plus-review-2668p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s24-plus": [
+   {
+    "texte": "Chauffe et baisse de puissance sous charge",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s24_plus-review-2664p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s24_plus-review-2664p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie en baisse face au S23+",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s24_plus-review-2664p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-12r": [
+   {
+    "texte": "Vidéo et stabilisation moyennes",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_12r-review-2665p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_12r-review-2665p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de zoom dédié, ultra grand-angle sans autofocus",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_12r-review-2665p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-12": [
+   {
+    "texte": "Vidéo de jour peu convaincante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_12-review-2659p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Étanchéité IP65 seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_12-review-2659p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-xcover7": [
+   {
+    "texte": "Vidéo limitée à la Full HD",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-xcover-7-rugged-phone-review"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur modeste",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-xcover-7-rugged-phone-review"
+     }
+    ]
+   },
+   {
+    "texte": "Wi-Fi 5 seulement",
+    "sources": [
+     {
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/pro/phone-communications/samsung-galaxy-xcover-7-rugged-phone-review"
+     }
+    ]
+   }
+  ],
+  "redmi-note-13-5g": [
+   {
+    "texte": "Photo médiocre en basse lumière",
+    "sources": [
+     {
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/fr/smartphones/Xiaomi/Redmi-Note-13-5G"
+     }
+    ]
+   }
+  ],
+  "redmi-note-13-pro-5g": [
+   {
+    "texte": "Pas de port microSD",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_13_pro_5g-review-2660p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle et selfie décevants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_13_pro_5g-review-2660p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x6-pro-5g": [
+   {
+    "texte": "Stabilisation vidéo moyenne",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x6_pro-review-2653p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Dos brillant qui garde les traces",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x6_pro-review-2653p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Protection IP54 seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x6_pro-review-2653p6.php"
+     }
+    ]
+   }
+  ],
+  "honor-magic6-lite": [
+   {
+    "texte": "Pas de haut-parleurs stéréo",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Honor-Magic6-Lite-Review-Sleek-5G-smartphone-with-high-end-looks-for-a-budget.799973.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Mises à jour non garanties",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Honor-Magic6-Lite-Review-Sleek-5G-smartphone-with-high-end-looks-for-a-budget.799973.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Wi-Fi 5 et USB lent",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Honor-Magic6-Lite-Review-Sleek-5G-smartphone-with-high-end-looks-for-a-budget.799973.0.html"
+     }
+    ]
+   }
+  ],
+  "honor-magic-v2": [
+   {
+    "texte": "Écran difficile à lire en plein soleil",
+    "sources": [
+     {
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/fr/smartphones/Honor/Magic-V2"
+     }
+    ]
+   },
+   {
+    "texte": "Vidéo en retrait de la photo",
+    "sources": [
+     {
+      "source": "DXOMARK",
+      "url": "https://www.dxomark.com/fr/smartphones/Honor/Magic-V2"
+     }
+    ]
+   }
+  ],
+  "xiaomi-mix-flip": [
+   {
+    "texte": "Aucune certification d'étanchéité IP",
+    "sources": [
+     {
+      "source": "BFM Tech",
+      "url": "https://www.bfmtv.com/tech/tests/test-du-xiaomi-mix-flip-un-bon-smartphone-pliant-qui-peine-a-se-demarquer_AV-202502010036.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chargeur non fourni dans la boîte",
+    "sources": [
+     {
+      "source": "BFM Tech",
+      "url": "https://www.bfmtv.com/tech/tests/test-du-xiaomi-mix-flip-un-bon-smartphone-pliant-qui-peine-a-se-demarquer_AV-202502010036.html"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s23-fe": [
+   {
+    "texte": "Autonomie peu convaincante",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s23_fe-review-2636p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge limitée à 25 W",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1879871_test-samsung-galaxy-s23-fe"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur bridé en jeu prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s23_fe-review-2636p6.php"
+     }
+    ]
+   }
+  ],
+  "oppo-find-n3": [
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_find_n3-review-2635p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Étanchéité limitée (IPX4)",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_find_n3-review-2635p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Caméras selfie médiocres",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_find_n3-review-2635p7.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-open": [
+   {
+    "texte": "Non étanche",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oneplus/1832717_test-du-oneplus-open-smartphone-pliant-pliable"
+     }
+    ]
+   },
+   {
+    "texte": "Bloc photo très protubérant",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oneplus/1832717_test-du-oneplus-open-smartphone-pliant-pliable"
+     }
+    ]
+   },
+   {
+    "texte": "Quelques bugs logiciels",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/oneplus/1832717_test-du-oneplus-open-smartphone-pliant-pliable"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-fold5": [
+   {
+    "texte": "Autonomie légère",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758849_test-samsung-galaxy-z-fold-5"
+     }
+    ]
+   },
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758849_test-samsung-galaxy-z-fold-5"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de résistance à la poussière",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758849_test-samsung-galaxy-z-fold-5"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip5": [
+   {
+    "texte": "Charge trop lente",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758157_test-samsung-galaxy-z-flip-5"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie trop juste",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758157_test-samsung-galaxy-z-flip-5"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de téléobjectif",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/samsung/1758157_test-samsung-galaxy-z-flip-5"
+     }
+    ]
+   }
+  ],
+  "oppo-reno10": [
+   {
+    "texte": "Aucune certification d'étanchéité",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno10-review-2600p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur en retrait face aux rivaux",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno10-review-2600p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Nombreuses applications préinstallées",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oppo_reno10-review-2600p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-nord-3-5g": [
+   {
+    "texte": "Étanchéité limitée à IP54",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-nord-3-p67795/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'eSIM ni de charge sans fil",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-nord-3-p67795/test.html"
+     }
+    ]
+   }
+  ],
+  "google-pixel-fold": [
+   {
+    "texte": "Processeur qui bride fortement en charge",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Google-Pixel-Fold-review-Foldable-smartphone-with-decent-camera.740806.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Pli de l'écran bien visible",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Google-Pixel-Fold-review-Foldable-smartphone-with-decent-camera.740806.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil lourd",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Google-Pixel-Fold-review-Foldable-smartphone-with-decent-camera.740806.0.html"
+     }
+    ]
+   }
+  ],
+  "honor-90-lite": [
+   {
+    "texte": "Puce poussive, fluidité inégale",
+    "sources": [
+     {
+      "source": "L'Éclaireur Fnac",
+      "url": "https://leclaireur.fnac.com/test/343089-test-labo-du-honor-90-lite/"
+     }
+    ]
+   },
+   {
+    "texte": "Aucune certification d'étanchéité IP",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2082556/review-of-the-honor-90-lite.html"
+     }
+    ]
+   },
+   {
+    "texte": "Qualité sonore peu convaincante",
+    "sources": [
+     {
+      "source": "Tech Advisor",
+      "url": "https://www.techadvisor.com/article/2082556/review-of-the-honor-90-lite.html"
+     }
+    ]
+   }
+  ],
+  "realme-11-pro-plus-5g": [
+   {
+    "texte": "Performances seulement moyennes",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Realme-11-Pro-review-200-megapixel-camera-in-a-high-quality-smartphone.752981.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe parfois forte",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Realme-11-Pro-review-200-megapixel-camera-in-a-high-quality-smartphone.752981.0.html"
+     }
+    ]
+   },
+   {
+    "texte": "Promesse de mises à jour courte",
+    "sources": [
+     {
+      "source": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/Realme-11-Pro-review-200-megapixel-camera-in-a-high-quality-smartphone.752981.0.html"
+     }
+    ]
+   }
+  ],
+  "poco-f5": [
+   {
+    "texte": "Photo de nuit perfectible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f5-review-2568p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies décevants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f5-review-2568p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-f5-pro": [
+   {
+    "texte": "Ralentit en usage prolongé (chauffe)",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f5_pro-review-2571p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Photo de nuit moyenne, ultra grand-angle faible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_f5_pro-review-2571p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-nord-ce3-lite-5g": [
+   {
+    "texte": "Écran LCD et non OLED",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oneplus-nord-ce-3-lite-une-bonne-option-a-moins-de-300-euros.html"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs de mauvaise qualité",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oneplus-nord-ce-3-lite-une-bonne-option-a-moins-de-300-euros.html"
+     }
+    ]
+   },
+   {
+    "texte": "Modules photo décevants",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oneplus-nord-ce-3-lite-une-bonne-option-a-moins-de-300-euros.html"
+     }
+    ]
+   }
+  ],
+  "redmi-note-12-5g": [
+   {
+    "texte": "Pas d'enregistrement vidéo 4K",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_5g-review-2557p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de haut-parleurs stéréo",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_5g-review-2557p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle et selfie décevants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_5g-review-2557p6.php"
+     }
+    ]
+   }
+  ],
+  "redmi-note-12-pro-5g": [
+   {
+    "texte": "Haut-parleurs moyens",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro-review-2548p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Consommation élevée en veille",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro-review-2548p6.php"
+     }
+    ]
+   }
+  ],
+  "redmi-note-12-pro-plus-5g": [
+   {
+    "texte": "Haut-parleurs moyens pour la marque",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro_plus-review-2547p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Consommation élevée en veille",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro_plus-review-2547p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s23-plus": [
+   {
+    "texte": "Ralentit en usage prolongé (chauffe)",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s23_plus-review-2527p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge 45 W à peine plus rapide que 25 W",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s23_plus-review-2527p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de carte microSD",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s23_plus-review-2527p6.php"
+     }
+    ]
+   }
+  ],
+  "oneplus-11": [
+   {
+    "texte": "Pas de charge sans fil",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_11-review-2524p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Défauts d'affichage HDR et fréquence adaptative",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/oneplus_11-review-2524p7.php"
+     }
+    ]
+   }
+  ],
+  "xiaomi-13": [
+   {
+    "texte": "Chauffe en charge prolongée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_13-review-2531p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge moins rapide que le 120 W Xiaomi",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/xiaomi_13-review-2531p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x5-5g": [
+   {
+    "texte": "Un seul haut-parleur, son moyen",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x5-review-2522p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Android 12 déjà ancien au lancement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x5-review-2522p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de vidéo 4K, stabilisation faible",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/poco_x5-review-2522p6.php"
+     }
+    ]
+   }
+  ],
+  "poco-x5-pro-5g": [
+   {
+    "texte": "Photos de nuit faibles",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-du-poco-x5-pro-5g.html"
+     }
+    ]
+   },
+   {
+    "texte": "Android 12 et mises à jour limitées",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-du-poco-x5-pro-5g.html"
+     }
+    ]
+   },
+   {
+    "texte": "Trop d'applications préinstallées",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-du-poco-x5-pro-5g.html"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a14-5g": [
+   {
+    "texte": "Charge lente même pour la gamme",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a14_5g-review-2534p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran peu lumineux et peu contrasté",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a14_5g-review-2534p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'ultra grand-angle",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a14_5g-review-2534p6.php"
+     }
+    ]
+   }
+  ],
+  "honor-magic5-lite": [
+   {
+    "texte": "Une seule mise à jour Android",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1714269_test-du-honor-magic5-lite-trop-de-concessions-pour-ce-sublime-ecran-oled"
+     }
+    ]
+   },
+   {
+    "texte": "Processeur ancien, peu puissant",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1714269_test-du-honor-magic5-lite-trop-de-concessions-pour-ce-sublime-ecran-oled"
+     }
+    ]
+   },
+   {
+    "texte": "Photo en retrait, macro inutile",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/test/1714269_test-du-honor-magic5-lite-trop-de-concessions-pour-ce-sublime-ecran-oled"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip4": [
+   {
+    "texte": "Chauffe et ralentit en charge lourde",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip4-review-2467p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip4-review-2467p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a33-5g": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a33_5g-review-2424p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Stabilisation vidéo limitée au Full HD",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_a33_5g-review-2424p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s22-plus": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s22_plus-review-2381p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge 45 W peu rapide en pratique",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s22_plus-review-2381p7.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s21-fe-5g": [
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_fe_5g-review-2365p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de prise jack ni microSD",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_fe_5g-review-2365p6.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-14-pro-max": [
+   {
+    "texte": "Grand et lourd",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_14_pro_max-review-2482p8.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur, charge assez lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_14_pro_max-review-2482p8.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-14-plus": [
+   {
+    "texte": "Écran 60 Hz seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur, charge assez lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493p6.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-se-2022": [
+   {
+    "texte": "Écran petit, 60 Hz",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_se_2022-review-2405p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de mode nuit photo",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_se_2022-review-2405p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_se_2022-review-2405p6.php"
+     }
+    ]
+   }
+  ],
+  "google-pixel-6": [
+   {
+    "texte": "Chauffe et ralentit en charge soutenue",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6-review-2350p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran limité à 90 Hz",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6-review-2350p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge pas très rapide",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6-review-2350p7.php"
+     }
+    ]
+   }
+  ],
+  "google-pixel-6-pro": [
+   {
+    "texte": "Autonomie en dessous des attentes",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6_pro-review-2343p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Pas de chargeur fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6_pro-review-2343p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe et ralentit en charge soutenue",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_6_pro-review-2343p7.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-13-pro": [
+   {
+    "texte": "Lourd pour sa taille",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13_pro-review-2331p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Encoche toujours présente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13_pro-review-2331p7.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-13": [
+   {
+    "texte": "Écran 60 Hz seulement",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13-review-2325p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charge peu rapide, chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13-review-2325p6.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-13-mini": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13_mini-review-2333p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran limité à 60 Hz",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_13_mini-review-2333p6.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-12-pro": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_12_pro-review-2189p8.php"
+     }
+    ]
+   },
+   {
+    "texte": "Écran sans haute fréquence",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_12_pro-review-2189p8.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie inférieure à l'iPhone 11 Pro",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_12_pro-review-2189p8.php"
+     }
+    ]
+   }
+  ],
+  "apple-iphone-12-mini": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_12_mini-review-2197p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Performances brident en usage prolongé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/apple_iphone_12_mini-review-2197p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s21-5g": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21-review-2218p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Dos en plastique pour la gamme",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21-review-2218p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans autofocus",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21-review-2218p7.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s21-plus-5g": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_plus_5g-review-2224p7.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle sans autofocus",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_plus_5g-review-2224p7.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-s21-ultra-5g": [
+   {
+    "texte": "Chargeur non fourni",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_ultra-review-2219p9.php"
+     }
+    ]
+   },
+   {
+    "texte": "Encombrant et glissant en main",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_ultra-review-2219p9.php"
+     }
+    ]
+   },
+   {
+    "texte": "Traitement d'image à affiner",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_s21_ultra-review-2219p9.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-flip3-5g": [
+   {
+    "texte": "Autonomie limitée, charge assez lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip3_5g-review-2301p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil photo décevant pour le prix",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip3_5g-review-2301p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Selfies carrés écran fermé",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_flip3_5g-review-2301p6.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-z-fold3-5g": [
+   {
+    "texte": "Autonomie décevante, charge lente",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_fold3_5g-review-2303p8.php"
+     }
+    ]
+   },
+   {
+    "texte": "Chauffe et performances bridées",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_fold3_5g-review-2303p8.php"
+     }
+    ]
+   },
+   {
+    "texte": "Charnière visible, écran fragile",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/samsung_galaxy_z_fold3_5g-review-2303p8.php"
+     }
+    ]
+   }
+  ],
+  "samsung-galaxy-a13-5g": [
+   {
+    "texte": "Dalle mal calibrée",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-a13-5g-p71479/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Capteur photo principal décevant",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-a13-5g-p71479/test.html"
+     }
+    ]
+   },
+   {
+    "texte": "Recharge lente",
+    "sources": [
+     {
+      "source": "Les Numériques",
+      "url": "https://www.lesnumeriques.com/telephone-portable/samsung-galaxy-a13-5g-p71479/test.html"
+     }
+    ]
+   }
+  ],
+  "vivo-v29-lite-5g": [
+   {
+    "texte": "Processeur vieillissant",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/vivo/1797241_test-vivo-v29-lite-5g"
+     }
+    ]
+   },
+   {
+    "texte": "Dos entièrement en plastique",
+    "sources": [
+     {
+      "source": "Frandroid",
+      "url": "https://www.frandroid.com/marques/vivo/1797241_test-vivo-v29-lite-5g"
+     }
+    ]
+   }
+  ],
+  "vivo-v23-5g": [
+   {
+    "texte": "Pas de certification étanchéité",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v23-review-2368p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Un seul haut-parleur peu convaincant",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v23-review-2368p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Fréquence d'écran auto mal gérée",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v23-review-2368p6.php"
+     }
+    ]
+   }
+  ],
+  "vivo-x80": [
+   {
+    "texte": "Logiciel chargé d'applis et notifications",
+    "sources": [
+     {
+      "source": "Gadgets 360",
+      "url": "https://www.gadgets360.com/mobiles/reviews/vivo-x80-review-price-in-india-camera-specifications-dimensity-9000-3065018"
+     }
+    ]
+   }
+  ],
+  "vivo-x500-pro-max": [
+   {
+    "texte": "Charge pas assez rapide",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x500_pro_max-review-3009p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleurs peu convaincants",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x500_pro_max-review-3009p6.php"
+     }
+    ]
+   }
+  ],
+  "vivo-x500-pro": [
+   {
+    "texte": "Haut débit d'images inégal en jeu",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x500_pro-review-3012p6.php"
+     }
+    ]
+   }
+  ],
+  "vivo-x300-fe": [
+   {
+    "texte": "Netteté vidéo moyenne",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_fe-review-2959p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Ultra grand-angle en retrait",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_x300_fe-review-2959p6.php"
+     }
+    ]
+   }
+  ],
+  "vivo-v70-fe": [
+   {
+    "texte": "Puce peu puissante pour le prix",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70_fe-review-2954p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Zoom faible, pas de téléobjectif",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70_fe-review-2954p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Appareil photo principal inégal de jour",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/vivo_v70_fe-review-2954p6.php"
+     }
+    ]
+   }
+  ],
+  "redmi-13c-5g": [
+   {
+    "texte": "Écran LCD seulement HD+",
+    "sources": [
+     {
+      "source": "91mobiles",
+      "url": "https://www.91mobiles.com/hub/redmi-13c-5g-review/"
+     }
+    ]
+   },
+   {
+    "texte": "Photos bruitées et peu nettes",
+    "sources": [
+     {
+      "source": "91mobiles",
+      "url": "https://www.91mobiles.com/hub/redmi-13c-5g-review/"
+     }
+    ]
+   },
+   {
+    "texte": "Pas d'ultra grand-angle",
+    "sources": [
+     {
+      "source": "91mobiles",
+      "url": "https://www.91mobiles.com/hub/redmi-13c-5g-review/"
+     }
+    ]
+   }
+  ],
+  "oppo-a78-5g": [
+   {
+    "texte": "Écran limité à 720p",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-a78-5g"
+     }
+    ]
+   },
+   {
+    "texte": "Beaucoup d'applications préinstallées",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/oppo-a78-5g"
+     }
+    ]
+   }
+  ],
+  "oppo-reno12-f-5g": [
+   {
+    "texte": "Performances graphiques limitées",
+    "sources": [
+     {
+      "source": "Charles Tech",
+      "url": "https://charlestech.fr/test-oppo-reno-12f"
+     }
+    ]
+   },
+   {
+    "texte": "Qualité audio moyenne",
+    "sources": [
+     {
+      "source": "Charles Tech",
+      "url": "https://charlestech.fr/test-oppo-reno-12f"
+     }
+    ]
+   }
+  ],
+  "oppo-reno12-fs-5g": [
+   {
+    "texte": "Pas de chargeur dans la boîte",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-reno-12-fs-5g-smartphones.html"
+     },
+     {
+      "source": "Phonandroid",
+      "url": "https://www.phonandroid.com/test-oppo-reno12-fs-5g.html"
+     }
+    ]
+   },
+   {
+    "texte": "Performances justes pour les jeux gourmands",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-reno-12-fs-5g-smartphones.html"
+     }
+    ]
+   },
+   {
+    "texte": "Haut-parleur qui sature, basses faibles",
+    "sources": [
+     {
+      "source": "01net",
+      "url": "https://www.01net.com/tests/test-oppo-reno-12-fs-5g-smartphones.html"
+     }
+    ]
+   }
+  ],
+  "honor-magic-v2-rsr-porsche-design": [
+   {
+    "texte": "Encore sous Android 13",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic_v2_rsr_porsche_design-review-2694p6.php"
+     },
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/honor-magic-v2-rsr-porsche-design"
+     }
+    ]
+   },
+   {
+    "texte": "Aucune certification d'étanchéité",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic_v2_rsr_porsche_design-review-2694p6.php"
+     }
+    ]
+   },
+   {
+    "texte": "Autonomie moyenne une fois déplié",
+    "sources": [
+     {
+      "source": "GSMArena",
+      "url": "https://www.gsmarena.com/honor_magic_v2_rsr_porsche_design-review-2694p6.php"
+     }
+    ]
+   }
+  ],
+  "honor-magic7-rsr-porsche-design": [
+   {
+    "texte": "Traitement d'image parfois inégal",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/honor-magic-7-rsr-porsche-design"
+     }
+    ]
+   },
+   {
+    "texte": "Surchauffe lors d'un test de stress",
+    "sources": [
+     {
+      "source": "Trusted Reviews",
+      "url": "https://www.trustedreviews.com/reviews/honor-magic-7-rsr-porsche-design"
+     }
+    ]
+   }
+  ],
+  "realme-12x-5g": [
+   {
+    "texte": "Écran LCD plutôt qu'AMOLED",
+    "sources": [
+     {
+      "source": "Tom's Guide",
+      "url": "https://www.tomsguide.fr/test-realme-12x-5g-un-smartphone-dentree-de-gamme-tres-endurant-mais-qui-manque-de-puissance/"
+     }
+    ]
+   },
+   {
+    "texte": "Manque de puissance pour jouer",
+    "sources": [
+     {
+      "source": "Tom's Guide",
+      "url": "https://www.tomsguide.fr/test-realme-12x-5g-un-smartphone-dentree-de-gamme-tres-endurant-mais-qui-manque-de-puissance/"
+     }
+    ]
+   }
+  ]
+ }
+}

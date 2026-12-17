@@ -169,12 +169,16 @@ export function Battery({ tests, testsListed, capacity, charge, cycles, energyCl
 }
 
 /** « L'avis PICKJUST » : points forts et points à considérer, seulement ceux que les données justifient. */
-export function Advice({ pros, cons }: { pros: string[]; cons: string[] }) {
-  if (!pros.length && !cons.length) return null;
-  const col = (title: string, list: string[], empty: string) => (
+export function Advice({ pros, cons, flaws = [] }: { pros: string[]; cons: string[]; flaws?: { texte: string; sources: { source: string; url: string }[] }[] }) {
+  if (!pros.length && !cons.length && !flaws.length) return null;
+  const col = (title: string, list: string[], empty: string, extra?: { texte: string; sources: { source: string; url: string }[] }[]) => (
     <div className="pj-card !transform-none p-5">
       <h3 className="font-bold text-lg">{title}</h3>
-      {list.length ? <ul className="mt-3 space-y-2 text-muted">{list.map((x) => <li key={x} className="flex gap-2"><span aria-hidden>•</span><span>{x}</span></li>)}</ul> : <p className="mt-3 text-sm text-muted">{empty}</p>}
+      {list.length || extra?.length ? <ul className="mt-3 space-y-2 text-muted">
+        {list.map((x) => <li key={x} className="flex gap-2"><span aria-hidden>•</span><span>{x}</span></li>)}
+        {extra?.map((f) => <li key={f.texte} className="flex gap-2"><span aria-hidden>•</span><span>{f.texte}{" "}
+          <span className="text-xs whitespace-nowrap">(relevé par {f.sources.map((s, k) => <span key={s.url}>{k ? ", " : ""}<a className="underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a></span>)})</span></span></li>)}
+      </ul> : <p className="mt-3 text-sm text-muted">{empty}</p>}
     </div>
   );
   return (
@@ -182,7 +186,7 @@ export function Advice({ pros, cons }: { pros: string[]; cons: string[] }) {
       <h2 id="avis" className="display text-2xl sm:text-3xl">L&apos;avis PICKJUST</h2>
       <div className="mt-5 grid md:grid-cols-2 gap-3 sm:gap-4">
         {col("Points forts", pros, "Atouts encore insuffisamment documentés : consulte les caractéristiques détaillées.")}
-        {col("À considérer", cons, "Limites encore insuffisamment documentées : vérifie les tests publiés et les caractéristiques détaillées avant d'acheter.")}
+        {col("À considérer", cons, "Limites encore insuffisamment documentées : vérifie les tests publiés et les caractéristiques détaillées avant d'acheter.", flaws)}
       </div>
     </section>
   );

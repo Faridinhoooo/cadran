@@ -414,6 +414,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "SamMobile",
+        "url": "https://www.sammobile.com/samsung/galaxy-a37/review",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a27-5g": [
@@ -1299,6 +1305,12 @@
         "autonomie": "correct",
         "video": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7-review-2857p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-z-fold8": [
@@ -1589,6 +1601,12 @@
         "url": "https://m.alza.de/xiaomi-redmi-17-test",
         "photo": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "Sotactile",
+        "url": "https://www.sotactile.fr/xiaomi-redmi-17-5g/",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-15-5g": [
@@ -1751,6 +1769,12 @@
         "photo": "tres_bon",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_9_pro-review-2745p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s23-ultra": [
@@ -1789,6 +1813,18 @@
         "url": "https://www.frandroid.com/marques/apple/789479_test-iphone-12-pro",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_12_pro-review-2189p7.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/apple-iphone-12-pro-camera-review-great-smartphone-video/",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "apple-iphone-12": [
@@ -1907,6 +1943,12 @@
         "autonomie": "correct",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_13-review-2325p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "apple-iphone-13-pro": [
@@ -1923,6 +1965,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_13_pro-review-2331p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "apple-iphone-13-mini": [
@@ -1944,6 +1992,12 @@
         "url": "https://www.notebookcheck.net/Apple-iPhone-13-mini-in-review-Powerful-and-ultracompact.575013.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_13_mini-review-2333p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-6": [
@@ -1971,6 +2025,12 @@
         "url": "https://www.notebookcheck.net/Google-Pixel-6-review-Strong-smartphone-with-long-update-cycle.581970.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/google_pixel_6-review-2350p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-6-pro": [
@@ -2061,6 +2121,12 @@
         "url": "https://www.dxomark.com/samsung-galaxy-s22-plus-exynos-battery-test/",
         "autonomie": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s22_plus-review-2381p7.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s22": [
@@ -2112,6 +2178,12 @@
         "url": "https://www.dxomark.com/apple-iphone-se-2022-battery-test/",
         "autonomie": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_se_2022-review-2405p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a33-5g": [
@@ -2139,6 +2211,12 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-A33-5G-review-Better-than-its-predecessor-in-almost-every-area.632504.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_a33_5g-review-2424p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-6a": [
@@ -2201,6 +2279,12 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-Z-Flip-4-5G-Review-a-compact-foldable-smartphone-with-lingering-issues.659205.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_flip4-review-2467p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-z-fold4": [
@@ -2253,6 +2337,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_14_pro_max-review-2482p7.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "apple-iphone-14": [
@@ -2381,6 +2471,12 @@
         "url": "https://www.notebookcheck.net/Apple-iPhone-14-Plus-smartphone-review-Better-than-the-iPhone-14-with-a-bigger-display.664500.0.html",
         "photo": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/apple_iphone_14_plus-review-2493p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-7-pro": [
@@ -2445,6 +2541,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "PhoneArena",
+        "url": "https://www.phonearena.com/reviews/OnePlus-11-review_id5619",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a13-5g": [
@@ -2523,6 +2625,12 @@
         "url": "https://www.phonearena.com/reviews/samsung-galaxy-s23-plus-review_id5605",
         "video": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s23_plus-review-2527p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-13-pro": [
@@ -2599,6 +2707,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_a14_5g-review-2534p5.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic5-pro": [
@@ -2713,6 +2827,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f5_pro-review-2571p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-13-ultra": [
@@ -3012,6 +3132,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/fr/smartphones/Honor/Magic-V2",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s24-ultra": [
@@ -3075,6 +3201,12 @@
         "url": "https://www.phonearena.com/reviews/samsung-galaxy-s24-plus-review_id6089",
         "video": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s24_plus-review-2664p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s24": [
@@ -3126,6 +3258,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_12r-review-2665p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic6-pro": [
@@ -3232,6 +3370,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_12-review-2659p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a15-5g": [
@@ -3254,6 +3398,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "video": "faible"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/fr/smartphones/Samsung/Galaxy-A15-5G",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-8a": [
@@ -3334,6 +3484,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_edge_50_fusion-review-2709p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f6-pro": [
@@ -3427,6 +3583,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oppo_reno12_pro-review-2716p6.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "google-pixel-9-pro-xl": [
@@ -3525,6 +3687,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_gt_6-review-2712p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic-v3": [
@@ -3541,6 +3709,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_magic_v3-review-2742p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-edge-50-neo": [
@@ -3557,6 +3731,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "Clubic",
+        "url": "https://www.clubic.com/test-produit-536882-test-motorola-edge-50-neo-une-reussite-presque-totale-sous-la-barre-des-500-euros.html",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-14t-pro": [
@@ -3614,6 +3794,12 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-S24-FE-review-Fans-have-redefined-the-Galaxy-smartphone.915112.0.html",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s24_fe-review-2755p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-mix-flip": [
@@ -3668,6 +3854,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_nord_4-review-2724p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "asus-rog-phone-9-pro": [
@@ -3684,6 +3876,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-find-x8-pro": [
@@ -3735,6 +3933,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_gt_7_pro-review-2763p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-14t": [
@@ -3764,6 +3968,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_14t-review-2748p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oneplus-13": [
@@ -3780,6 +3990,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_13-review-2777p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic7-lite": [
@@ -3818,6 +4034,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_13r-review-2778p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic7-pro": [
@@ -3834,6 +4056,18 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/honor-magic7-pro-camera-test-retested/",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_magic7_pro-review-2786p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "poco-x7-pro": [
@@ -3850,6 +4084,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_x7_pro-review-2785p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-14-pro-5g": [
@@ -3872,6 +4112,12 @@
         "url": "https://www.phonearena.com/reviews/xiaomi-redmi-note-14-pro-5g-review_id7008",
         "video": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_14_pro_5g-review-2784p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-14-5g": [
@@ -3888,6 +4134,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_14_5g-review-2797p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "nothing-phone-3a": [
@@ -3904,6 +4156,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/nothing_phone_3a-review-2811p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-15-ultra": [
@@ -3927,6 +4185,12 @@
         "photo": "tres_bon",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_15_ultra-review-2802p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-15": [
@@ -3950,6 +4214,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_15-review-2803p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-edge-60-fusion": [
@@ -3966,6 +4236,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_edge_60_fusion-review-2820p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "realme-14-pro-plus-5g": [
@@ -3982,6 +4258,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_14_pro_plus-review-2791p6.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f7-ultra": [
@@ -3998,6 +4280,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f7_ultra-review-2810p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "honor-400-lite": [
@@ -4092,6 +4380,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_gt_7-review-2833.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "sony-xperia-1-vii": [
@@ -4114,6 +4408,12 @@
         "url": "https://www.phonearena.com/reviews/sony-xperia-1-vii-review_id7361",
         "video": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/sony_xperia_1_vii-review-2828p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oneplus-nord-5": [
@@ -4130,6 +4430,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_nord_5-review-2849p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "nothing-phone-3": [
@@ -4146,6 +4452,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/nothing_phone_3-review-2853p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-z-flip7-fe": [
@@ -4161,6 +4473,12 @@
         "url": "https://m.alza.de/samsung-galaxy-z-flip7-fe-test",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_z_flip7_fe-review-2861p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic-v5": [
@@ -4306,6 +4624,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_edge_70-review-2899p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oneplus-15": [
@@ -4354,6 +4678,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_gt_8_pro-review-2903p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f8-ultra": [
@@ -4386,6 +4716,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_15_pro_5g-review-2915p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic8-lite": [
@@ -4402,6 +4738,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_magic8_lite-review-2908p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-15-5g": [
@@ -4418,6 +4760,18 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "Clubic",
+        "url": "https://www.clubic.com/test-produit-594874-test-du-xiaomi-redmi-note-15-5g-un-pro-qui-masque-bien-son-jeu.html",
+        "video": "correct",
+        "checked": "2026-12-17"
+      },
+      {
+        "source": "01net",
+        "url": "https://www.01net.com/tests/test-xiaomi-redmi-note-15-5g-avis-smartphones.html",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-find-x9-pro": [
@@ -4441,6 +4795,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oppo_find_x9_pro-review-2894p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "honor-magic8-pro": [
@@ -4485,6 +4845,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_15r-review-2923p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-15t": [
@@ -4501,6 +4867,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_15t-review-2889p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-signature": [
@@ -4524,6 +4896,12 @@
         "photo": "tres_bon",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_signature-review-2932p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "nothing-phone-4a": [
@@ -4563,6 +4941,12 @@
         "photo": "tres_bon",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_17_ultra_global-review-2933p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "xiaomi-17": [
@@ -4579,6 +4963,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_17-review-2934p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "nothing-phone-4a-pro": [
@@ -4618,6 +5008,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_600-review-2964p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-find-x9-ultra": [
@@ -4662,6 +5058,12 @@
         "photo": "correct",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_600_pro-review-2960p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-edge-70-fusion": [
@@ -4694,6 +5096,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_razr_70-review-2971p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-razr-fold": [
@@ -4749,6 +5157,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/sony_xperia_1_viii-review-2963p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-moto-g67": [
@@ -4937,6 +5351,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_13-review-2531p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a54-5g": [
@@ -5044,6 +5464,12 @@
         "photo": "correct",
         "autonomie": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro_plus-review-2547p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-12-pro-5g": [
@@ -5073,6 +5499,12 @@
         "photo": "correct",
         "autonomie": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_pro-review-2548p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-12-5g": [
@@ -5095,6 +5527,12 @@
         "photo": "faible",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/xiaomi_redmi_note_12_5g-review-2557p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "honor-90-lite": [
@@ -5124,6 +5562,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "DXOMARK · Caméra",
+        "url": "https://www.dxomark.com/google-pixel-fold-camera-test-results/",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-12-5g": [
@@ -5270,6 +5714,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/fr/smartphones/Xiaomi/Redmi-Note-13-Pro-5G",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-13-5g": [
@@ -5284,6 +5734,12 @@
         "url": "https://www.phonearena.com/reviews/xiaomi-redmi-note-13-5g-review_id6083",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/fr/smartphones/Xiaomi/Redmi-Note-13-5G",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno12": [
@@ -5371,6 +5827,12 @@
         "photo": "tres_bon",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x300_pro-review-2896p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-x300-ultra": [
@@ -5387,6 +5849,12 @@
         "photo": "tres_bon",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x300_ultra-review-2957p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-signature-27": [
@@ -5419,6 +5887,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "TechRadar",
+        "url": "https://www.techradar.com/phones/poco-phones/xiaomi-poco-f7-review",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oneplus-nord-ce5": [
@@ -5435,6 +5909,12 @@
         "url": "https://www.techradar.com/phones/oneplus-phones/never-get-blindsided-by-an-empty-battery-i-was-pleased-with-the-oneplus-nord-ce5s-performance-and-camera-but-its-battery-life-can-outlast-many-flagships-on-the-market",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oneplus_nord_ce5-review-2855p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s25-plus": [
@@ -5452,6 +5932,12 @@
         "checked": "2026-12-13",
         "video": "correct",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s25_plus-review-2795p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f6": [
@@ -5468,6 +5954,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f6-review-2706p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-find-x10": [
@@ -5531,6 +6023,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_x7-review-2783p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f7-pro": [
@@ -5547,6 +6045,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f7_pro-review-2813p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oneplus-nord-ce3-lite-5g": [
@@ -5584,6 +6088,12 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-S21-FE-5G-review-The-fan-edition-smartphone-goes-into-the-next-round.598090.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s21_fe_5g-review-2365.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-z-flip3-5g": [
@@ -5626,6 +6136,12 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-S21-smartphone-review-The-Galaxy-S21-in-large.524542.0.html",
         "photo": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s21_plus_5g-review-2224p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-s21-5g": [
@@ -5668,6 +6184,18 @@
         "url": "https://www.notebookcheck.net/Samsung-Galaxy-S21-Ultra-Smartphone-Review-Improved-in-many-ways-but-not-all.517524.0.html",
         "photo": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/samsung-galaxy-s21-ultra-5g-exynos-camera-review-dual-tele-with-room-for-improvement/",
+        "video": "correct",
+        "checked": "2026-12-17"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/samsung_galaxy_s21_ultra-review-2219p7.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-f8-pro": [
@@ -5684,6 +6212,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f8_pro-review-2907p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-moto-g86-5g": [
@@ -5805,6 +6339,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/nothing_phone_3a_pro-review-2809p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno13-pro": [
@@ -5837,6 +6377,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/asus_zenfone_12_ultra-review-2796p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "samsung-galaxy-a35-5g": [
@@ -5915,6 +6461,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_v23-review-2368p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno16": [
@@ -5940,6 +6492,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "Trusted Reviews",
+        "url": "https://www.trustedreviews.com/reviews/oppo-reno-16-pro",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-x8-pro-max": [
@@ -5956,6 +6514,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_x8_pro_max-review-2944p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "realme-16-pro-plus-5g": [
@@ -5972,6 +6536,12 @@
         "photo": "correct",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_16_pro_plus-review-2919p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-note-15-pro-plus-5g": [
@@ -5988,6 +6558,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "Presse-citron",
+        "url": "https://www.presse-citron.net/test-xiaomi-redmi-note-15-pro-plus-5g/",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno14": [
@@ -6048,6 +6624,12 @@
         "url": "https://gizmodo.com/asus-rog-phone-9-review-2000526406",
         "autonomie": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/asus_rog_phone_9_pro-review-2765p7.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "honor-200-lite": [
@@ -6065,6 +6647,12 @@
         "checked": "2026-12-13",
         "video": "correct",
         "autonomie": "correct"
+      },
+      {
+        "source": "DXOMARK",
+        "url": "https://www.dxomark.com/fr/smartphones/Honor/200-Lite",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "honor-200-smart": [
@@ -6166,6 +6754,12 @@
         "url": "https://www.techadvisor.com/article/2504324/motorola-moto-g35-5g-review.html",
         "autonomie": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "Trusted Reviews",
+        "url": "https://www.trustedreviews.com/reviews/motorola-moto-g35-5g",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-moto-g56-5g": [
@@ -6255,6 +6849,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "Trusted Reviews",
+        "url": "https://www.trustedreviews.com/reviews/motorola-moto-g86-power",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-moto-g87": [
@@ -6286,6 +6886,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_edge_50-review-2764p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-edge-60": [
@@ -6307,6 +6913,12 @@
         "url": "https://www.phonearena.com/reviews/motorola-edge-60-review_id7280",
         "video": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_edge_60-review-2831p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-razr-60": [
@@ -6322,6 +6934,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_razr_2025_razr_60-review-2842.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "motorola-edge-60-neo": [
@@ -6398,6 +7016,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/motorola_razr_70_ultra-review-2972p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "nothing-phone-4b": [
@@ -6550,6 +7174,12 @@
         "url": "https://www.91mobiles.com/hub/oppo-reno-10-5g-review/",
         "photo": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oppo_reno10-review-2600p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno12-f-5g": [
@@ -6595,6 +7225,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oppo_reno13-review-2807p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno13-f": [
@@ -6625,6 +7261,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "Trusted Reviews",
+        "url": "https://www.trustedreviews.com/reviews/oppo-reno-13-fs-5g",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno14-f": [
@@ -6669,6 +7311,12 @@
         "url": "https://www.hwupgrade.it/news/telefonia/provati-reno15-e-reno15-fs-analisi-completa-della-nuova-fascia-media-di-oppo_149804.html",
         "checked": "2026-12-13",
         "photo": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/oppo_reno15-review-2924p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno15-f": [
@@ -6700,6 +7348,12 @@
         "url": "https://www.91mobiles.com/reviews/oppo-reno-15-pro-review/",
         "photo": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "Phonandroid",
+        "url": "https://www.phonandroid.com/test-oppo-reno15-pro.html",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "oppo-reno16-f": [
@@ -6739,6 +7393,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_f5-review-2568p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-m8": [
@@ -6755,6 +7415,12 @@
         "photo": "faible",
         "checked": "2026-12-13",
         "autonomie": "correct"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_m8_5g-review-2928p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-m8-pro": [
@@ -6769,6 +7435,12 @@
         "url": "https://www.techadvisor.com/article/3066025/xiaomi-poco-m8-pro-review.html",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_m8_pro-review-2918p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "poco-x5-5g": [
@@ -6785,6 +7457,12 @@
         "checked": "2026-12-13",
         "photo": "correct",
         "autonomie": "faible"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/poco_x5-review-2522p5.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "poco-x8s": [
@@ -6952,6 +7630,12 @@
         "photo": "correct",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/realme_gt_6t-review-2730p5.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "redmi-13c-5g": [
@@ -7034,6 +7718,12 @@
         "url": "https://petapixel.com/2026/03/25/vivo-v70-review-better-os-better-build-and-baby-steps/",
         "photo": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_v70-review-2936p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-v70-fe": [
@@ -7048,6 +7738,12 @@
         "url": "https://www.91mobiles.com/reviews/vivo-v70-fe-review/",
         "photo": "faible",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_v70_fe-review-2954p6.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-v70-lite-5g": [
@@ -7076,6 +7772,12 @@
         "url": "https://www.phonearena.com/reviews/vivo-x200-pro-review_id6899",
         "video": "correct",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x200_pro-review-2759p5.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-x300-fe": [
@@ -7091,6 +7793,12 @@
         "photo": "tres_bon",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x300_fe-review-2959p6.php",
+        "video": "correct",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-x500-pro": [
@@ -7106,6 +7814,12 @@
         "photo": "tres_bon",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x500_pro-review-3012p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-x500-pro-max": [
@@ -7121,6 +7835,12 @@
         "url": "https://www.notebookcheck.net/A-top-tier-smartphone-with-a-best-in-class-Zeiss-camera-incredible-battery-life-Vivo-X500-Pro-Max-reviewed.1469094.0.html",
         "photo": "tres_bon",
         "checked": "2026-12-13"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/vivo_x500_pro_max-review-3009p6.php",
+        "video": "tres_bon",
+        "checked": "2026-12-17"
       }
     ],
     "vivo-x80": [
@@ -7145,6 +7865,12 @@
         "photo": "tres_bon",
         "checked": "2026-12-13",
         "autonomie": "tres_bon"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/honor_magic_v2_rsr_porsche_design-review-2694p6.php",
+        "video": "faible",
+        "checked": "2026-12-17"
       }
     ]
   },
