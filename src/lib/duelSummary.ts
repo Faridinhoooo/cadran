@@ -1,3 +1,4 @@
+import { positioning, transition, advantage } from "./duelContext";
 import { elide } from "./elide";
 export { elide };
 import { CONDITION_LABELS, video4k60 } from "./engine";
@@ -6,6 +7,7 @@ import { reviewSign, verdictLabel, type Aspect, type PressReviews } from "./revi
 
 export type DuelPhone = {
   evidence?: ReturnType<typeof import("./duelEvidence").evidence>;
+  release?: string | null;
   id: string;
   name: string;
   specs: Record<string, unknown>;
@@ -29,15 +31,17 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   const specs = (key: string) => [num(a.specs[key]), num(b.specs[key])] as const;
   const facts = (key: string, left: number | null, right: number | null) =>
     pair(left === null ? null : specText(key, left), right === null ? null : specText(key, right));
+  const posA=positioning(a.id,a.release),posB=positioning(b.id,b.release);
+  const different=posA.tier!==undefined && posB.tier!==undefined && posA.tier!==posB.tier;
   const press = (aspect: Aspect) => {
     const [left, right] = [a.reviews[aspect], b.reviews[aspect]];
     const describe = (review: typeof left) => review && `${verdictLabel(review.verdict).toLowerCase()} d’après ${review.count} tests`;
-    const side = left && right && left.verdict !== "partage" && right.verdict !== "partage"
+    const side = !different && left && right && left.verdict !== "partage" && right.verdict !== "partage"
       ? ahead(reviewSign(left.verdict), reviewSign(right.verdict)) : null;
     return { side, body: `Avis des tests pour ${pair(describe(left) ?? null, describe(right) ?? null)}` };
   };
   const [za, zb] = specs("optical_zoom");
-  const hasLens=(p:DuelPhone)=>/téléobjectif|périscop/i.test(String(p.specs.cameras));
+  const hasLens=(p:DuelPhone)=>p.id==="samsung-galaxy-s25-ultra" || /téléobjectif|périscop/i.test(String(p.specs.cameras));
   const zoomSide = (za && za>1 && !hasLens(a)) || (zb && zb>1 && !hasLens(b)) ? null : ahead(za, zb,0.2);
   const photo = press("photo");
   const video = press("video");
@@ -269,7 +273,12 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       rows[1].body=mode+(rows[1].body.includes(" — ")? "\n"+rows[1].body.split("\n").filter(x=>x.includes(" — ")).join("\n"):"");
     }
   }
-  const benchmarkA=a.evidence?.cpu,benchmarkB=b.evidence?.cpu;
+  const benchmarkA=a.evidence?.benchmarks,benchmarkB=b.evidence?.benchmarks;
+  if(benchmarkA && benchmarkB){
+    const side=ahead(benchmarkA.mainPhoto,benchmarkB.mainPhoto,4);
+    rows[0]={key:"photo",title:"Photo avec l’objectif principal",side,benefit:"les photos avec l’objectif principal",
+      body:side?"À 1×, le "+better(side)+" obtient le meilleur résultat chez PhoneArena. C’est l’objectif que tu utilises quand tu ouvres l’appareil photo.":"À 1×, les résultats sont proches chez PhoneArena."};
+  }
   const [pa,pb]=benchmarkA && benchmarkB?[benchmarkA.multi,benchmarkB.multi]:[ca,cb];
   if(pa && pb && Math.abs(pa-pb)>=(benchmarkA && benchmarkB?Math.min(pa,pb)*.25:15)){
     const side=pa>pb?"a":"b";
@@ -282,6 +291,10 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       strengths[side].push({key:power.key,phrase});
     } else add("power","Performances",side,"les applications exigeantes",phrase,"Le "+better(side)+" "+phrase+".");
   }
+  if(ra && ra===rb && ra>=90 && rows.some(r=>r.key==="power" && r.side)){
+    const power=rows.find(r=>r.key==="power")!;
+    power.body+=" Les deux écrans montent à "+ra+" Hz. Cette fréquence ne dit pas à quelle vitesse les applications se lancent.";
+  }
   const wifi=(p:DuelPhone)=>Number(/^Wi[-‑ ]?Fi ([4567])(?:E)?$/i.exec(str(p.specs.wifi)??"")?.[1]);
   const fa=wifi(a),fb=wifi(b);
   if(fa && fb && fa!==fb){
@@ -291,8 +304,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
   }
   const os=(p:DuelPhone)=>/^iOS/i.test(String(p.specs.os_initial))?"iOS":/^Android/i.test(String(p.specs.os_initial))?"Android":null;
   if(os(a) && os(b) && os(a)!==os(b)) rows.push({key:"os",title:"Système",side:null,benefit:"le système",body:a.name+" — "+os(a)+"\n"+b.name+" — "+os(b)+"\nSi tu changes de système, vérifie que tes applications et ta montre sont compatibles."});
-  const hasWide=(p:DuelPhone)=>/ultra[ -]?grand[ -]?angle/i.test(str(p.specs.cameras)??"");
-  const singleLens=(p:DuelPhone)=>/^\d+ (Mpx|MP) principal$/i.test(str(p.specs.cameras)??"");
+  const hasWide=(p:DuelPhone)=>p.evidence?.benchmarks?.wide ?? /ultra[ -]?grand[ -]?angle/i.test(str(p.specs.cameras)??"");
+  const singleLens=(p:DuelPhone)=>p.evidence?.benchmarks ? !p.evidence.benchmarks.wide : /^\d+ (Mpx|MP) principal$/i.test(str(p.specs.cameras)??"");
   if((hasWide(a) && singleLens(b)) || (hasWide(b) && singleLens(a))){
     const side=hasWide(a)?"a":"b";
     const note="Le "+better(side)+" a un ultra grand-angle. Tu peux faire entrer tout le groupe dans la photo sans reculer.";
@@ -302,14 +315,15 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     strengths[side].push({key:"lenses",phrase:"permet de cadrer plus large grâce à son ultra grand-angle"});
   }
   const focusKey = ({ format: "une_main", suivi: "longevite" } as Record<string, string>)[priority] ?? priority;
-  const order=["photo","video","power","contraste","defilement","zoom","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","une_main","longevite","jeux","wifi","os","prix"];
+  const order=["photo","video","power","contraste","defilement","zoom","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","longevite","jeux","wifi","os","prix","une_main"];
   rows.sort((x,y)=>order.indexOf(x.key)-order.indexOf(y.key));
   const focus = focusKey==="ecran" ? rows.find(r=>["contraste","defilement","ecran"].includes(r.key)) : rows.find(row => row.key === focusKey);
   const visible = rows.filter(r=>r!==focus);
   const ordered = focus ? [focus, ...visible.sort((x,y)=>focusKey==="autonomie"?Number(y.key.startsWith("battery_"))-Number(x.key.startsWith("battery_")):0)] : rows;
-  const primary = focus?.key==="video" && !focus.side ? rows.find(r=>r.key==="transition") ?? focus : focus ?? ordered.find(row => row.side);
-  const gain = ordered.find(row => row.side === "b" && row.key !== "prix");
-  const loss = ordered.find(row => row.side === "a" && row.key !== "prix");
+  const relevant=ordered.filter(row=>row.key!=="une_main" || focusKey==="une_main");
+  const primary = focus?.key==="video" && !focus.side ? rows.find(r=>r.key==="transition") ?? focus : focus ?? relevant.find(row => row.side);
+  const gain = relevant.find(row => row.side === "b" && row.key !== "prix");
+  const loss = relevant.find(row => row.side === "a" && row.key !== "prix");
   let advice: string;
   if (change) {
     if(focus?.key==="autonomie" && !focus.side && baTest && bbTest){
@@ -341,12 +355,12 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
           : "Les écarts documentés donnent peu de raisons de changer.");
     }
   } else if (primary?.side) {
-    const other = ordered.find(row => row.side && row.side !== primary.side);
+    const other = relevant.find(row => row.side && row.side !== primary.side);
     advice = `Choisis ${primary.side === "a" ? a.name : b.name} si tu privilégies ${primary.benefit}.`
       + (other ? ` Pour ${other.benefit}, ${other.side === "a" ? a.name : b.name} a l’avantage.` : "");
   } else {
-    advice = focus ? `Les données disponibles départagent mal les deux modèles sur ce qui compte pour toi. Regarde aussi les différences de prise en main et les offres comparables.`
-      : "Les données disponibles départagent mal les deux modèles. Le choix dépend surtout de ta prise en main et des offres comparables.";
+    advice = focus ? `Les données disponibles départagent mal les deux modèles sur ce qui compte pour toi. Compare aussi leur autonomie et la durée des mises à jour.`
+      : "Les données disponibles départagent mal les deux modèles. Regarde aussi leur autonomie et la durée des mises à jour.";
   }
 
   if(priority==="general" || priority==="video" && focus?.benefit==="la fluidité en 4K"){
@@ -357,7 +371,6 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
         photo:"prend de meilleures photos dans les tests",
         longevite:"devrait recevoir des mises à jour de sécurité plus longtemps",
         autonomie:"tient plus longtemps selon les mesures européennes",
-        une_main:widthSide===side?"est moins large et plus facile à tenir d’une main":"est plus léger",
         zoom:"permet de photographier de plus loin grâce au zoom optique",
         video:"obtient de meilleurs résultats vidéo dans les tests",
         power:"a plus de puissance pour les applications exigeantes"
@@ -366,7 +379,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
         && (row.key!=="autonomie" || measured) && (row.key!=="photo" || photo.side===side || labA && labB))
           features.push({key:row.key,phrase:byKey[row.key]});
     }
-    const rank=["video","power","contraste","photo","autonomie","defilement","lenses","longevite","zoom","une_main","wifi"];
+    const rank=["video","power","contraste","photo","autonomie","defilement","lenses","longevite","zoom","wifi"];
     const describe=(side:"a"|"b",max:number)=>{
       const list=strengths[side].sort((x,y)=>rank.indexOf(x.key)-rank.indexOf(y.key)).slice(0,max);
       if(!list.length) return "";
@@ -379,9 +392,48 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       advice=[describe(first,2),describe(second,2)].filter(Boolean).join(" ");
     }
   }
+  if(priority==="general" && different){
+    const high=posA.tier!>posB.tier!?"a":"b";
+    const low=high==="a"?"b":"a";
+    const upper=better(high),lower=better(low);
+    const wins=(key:string,side:Side)=>rows.some(r=>r.key===key && r.side===side);
+    const subjects:string[]=[];
+    const reach=high==="a"?za:zb;
+    if(wins("photo",high)) subjects.push(benchmarkA && benchmarkB?"la photo avec l’objectif principal":"la photo");
+    if(wins("video",high)) subjects.push(rows.find(r=>r.key==="video")?.title==="Fluidité en 4K"?"la fluidité des vidéos en 4K":"la vidéo");
+    if(wins("zoom",high) && reach) subjects.push("le zoom optique "+reach.toLocaleString("fr-FR")+"×");
+    const intro=transition(posA,posB,change);
+    if(subjects.length && wins("power",high)){
+      const benefits=subjects.length===1?subjects[0]:subjects.slice(0,-1).join(", ")+" et "+subjects.at(-1);
+      const chip=str((high==="a"?a:b).specs.chip)?.replace(/ \(.*$/,"");
+      const processor=chip?"Avec sa puce "+chip+", il":"Il";
+      const speed=processor+" est aussi plus rapide pour les jeux et le montage vidéo.";
+      const keep:string[]=[];
+      if(wins("defilement",low)) keep.push("un écran "+(low==="a"?ra:rb)+" Hz");
+      if(wins("lenses",low) && strengths[low].some(f=>f.key==="lenses")) keep.push("un ultra grand-angle pour les photos de groupe");
+      if(!keep.length && wins("autonomie",low) && measured) keep.push("une meilleure autonomie selon les mesures européennes");
+      const subject=(change && low==="a"?"Ton ":"Le ")+lower;
+      const tail=keep.length?subject+" garde "+keep.join(" et ")+"."
+        :ra && ra===rb && ra>=90?"Les deux écrans montent à "+ra+" Hz. Pour faire défiler tes messages, le changement sera moins visible.":"";
+      advice=[intro,(change && high==="a"?"Ton ":"Le ")+upper+" prend l’avantage pour "+benefits+".",speed,tail].filter(Boolean).join(" ");
+    } else if(change && intro) advice=intro+" "+advice;
+  }
+  function labelFor(key:string,side:Side){
+    const win=!!side;
+    if(key==="photo" && benchmarkA && benchmarkB) return advantage(win,Math.abs(benchmarkA.mainPhoto-benchmarkB.mainPhoto),4,10,20);
+    if((key==="photo" || key==="video") && labA && labB){
+      const i=key==="photo"?0:1;
+      return advantage(win,Math.abs(labA[i]-labB[i]),4,10,25);
+    }
+    if(key==="zoom" && za && zb) return advantage(win,Math.abs(za-zb),0,2,4);
+    if((key==="power" || key==="fluidite") && pa && pb)
+      return benchmarkA && benchmarkB?advantage(win,Math.max(pa,pb)/Math.min(pa,pb),1.1,1.5,2):advantage(win,Math.abs(pa-pb),5,15,30);
+    if(key==="defilement" && ra && rb) return advantage(win,Math.abs(ra-rb),0,60);
+    return advantage(win);
+  }
   if(focusKey==="colors") advice=colorEvidence.length===2?"Si tu changes souvent de cadrage, regarde surtout si les visages gardent la même teinte. Ces essais séparés ne suffisent pas à classer les deux téléphones.":"Les essais sont trop incomplets pour choisir sur les couleurs seules." ;
   return {
-    rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ strong: (key==="zoom" && !!side && Math.min(za!,zb!)===1 && Math.max(za!,zb!)>=3) || key==="photo" && !!side && (labA && labB ? Math.abs(labA[0]-labB[0])>=10 : side===photo.side && side===zoomSide && Math.abs((za??0)-(zb??0))>=2), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
+    rows: ordered.filter(row=>row===focus || row.key==="colors" || row.key==="lenses" || (row.key==="zoom" && za!==1) || row.side || row.key.startsWith("battery_") || row.body.includes(" — ") || (row.key==="autonomie" && baTest && bbTest) || (labA && labB && ["photo","video"].includes(row.key)) || (row.key==="video" && (va || vb)) || (row.key==="autonomie" && (ba || bb || measured)) || (row.key==="photo" && photo.side) || (row.key==="une_main" && wa && wb)).map(({ title, side, body, key }) => ({ label: labelFor(key,side), title, win: side === "a" ? a.name : side === "b" ? b.name : "", body: elide(body) })),
     advice: elide(advice.trim()),
   };
 }

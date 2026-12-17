@@ -13,7 +13,8 @@ import { NR, euros, releaseLabel, storageLabel } from "@/lib/format";
 import { securityDeadline, securityHeadline, upgradesDeadline } from "@/lib/support";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
-import { catalogValues } from "@/lib/scales";
+import { BatteryUsage } from "./BatteryUsage";
+import { radarValues } from "@/lib/radar";
 import { Radar, type RadarAxis } from "@/components/Radar";
 import { DiffTable, type DiffRow } from "@/components/DiffTable";
 
@@ -28,18 +29,12 @@ const toNum = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v 
 /** Axes du radar : caractéristique, sens (plus haut = mieux ?), libellé, mise en forme. */
 const AXES: { key: string; up: boolean; label: string; fmt: (v: number) => string; best: string }[] = [
   { key: "chip_score", up: true, label: "Puissance", fmt: (v) => `indice ${v}/100`, best: "Processeur le plus puissant" },
-  { key: "battery_mah", up: true, label: "Batterie", fmt: (v) => `${v.toLocaleString("fr-FR")} mAh`, best: "Plus grande batterie" },
+  { key: "battery_mah", up: true, label: "Capacité", fmt: (v) => `${v.toLocaleString("fr-FR")} mAh`, best: "Plus grande batterie" },
   { key: "charge_w", up: true, label: "Charge", fmt: (v) => `${v} W`, best: "Puissance de charge maximale la plus élevée" },
   { key: "refresh_hz", up: true, label: "Fluidité écran", fmt: (v) => `${v} Hz`, best: "Écran le plus fluide" },
   { key: "ram_gb", up: true, label: "Mémoire", fmt: (v) => `${v} Go de RAM`, best: "Plus de mémoire vive" },
   { key: "weight_g", up: false, label: "Légèreté", fmt: (v) => `${v} g`, best: "Le plus léger" },
 ];
-/** Rang dans le catalogue, 0–100 (égalités comptées pour moitié). */
-function rank(v: number, all: number[], up: boolean): number {
-  if (!all.length) return 50;
-  const below = all.filter((x) => (up ? x < v : x > v)).length, eq = all.filter((x) => x === v).length;
-  return Math.round(((below + eq / 2) / all.length) * 100);
-}
 
 /** Tableau comparatif (page /comparer et pages de duel /duel/a-vs-b). */
 export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<string, string | string[] | undefined>; heading?: string; intro?: ReactNode }) {
@@ -117,7 +112,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   // Valeurs numériques connues de chaque modèle, pour le radar, les points forts et les meilleures valeurs du tableau.
   const valueOf = (i: (typeof items)[number], key: string) => key === "ram_gb" ? toNum(i.sel?.ram_gb) ?? toNum(i.specs.ram_gb) : toNum(i.specs[key]);
   const known = AXES.map((a) => ({ a, vals: items.map((i) => valueOf(i, a.key)) })).filter((x) => x.vals.every((v) => v !== null)) as { a: (typeof AXES)[number]; vals: number[] }[];
-  const radar: RadarAxis[] = known.map(({ a, vals }) => ({ label: a.label, values: vals.map((v) => rank(v, catalogValues(a.key), a.up)), details: vals.map(a.fmt) }));
+  const radar: RadarAxis[] = known.map(({ a, vals }) => ({ label: a.label, values: radarValues(vals,a.up), details: vals.map(a.fmt) }));
   const winners = (vals: (number | null)[], up: boolean) => {
     const ok = vals.filter((v): v is number => v !== null);
     if (ok.length < 2 || new Set(ok).size === 1) return vals.map(() => false);
@@ -128,10 +123,10 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     const out: string[] = [];
     const prices = items.map((i) => (i.ref ? priceStatus(i.ref).amount : null));
     if (winners(prices, false)[k] && items[k].ref) out.push(`Le moins cher : ${priceText(items[k].ref!)}`);
-    for (const { a, vals } of known) if (winners(vals, a.up)[k]) out.push(`${a.best} : ${a.fmt(vals[k])}`);
+    for (const { a, vals } of known) if (a.key!=="battery_mah" && winners(vals, a.up)[k]) out.push(`${a.best} : ${a.fmt(vals[k])}`);
     return out;
   });
-  const directed: Record<string, boolean> = Object.fromEntries(AXES.filter((a) => a.key !== "chip_score").map((a) => [a.key, a.up]));
+  const directed: Record<string, boolean> = Object.fromEntries(AXES.filter((a) => a.key !== "chip_score" && a.key !== "battery_mah").map((a) => [a.key, a.up]));
   for (const r of specRows) {
     const ax = r.key;
     if (ax && ax in directed) r.win = winners(items.map((i) => valueOf(i, ax)), directed[ax]);
@@ -158,7 +153,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
       <a href="#caracteristiques" className="inline-block underline mt-3">Aller aux caractéristiques ↓</a>
       <Duel priority={answers?.priorities[0] ?? "general"} current={typeof sp.current==="string" ? sp.current : ""}
         phones={items.map(i=>({
-          id:i.m.id, name:i.m.name, evidence:evidence(i.m.id,i.specs.battery_mah), visual:cardVisual(i.thumb,i.m.form_factor,i.m.brand_id,i.m.id),
+          id:i.m.id, name:i.m.name, release:i.m.release_date, evidence:evidence(i.m.id,i.specs.battery_mah), visual:cardVisual(i.thumb,i.m.form_factor,i.m.brand_id,i.m.id),
           specs:{...i.specs, autonomy_h:i.measured.autonomy_h}, reviews:pressReviewsFor(i.m.id),
           months:securityDeadline(i.support,today).monthsLeft, storage:i.sel?.storage_gb ?? null,
           price:i.ref ? offerTotal(i.ref) : null, condition:i.ref?.condition ?? null,
@@ -228,8 +223,10 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           <div>
             <h2 className="display text-2xl sm:text-3xl">En un coup d&apos;œil</h2>
             <p className="text-sm text-muted mt-2 max-w-md">
-              Chaque axe situe le modèle parmi les smartphones du catalogue PickJust : au centre les plus faibles, au bord les meilleurs.
-              Seules les caractéristiques connues pour tous les modèles comparés sont tracées.
+              Chaque axe part de zéro. La plus grande valeur du comparatif est au bord et sa moitié à mi-chemin. Pour la légèreté, on utilise l’inverse du poids.
+            </p>
+            <p className="text-sm mt-2">
+              Les mAh indiquent la capacité de la batterie. Une capacité deux fois plus grande ne garantit pas deux fois plus d’autonomie. L’écran, la puce et tes usages comptent aussi.
             </p>
             <dl className="mt-4 grid gap-2 text-sm">
               {radar.map((a) => (
@@ -243,6 +240,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
             </dl>
           </div>
           <Radar axes={radar} names={names} colors={COMPARE_COLORS} />
+          <BatteryUsage phones={items.map(i=>({id:i.m.id,name:i.m.name,data:evidence(i.m.id,i.specs.battery_mah)}))}/>
         </section>
       )}
 

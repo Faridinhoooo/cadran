@@ -1,5 +1,6 @@
 "use client";
 import { VideoDetails } from "./VideoDetails";
+import { positioning } from "@/lib/duelContext";
 import { useState } from "react";
 import { summary, type DuelPhone } from "@/lib/duelSummary";
 import type { Visual } from "@/lib/visual";
@@ -22,7 +23,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
   const sources = [a,b].map(phone=>Array.from(new Map(Object.values(phone.reviews).flatMap(r=>r.sources).map(s=>[s.url,s.source]))));
   const renderRow=(row:typeof result.rows[number])=><div key={row.title} className="border-t border-line py-4">
         <div className="flex flex-wrap gap-x-3 justify-between items-baseline"><h3 className="font-bold">{row.title}</h3>
-          {row.win && <strong className="pj-edge text-sm">{row.strong ? "Net avantage" : "Avantage"} {row.win}</strong>}</div>
+          {row.label && <strong className={row.win?"pj-edge text-sm":"text-muted text-sm"}>{row.label} {row.win}</strong>}</div>
         <p className="mt-1 leading-relaxed whitespace-pre-line">{row.body}</p>
       </div>;
   return <section className="pj-duel mx-auto my-6 max-w-3xl bg-panel rounded-3xl border border-line p-4 sm:p-6">
@@ -36,6 +37,7 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
           <PhoneVisual visual={p.visual} alt={p.name} stage showcase eager className="mx-auto w-2/3 max-w-32 aspect-[100/136] my-2"/>
           {p.name}
         </a>
+        <span className="block text-sm text-muted">{[positioning(p.id,p.release).label,p.release?.slice(0,4)].filter(Boolean).join(" · ")}</span>
         {!change && <button className="text-sm underline min-h-11" onClick={()=>own(p.id)} aria-label={elide("Je possède le "+p.name)}>C’est le mien</button>}
       </div>)}
       {change && <button className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-panel rounded-full border border-line min-h-11 min-w-11 px-2" onClick={()=>own(b.id)} aria-label="Inverser les téléphones">⇄ <span className="hidden sm:inline">Inverser</span></button>}
@@ -56,9 +58,9 @@ export function Duel({ phones, current, priority }: { phones: Phone[]; current:s
     </details>}
     {result.rows.length>4 && <details className="mt-4"><summary className="cursor-pointer font-semibold">Voir les autres différences ({result.rows.length-4})</summary>{result.rows.slice(4).map(renderRow)}</details>}
     <details className="mt-4 text-sm text-muted"><summary className="cursor-pointer">Sources et limites</summary>
-      <p>Les illustrations sont indicatives lorsqu’une photo manque. Les avis groupés résument au moins deux médias. Les observations individuelles sont attribuées à leur testeur. Les mesures européennes et les tests en continu sont présentés séparément.</p>
+      <p>Les gammes sont une estimation de PickJust selon la famille à sa sortie. Un bon avis dans une gamme ne suffit pas à battre un autre téléphone. Les écarts indiqués reposent sur des mesures comparables ou des fonctions précises. Les illustrations sont indicatives lorsqu’une photo manque. Les avis groupés résument au moins deux médias. Les observations individuelles sont attribuées à leur testeur. Les mesures européennes et les tests en continu sont présentés séparément.</p>
       {[a,b].map(p=><div key={p.id} className="mt-3">
-        {p.evidence?.cpu && <a className="underline block" href={p.evidence.cpu.url}>{p.name} · PhoneArena · Geekbench 6 multicœur {p.evidence.cpu.multi} · relevé du 17/12/2026</a>}
+        {p.evidence?.benchmarks && <a className="underline block" href={p.evidence.benchmarks.url}>{p.name} · PhoneArena · Geekbench 6 multicœur {p.evidence.benchmarks.multi} · photo principale {p.evidence.benchmarks.mainPhoto} · relevé du 17/12/2026</a>}
         {p.evidence?.scores && <a className="underline block" href="https://www.phonearena.com/phones/benchmarks/camera">{p.name} · PhoneArena · photo {p.evidence.scores[0]}, vidéo {p.evidence.scores[1]} · ultra grand-angle {p.evidence.scores[2]} · zoom {p.evidence.scores[3]} · vidéo (principal, ultra grand-angle, zoom) {p.evidence.scores.slice(4).join(", ")} · relevé du 16/12/2026</a>}
         {[...new Map([...(p.evidence?.colors??[]),...(p.evidence?.notes??[]),...(p.evidence?.observations??[]),...(p.evidence?.individual??[])].map(n=>[n.url+n.aspect,n])).values()].map(note=><a className="underline block" key={note.url+note.aspect} href={note.url}>{p.name} · {note.aspect==="color"?"couleurs":note.aspect} · {note.source} · {note.date==="2026-12-16"?"consulté le ":""}{note.date}</a>)}
         {p.evidence?.playback && <a className="underline block" href={p.evidence.playback.url}>{p.name} · Notebookcheck · navigation et film téléchargé · {p.evidence.playback.date}</a>}

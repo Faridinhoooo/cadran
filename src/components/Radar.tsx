@@ -1,7 +1,3 @@
-/**
- * Radar comparatif : chaque axe place le modèle parmi les smartphones du catalogue (0 = le plus faible, 100 = le meilleur).
- * Seuls les axes renseignés pour tous les modèles comparés sont tracés : une valeur inconnue n'est jamais ramenée à zéro.
- */
 export interface RadarAxis { label: string; values: number[]; details: string[] }
 
 export function Radar({ axes, names, colors }: { axes: RadarAxis[]; names: string[]; colors: string[] }) {
@@ -15,15 +11,15 @@ export function Radar({ axes, names, colors }: { axes: RadarAxis[]; names: strin
   return (
     <figure className="grid gap-4 justify-items-center">
       <svg viewBox={`0 0 ${S} ${S}`} className="w-full max-w-[460px] h-auto overflow-visible" role="img"
-        aria-label={`Radar : ${axes.map((a) => `${a.label} ${a.values.map((v, k) => `${names[k]} ${Math.round(v)}`).join(", ")}`).join(" ; ")}`}>
+        aria-label={`Radar : ${axes.map((a) => `${a.label} ${a.details.map((v, k) => `${names[k]} ${v}`).join(", ")}`).join(" ; ")}`}>
         {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={ring(f)} fill="none" stroke="var(--line)" strokeWidth="1" />)}
         {axes.map((_, i) => { const [x, y] = pt(i, R); return <line key={i} x1={C} y1={C} x2={x} y2={y} stroke="var(--line)" strokeWidth="1" />; })}
         {names.map((_, k) => {
-          const pts = axes.map((a, i) => pt(i, R * Math.max(0.04, a.values[k] / 100)).join(",")).join(" ");
+          const pts = axes.map((a, i) => pt(i, R * (a.values[k] / 100)).join(",")).join(" ");
           return (
             <g key={k}>
-              <polygon points={pts} fill={colors[k]} fillOpacity="0.14" stroke={colors[k]} strokeWidth="2.5" strokeLinejoin="round" />
-              {axes.map((a, i) => { const [x, y] = pt(i, R * Math.max(0.04, a.values[k] / 100)); return <circle key={i} cx={x} cy={y} r="3.5" fill={colors[k]} />; })}
+              <polygon points={pts} fill={colors[k]} fillOpacity="0.06" stroke={colors[k]} strokeWidth="2.5" strokeLinejoin="round" />
+              {axes.map((a, i) => { const [x, y] = pt(i, R * (a.values[k] / 100)); return <circle key={i} cx={x} cy={y} r={5-k} fill={colors[k]} />; })}
             </g>
           );
         })}

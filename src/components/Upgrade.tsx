@@ -2,17 +2,17 @@
 import {useState} from "react";
 type Phone={name:string;id:string;data:Record<string,number|null>};
 const metrics=[
- ["weight_g","Poids","g","Plus léger","Plus lourd"],
  ["refresh_hz","Fréquence de l’écran","Hz","Fréquence réduite","Fréquence supérieure"],
  ["storage","Stockage","Go","Moins de place","Plus de place"],
  ["screen_in","Diagonale","″","Écran plus petit","Écran plus grand"],
  ["width_mm","Largeur","mm","Plus étroit","Plus large"],
- ["charge_w","Puissance de charge","W","Puissance réduite","Puissance supérieure"]
+ ["charge_w","Puissance de charge","W","Puissance réduite","Puissance supérieure"],
+ ["weight_g","Poids","g","Plus léger","Plus lourd"]
 ];
 const fmt=(n:number)=>n.toLocaleString("fr-FR",{maximumFractionDigits:2});
 export function Upgrade({phones,change}:{phones:Phone[];change:boolean}){
 
- const [focus,choose]=useState("weight_g");
+ const [focus,choose]=useState("");
  const [a,b]=phones;
  const rows=metrics.flatMap(([key,label,unit,less,more])=>{
   const before=a.data[key],after=b.data[key];
@@ -21,7 +21,7 @@ export function Upgrade({phones,change}:{phones:Phone[];change:boolean}){
   return [{key,label,unit,before,after,d,change:d===0?"Identique":d>0?more:less}];
  });
  if(!rows.length)return null;
- const r=rows.find(x=>x.key===focus)??rows[0];
+ const r=rows.find(x=>x.key===focus)??rows.find(x=>x.key!=="weight_g" && x.d!==0)??rows[0];
  return <section className="upgrade" aria-label="Diagnostic de changement">
   <div className="up-top"><h2 className="display">Écarts chiffrés</h2></div>
   <div className="up-pair"><p><small>{change?"Ton téléphone":"Modèle 1"}</small>{a.name}</p><span aria-hidden>→</span><p><small>{change?"Modèle envisagé":"Modèle 2"}</small>{b.name}</p></div>
