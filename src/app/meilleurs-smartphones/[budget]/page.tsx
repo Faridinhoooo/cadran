@@ -37,7 +37,10 @@ export default async function Page({ params }: Params) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: `Meilleurs smartphones à ${budget} €`,
-    itemListElement: shown.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: `${w.title} : ${w.item!.entry.model.name}`, url: `${base}/telephone/${w.item!.entry.model.id}` })),
+    itemListElement: [
+      ...(g.pick ? [{ title: "Notre choix", item: g.pick }] : []),
+      ...shown.map((w) => ({ title: w.title, item: w.item! })),
+    ].map((w, i) => ({ "@type": "ListItem", position: i + 1, name: `${w.title} : ${w.item.entry.model.name}`, url: `${base}/telephone/${w.item.entry.model.id}` })),
   };
 
   return (
@@ -68,7 +71,10 @@ export default async function Page({ params }: Params) {
         <section aria-labelledby="gagnants" className="mt-10">
           <h2 id="gagnants" className="display text-2xl sm:text-3xl">Notre sélection par usage</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-            {g.winners.map((w) => (
+            {[
+              ...(g.pick ? [{ priority: "choix", title: "Notre choix", blurb: `Le meilleur équilibre entre puissance, photo et autonomie parmi les offres de ${euros(g.floor)} à ${euros(budget)}.`, item: g.pick }] : []),
+              ...g.winners,
+            ].map((w) => (
               <li key={w.priority} className="bg-panel rounded-3xl flex flex-col">
                 <div className="px-4 pt-4">
                   <p className="eyebrow">{w.title}</p>

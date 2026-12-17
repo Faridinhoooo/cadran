@@ -25,10 +25,11 @@ describe("Guides « meilleurs à X € »", () => {
     expect(g).toMatchObject({ models: 3, confirmed: 1, toVerify: 2 });
   });
 
-  it("le moins cher gagne en prix ; un gagnant par usage seulement si sa donnée est connue", () => {
+  it("le moins cher de la tranche gagne en prix ; un gagnant par usage seulement si sa donnée est connue", () => {
     const w = Object.fromEntries(g.winners.map((x) => [x.priority, x.item?.entry.model.id ?? null]));
     // « photo » est le seul modèle renseigné : il ne départage personne, donc pas de gagnant par usage.
-    expect(w).toEqual({ prix: "cheap", photo: null, autonomie: null, jeux: null, une_main: null, longevite: null });
+    // Tranche 250–300 € : le modèle à 120 € reste dans les offres, mais n'est pas « le moins cher » du guide.
+    expect(w).toEqual({ prix: "photo", photo: null, autonomie: null, jeux: null, une_main: null, longevite: null });
     expect(g.winners.find((x) => x.priority === "prix")!.item!.why).toContain("sous ce budget");
   });
 
@@ -46,11 +47,24 @@ describe("Guides « meilleurs à X € »", () => {
       configs: [cfg("basic-128", 128, [offer({ id: "bb", price: 200, shipping: null })])],
     });
     const w = Object.fromEntries(budgetGuide(300, [basic, photo], TODAY).winners.map((x) => [x.priority, x.item?.entry.model.id ?? null]));
-    expect(w).toEqual({ prix: "basic", photo: "photo", autonomie: "photo", jeux: "photo", une_main: "photo", longevite: "photo" });
+    expect(w).toEqual({ prix: "photo", photo: "photo", autonomie: "photo", jeux: "photo", une_main: "photo", longevite: "photo" });
   });
 
   it("budgets publiés uniquement", () => {
     expect(isGuideBudget(400)).toBe(true);
     expect(isGuideBudget(401)).toBe(false);
+  });
+});
+
+describe("tranche de prix des guides", () => {
+  it("le guide à 2 500 € ne met pas en avant un modèle à petit prix", () => {
+    const low = model({ id: "low", name: "Low", configs: [cfg("low-0", 128, [offer({ id: "l", price: 129, shipping: 0 })])] });
+    const high = model({ id: "high", name: "High", configs: [cfg("high-0", 256, [offer({ id: "h", price: 1999, shipping: 0 })])] });
+    const g = budgetGuide(2500, [low, high], TODAY);
+    expect(g.floor).toBe(1000);
+    expect(g.pick?.entry.model.id).toBe("high");
+    expect(g.winners.find((x) => x.priority === "prix")!.item!.entry.model.id).toBe("high");
+    // Tranche vide : on garde toutes les offres sous le plafond.
+    expect(budgetGuide(150, [low], TODAY).pick?.entry.model.id).toBe("low");
   });
 });

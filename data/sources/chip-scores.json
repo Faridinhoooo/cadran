@@ -7,9 +7,9 @@
       "g"
     ],
     "Snapdragon 8 Elite Gen 6": [
-      4400,
-      1700,
-      "e"
+      4888,
+      1783,
+      "nr11"
     ],
     "Snapdragon 8 Elite Gen 5": [
       3950,
@@ -17,9 +17,9 @@
       "g9"
     ],
     "Snapdragon 8 Elite Gen 5 V Series": [
-      3600,
-      1350,
-      "e"
+      3531,
+      1108,
+      "nr11"
     ],
     "Snapdragon 8 Gen 5": [
       3200,
@@ -202,9 +202,9 @@
       "g"
     ],
     "Dimensity 9600M": [
-      3200,
-      800,
-      "e"
+      4012,
+      1511,
+      "nr11"
     ],
     "Dimensity 9500": [
       3550,
@@ -242,9 +242,9 @@
       "g"
     ],
     "Dimensity 8550 Super": [
-      2200,
-      640,
-      "e"
+      2429,
+      952,
+      "nr11"
     ],
     "Dimensity 8500-Ultra": [
       2150,
@@ -685,6 +685,11 @@
       608.564,
       42.91,
       "nr11"
+    ],
+    "Dimensity 8500 Extreme": [
+      2367,
+      812,
+      "nr11"
     ]
   },
   "sources_nr11": {
@@ -693,6 +698,11 @@
     "Dimensity 7400": "https://nanoreview.net/en/soc/mediatek-dimensity-7400",
     "Unisoc T760": "https://nanoreview.net/en/soc/unisoc-t760",
     "Unisoc T612": "https://nanoreview.net/en/soc/unisoc-tiger-t612",
-    "Exynos 1610": "https://nanoreview.net/en/soc/samsung-exynos-1610"
+    "Exynos 1610": "https://nanoreview.net/en/soc/samsung-exynos-1610",
+    "Snapdragon 8 Elite Gen 6": "https://nanoreview.net/en/soc/qualcomm-snapdragon-8-elite-gen-6",
+    "Dimensity 9600M": "https://nanoreview.net/en/soc/mediatek-dimensity-9600m",
+    "Snapdragon 8 Elite Gen 5 V Series": "https://nanoreview.net/en/soc/qualcomm-snapdragon-8-elite-gen-5-v-series",
+    "Dimensity 8550 Super": "https://nanoreview.net/en/benchmark-ranking/oppo-reno-16-pro-5g-global",
+    "Dimensity 8500 Extreme": "https://nanoreview.net/en/benchmark-ranking/motorola-edge-70-pro-plus"
   }
 }
