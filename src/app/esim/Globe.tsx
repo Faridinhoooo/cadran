@@ -42,8 +42,8 @@ export default function Globe({code}:{code?:string}){
         const u=x*b+y*a,depth=u*d+z*c;
         if(depth<0.015)return;
         ctx.globalAlpha=glow?1:.32+.52*depth;
-        ctx.fillStyle=glow?"#fff":"#c7eeff";
-        if(glow){ctx.shadowColor="#9bffff";ctx.shadowBlur=14}
+        ctx.fillStyle=glow?"#fff":"#f5f5f7";
+        if(glow){ctx.shadowColor="#2997ff";ctx.shadowBlur=14}
         ctx.beginPath();ctx.arc(203+110*(y*b-x*a),142-110*(z*d-u*c),size,0,Math.PI*2);ctx.fill();
         if(glow)ctx.shadowBlur=0;
       }
@@ -64,20 +64,19 @@ export default function Globe({code}:{code?:string}){
     <div className={s.globe} aria-hidden="true" data-paused={paused}>
       <svg viewBox="0 0 400 270" fill="none">
         <defs><radialGradient id="ocean" cx=".28" cy=".2" r=".83">
-          <stop stopColor="#92e5ff"/><stop offset=".35" stopColor="#517ff0"/>
-          <stop offset=".78" stopColor="#343bad"/><stop offset="1" stopColor="#191c59"/>
+          <stop stopColor="#4a4a50"/><stop offset=".45" stopColor="#232326"/><stop offset="1" stopColor="#0b0b0d"/>
         </radialGradient></defs>
-        <circle cx="203" cy="142" r="111" fill="url(#ocean)" stroke="#bceaff"/>
+        <circle cx="203" cy="142" r="111" fill="url(#ocean)" stroke="#ffffff" strokeOpacity=".22"/>
       </svg>
       <canvas ref={canvas} width="800" height="540"/>
       <svg viewBox="0 0 400 270" fill="none">
-        <ellipse cx="203" cy="142" rx="172" ry="43" stroke="#b9daff" opacity=".55" transform="rotate(-23 203 142)"/>
+        <ellipse cx="203" cy="142" rx="172" ry="43" stroke="currentColor" opacity=".25" transform="rotate(-23 203 142)"/>
         {code&&<g key={code} className={s.route}>
-          <path d="M66 190 Q98 53 203 142" stroke="white" strokeWidth="2" strokeDasharray="4 5"/>
-          <circle cx="203" cy="142" r="12" stroke="white" strokeWidth="2"/>
+          <path d="M66 190 Q98 53 203 142" stroke="#2997ff" strokeWidth="2" strokeDasharray="4 5"/>
+          <circle cx="203" cy="142" r="12" stroke="#2997ff" strokeWidth="2"/>
           <circle cx="203" cy="142" r="5" fill="#fff"/>
         </g>}
-        <g className={s.plane}><path transform="scale(.67)" fill="white" d="M-31 -5L-40 -17H-46L-43 0L-46 17H-40L-31 5H-11L-24 36H-15L7 5H25Q43 0 25 -5H7L-15 -36H-24L-11 -5Z"/></g>
+        <g className={s.plane}><path transform="scale(.67)" fill="#2997ff" d="M-31 -5L-40 -17H-46L-43 0L-46 17H-40L-31 5H-11L-24 36H-15L7 5H25Q43 0 25 -5H7L-15 -36H-24L-11 -5Z"/></g>
       </svg>
     </div>
     <button className={s.pause} onClick={()=>setPaused(!paused)} aria-label={paused?"Relancer l’animation":"Suspendre l’animation"}>{paused?"▶":"Ⅱ"}</button>
