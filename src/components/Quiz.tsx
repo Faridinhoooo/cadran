@@ -298,12 +298,12 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
 
   return (
     <div className="pj-quiz mx-auto max-w-3xl px-4 sm:px-6 py-8">
-      <div className="flex flex-wrap items-center gap-3 justify-between mb-4">
+      <div className="pj-quiz-top flex flex-wrap items-center gap-3 justify-between mb-4">
         <p className="text-sm font-medium text-muted">
           Question {step + 1} sur {STEPS.length} <span className="font-semibold normal-case tracking-normal">· {KIND[current]}</span>
         </p>
-        <label className="flex items-center gap-2 text-sm">
-          <span className="text-muted">Budget maximum</span>
+        <label className="pj-quiz-budget flex items-center gap-2 text-sm">
+          <span className="text-muted">Budget<span className="pj-long"> maximum</span></span>
           <span className="relative">
             <input
               type="text"
@@ -325,7 +325,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
         </label>
       </div>
 
-      <div className="h-2 bg-panel-2 rounded-full mb-8 overflow-hidden" aria-hidden>
+      <div className="pj-quiz-bar h-2 bg-panel-2 rounded-full mb-8 overflow-hidden" aria-hidden>
         <div className="pj-progress h-full transition-all duration-300" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
       </div>
 
@@ -333,7 +333,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       <h1 ref={heading} tabIndex={-1} className="display text-3xl sm:text-5xl mb-2 outline-none">
         {TITLES[current]}
       </h1>
-      <p className="text-muted mb-6">{HINTS[current]}</p>
+      <p className="pj-quiz-hint text-muted mb-6">{HINTS[current]}</p>
 
       {current === "intensite" && (
         <div className="grid gap-3" role="radiogroup" aria-label="Intensité d'utilisation">
@@ -366,7 +366,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       {current === "usages" && (
-        <div className="grid sm:grid-cols-2 gap-3" role="group" aria-label="Usages">
+        <div className="pj-quiz-duo grid sm:grid-cols-2 gap-3" role="group" aria-label="Usages">
           {USES.map((u) => {
             const on = s.usages.includes(u.id);
             return (
@@ -381,7 +381,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       {current === "priorites" && (
-        <div className="grid sm:grid-cols-2 gap-3" role="group" aria-label="Priorités par ordre d'importance">
+        <div className="pj-quiz-duo grid sm:grid-cols-2 gap-3" role="group" aria-label="Priorités par ordre d'importance">
           {PRIORITIES.map((p) => {
             const rank = s.priorities.indexOf(p.id);
             const on = rank >= 0;
@@ -518,7 +518,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
 
       <p role="alert" className="text-sm text-warn mt-4 min-h-[1.25rem]">{error}</p>
 
-      <div className="flex flex-wrap gap-3 mt-4">
+      <div className="pj-quiz-actions flex flex-wrap gap-3 mt-4">
         {step > 0 && (
           <button type="button" className="btn btn-ghost" onClick={() => set({ step: step - 1 })}>
             <IconBack /> Retour
