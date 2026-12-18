@@ -1,3 +1,4 @@
+import { IconNext } from "@/components/Icons";
 import { segmentOf } from "@/lib/chips";
 import { catalogPrice, inPriceBand } from "@/lib/catalog-price";
 import {Drops} from "@/components/Market";
@@ -67,7 +68,7 @@ export default function Home() {
             <span className="simbye-promo-label">Simbye · Partenaire</span>
             <span className="block font-semibold">eSIM de voyage · Code <strong>PICKJUST</strong></span>
           </span>
-          <span aria-hidden="true" className="simbye-promo-arrow">→</span>
+          <span aria-hidden="true" className="simbye-promo-arrow"><IconNext /></span>
         </Link>
       </aside>
       <section className="studio">
@@ -99,7 +100,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="home-upgrade mx-auto max-w-6xl"><div><h2 className="display">Tu hésites à changer ?</h2><p>Compare ton téléphone actuel avec celui qui te fait envie.</p></div><Link href="/comparer" className="btn btn-ghost">Comparer deux modèles →</Link></div>
+      <div className="home-upgrade mx-auto max-w-6xl"><div><h2 className="display">Tu hésites à changer ?</h2><p>Compare ton téléphone actuel avec celui qui te fait envie.</p></div><Link href="/comparer" className="btn btn-ghost">Comparer deux modèles <IconNext /></Link></div>
       <Drops models={all}/>
       <section aria-label="Mise à jour des prix">
         {updated && (
@@ -138,7 +139,7 @@ export default function Home() {
                 {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Autres marques · {r.others.join(", ")}</p>}
                 {r.picks.some(m=>!Number.isFinite(lowest(m))) && <p className="mt-3 text-xs text-muted">Sans tarif, la gamme est estimée selon la puce. Le budget reste à vérifier.</p>}
                 <Link href={r.count ? r.href : "/catalogue"} className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
-                  {r.count ? "Voir les modèles avec prix" : "Explorer le catalogue"} <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                  {r.count ? "Voir les modèles avec prix" : "Explorer le catalogue"} <span aria-hidden className="transition-transform group-hover:translate-x-1"><IconNext /></span>
                 </Link>
               </div>
             </li>
@@ -171,7 +172,7 @@ export default function Home() {
           ))}
         </ul>
         <div className="mt-6 sm:hidden">
-          <Link href="/catalogue" className="btn btn-primary w-full">Voir tout le catalogue <span aria-hidden>→</span></Link>
+          <Link href="/catalogue" className="btn btn-primary w-full">Voir tout le catalogue <IconNext /></Link>
         </div>
         {/* Ordinateur : présentation d'origine. */}
         <ul className="hidden sm:flex flex-wrap gap-2.5 mt-8">

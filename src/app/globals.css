@@ -1132,3 +1132,47 @@ body { letter-spacing: -0.011em; }
   transition: background-color .3s var(--ease-apple), border-color .3s var(--ease-apple), color .3s var(--ease-apple), transform .2s var(--ease-apple-out);
 }
 .pj-quiz [role=radiogroup] [role=radio]:not(.choice):active, .pj-quiz details button:active { transform: scale(.96); }
+
+/* Icônes au trait (src/components/Icons.tsx) : alignées sur la ligne de texte, un peu plus petites que lui. */
+.pj-ico { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; flex: none; }
+.choice .tick .pj-ico { width: 15px; height: 15px; vertical-align: 0; stroke-width: 2.6; }
+
+/*
+ * Moins « généré » : les petits titres en MAJUSCULES ESPACÉES deviennent des libellés en casse normale, en
+ * semi-gras, comme les sur-titres d'Apple (« Nouveau », « Plus de façons d'acheter »).
+ */
+.premium :is(.uppercase, .eyebrow), .premium .studio .eyebrow, .premium :is(.upgrade small, .drop-area .eyebrow) {
+  text-transform: none; letter-spacing: -0.005em; font-weight: 600;
+}
+.premium .uppercase:is(.text-\[11px\], .text-xs) { font-size: 13px; }
+.premium .studio .eyebrow { font-size: 17px; letter-spacing: -0.01em; }
+.premium .eyebrow { font-size: 15px; }
+.premium :is(.upgrade small, .drop-area .eyebrow) { font-size: 13px; }
+
+/*
+ * Moins « généré » : plus de halos, de nuées colorées ni de lueurs sous les boutons. Apple garde des fonds unis
+ * et des boutons plats qui foncent simplement au survol.
+ */
+.premium .btn:not(:disabled):hover,
+.premium :is(.btn-primary, .btn-red):hover { box-shadow: none; transform: none; }
+.premium :is(.halo, .pj-glow, .hero-halo) { background: none; display: none; }
+.premium .studio, [data-theme=dark] .premium .studio { background: var(--page); }
+.premium .pj-pick { background: var(--panel); }
+.premium .pj-pick.pj-best { box-shadow: none; }
+.premium .pj-product { background: none; }
+.premium .compare-art:has([data-display=generic])::before { content: none; }
+
+/*
+ * Coche du questionnaire, revue façon Apple : choix unique = aucune case, le contour bleu suffit (comme les options
+ * de la boutique Apple) ; choix multiples = petit rond discret à droite, qui se remplit de bleu avec une coche fine
+ * (comme la sélection dans Mail ou Photos sur iPhone).
+ */
+.pj-quiz .choice[role=radio] .tick { display: none; }
+.pj-quiz .choice .tick {
+  order: 2; margin-left: auto; align-self: center;
+  width: 22px; height: 22px; border-radius: 999px !important;
+  border: 1.5px solid color-mix(in srgb, var(--text) 28%, transparent); background: transparent;
+  font-size: 11px; font-weight: 600;
+}
+.pj-quiz .choice .tick .pj-ico { width: 12px; height: 12px; stroke-width: 2.4; }
+.pj-quiz .choice:is([aria-checked=true],[aria-pressed=true]) .tick { border-color: var(--pj-blue); }

@@ -1,3 +1,4 @@
+import { IconCheck } from "@/components/Icons";
 import { priceStatus } from "@/lib/price";
 import { euros } from "@/lib/format";
 import type { OfferLite } from "@/lib/engine";
@@ -12,7 +13,7 @@ export function PriceTag({ offer, budget, size = "md", note = true }: { offer: O
     <div className="leading-tight">
       <p>
         <span className={`font-extrabold tabular-nums ${big}`}>{euros(p.amount)}</span>{" "}
-        <span className={`text-sm font-semibold ${p.kind === "total" ? "text-ok" : "text-warn"}`}>{p.kind === "total" ? "✓ " : ""}{p.label}</span>
+        <span className={`text-sm font-semibold ${p.kind === "total" ? "text-ok" : "text-warn"}`}>{p.kind === "total" ? <><IconCheck /> </> : ""}{p.label}</span>
       </p>
       {note && p.budgetNote && <p className="text-xs text-muted mt-1">{p.budgetNote}</p>}
     </div>

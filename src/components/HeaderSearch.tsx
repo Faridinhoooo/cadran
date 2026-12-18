@@ -2,6 +2,7 @@
 
 // Recherche de modèle dans l'en-tête (ordinateur). La liste des modèles est chargée une fois, au premier focus ;
 // la saisie ne quitte jamais le navigateur. Entrée sans suggestion choisie : page catalogue filtrée.
+import { IconNext } from "@/components/Icons";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { searchModels, type Searchable } from "@/lib/search";
@@ -107,7 +108,7 @@ export function HeaderSearch() {
           {data && (
             <button type="button" onClick={() => go(`/catalogue?q=${encodeURIComponent(q.trim())}`)}
               className="w-full text-left px-4 py-2.5 text-sm border-t border-line text-muted hover:text-red">
-              Tous les résultats dans le catalogue →
+              Tous les résultats dans le catalogue <IconNext />
             </button>
           )}
         </div>

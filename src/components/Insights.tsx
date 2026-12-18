@@ -1,4 +1,5 @@
 // Blocs d'aide à la décision de la fiche : verdict, durée de suivi logiciel, alternatives.
+import { IconCheck, IconCross, IconNext } from "@/components/Icons";
 import Link from "next/link";
 import type { Alternative, Verdict } from "@/lib/insights";
 import { untilPhrase, type Deadline } from "@/lib/support";
@@ -16,13 +17,13 @@ export function VerdictBox({ v }: { v: Verdict }) {
         {v.buyIf.length > 0 && (
           <div>
             <p className="font-semibold text-ok">Achète-le si…</p>
-            <ul className="mt-1.5 space-y-1.5">{v.buyIf.map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="text-ok">✓</span><span>{x}</span></li>)}</ul>
+            <ul className="mt-1.5 space-y-1.5">{v.buyIf.map((x) => <li key={x} className="flex gap-2"><span className="text-ok"><IconCheck /></span><span>{x}</span></li>)}</ul>
           </div>
         )}
         {v.avoidIf.length > 0 && (
           <div>
             <p className="font-semibold text-warn">Évite-le si…</p>
-            <ul className="mt-1.5 space-y-1.5">{v.avoidIf.map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="text-warn">✕</span><span>{x}</span></li>)}</ul>
+            <ul className="mt-1.5 space-y-1.5">{v.avoidIf.map((x) => <li key={x} className="flex gap-2"><span className="text-warn"><IconCross /></span><span>{x}</span></li>)}</ul>
           </div>
         )}
       </div>
@@ -93,7 +94,7 @@ export function Alternatives({ id, items, thumbs }: { id: string; items: Alterna
               </div>
               {a.model.price !== null && <p className="text-sm mt-1 tabular-nums">Dès {euros(a.model.price)}</p>}
               <p className="text-sm mt-2 text-text/85">{a.reason}</p>
-              <Link href={`/duel/${duelSlug(id, a.model.id)}`} className="mt-auto pt-3 text-sm underline underline-offset-2 hover:text-red">Comparer les deux →</Link>
+              <Link href={`/duel/${duelSlug(id, a.model.id)}`} className="mt-auto pt-3 text-sm underline underline-offset-2 hover:text-red">Comparer les deux <IconNext /></Link>
             </li>
           );
         })}

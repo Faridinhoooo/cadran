@@ -1,4 +1,5 @@
 "use client";
+import { IconExternal, IconNext } from "@/components/Icons";
 import {useState} from "react";
 import Link from "next/link";
 import s from "./travel.module.css";
@@ -26,11 +27,11 @@ export default function Compatibility({phones}:{phones:Device[]}){
           result.value?"Compatible eSIM":"eSIM non prise en charge":
           result.value?"Compatibilité probable, à confirmer":"Modèle signalé sans eSIM, à confirmer"}</strong>
         <p>La compatibilité peut varier selon le pays d’achat et la référence. Vérifie la présence de « Ajouter une eSIM » dans les réglages de ta ligne mobile avant de commander.</p>
-        <Link href={"/telephone/"+result.id}>Voir la fiche →</Link>
-        {result.source&&<a href={result.source} target="_blank" rel="noopener noreferrer">Consulter la source ↗</a>}
+        <Link href={"/telephone/"+result.id}>Voir la fiche <IconNext /></Link>
+        {result.source&&<a href={result.source} target="_blank" rel="noopener noreferrer">Consulter la source <IconExternal /></a>}
       </div>}
       {q&&!hits.length&&<p>Modèle introuvable. Essaie une référence plus courte ou vérifie les réglages de ton téléphone.</p>}
     </div>
-    {!picked&&hits.filter(p=>p!==result).slice(0,6).map(p=><button type="button" className={s.hit} key={p.id} onClick={()=>choose(p)}>{p.name} <span>→</span></button>)}
+    {!picked&&hits.filter(p=>p!==result).slice(0,6).map(p=><button type="button" className={s.hit} key={p.id} onClick={()=>choose(p)}>{p.name} <span><IconNext /></span></button>)}
   </details>;
 }

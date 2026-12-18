@@ -1,5 +1,6 @@
 "use client";
 
+import { IconBack, IconCheck, IconCross } from "@/components/Icons";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { localCount } from "./LocalStats";
@@ -120,7 +121,7 @@ function Tick({ on, text, round }: { on: boolean; text?: string; round?: boolean
   return (
     <span className="tick" aria-hidden style={{ borderRadius: round ? "999px" : "6px" }}>
       {/* La marque reste dans le DOM pour apparaître et disparaître en douceur (voir .tick > span). */}
-      <span>{on ? text ?? "✓" : "✓"}</span>
+      <span>{on && text ? text : <IconCheck />}</span>
     </span>
   );
 }
@@ -502,7 +503,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
                         else if (inc) set({ includeBrands: i, excludeBrands: [...x, b.id] });
                         else set({ includeBrands: i, excludeBrands: x });
                       }}>
-                      {inc ? "✓ " : exc ? "✕ " : ""}{b.name}
+                      {inc ? <><IconCheck /> </> : exc ? <><IconCross /> </> : ""}{b.name}
                       <span className="sr-only">{inc ? " (incluse)" : exc ? " (exclue)" : ""}</span>
                     </button>
                   );
@@ -520,7 +521,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       <div className="flex flex-wrap gap-3 mt-4">
         {step > 0 && (
           <button type="button" className="btn btn-ghost" onClick={() => set({ step: step - 1 })}>
-            ← Retour
+            <IconBack /> Retour
           </button>
         )}
         <button type="button" className="btn btn-primary" onClick={next} disabled={!budgetCheck.ok} aria-disabled={!budgetCheck.ok}>

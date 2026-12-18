@@ -2,7 +2,7 @@
 .hero{display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;padding:44px 6% 80px;border-radius:32px;background:#0b0b0d;color:#f5f5f7}
 :global(:root[data-theme=dark]) .hero{background:#15161a}
 .hero>div{z-index:1}
-.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#86868b}
+.kicker{font-size:17px;letter-spacing:-.01em;font-weight:600;color:#86868b}
 .hero h1{font-size:clamp(44px,6.1vw,78px);letter-spacing:-.015em;font-weight:600;line-height:1;margin:18px 0}
 .hero h1 span{color:#86868b}
 .hero p:last-child{max-width:420px;line-height:1.55;color:#a1a1a6;font-size:17px}
@@ -48,7 +48,7 @@
 @media(max-width:620px){
 .page{padding:14px 12px 52px}
 .hero{padding:26px 18px 57px;border-radius:23px}
-.kicker{font-size:10px;letter-spacing:.1em}
+.kicker{font-size:15px}
 .hero h1{font-size:clamp(30px,8.6vw,46px);margin:18px 0 14px}
 .globe{width:42%;right:-6%;top:37%}
 .hero p:last-child{max-width:100%;font-size:14px}

@@ -1,5 +1,6 @@
 "use client";
 
+import { IconNext } from "@/components/Icons";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -80,7 +81,7 @@ export function FavoritesPanel() {
                 </label>}
                 <Link prefetch={false} href={`/telephone/${id}`} onClick={() => panel.current?.close()} className="flex flex-1 items-center gap-3 min-w-0">
                   {images?.[id] && <PhoneVisual visual={images[id]} alt={name} className="w-14 h-20 rounded-xl shrink-0" stage bare eager />}
-                  <span className="text-sm font-bold break-words min-w-0">{name}<span className="block text-xs text-muted font-normal mt-1">Voir la fiche →</span></span>
+                  <span className="text-sm font-bold break-words min-w-0">{name}<span className="block text-xs text-muted font-normal mt-1">Voir la fiche <IconNext /></span></span>
                 </Link>
                 <Favorite compact id={id} name={name}/>
               </li>;

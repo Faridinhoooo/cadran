@@ -1,3 +1,4 @@
+import { IconCheck, IconExternal, IconNext } from "@/components/Icons";
 import { Podium, PodiumCard } from "@/components/Podium";
 import { galaxyRange } from "@/lib/galaxy";
 import type { Metadata } from "next";
@@ -53,7 +54,7 @@ function EditRow({ label, value, children }: { label: string; value: string; chi
 function Opt({ href, on, children }: { href: string; on: boolean; children: React.ReactNode }) {
   return (
     <Link href={`/resultats?${href}`} aria-current={on ? "true" : undefined} className={`px-3.5 py-2 border rounded-full text-sm font-semibold ${on ? "border-text/60 bg-panel-2" : "border-line text-muted hover:text-text hover:border-text/30"}`}>
-      {on && <span aria-hidden>✓ </span>}
+      {on && <IconCheck />}
       {children}
     </Link>
   );
@@ -65,7 +66,7 @@ function PickCard({ p, rank, today, answers }: { p: Recommendation; rank: number
   const first = rank === 0;
   return (
     <article className={`bg-panel border ${first ? "border-red" : "border-line"} cut p-5 sm:p-7`} aria-labelledby={`pick-${rank}`}>
-      <p className="tag mb-4"><span className="text-ok">✓ Frais inclus</span></p>
+      <p className="tag mb-4"><span className="text-ok"><IconCheck /> Frais inclus</span></p>
       <div className="grid sm:grid-cols-[auto_1fr] gap-5 sm:gap-7">
         <Thumb media={thumbs.get(p.model.id) ?? null} alt={p.model.name} brandId={p.model.brand_id} seed={p.model.id} form={p.model.form_factor} size={first ? 168 : 120} refurb={p.offer.condition === "reconditionne"} />
         <div>
@@ -82,7 +83,7 @@ function PickCard({ p, rank, today, answers }: { p: Recommendation; rank: number
             <div><dt className="text-muted">Prix relevé le</dt><dd>{dateTimeFr(p.offer.checked_at)}</dd></div>
           </dl>
           <div className="max-w-md"><BudgetGauge price={p.total} budget={answers.budget} confirmed /></div>
-          <p className="mt-3"><span className="tag border-ok text-ok">✓ Dans ton budget, frais inclus</span></p>
+          <p className="mt-3"><span className="tag border-ok text-ok"><IconCheck /> Dans ton budget, frais inclus</span></p>
           <div className="mt-3"><SecurityLine d={p.security} /></div>
           {answers.keepYears && <p className="text-sm mt-1 text-muted">{keepYearsVerdict(answers.keepYears, p.security).text}</p>}
         </div>
@@ -358,7 +359,7 @@ function VerifyOfferCard({ v }: { v: VerifyCard }) {
           {v.offer.variant_check === "ok" ? " · prix et capacité retrouvés sur la page du vendeur" : ""}
         </p>
         <a href={v.offer.url} target="_blank" rel={offerRel()} className="btn btn-ghost mt-auto min-h-[48px] text-sm">
-          Vérifier chez {v.offer.seller} ↗<span className="sr-only"> {v.offer.seller}, nouvel onglet</span>
+          Vérifier chez {v.offer.seller} <IconExternal /><span className="sr-only"> {v.offer.seller}, nouvel onglet</span>
         </a>
       </div>
     </li>
@@ -466,7 +467,7 @@ function ElsewhereSection({ answers, general, catalog }: { answers: Answers; gen
       {general && <p className="text-sm text-muted rounded-2xl border border-line px-4 py-3">
         D&apos;autres marques (OPPO, vivo, HONOR, OnePlus…) n&apos;ont pas encore de prix sur PickJust :{" "}
         <a href={generalUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline font-semibold text-text hover:opacity-80">
-          voir les {os === "iPhone" ? "iPhone" : "smartphones"} à moins de {euros(answers.budget)} sur Google Shopping ↗
+          voir les {os === "iPhone" ? "iPhone" : "smartphones"} à moins de {euros(answers.budget)} sur Google Shopping <IconExternal />
         </a>
         <span className="text-muted"> (lien neutre, sans affiliation).</span>
       </p>}
@@ -503,7 +504,7 @@ function OccasionAdvice({ answers, catalog, picks, used }: {
         {target && search && (
           <div>
             <a className="btn btn-ghost min-h-[44px] text-sm !whitespace-normal" href={search.url} target="_blank" rel="noopener noreferrer nofollow">
-              Chercher le {target.name} sur Leboncoin ↗
+              Chercher le {target.name} sur Leboncoin <IconExternal />
             </a>
             <p className="mt-2 text-xs text-muted">Recherche plafonnée à {euros(answers.budget)}. Aucune annonce vérifiée par PickJust. Vérifie le prix total avec les frais.</p>
           </div>
@@ -581,7 +582,7 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
                 {links.map((l) => (
                   <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer nofollow"
                     className="block text-sm py-3 hover:underline">
-                    {l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span>
+                    {l.label} <IconExternal /><span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 ))}
               </details>
@@ -590,7 +591,7 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
         })}
       </Podium>
       <Link href="/catalogue" className="inline-block mt-4 text-sm font-bold hover:underline">
-        Voir tout le catalogue <span aria-hidden>→</span>
+        Voir tout le catalogue <IconNext />
       </Link>
     </section>
   );
@@ -635,7 +636,7 @@ function WhereToLook({ answers, result, brandName, q, hasLeads }: {
               <li key={l.id}>
                 <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
                   className="card-link group flex flex-col justify-between h-full min-h-[84px] bg-panel-2 rounded-2xl px-5 py-4">
-                  <span className="font-bold text-lg group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span><span className="sr-only"> (nouvel onglet)</span></span>
+                  <span className="font-bold text-lg group-hover:text-red transition-colors">{l.label} <IconExternal /><span className="sr-only"> (nouvel onglet)</span></span>
                   <span className="text-sm text-muted mt-1">{l.hint}</span>
                 </a>
               </li>

@@ -1,3 +1,4 @@
+import { IconExternal, IconNext } from "@/components/Icons";
 import { VideoDetails } from "@/components/VideoDetails";
 import { evidence as phoneEvidence } from "@/lib/duelEvidence";
 import { esimDevices } from "@/lib/queries";
@@ -505,7 +506,7 @@ export default async function Page({ params, searchParams }: Params) {
             )}
           </div>
           <div className="mt-6 grid gap-3 max-w-lg">
-            <MoreSpecsButton target={currentBest === null ? "occasion-liens" : "offres"} className="btn btn-primary min-h-[48px] w-full">Voir les offres →</MoreSpecsButton>
+            <MoreSpecsButton target={currentBest === null ? "occasion-liens" : "offres"} className="btn btn-primary min-h-[48px] w-full">Voir les offres <IconNext /></MoreSpecsButton>
             <Favorite id={id} name={m.name}/>
             <CompareToggle id={id} name={m.name} className="text-base font-semibold px-4 py-2 min-h-[48px] border rounded-full w-full" />
           </div>
@@ -541,7 +542,7 @@ export default async function Page({ params, searchParams }: Params) {
         <p>{strengths.length ? "À privilégier pour "+strengths.map(a=>a==="video"?"la vidéo":a==="photo"?"la photo":"l’autonomie").join(" et ")+"."
           : "Les tests disponibles ne font pas ressortir de point fort décisif."}</p>
         {limits.length>0 && <p><b>À surveiller · </b>{limits.map(a=>aspectPhrase(a,press[a]!.verdict)).join(" · ")}</p>}
-        {notes.map(n=><p key={n.topic}>{n.text} <a className="underline" href={n.url}>{n.source} ↗</a></p>)}
+        {notes.map(n=><p key={n.topic}>{n.text} <a className="underline" href={n.url}>{n.source} <IconExternal /></a></p>)}
         <details><summary className="cursor-pointer text-sm">Synthèse des tests et sources</summary>
           {evidence.map(a=><p key={a} className="mt-2 text-sm">{aspectPhrase(a,press[a]!.verdict)} · {press[a]!.sources.map(r=><a key={r.url} href={r.url} className="underline mr-2">{r.source}</a>)}</p>)}
         </details>
@@ -550,7 +551,7 @@ export default async function Page({ params, searchParams }: Params) {
         <span className="text-xs text-blue-200">Offre partenaire · Simbye</span>
         <strong className="block text-xl my-2">Ce modèle accepte l’eSIM</strong>
         Vérifie la référence avant ton départ. −15 % sur les eSIM avec le code PICKJUST.
-        <span className="block mt-3 font-semibold">Comparer les forfaits de voyage →</span>
+        <span className="block mt-3 font-semibold">Comparer les forfaits de voyage <IconNext /></span>
       </Link>}
       <Indices scores={[]} />
       {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}

@@ -1,3 +1,4 @@
+import { IconExternal } from "@/components/Icons";
 import { Podium, PodiumCard } from "@/components/Podium";
 import { galaxyRange } from "@/lib/galaxy";
 import Link from "next/link";
@@ -138,7 +139,7 @@ function UsedLinks({ brand, name, storage, budget }: { brand: string; name: stri
   return (
     <div className="grid gap-1.5 text-sm">
       <a href={refurb.url} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-ghost min-h-[40px] text-sm justify-center w-full !whitespace-normal !px-4 text-center">
-        Reconditionné sur Back Market ↗<span className="sr-only"> (nouvel onglet)</span>
+        Reconditionné sur Back Market <IconExternal /><span className="sr-only"> (nouvel onglet)</span>
       </a>
       <p className="text-muted">
         Occasion :{" "}

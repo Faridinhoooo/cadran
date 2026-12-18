@@ -1,3 +1,4 @@
+import { IconCheck, IconNext } from "@/components/Icons";
 import Link from "next/link";
 import type { MediaRow } from "@/lib/queries";
 import type { Deadline } from "@/lib/support";
@@ -74,10 +75,10 @@ export function Thumb({ media, brandId, seed, alt, size = 96, form, refurb = fal
 
 export type SourceLevel = "officiel" | "communautaire" | "editorial" | string;
 
-const LEVELS: Record<string, { label: string; short: string; icon: string; cls: string; help: string }> = {
-  officiel: { label: "Source officielle", short: "Officiel", icon: "✓", cls: "text-ok border-ok/50", help: "Relevé automatiquement sur la page du constructeur, à la date indiquée." },
-  autorise: { label: "Source autorisée (Icecat)", short: "Icecat", icon: "✓", cls: "text-ok border-ok/40", help: "Fiche fournie par le fabricant au catalogue ouvert Open Icecat, pour cette référence exacte." },
-  corrobore: { label: "Sources concordantes", short: "Concordant", icon: "✓", cls: "text-ok border-ok/40", help: "Date ou période de lancement française ou européenne établie par au moins deux sources fiables et concordantes, à la précision publiée (mois ou année)." },
+const LEVELS: Record<string, { label: string; short: string; icon: React.ReactNode; cls: string; help: string }> = {
+  officiel: { label: "Source officielle", short: "Officiel", icon: <IconCheck />, cls: "text-ok border-ok/50", help: "Relevé automatiquement sur la page du constructeur, à la date indiquée." },
+  autorise: { label: "Source autorisée (Icecat)", short: "Icecat", icon: <IconCheck />, cls: "text-ok border-ok/40", help: "Fiche fournie par le fabricant au catalogue ouvert Open Icecat, pour cette référence exacte." },
+  corrobore: { label: "Sources concordantes", short: "Concordant", icon: <IconCheck />, cls: "text-ok border-ok/40", help: "Date ou période de lancement française ou européenne établie par au moins deux sources fiables et concordantes, à la précision publiée (mois ou année)." },
   communautaire: { label: "Source communautaire", short: "Communautaire", icon: "◐", cls: "text-warn border-warn/50", help: "Base collaborative sourcée sur les politiques constructeurs (endoflife.date)." },
   editorial: { label: "Saisie à vérifier", short: "À vérifier", icon: "!", cls: "text-muted border-text/25", help: "Saisie éditoriale d'après la fiche constructeur, pas encore confirmée par un relevé automatique." },
 };
@@ -132,7 +133,7 @@ export function Crumbs({ items }: { items: { href?: string; label: string }[] })
       <ol className="flex flex-wrap gap-1">
         {items.map((it, i) => (
           <li key={i} className="flex gap-1">
-            {i > 0 && <span aria-hidden>→</span>}
+            {i > 0 && <IconNext className="opacity-50" />}
             {it.href ? (
               <Link href={it.href} className="hover:text-text underline-offset-2 hover:underline">
                 {it.label}

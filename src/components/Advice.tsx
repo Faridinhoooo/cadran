@@ -1,3 +1,4 @@
+import { IconExternal } from "@/components/Icons";
 import { testNotes } from "@/lib/test-notes";
 import Link from "next/link";
 import { gamingLevel, mostlyLight } from "@/lib/gaming";
@@ -104,7 +105,7 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
     {notes.length > 0 && <details className="text-sm leading-relaxed">
       <summary className="cursor-pointer font-semibold py-2">Ce que montrent les tests</summary>
       {notes.map(note => <p key={note.topic + note.url} className="mb-2 text-muted">
-        {note.text} <a className="underline" href={note.url} target="_blank" rel="noopener noreferrer">{note.source} ↗</a>
+        {note.text} <a className="underline" href={note.url} target="_blank" rel="noopener noreferrer">{note.source} <IconExternal /></a>
       </p>)}
     </details>}
     {points.length > 0 && <ul className="grid gap-1.5 text-sm leading-relaxed text-muted border-l-2 border-current pl-3">
@@ -137,7 +138,7 @@ export function BudgetAdvice({ a, models, today, podium }: { a: Answers; models:
             return (
             <div key={budget} className="bg-panel-2 rounded-2xl p-4 grid gap-2 text-sm">
               <p className="font-bold text-base">{next.model.name} · {storageLabel(next.config.storage_gb)} · {CONDITION_LABELS[next.offer.condition]}</p>
-              <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} ↗</a> · relevé le {dateFr(next.offer.checked_at)}</p>
+              <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} <IconExternal /></a> · relevé le {dateFr(next.offer.checked_at)}</p>
               <p>{base ? <>{euros(next.total - (base.total ?? base.shown))} de plus que ton N°1, soit {euros(next.total - a.budget)} au-dessus de ton budget.</> : <>{euros(next.total - a.budget)} au-dessus de ton budget.</>}</p>
               {plain && <p><strong>Ce que tu gagnes</strong> face {le(base!.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")} : {new Intl.ListFormat("fr").format(g!.gains)}.</p>}
               {plain && !!g!.losses.length && <p><strong>Ce que tu perds</strong> : {new Intl.ListFormat("fr").format(g!.losses)}.</p>}

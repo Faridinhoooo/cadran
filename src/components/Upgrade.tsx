@@ -1,4 +1,5 @@
 "use client";
+import { IconNext } from "@/components/Icons";
 import {useState} from "react";
 type Phone={name:string;id:string;data:Record<string,number|null>};
 const metrics=[
@@ -24,7 +25,7 @@ export function Upgrade({phones,change}:{phones:Phone[];change:boolean}){
  const r=rows.find(x=>x.key===focus)??rows.find(x=>x.key!=="weight_g" && x.d!==0)??rows[0];
  return <section className="upgrade" aria-label="Diagnostic de changement">
   <div className="up-top"><h2 className="display">Écarts chiffrés</h2></div>
-  <div className="up-pair"><p><small>{change?"Ton téléphone":"Modèle 1"}</small>{a.name}</p><span aria-hidden>→</span><p><small>{change?"Modèle envisagé":"Modèle 2"}</small>{b.name}</p></div>
+  <div className="up-pair"><p><small>{change?"Ton téléphone":"Modèle 1"}</small>{a.name}</p><span aria-hidden><IconNext /></span><p><small>{change?"Modèle envisagé":"Modèle 2"}</small>{b.name}</p></div>
   <div className="up-tabs" role="group" aria-label="Ta priorité">{rows.map(x=><button key={x.key} aria-pressed={x.key===r.key} onClick={()=>choose(x.key)}>{x.label}</button>)}</div>
   <div className="up-read" aria-live="polite">
     <div><small>{r.label}</small><strong>{r.d===0?"Identique":(r.d>0?"+":"−")+fmt(Math.abs(r.d))+" "+r.unit}</strong>

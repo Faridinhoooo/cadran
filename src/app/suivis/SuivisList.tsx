@@ -1,5 +1,6 @@
 "use client";
 
+import { IconExternal } from "@/components/Icons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readWatches, useWatches, writeWatches } from "@/components/PriceWatch";
@@ -50,7 +51,7 @@ export function SuivisList({ rel }: { rel: string }) {
                   : <>Meilleur prix actuel : <strong className="tabular-nums">{fmt(best.amount)}</strong> chez {best.seller}, encore {fmt(Math.round((best.amount - w.target) * 100) / 100)} au-dessus de ta cible.</>}
               </p>
               <div className="flex flex-wrap gap-3 mt-3 text-sm">
-                {reached && best && <a href={best.url} target="_blank" rel={rel} className="btn btn-primary min-h-[40px]">Voir l&apos;offre ↗<span className="sr-only"> (nouvel onglet)</span></a>}
+                {reached && best && <a href={best.url} target="_blank" rel={rel} className="btn btn-primary min-h-[40px]">Voir l&apos;offre <IconExternal /><span className="sr-only"> (nouvel onglet)</span></a>}
                 <button type="button" className="underline text-muted min-h-[40px]" onClick={() => writeWatches(readWatches().filter((x) => x.configId !== w.configId))}>Ne plus suivre</button>
               </div>
             </li>

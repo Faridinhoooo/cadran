@@ -1,3 +1,4 @@
+import { IconCheck } from "@/components/Icons";
 // Fiche technique épurée : deux colonnes « libellé | valeur », lignes alternées, aucune phrase superflue.
 // La fiabilité de chaque valeur reste visible par un petit symbole (détail au survol et dans la légende).
 
@@ -10,10 +11,10 @@ export interface SpecLine {
   measured?: boolean;
 }
 
-const MARKS: Record<string, { icon: string; cls: string; label: string }> = {
-  officiel: { icon: "✓", cls: "text-ok", label: "Source officielle" },
-  autorise: { icon: "✓", cls: "text-ok", label: "Fiche fabricant (Icecat)" },
-  corrobore: { icon: "✓", cls: "text-ok", label: "Sources concordantes" },
+const MARKS: Record<string, { icon: React.ReactNode; cls: string; label: string }> = {
+  officiel: { icon: <IconCheck />, cls: "text-ok", label: "Source officielle" },
+  autorise: { icon: <IconCheck />, cls: "text-ok", label: "Fiche fabricant (Icecat)" },
+  corrobore: { icon: <IconCheck />, cls: "text-ok", label: "Sources concordantes" },
   communautaire: { icon: "◐", cls: "text-warn", label: "Source communautaire" },
   editorial: { icon: "!", cls: "text-muted", label: "À vérifier" },
 };
@@ -61,7 +62,7 @@ export function SpecSheet({ lines, footer, legend = true }: { lines: SpecLine[];
       </div>
       <div className="mt-5 pt-4 border-t border-line flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
         {legend && <>
-          <span><span className="text-ok font-bold" aria-hidden>✓</span> Source officielle</span>
+          <span><span className="text-ok"><IconCheck /></span> Source officielle</span>
           <span><span className="text-warn font-bold" aria-hidden>◐</span> Communautaire</span>
           <span><span className="font-bold" aria-hidden>!</span> À vérifier</span>
         </>}

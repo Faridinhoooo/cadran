@@ -1,5 +1,6 @@
 "use client";
 
+import { IconExternal } from "@/components/Icons";
 import { useState } from "react";
 import { simbyePrice, travelGB, destinations, searchCountries, filterOffers, type Offer } from "@/lib/esim";
 import s from "./travel.module.css";
@@ -112,7 +113,7 @@ export default function Finder({offers,initial="",children}:{offers:Offer[];init
       !offers.length?<div className={s.notice}>
         <div aria-hidden="true">i</div><div><h2>{selected?selected.name+" · Tarifs indisponibles":"Tarifs momentanément indisponibles"}</h2>
           <p>Réessaie un peu plus tard pour consulter les tarifs à jour.</p></div>
-      </div>:!selected?<div className={s.notice}><div aria-hidden="true">↗</div><div>
+      </div>:!selected?<div className={s.notice}><div aria-hidden="true"><IconExternal /></div><div>
         <h2>{new Set(offers.flatMap(o=>o.countries)).size} destinations couvertes</h2>
         <p>Choisis un pays pour comparer les forfaits disponibles sur place.</p>
       </div></div>:!results.length?<p>Aucun forfait vérifié pour ces critères. <button onClick={reset}>Effacer les filtres</button></p>:<>
@@ -131,7 +132,7 @@ export default function Finder({offers,initial="",children}:{offers:Offer[];init
             <p>{destinations.filter(d=>o.countries.includes(d.code)).map(d=>d.name).join(", ")}</p></details>
           <p>{o.conditions}</p><small>Tarif relevé le {date.format(new Date(o.checkedAt))}</small>
           {o.promo&&<p>Code <b>{o.promo.code}</b> · {o.promo.terms}</p>}
-          <a href={o.url} target="_blank" rel="sponsored noopener noreferrer">Voir l’offre ↗</a>
+          <a href={o.url} target="_blank" rel="sponsored noopener noreferrer">Voir l’offre <IconExternal /></a>
         </article>)}</div>
         {!!estimate && matches.length>3 && <button className="underline mt-4" onClick={()=>setExpanded(!expanded)}>{expanded?"Revenir au top 3":"Voir les "+matches.length+" forfaits"}</button>}
       </>}

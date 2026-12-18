@@ -1,3 +1,4 @@
+import { IconBack } from "@/components/Icons";
 import { evidence } from "@/lib/duelEvidence";
 import { Duel } from "./Duel";
 import { auditFor, pressReviewsFor } from "@/lib/queries";
@@ -73,7 +74,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         <p className="text-muted mt-4">Choisis deux ou trois téléphones dans le catalogue avec le bouton « + Comparer », puis reviens ici.</p>
         <div className="flex flex-wrap gap-3 mt-6">
           <Link href="/catalogue" className="btn btn-primary">Ouvrir le catalogue</Link>
-          {backToResults && <Link href={backToResults} className="btn btn-ghost">← Retour à mes résultats</Link>}
+          {backToResults && <Link href={backToResults} className="btn btn-ghost"><IconBack /> Retour à mes résultats</Link>}
         </div>
       </div>
     );
@@ -142,7 +143,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="display text-4xl sm:text-6xl">{heading}</h1>
-        {backToResults && <Link href={backToResults} className="btn btn-ghost min-h-[44px] text-sm">← Retour à mes résultats</Link>}
+        {backToResults && <Link href={backToResults} className="btn btn-ghost min-h-[44px] text-sm"><IconBack /> Retour à mes résultats</Link>}
       </div>
       {intro}
       {answers && (

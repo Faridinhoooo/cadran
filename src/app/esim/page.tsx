@@ -1,3 +1,4 @@
+import { IconNext } from "@/components/Icons";
 import { travelGuides } from "@/lib/travel-guides";
 import Link from "next/link";
 import Voucher from "./Voucher";
@@ -37,7 +38,7 @@ export default async function EsimPage({searchParams}:{searchParams:Promise<{pay
       <p>Avant d’installer ton eSIM, vérifie si sa validité débute à l’installation ou à la première connexion au réseau local.</p>
     </details>}
     </Finder>
-    <nav aria-label="Guides de voyage" className="flex flex-wrap gap-3 my-6 items-center"><b>Guides eSIM</b>{travelGuides.map(g=><Link className="pj-card px-4 py-2 hover:underline" key={g.slug} href={"/esim/"+g.slug}>{g.name} →</Link>)}</nav>
+    <nav aria-label="Guides de voyage" className="flex flex-wrap gap-3 my-6 items-center"><b>Guides eSIM</b>{travelGuides.map(g=><Link className="pj-card px-4 py-2 hover:underline" key={g.slug} href={"/esim/"+g.slug}>{g.name} <IconNext /></Link>)}</nav>
     <Voucher/>
     <Compatibility phones={phones}/>
     <section className={s.about}>

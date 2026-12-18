@@ -14,7 +14,7 @@ export function PodiumCard({ count, index, model, children }: {
     <li data-brand={model.brand_id} className={`pj-pick relative rounded-3xl border flex flex-col ${order} ${first ? "pj-best" : ""}`}>
       <div className={`flex flex-col gap-4 h-full min-w-0 ${first ? "p-5 sm:p-6" : "p-5"}`}>
         <div className="flex items-center justify-between gap-2">
-          <p className="pj-rank">{first ? <><span aria-hidden>★</span>Notre meilleur choix</> : <>Top <span>{index + 1}</span></>}</p>
+          <p className="pj-rank">{first ? <>Notre meilleur choix</> : <>Top <span>{index + 1}</span></>}</p>
           <Favorite compact id={model.id} name={model.name} />
         </div>
         {children}

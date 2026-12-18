@@ -1,3 +1,4 @@
+import { IconExternal } from "@/components/Icons";
 import { shopLinks, usedLinks } from "@/lib/shop-links";
 
 /** Bloc « Comparer les prix ailleurs » : liens de recherche neutres, ouverts dans un nouvel onglet. */
@@ -11,7 +12,7 @@ export function ShopLinks({ brand, name, storageGb, title = "Comparer les prix a
         <span className="text-muted">{title} :</span>
         {links.map((l) => (
           <a key={l.id} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold underline underline-offset-2 hover:text-red">
-            {l.label}<span aria-hidden> ↗</span><span className="sr-only"> (nouvel onglet)</span>
+            {l.label} <IconExternal /><span className="sr-only"> (nouvel onglet)</span>
           </a>
         ))}
       </p>
@@ -25,7 +26,7 @@ export function ShopLinks({ brand, name, storageGb, title = "Comparer les prix a
           <li key={l.id}>
             <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
               className="card-link group flex flex-col justify-between h-full min-h-[72px] bg-panel-2 rounded-2xl px-4 py-3">
-              <span className="font-bold group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span></span>
+              <span className="font-bold group-hover:text-red transition-colors">{l.label} <IconExternal /></span>
               <span className="text-xs text-muted mt-1">{l.hint}</span>
               <span className="sr-only"> (nouvel onglet)</span>
             </a>
@@ -52,7 +53,7 @@ export function UsedLinks({ brand, name, storageGb, emphasis = false }: { brand:
           <li key={l.id}>
             <a href={l.url} target="_blank" rel="noopener noreferrer nofollow"
               className="card-link group flex flex-col justify-between h-full min-h-[72px] bg-panel-2 rounded-2xl px-4 py-3">
-              <span className="font-bold group-hover:text-red transition-colors">{l.label} <span aria-hidden>↗</span></span>
+              <span className="font-bold group-hover:text-red transition-colors">{l.label} <IconExternal /></span>
               <span className="text-xs text-muted mt-1">{l.hint}</span>
               <span className="sr-only"> (nouvel onglet)</span>
             </a>

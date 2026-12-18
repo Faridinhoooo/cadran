@@ -1,5 +1,6 @@
 // Composants de la fiche smartphone (charte PICKJUST) : coup d'œil, performances, autonomie, avis, sections dépliables.
 // Ils n'affichent que des valeurs réelles transmises par la page ; une donnée absente est dite absente, jamais estimée.
+import { IconNext } from "@/components/Icons";
 import { JumpTo } from "./JumpTo";
 import type { ReactNode } from "react";
 
@@ -38,7 +39,7 @@ export function Glance({ items }: { items: GlanceItem[] }) {
                 <>
                   <span className="flex items-start justify-between gap-2">
                     <Icon name={it.icon} size={28} />
-                    {it.target && <span aria-hidden className="text-muted text-sm transition-transform group-hover:translate-x-0.5 group-hover:text-text">→</span>}
+                    {it.target && <span aria-hidden className="text-muted text-sm transition-transform group-hover:translate-x-0.5 group-hover:text-text"><IconNext /></span>}
                   </span>
                   <p className="text-sm text-muted mt-3">{it.label}</p>
                   <p className={`mt-1 font-bold leading-snug ${it.muted ? "text-base text-muted" : "text-lg sm:text-xl"}`}>{it.value}</p>
