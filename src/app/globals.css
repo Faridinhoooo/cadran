@@ -1038,3 +1038,27 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 .premium .link-arrow { background: none; padding: 0; color: var(--pj-blue); font-weight: 500; font-size: 1rem; }
 .premium .link-arrow:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
 .premium .link-arrow::after { content: "›"; font-size: 1.25em; line-height: 1; }
+
+/*
+ * Barre du haut allégée, façon apple.com : plus basse, logo plus petit, liens fins sans pastille (la page active est
+ * seulement plus foncée et soulignée d'un trait), recherche plus discrète, liseré tricolore plus fin.
+ */
+:root:has(.premium) body.premium > header { background: color-mix(in srgb, var(--page) 72%, transparent); backdrop-filter: blur(20px) saturate(180%); }
+.pj-header nav[aria-label] a { font-weight: 400; letter-spacing: -0.01em; position: relative; }
+.pj-header nav[aria-label] a[aria-current="page"] { background: none; color: var(--text); font-weight: 500; }
+.pj-header nav[aria-label] a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 16px; height: 2px; margin-left: -8px; border-radius: 2px; background: currentColor; }
+.pj-header nav[aria-label] a:not([aria-current]):hover { background: none; color: var(--text); }
+.pj-header [role="search"] input { background: color-mix(in srgb, var(--text) 5%, transparent); border-color: transparent; }
+.pj-header [role="search"] input:focus { background: var(--page); border-color: var(--line-strong); }
+header > .pj-tricolore { height: 1px; opacity: 0.85; }
+@media (min-width: 640px) {
+  header > .pj-header { height: 52px; }
+  .pj-header a[aria-label*="accueil"] svg { height: 22px; }
+  .pj-header nav[aria-label] { font-size: 13px; }
+  .pj-header nav[aria-label] a { padding-inline: 12px; }
+  .pj-header [role="search"] input { height: 34px; font-size: 13px; }
+  .pj-header > div:last-child > * { width: 36px; height: 36px; }
+}
+/* Logo plus lisible sur mobile : le nom de marque ne doit pas être plus petit que les liens du menu. */
+@media (max-width: 639px) { .pj-header a[aria-label*="accueil"] svg { height: 22px; } }
+@media (max-width: 370px) { .pj-header a[aria-label*="accueil"] svg { height: 18px; } }
