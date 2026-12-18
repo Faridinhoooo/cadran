@@ -937,7 +937,7 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 .pj-quiz .choice .text-lg { font-weight:600; line-height:1.3; }
 .pj-quiz .choice .text-muted { margin-top:.375rem; }
 .premium .pj-duel { line-height:1.55; }
-.premium .pj-duel h2 { font:600 1.375rem/1.2 system-ui,sans-serif; letter-spacing:-.02em; }
+.premium .pj-duel h2 { font:600 1.375rem/1.2 var(--font-display); letter-spacing:-.005em; }
 .premium .pj-duel .pj-advice { padding:1.25rem; border-radius:18px; }
 .premium main form[role=search] { border:1px solid var(--line); }
 .premium main .chip { font-weight:500; transition:background-color .15s,border-color .15s; }
@@ -1005,7 +1005,6 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 .home .link-arrow { background: none; padding: 0; color: var(--pj-blue); font-weight: 500; font-size: 1rem; }
 .home .link-arrow:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
 .home .link-arrow::after { content: "›"; font-size: 1.25em; line-height: 1; }
-.home h2.display { letter-spacing: -0.03em; }
 
 .pj-tile-dark { background: #0b0b0d; color: #f5f5f7; border-radius: 32px; text-align: center; }
 :root[data-theme="dark"] .pj-tile-dark { background: #15161a; }
@@ -1086,3 +1085,50 @@ header > .pj-tricolore { height: 1px; opacity: 0.85; }
 }
 .pj-header nav[aria-label] a { transition-property: color, background-color; }
 .premium :is(.card-link, .pj-card), .premium li.card-link[data-brand] { transition-property: transform, box-shadow, background-color, border-color; transition-duration: 0.3s; transition-timing-function: var(--ease-apple-out); }
+
+/*
+ * Typographie façon apple.com (mesurée le 18-12-2026) : une seule famille partout, version « Display » pour les titres
+ * et « Text » pour le texte. SF Pro n'est pas utilisable hors des sites d'Apple : on prend la police du système, qui est
+ * SF Pro sur iPhone et Mac, Segoe UI Variable sur Windows 11, Roboto sur Android. Titres en semi-gras (600), approche
+ * presque neutre comme chez Apple (80 px : -1,2 px ; 56 px : -0,28 px ; texte 17 px : -0,374 px).
+ */
+html:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body { letter-spacing: -0.011em; }
+.premium .display, .premium :is(h1, h2) { font-family: var(--font-display); }
+.premium .display { font-weight: 600; letter-spacing: -0.012em; }
+.studio h1.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; }
+.premium main:not(:has(.studio)) h1.display { letter-spacing: -0.015em; }
+
+/*
+ * Questionnaire façon boutique Apple (mesuré le 18-12-2026) : bordure fine qui devient un contour bleu de 2 px sans
+ * décaler le contenu, fondu doux des couleurs, léger enfoncement à l'appui, coche qui apparaît en grandissant et
+ * question suivante qui arrive en fondu. Ce sont des transitions courtes : comme Apple, on les garde même quand
+ * le système demande moins d'animations.
+ */
+.pj-quiz .choice {
+  border-radius: 18px;
+  transition: border-color .3s var(--ease-apple), box-shadow .3s var(--ease-apple), background-color .3s var(--ease-apple), transform .2s var(--ease-apple-out);
+}
+.pj-quiz .choice:active { transform: scale(.985); }
+.pj-quiz .choice:is([aria-checked=true],[aria-pressed=true]) { box-shadow: inset 0 0 0 1px var(--pj-blue); }
+.pj-quiz .choice .tick {
+  transition: background-color .3s var(--ease-apple), border-color .3s var(--ease-apple), color .3s var(--ease-apple);
+}
+.pj-quiz .choice .tick > span {
+  display: block; opacity: 0; transform: scale(.4);
+  transition: opacity .2s var(--ease-apple), transform .35s cubic-bezier(.3, 1.45, .5, 1);
+}
+.pj-quiz .choice:is([aria-checked=true],[aria-pressed=true]) .tick { background: var(--pj-blue); border-color: var(--pj-blue); color: #fff; }
+.pj-quiz .choice:is([aria-checked=true],[aria-pressed=true]) .tick > span { opacity: 1; transform: none; }
+.pj-quiz .pj-step {
+  transition: opacity .45s var(--ease-apple-out), translate .45s var(--ease-apple-out);
+  @starting-style { opacity: 0; translate: 0 10px; }
+}
+.pj-quiz .pj-step h1 { animation: none; }
+.pj-quiz [role=radiogroup] [role=radio]:not(.choice), .pj-quiz details button {
+  transition: background-color .3s var(--ease-apple), border-color .3s var(--ease-apple), color .3s var(--ease-apple), transform .2s var(--ease-apple-out);
+}
+.pj-quiz [role=radiogroup] [role=radio]:not(.choice):active, .pj-quiz details button:active { transform: scale(.96); }

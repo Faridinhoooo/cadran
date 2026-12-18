@@ -119,7 +119,8 @@ function restoreSystem(value: unknown): OsKey | null {
 function Tick({ on, text, round }: { on: boolean; text?: string; round?: boolean }) {
   return (
     <span className="tick" aria-hidden style={{ borderRadius: round ? "999px" : "6px" }}>
-      {on ? text ?? "✓" : ""}
+      {/* La marque reste dans le DOM pour apparaître et disparaître en douceur (voir .tick > span). */}
+      <span>{on ? text ?? "✓" : "✓"}</span>
     </span>
   );
 }
@@ -214,7 +215,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   /** Choix unique : un appui suffit, on passe à la question suivante (jamais d'envoi automatique). */
   const pick = (patch: Partial<State>) => {
     setError("");
-    setS((cur) => ({ ...cur, ...patch, answered: [...new Set([...cur.answered, current])], step: cur.step < STEPS.length - 1 ? cur.step + 1 : cur.step }));
+    const from = step;
+    setS((cur) => ({ ...cur, ...patch, answered: [...new Set([...cur.answered, current])] }));
+    // Comme sur apple.com : on laisse voir la sélection un court instant avant de passer à la suite.
+    window.setTimeout(() => setS((cur) => (cur.step === from && from < STEPS.length - 1 ? { ...cur, step: from + 1 } : cur)), 280);
   };
 
   const hasRequirement = s.need5g || !!s.minStorage || s.needWireless || s.needWater || s.esim || s.needDualSim || (s.sizeStrict && !!s.size);
@@ -324,6 +328,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
         <div className="pj-progress h-full transition-all duration-300" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
       </div>
 
+      <div key={current} className="pj-step">
       <h1 ref={heading} tabIndex={-1} className="display text-3xl sm:text-5xl mb-2 outline-none">
         {TITLES[current]}
       </h1>
@@ -507,6 +512,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
           </details>
         </div>
       )}
+
+      </div>
 
       <p role="alert" className="text-sm text-warn mt-4 min-h-[1.25rem]">{error}</p>
 

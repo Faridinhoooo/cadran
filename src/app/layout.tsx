@@ -14,8 +14,8 @@ import { FavoritesPanel } from "@/components/FavoritesPanel";
 import { siteUrl } from "@/lib/site-config";
 
 // Polices intégrées au site (licence SIL OFL) : le build ne dépend plus du téléchargement depuis Google Fonts.
-const display = localFont({ src: "./fonts/outfit.woff2", weight: "100 900", variable: "--font-display", display: "swap" });
-const body = localFont({ src: "./fonts/inter.woff2", weight: "100 900", variable: "--font-body", display: "swap" });
+const display = localFont({ src: "./fonts/outfit.woff2", weight: "100 900", variable: "--font-display", display: "swap", preload: false });
+const body = localFont({ src: "./fonts/inter.woff2", weight: "100 900", variable: "--font-body", display: "swap", preload: false });
 
 // Image de partage (1200 × 630) aux couleurs de la charte PICKJUST ; le suffixe de version force les réseaux à la recharger.
 const shareImage = { url: "/partage/pickjust-partage-v2.png", width: 1200, height: 630, alt: "PICKJUST — Le bon smartphone. Au juste prix." };
