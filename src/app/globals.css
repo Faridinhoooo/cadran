@@ -1277,3 +1277,19 @@ body { letter-spacing: -0.011em; }
  * redessiner chaque carte. Les cartes hors de l'écran ne sont plus dessinées tant qu'on n'approche pas d'elles.
  */
 .premium main li.card-link:not(.home *) { content-visibility: auto; contain-intrinsic-size: auto 185px; }
+
+/*
+ * « Comment sont choisis les téléphones ? » en mode clair : fini l'aplat presque noir. La page étant déjà gris clair,
+ * le bloc devient une carte blanche à texte foncé, comme les tuiles claires d'Apple ; le mode sombre ne change pas.
+ */
+:root:not([data-theme="dark"]) .pj-tile-dark { background: #ffffff; color: #1d1d1f; }
+:root:not([data-theme="dark"]) .pj-tile-dark p { color: #6e6e73; }
+:root:not([data-theme="dark"]) .pj-tile-dark a:not(.btn) { color: #0066cc; }
+:root:not([data-theme="dark"]) .home .pj-tile-dark .btn-primary { background: var(--pj-blue); color: #fff; }
+:root:not([data-theme="dark"]) .home .pj-tile-dark .btn-primary:hover { background: color-mix(in srgb, var(--pj-blue) 88%, #000); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .pj-tile-dark { background: #15161a; color: #f5f5f7; }
+  :root:not([data-theme]) .pj-tile-dark p { color: #a1a1a6; }
+  :root:not([data-theme]) .pj-tile-dark a:not(.btn) { color: #2997ff; }
+  :root:not([data-theme]) .home .pj-tile-dark .btn-primary { background: #f5f5f7; color: #0b0b0d; }
+}
