@@ -23,3 +23,5 @@ export const IconCheck = (p: P) => <Svg d="m5.5 12.5 4 4 9-9.5" {...p} />;
 export const IconCross = (p: P) => <Svg d="M7 7l10 10M17 7 7 17" {...p} />;
 /** Ajouter : croix « + » dessinée, centrée exactement dans un rond (le caractère « + » ne l'est pas). */
 export const IconPlus = (p: P) => <Svg d="M12 6v12M6 12h12" {...p} />;
+/** Déplier : chevron vers le bas (tourne d'un demi-tour quand le bloc est ouvert). */
+export const IconDown = (p: P) => <Svg d="M5.5 9.5 12 16l6.5-6.5" {...p} />;

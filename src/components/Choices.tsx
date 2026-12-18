@@ -1,4 +1,4 @@
-import { IconExternal } from "@/components/Icons";
+import { IconDown, IconExternal } from "@/components/Icons";
 import { Podium, PodiumCard } from "@/components/Podium";
 import { galaxyRange } from "@/lib/galaxy";
 import Link from "next/link";
@@ -205,17 +205,17 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
                   <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage bare caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
                 </Link>
 
-                <div className="text-center">
+                <div className="pj-pick-head">
                   <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
                   <p className="text-sm text-muted mt-1">{[galaxyRange(c.model)?.label, c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier", CONDITION_LABELS[c.offer.condition]].filter(Boolean).join(" · ")}</p>
-                  <div className="mt-2 flex justify-center"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} /></div>
+                  <div className="mt-3"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} stacked /></div>
                   {cheapest && <p className="text-sm font-semibold">Le prix le plus bas du podium</p>}
                   {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}
                 </div>
 
                 {chips.length > 0 && (
-                  <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Repères">
-                    {chips.map((x) => <li key={x} className="rounded-full bg-panel-2 px-2.5 py-1 text-xs font-semibold text-muted tabular-nums">{x}</li>)}
+                  <ul className="pj-specs" aria-label="Repères">
+                    {chips.map((x) => <li key={x}>{x}</li>)}
                   </ul>
                 )}
 
@@ -245,7 +245,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
                 </div>
               <details className="group mt-auto border-t border-line pt-3">
                 <summary className="cursor-pointer list-none min-h-[44px] flex items-center justify-between text-sm font-semibold text-muted hover:text-text">
-                  Voir les détails <span aria-hidden className="group-open:rotate-180 transition-transform">▾</span>
+                  Voir les détails <span aria-hidden className="pj-chev group-open:rotate-180"><IconDown /></span>
                 </summary>
                 {(() => {
                   const notes = profileNotes(c, answers, scales);

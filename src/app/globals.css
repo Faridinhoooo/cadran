@@ -1018,7 +1018,7 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 @keyframes pj-reveal { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .home .pj-reveal, .premium main :is(.pj-card, li.card-link):not(.home *) { animation: pj-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .home .pj-reveal { animation: pj-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
 
@@ -1250,3 +1250,30 @@ body { letter-spacing: -0.011em; }
     border-color: color-mix(in srgb, var(--pj-blue) 60%, transparent);
   }
 }
+
+/*
+ * Carte de résultat : un seul axe. La photo reste centrée comme une vitrine ; tout le texte en dessous (nom, prix,
+ * frais, marge, repères, explications) part de la même marge gauche, comme les fiches produit d'Apple sur iPhone.
+ */
+.pj-pick-head { text-align: left; }
+.pj-pick-head .pj-margin { margin-top: 6px; }
+.pj-pick :is(h3, [aria-label="Pourquoi ce choix"] > p.font-semibold) { text-wrap: balance; }
+.pj-pick :is(.pj-why p, .pj-limit) { text-wrap: pretty; }
+/* Repères : grille 2 colonnes de cases égales, plus de pastille orpheline centrée sur sa ligne. */
+.pj-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.pj-specs li {
+  background: var(--panel-2); border-radius: 12px; padding: 8px 12px;
+  font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Chevron de « Voir les détails » : dessiné, centré, tourne en douceur. */
+.pj-chev { display: grid; place-items: center; width: 18px; height: 18px; line-height: 0;
+  transition: rotate .3s var(--ease-apple-out), transform .3s var(--ease-apple-out); }
+.pj-chev .pj-ico { display: block; width: 16px; height: 16px; }
+
+/*
+ * Grilles de produits (catalogue, résultats…) : pas d'apparition au défilement, comme les grilles de l'Apple Store.
+ * Sur téléphone, un défilement rapide montrait des cartes encore transparentes (effet « chargement ») et faisait
+ * redessiner chaque carte. Les cartes hors de l'écran ne sont plus dessinées tant qu'on n'approche pas d'elles.
+ */
+.premium main li.card-link:not(.home *) { content-visibility: auto; contain-intrinsic-size: auto 185px; }

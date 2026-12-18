@@ -564,7 +564,7 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
               <Link href={`/telephone/${m.id}`} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${i === 0 ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
                 <PhoneVisual visual={cardVisual(m.thumb, m.form_factor, m.brand_id, m.id)} alt={m.name} className="w-full h-full" stage bare caption={false} eager />
               </Link>
-              <div className="text-center">
+              <div className="pj-pick-head">
                 <h3 className={i === 0 ? "display text-3xl sm:text-4xl leading-tight" : "font-extrabold text-2xl leading-tight"}>
                   <Link href={`/telephone/${m.id}`} className="hover:underline">{m.name}</Link>
                 </h3>
