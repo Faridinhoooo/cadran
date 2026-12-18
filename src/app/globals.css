@@ -1062,3 +1062,19 @@ header > .pj-tricolore { height: 1px; opacity: 0.85; }
 /* Logo plus lisible sur mobile : le nom de marque ne doit pas être plus petit que les liens du menu. */
 @media (max-width: 639px) { .pj-header a[aria-label*="accueil"] svg { height: 22px; } }
 @media (max-width: 370px) { .pj-header a[aria-label*="accueil"] svg { height: 18px; } }
+
+/*
+ * Zoom doux au survol, façon apple.com : le visuel grossit sur place (la carte reste immobile), avec une courbe qui
+ * démarre vite et freine longuement, puis revient quand la souris part. Ordinateur avec souris seulement. Gardé même
+ * si le système demande moins d'animations (Windows le règle souvent par défaut) : mouvement petit, sur place, déclenché
+ * par la souris. Le zoom porte sur le cadre [data-art] : les images à l'intérieur gardent leur propre agrandissement.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .premium :is(li.card-link, .range-pics a, .drop-item) [data-art] {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .premium :is(li.card-link, .range-pics a, .drop-item):hover [data-art] {
+    transform: scale(1.06);
+  }
+  .premium li.card-link:hover { transform: none; box-shadow: 0 10px 34px -14px var(--shadow); }
+}
