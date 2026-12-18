@@ -366,8 +366,8 @@ table.specs td {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Comme apple.com : les animations automatiques sont coupées, les transitions courtes au survol restent. */
   * {
-    transition: none !important;
     animation: none !important;
   }
   html { scroll-behavior: auto; }
@@ -503,7 +503,7 @@ html.theme-switching * {
 .pj-glow { background: radial-gradient(closest-side, var(--glow), transparent); }
 .pj-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 9999px; background: var(--soft); border: 1px solid var(--line); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
-  .pj-card, .pj-card:hover { transition: none; transform: none; }
+  .pj-card:hover { transform: none; }
 }
 /* Aplats « rouges » historiques (bandeau meilleur choix, barre de progression) : encre monochrome. */
 :root:has(.premium) .bg-red { background-color: var(--ink); }
@@ -628,7 +628,7 @@ html.theme-switching * {
 .home-pill:active { background-color: color-mix(in srgb, var(--panel), var(--text) 10%); }
 .home-pill:focus-visible { outline-color: var(--pj-blue); }
 @media (prefers-reduced-motion: reduce) {
-  .home-pill { transition: none; }
+  .home-pill { transition-property: background-color, box-shadow; }
 }
 .stage>ul{margin:38px auto 0;font-size:14px;color:var(--muted)}
 .stage>ul svg{color:var(--accent);width:18px}
@@ -726,7 +726,7 @@ body:has(.pj-saved-panel[open]){overflow:hidden}
 .pj-skeleton{position:relative;display:grid;place-items:center}
 .pj-skeleton:before{content:"";height:76%;aspect-ratio:1/2;border-radius:18px;background:linear-gradient(140deg,var(--panel),color-mix(in srgb,var(--pj-blue) 18%,var(--panel)));border:2px solid var(--line);rotate:-6deg}
 .premium .stroke-red{stroke:var(--pj-blue)}
-@media(prefers-reduced-motion:reduce){.premium .btn,.premium .card-link[data-brand]{transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.premium .btn,.premium .card-link[data-brand]{transform:none!important}}
 .upgrade,.home-upgrade,.drop-item,.pj-signal{border:1px solid var(--line);border-radius:26px;background:linear-gradient(125deg,color-mix(in srgb,var(--pj-blue) 10%,var(--panel)),var(--panel) 54%,color-mix(in srgb,var(--pj-violet) 9%,var(--panel)))}
 .upgrade{padding:clamp(18px,3vw,38px);margin-top:22px}
 .upgrade h2,.home-upgrade h2,.drop-area h2{font-size:clamp(26px,3vw,40px);line-height:1.12}
@@ -925,9 +925,6 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 :root .premium main :is(.btn-red,.btn-primary):not(:disabled):hover { background: #0071df; }
 :root .premium main .btn:focus-visible { outline: 3px solid var(--pj-blue); outline-offset: 3px; }
 .home .studio form .btn { font-size: 17px; padding-inline: 24px; }
-@media (prefers-reduced-motion: reduce) {
-  :root .premium main .btn:not(:disabled) { transition: none; }
-}
 
 .premium main:not(:has(.studio)) h1.display {
   font-size:clamp(2rem,4vw,3.5rem);
@@ -955,9 +952,6 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
   .stage .devices div { width:68%; height:74%; top:50%; }
   .stage .devices div:first-child { left:2%; top:55%; z-index:1; rotate:-14deg; }
   .stage .devices div:last-child { right:5%; top:45%; rotate:6deg; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .premium main .chip,.pj-quiz .choice { transition:none; }
 }
 
 .phone-studio, .premium [data-gallery] { background:transparent; }
@@ -1053,7 +1047,7 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 header > .pj-tricolore { height: 1px; opacity: 0.85; }
 @media (min-width: 640px) {
   header > .pj-header { height: 52px; }
-  .pj-header a[aria-label*="accueil"] svg { height: 22px; }
+  .pj-header a[aria-label*="accueil"] svg { height: 25px; }
   .pj-header nav[aria-label] { font-size: 13px; }
   .pj-header nav[aria-label] a { padding-inline: 12px; }
   .pj-header [role="search"] input { height: 34px; font-size: 13px; }
@@ -1071,10 +1065,24 @@ header > .pj-tricolore { height: 1px; opacity: 0.85; }
  */
 @media (hover: hover) and (pointer: fine) {
   .premium :is(li.card-link, .range-pics a, .drop-item) [data-art] {
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: transform 0.3s var(--ease-apple-out);
   }
   .premium :is(li.card-link, .range-pics a, .drop-item):hover [data-art] {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   .premium li.card-link:hover { transform: none; box-shadow: 0 10px 34px -14px var(--shadow); }
 }
+
+/*
+ * Transitions mesurées sur apple.com (18-12-2026) : survol des produits « transform 0.3s cubic-bezier(0, 0, 0.5, 1) »
+ * (départ doux, arrivée freinée, aller comme retour) ; couleurs et fonds « 0.32s cubic-bezier(0.4, 0, 0.6, 1) ».
+ * Appliquées partout où le site déclarait déjà une transition, au lieu des 0,15 s « ease » qui donnaient un effet sec.
+ */
+:root { --ease-apple: cubic-bezier(0.4, 0, 0.6, 1); --ease-apple-out: cubic-bezier(0, 0, 0.5, 1); }
+.premium :is(.btn, .chip, .home-pill, .pj-fav, .link-arrow, .card-link, .pj-card, .choice, .preset, [class*="transition"]),
+.pj-header nav[aria-label] a {
+  transition-duration: 0.32s;
+  transition-timing-function: var(--ease-apple);
+}
+.pj-header nav[aria-label] a { transition-property: color, background-color; }
+.premium :is(.card-link, .pj-card), .premium li.card-link[data-brand] { transition-property: transform, box-shadow, background-color, border-color; transition-duration: 0.3s; transition-timing-function: var(--ease-apple-out); }
