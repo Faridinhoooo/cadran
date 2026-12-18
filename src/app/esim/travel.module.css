@@ -73,6 +73,10 @@
 .globe[data-paused=true] *{animation-play-state:paused}
 .globe[data-paused=true] .route{animation:none}
 @keyframes travel{to{offset-distance:100%}}
+/* Profondeur : l'avion grossit en passant devant le globe (bas de l'orbite) et rapetisse derrière (haut). */
+.plane{filter:drop-shadow(0 3px 4px rgba(0,0,0,.28))}
+.depth{animation:depth 23s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes depth{0%{scale:.82;opacity:.9}28%{scale:1.12;opacity:1}48%{scale:1.04}70%{scale:.76;opacity:.82}100%{scale:.82;opacity:.9}}
 @keyframes arrival{0%,55%{opacity:0;stroke-dashoffset:95}100%{opacity:1;stroke-dashoffset:0}}
 .page .pause{position:absolute;right:14px;top:14px;border:1px solid #ffffff33;background:#ffffff14;color:white;border-radius:50%;width:34px;height:34px;font-size:13px;z-index:2}
 .flag{display:inline-block;width:21px;height:15.75px;background-size:cover;background-position:center;border-radius:3px;box-shadow:0 0 0 1px #8883;vertical-align:-3px;margin-right:8px;flex:none}
@@ -91,7 +95,7 @@
 .credits{display:block;margin-top:30px;font-size:12px;color:var(--muted)}
 .credits a{text-decoration:underline}
 @media(max-width:620px){.page .pause{width:28px;height:28px;top:6px;right:7px}.hero .kicker{padding-right:21px}.checker{margin:0 8px 28px;padding-inline:16px}.checker summary{font-size:15px}.presets .flag{width:16px;height:12px;margin-right:5px;vertical-align:-1px}}
-@media(prefers-reduced-motion:reduce){.plane,.route{animation:none}.pause{display:none}}
+@media(prefers-reduced-motion:reduce){.plane,.depth,.route{animation:none}.pause{display:none}}
 .voucher{margin:0 3% 15px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:20px;padding:20px 24px;background:var(--panel)}
 .voucher small{display:block;color:var(--blue);font-weight:650}
 .voucher h2{margin:6px 0;font-size:clamp(20px,3vw,26px)}

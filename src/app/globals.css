@@ -1237,3 +1237,16 @@ body { letter-spacing: -0.011em; }
 /* Icône dans un rond (comparateur) : boîte carrée sans ligne de texte, donc centrée au pixel près. */
 .pj-round-ico { display: grid; place-items: center; width: 18px; height: 18px; line-height: 0; }
 .pj-round-ico .pj-ico { display: block; width: 18px; height: 18px; vertical-align: 0; stroke-width: 2.4; }
+
+/*
+ * Survol d'une réponse non choisie : le contour se teinte déjà de bleu (en plus léger que la sélection), pour que
+ * le pointeur « allume » la carte qu'il survole, et pas seulement son fond.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .pj-quiz .choice:not([aria-checked=true],[aria-pressed=true]):hover {
+    border-color: color-mix(in srgb, var(--pj-blue) 75%, var(--line));
+  }
+  .pj-quiz .choice:not([aria-checked=true],[aria-pressed=true]):hover .tick {
+    border-color: color-mix(in srgb, var(--pj-blue) 60%, transparent);
+  }
+}
