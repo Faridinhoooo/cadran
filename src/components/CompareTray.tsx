@@ -1,6 +1,6 @@
 "use client";
 
-import { IconCheck } from "@/components/Icons";
+import { IconCheck, IconPlus } from "@/components/Icons";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PhoneVisual } from "@/components/PhoneVisual";
@@ -121,7 +121,7 @@ export function CompareToggle({ id, name, visual, className, round = false }: { 
         title={on ? "Retirer du comparateur" : full ? "Comparateur plein (3 au maximum)" : "Ajouter au comparateur"}
         className={`${className ?? ""} grid place-items-center w-9 h-9 rounded-full text-lg font-bold leading-none shadow-md transition-colors disabled:opacity-30 ${on ? "bg-[#aa01ff] text-white" : "bg-text text-page hover:bg-[#aa01ff] hover:text-white"}`}
       >
-        <span key={pop} aria-hidden className={pop ? "pj-pop" : ""}>{on ? <IconCheck /> : "+"}</span>
+        <span key={pop} aria-hidden className={`pj-round-ico${pop ? " pj-pop" : ""}`}>{on ? <IconCheck /> : <IconPlus />}</span>
         <span className="sr-only">{on ? "Retirer du comparateur : " : "Ajouter au comparateur : "}{name}</span>
       </button>
     );

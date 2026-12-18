@@ -1233,3 +1233,7 @@ body { letter-spacing: -0.011em; }
 /* Coche exactement au centre du rond : sans ligne de texte autour, l'icône n'est plus posée sur la ligne de base. */
 .choice .tick > span { display: grid; place-items: center; line-height: 1; }
 .choice .tick .pj-ico { display: block; vertical-align: 0; }
+
+/* Icône dans un rond (comparateur) : boîte carrée sans ligne de texte, donc centrée au pixel près. */
+.pj-round-ico { display: grid; place-items: center; width: 18px; height: 18px; line-height: 0; }
+.pj-round-ico .pj-ico { display: block; width: 18px; height: 18px; vertical-align: 0; stroke-width: 2.4; }
