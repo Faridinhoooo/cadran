@@ -111,7 +111,7 @@ export default function Home() {
       </section>
 
       {/* ——— Trois catégories ——— */}
-      <section aria-labelledby="gammes" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
+      <section aria-labelledby="gammes" className="pj-band mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-16 sm:pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="gammes" className="display text-4xl sm:text-6xl mt-2">Par gamme de prix</h2>
@@ -120,7 +120,7 @@ export default function Home() {
         </div>
         <ul className="grid md:grid-cols-3 gap-4 mt-8">
           {ranges.map((r) => (
-            <li key={r.key} data-range={r.key}>
+            <li key={r.key} data-range={r.key} className="pj-reveal">
               <div className="pj-card group flex flex-col h-full overflow-hidden p-6">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="display text-3xl">{r.label}</p>
@@ -148,7 +148,7 @@ export default function Home() {
 
       {/* ——— Méthode ——— */}
       <section aria-labelledby="comment" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
-        <div className="pj-card pj-dots !transform-none px-6 sm:px-12 py-12 sm:py-16 [container-type:inline-size]">
+        <div className="pj-tile-dark pj-reveal px-6 sm:px-12 py-14 sm:py-20 [container-type:inline-size]">
           <h2 id="comment" className="display text-[min(12cqi,4.5rem)] mt-2">Comment sont choisis les téléphones ?</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed">On compare les offres selon ton budget et tes priorités, puis on t’explique pourquoi on retient jusqu’à trois modèles. Aucun vendeur ne paie pour être mieux placé.</p>
           <p className="mt-4"><Link className="underline" href="/couverture">Sources et dates des prix</Link> · <Link className="underline" href="/classement">Méthode de classement</Link></p>
@@ -157,7 +157,7 @@ export default function Home() {
       </section>
 
       {/* ——— Par marque ——— */}
-      <section aria-labelledby="marques" className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24">
+      <section aria-labelledby="marques" className="pj-band mt-16 sm:mt-24 mx-auto max-w-6xl px-5 sm:px-8 pt-16 sm:pt-24 pb-16 sm:pb-24">
         <h2 id="marques" className="display text-4xl sm:text-6xl mt-2">Explorer les {brandTiles.length} marques</h2>
         {/* Smartphone : grille de rangées uniformes. */}
         <ul className="grid grid-cols-2 gap-3 mt-8 sm:hidden">

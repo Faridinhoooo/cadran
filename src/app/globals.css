@@ -990,3 +990,51 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
  .pj-winner {font-size:13px}
  .premium .pj-duel .pj-advice {padding:16px}
 }
+
+/*
+ * Accueil, passe « vitrine » : bandes grises pleine largeur qui alternent avec le blanc, cartes blanches sans bordure,
+ * liens bleus terminés par « › », tuile sombre pour la méthode, apparition douce des blocs au défilement.
+ */
+.home { --band-alt: #eceef2; --card-on-band: #ffffff; }
+:root[data-theme="dark"] .home { --band-alt: #15161a; --card-on-band: #0c0d10; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home { --band-alt: #15161a; --card-on-band: #0c0d10; }
+}
+.home .pj-band { background: var(--band-alt); box-shadow: 0 0 0 100vmax var(--band-alt); clip-path: inset(0 -100vmax); }
+.home .pj-band .pj-card, .home .pj-band [data-range] .pj-card { background: var(--card-on-band); border-color: transparent; border-radius: 28px; }
+@media (hover: hover) and (pointer: fine) {
+  .home .pj-band .pj-card:hover, .home .pj-band [data-range] .pj-card:hover { border-color: transparent; transform: scale(1.012); box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.14); }
+}
+.home .pj-band .home-pill { background-color: var(--card-on-band); box-shadow: none; }
+.home .range-pics p { color: var(--text); font-weight: 600; font-size: 13px; }
+.home [data-range] .pj-card > a:last-child { color: var(--pj-blue); }
+.home .link-arrow { background: none; padding: 0; color: var(--pj-blue); font-weight: 500; font-size: 1rem; }
+.home .link-arrow:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.home .link-arrow::after { content: "›"; font-size: 1.25em; line-height: 1; }
+.home h2.display { letter-spacing: -0.03em; }
+
+.pj-tile-dark { background: #0b0b0d; color: #f5f5f7; border-radius: 32px; text-align: center; }
+:root[data-theme="dark"] .pj-tile-dark { background: #15161a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pj-tile-dark { background: #15161a; } }
+.pj-tile-dark p { margin-inline: auto; color: #a1a1a6; }
+.pj-tile-dark a:not(.btn) { color: #2997ff; text-decoration: none; }
+.pj-tile-dark a:not(.btn):hover { text-decoration: underline; }
+.home .pj-tile-dark .btn-primary { background: #f5f5f7; color: #0b0b0d; }
+.home .pj-tile-dark .btn-primary:hover { background: #ffffff; }
+
+@keyframes pj-reveal { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home .pj-reveal, .premium main :is(.pj-card, li.card-link):not(.home *) { animation: pj-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+}
+
+/*
+ * Même passe sur tout le site : cartes sans bordure (le contraste de fond suffit), liens bleus « › »,
+ * apparition douce des cartes au défilement.
+ */
+.premium :is(section, div, li, aside, details, nav, article).border-line:is(.bg-panel, .bg-panel\/70, .bg-panel\/40, .bg-panel-2),
+.premium .pj-card, .premium .pj-card:hover { border-color: transparent; }
+.premium .link-arrow { background: none; padding: 0; color: var(--pj-blue); font-weight: 500; font-size: 1rem; }
+.premium .link-arrow:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.premium .link-arrow::after { content: "›"; font-size: 1.25em; line-height: 1; }
