@@ -35,18 +35,49 @@ export function catalogLeads<T extends LeadInput>(models: T[], answers: Answers,
     const seg = segmentOf(m.specs);
     return seg !== null && segments.includes(seg);
   });
-  // Un ancien modèle peut garder une puce haut de gamme. Sans prix connu,
-  // proposer uniquement des recherches de seconde main si la sélection est vide.
+  // Un ancien modèle peut garder une puce haut de gamme. Sans prix connu, ne le proposer en seconde main que s'il est
+  // assez ancien pour se trouver couramment à ce budget (selon sa marque et sa version), sinon aucune piste.
   if (!pool.length && answers.budget >= 200 && answers.conditions.some(c => c !== "neuf")) {
-    const cutoff = new Date(today);
-    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - (answers.budget < 300 ? 4 : 3));
-    pool.push(...eligible.filter(m => !!m.release_date && Date.parse(m.release_date) <= cutoff.getTime()
-      && segmentOf(m.specs) !== null));
+    pool.push(...eligible.filter(m => {
+      const floor = usedAgeFloor(m, answers.budget);
+      if (floor === null || !m.release_date) return false;
+      return (today.getTime() - Date.parse(m.release_date)) / (365.25 * 864e5) >= floor;
+    }));
   }
   const out: T[] = [];
   for (const m of pool) if (out.length < limit && !out.some((o) => o.brand_id === m.brand_id)) out.push(m);
   for (const m of pool) if (out.length < limit && !out.includes(m)) out.push(m);
   return out;
+}
+
+/** Version d'un modèle, de la moins chère à la plus chère : base, « Pro » ou « Plus », « Pro Max » ou « Ultra », pliable. */
+export function modelTier(m: Pick<LeadInput, "id" | "form_factor">): "base" | "pro" | "max" | "pliable" {
+  const id = m.id.toLowerCase();
+  if (m.form_factor === "pliable" || /(fold|flip|razr)/.test(id)) return "pliable";
+  if (/(pro-max|ultra|ultimate)/.test(id)) return "max";
+  if (/(^|-)(pro|plus)(-|$)|\+/.test(id)) return "pro";
+  return "base";
+}
+
+/**
+ * Âge minimal (en années) pour qu'un ancien modèle se trouve couramment d'occasion sous ce budget, quand PickJust
+ * n'a relevé aucun prix pour lui. Repères prudents d'après la cote de l'occasion en France : un iPhone perd sa valeur
+ * bien plus lentement qu'un Android, une version « Pro Max », « Ultra » ou pliable garde un prix élevé plus longtemps.
+ * null : modèle à ne pas proposer (gamme inconnue).
+ */
+export function usedAgeFloor(m: Pick<LeadInput, "id" | "brand_id" | "form_factor" | "specs">, budget: number): number | null {
+  const seg = segmentOf(m.specs);
+  if (seg === null) return null;
+  // Tranche de budget : moins de 250 €, moins de 400 €, moins de 700 €, au-delà. Âges en années, du moins cher au plus cher.
+  const band = budget < 250 ? 0 : budget < 400 ? 1 : budget < 700 ? 2 : 3;
+  const pick = (ages: [number, number, number, number]) => ages[band];
+  const tier = modelTier(m);
+  // Pliable : prix neuf très élevé, la cote reste haute plusieurs années, quelle que soit la puce.
+  if (tier === "pliable") return pick([7, 6, 4, 3]);
+  if (m.brand_id === "apple") return pick({ base: [6, 5, 3, 2], pro: [7, 6, 4, 3], max: [8, 7, 4, 3] }[tier] as [number, number, number, number]);
+  if (seg === "haut") return pick({ base: [4, 3, 2, 1], pro: [5, 4, 3, 2], max: [5, 4, 3, 2] }[tier] as [number, number, number, number]);
+  if (seg === "milieu") return tier === "max" ? pick([4, 3, 2, 1]) : pick([2, 1, 0, 0]);
+  return 0;
 }
 
 export interface SearchLink {
