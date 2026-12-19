@@ -1,6 +1,6 @@
 // Présentation du prix d'une offre, commune à toutes les pages (accueil, guides, catalogue, résultats, comparateur, fiche).
 //  - frais obligatoires et livraison connus : coût total, « frais inclus » ;
-//  - frais inconnus : prix affiché « hors frais · livraison à vérifier » (+ marge de frais tolérée sous un plafond) ;
+//  - frais inconnus : prix affiché « Livraison à vérifier · total non confirmé » (jamais de garantie de budget) ;
 //  - prix « à partir de » : jamais un coût total, capacité à vérifier.
 import { offerTotal, shownPrice, type OfferLite } from "./engine";
 import { addEuros, withinCents } from "./money";
@@ -40,16 +40,16 @@ export function priceStatus(o: PriceInput, budget?: number | null): PriceStatus 
   const headroom = budget ? addEuros(budget, -amount) : null;
   return {
     amount, kind: start ? "depart" : "hors_frais",
-    label: start ? "prix « à partir de » · capacité à vérifier" : "hors frais · livraison à vérifier",
+    label: start ? "prix « à partir de » · capacité à vérifier" : "Livraison à vérifier · total non confirmé",
     withinBudget: null, headroom,
     budgetNote: headroom === null ? null
       : headroom < 0 ? `Au-dessus de ton budget de ${eur(budget!)} avant même les frais.`
-      : headroom === 0 ? "Cette offre respecte ton budget seulement si la livraison est gratuite."
-      : `Cette offre respecte ton budget si les frais ne dépassent pas ${eur(headroom)}.`,
+      : headroom === 0 ? "Total non confirmé : il ne reste dans ton budget que si la livraison est gratuite."
+      : `Total non confirmé : il dépasse ton budget si la livraison coûte plus de ${eur(headroom)}.`,
   };
 }
 
-/** « 399 € hors frais · livraison à vérifier » */
+/** « 399 € Livraison à vérifier · total non confirmé » */
 export function priceText(o: PriceInput, budget?: number | null): string {
   const p = priceStatus(o, budget);
   return `${eur(p.amount)} ${p.label}`;

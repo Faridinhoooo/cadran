@@ -4,8 +4,8 @@ import { galaxyRange } from "@/lib/galaxy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { parseAnswers, toParams, withPatch } from "@/lib/answers";
-import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, meetsModelRequirements, PRIORITY_LABELS, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type Result, type VerifyCard } from "@/lib/engine";
+import { parseAnswers, setPriorityAt, toggleUsage, toParams, withPatch } from "@/lib/answers";
+import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, meetsModelRequirements, PRIORITY_LABELS, rangeEvidence, rangeMode, rangeSavings, recommend, topChoices, type Answers, type Condition, type Funnel, type Priority, type Recommendation, type Result, type UseCase, type VerifyCard } from "@/lib/engine";
 import { brands, candidates, catalogSummaries, marketFor, merchantSyncs, thumbnails, usedMarketOptions } from "@/lib/queries";
 import { dateTimeFr, euros, sourceLabel, storageLabel } from "@/lib/format";
 import { GUIDE_BUDGETS } from "@/lib/budget-guide";
@@ -19,17 +19,29 @@ import { scales } from "@/lib/scales";
 import { shopLinks, usedLinks } from "@/lib/shop-links";
 import { stepUpModel } from "@/lib/step-up";
 import { budgetSearchLinks, catalogLeads, segmentsForBudget } from "@/lib/pistes";
-import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
+import { PREMIUM_AUTO_FROM } from "@/lib/weights";
+import { segmentOf } from "@/lib/chips";
 import { keepYearsVerdict } from "@/lib/support";
 import { ShareButton } from "@/components/ShareButton";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
-import { BudgetAdvice, GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
+import { bestNorms, BudgetAdvice, GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
 import { previousAnswers, rankProfiles, unchangedNotice } from "@/lib/advice";
 import { displaySupportFor, pressReviewsFor, publicationSecurity, specMap, specsFor } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ton résultat", robots: { index: false, follow: true } };
+
+/** Gamme prouvée (rangeEvidence) : jamais déduite de la seule puce. « non » : aucune étiquette. */
+const RANGE_LABEL: Record<"haut" | "incertain" | "non", string | null> = { haut: "Haut de gamme", incertain: "Gamme incertaine", non: null };
+
+const RANGE_SHORT: Record<"" | "meilleur" | "haut" | "eco", string> = {
+  "": "Automatique", meilleur: "Le meilleur dans mon budget", haut: "Haut de gamme uniquement", eco: "Économiser au maximum",
+};
+
+const USE_SHORT: Record<UseCase, string> = {
+  photo: "Prendre des photos", video: "Filmer", jeux: "Jouer", media: "Vidéos et réseaux sociaux", travail: "Travailler", appels: "Surtout appels et messages",
+};
 
 const PRIO_SHORT: Record<Priority, string> = {
   photo: "Appareil photo", video: "Qualité vidéo", autonomie: "Autonomie", fluidite: "Fluidité", jeux: "Performances en jeu", ecran: "Qualité d'écran", resistance: "Résistance", une_main: "Utilisation à une main", longevite: "Le garder longtemps", prix: "Dépenser le moins possible",
@@ -131,6 +143,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const pool = result.status === "aucun" ? leadPool(answers, catalog, today) : [];
   const leads = personalizedLeads(answers, today, pool);
   const choices = topChoices(answers, models, today);
+  const savings = rangeSavings(answers, models, today, choices);
+  // « Haut de gamme uniquement » sans aucun modèle prouvé alors que des offres existent : le dire, proposer d'élargir.
+  const noPremium = !choices.length && rangeMode(answers) === "haut-exige" && result.status === "ok" && result.picks.length > 0;
   const before = previousAnswers(answers, sp.rangInitial);
   const notice = !before ? undefined : choices.length
     ? unchangedNotice(answers, choices.map(c => ({ id: c.model.id, norms: c.norms })), topChoices(before, models, today).map(c => c.model))
@@ -167,7 +182,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
         </div>
       </div>
-      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} notice={notice} />}
+      {choices.length > 0 && <ChoicesSection choices={choices} answers={answers} scales={scales()} thumbs={thumbnails()} today={today} notice={notice} savings={savings} />}
+      {noPremium && (
+        <section aria-labelledby="aucun-haut" className="rounded-3xl bg-panel border border-line p-6 grid gap-3">
+          <h2 id="aucun-haut" className="display text-2xl sm:text-3xl">Aucun haut de gamme prouvé</h2>
+          <p className="text-muted">Avec un budget de {euros(answers.budget)} et tes critères, aucune offre ne concerne un modèle dont le haut de gamme est établi par ses performances, sa photo ou sa vidéo. Il existe des offres dans d&apos;autres gammes.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/resultats?${q({ range: "meilleur" })}`} className="btn btn-primary min-h-[44px] text-sm">Voir le meilleur dans mon budget</Link>
+            <a href="#reponses" className="btn btn-ghost min-h-[44px] text-sm">Modifier mes réponses</a>
+          </div>
+        </section>
+      )}
       {leads.length > 0 && <CatalogPicks answers={answers} leads={leads} today={today} notice={notice} />}
       <OccasionAdvice answers={answers} catalog={catalog} picks={choices.length ? choices.map(c => c.model) : leads} used={used} />
       <BudgetAdvice a={answers} models={models} today={today} podium={choices} />
@@ -192,16 +217,35 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <Opt href={q({ conditions: ["neuf", "reconditionne"] })} on={answers.conditions.join() === "neuf,reconditionne"}>Neuf + reconditionné</Opt>
           <Opt href={q({ conditions: ["neuf", "reconditionne", "occasion"] })} on={answers.conditions.length === 3}>Les trois</Opt>
         </EditRow>
-        <EditRow label="Priorité principale" value={PRIO_SHORT[answers.priorities[0]]}>
-          {(Object.keys(PRIO_SHORT) as Priority[]).map((p) => (
-            <Opt key={p} href={q({ priorities: [p, ...answers.priorities.slice(1).filter((x) => x !== p)] })} on={answers.priorities[0] === p}>{PRIO_SHORT[p]}</Opt>
+        {[0, 1, 2].filter((k) => k <= answers.priorities.length).map((k) => (
+          <EditRow key={k} label={k === 0 ? "Priorité principale" : k === 1 ? "Deuxième priorité" : "Troisième priorité"} value={answers.priorities[k] ? PRIO_SHORT[answers.priorities[k]] : "Aucune"}>
+            {k > 0 && <Opt href={q({ priorities: setPriorityAt(answers.priorities, k, null) })} on={!answers.priorities[k]}>Aucune</Opt>}
+            {(Object.keys(PRIO_SHORT) as Priority[]).map((p) => {
+              const at = answers.priorities.indexOf(p);
+              return (
+                <Opt key={p} href={q({ priorities: setPriorityAt(answers.priorities, k, p) })} on={answers.priorities[k] === p}>
+                  {PRIO_SHORT[p]}{at >= 0 && at !== k && <span className="text-muted font-normal"> · n°{at + 1}<span className="sr-only">, échangée avec ce rang</span></span>}
+                </Opt>
+              );
+            })}
+          </EditRow>
+        ))}
+        <EditRow label="Usages" value={answers.usages?.length ? answers.usages.map((u) => USE_SHORT[u]).join(" · ") : "Aucun"}>
+          <span className="w-full text-sm text-muted">Coche ou décoche : les autres réponses sont conservées.</span>
+          {(Object.keys(USE_SHORT) as UseCase[]).map((u) => (
+            <Opt key={u} href={q({ usages: toggleUsage(answers.usages, u) })} on={!!answers.usages?.includes(u)}>{USE_SHORT[u]}</Opt>
           ))}
         </EditRow>
-        <EditRow label="Seconde priorité" value={answers.priorities[1] ? PRIO_SHORT[answers.priorities[1]] : "Aucune"}>
-          <Opt href={q({ priorities: [answers.priorities[0]] })} on={!answers.priorities[1]}>Aucune</Opt>
-          {(Object.keys(PRIO_SHORT) as Priority[]).filter((p) => p !== answers.priorities[0]).map((p) => (
-            <Opt key={p} href={q({ priorities: [answers.priorities[0], p] })} on={answers.priorities[1] === p}>{PRIO_SHORT[p]}</Opt>
+        <EditRow label="Gamme" value={RANGE_SHORT[answers.range ?? ""]}>
+          {(["", "meilleur", "haut", "eco"] as const).map((r) => (
+            <Opt key={r || "auto"} href={q({ range: r || null })} on={(answers.range ?? "") === r}>{RANGE_SHORT[r]}</Opt>
           ))}
+          <span className="w-full text-sm text-muted">Automatique : haut de gamme privilégié à partir de {euros(PREMIUM_AUTO_FROM)}, sauf si le prix est ta priorité.</span>
+        </EditRow>
+        <EditRow label="Prix" value={answers.verifiedOnly ? "Prix vérifiés uniquement" : "Vérifiés et à confirmer"}>
+          <Opt href={q({ verifiedOnly: false })} on={!answers.verifiedOnly}>Vérifiés et à confirmer</Opt>
+          <Opt href={q({ verifiedOnly: true })} on={!!answers.verifiedOnly}>Prix vérifiés uniquement</Opt>
+          <span className="w-full text-sm text-muted">Un prix à confirmer a été relevé il y a plus de {OFFER_MAX_AGE_DAYS} jours (30 au plus) : il peut avoir changé.</span>
         </EditRow>
         <EditRow label="Système" value={answers.os === "ios" ? "iPhone uniquement" : answers.os === "android" ? "Android uniquement" : "Peu importe"}>
           <Opt href={q({ os: "ios" })} on={answers.os === "ios"}>iPhone</Opt>
@@ -415,8 +459,8 @@ function DataFreshness() {
         {syncs.map((x, i) => (
           <span key={x.source}>
             {i > 0 && " · "}
-            {x.source} {x.lastOk ? dateTimeFr(x.lastOk) : "jamais"}
-            {x.lastFailed && <span className="text-warn"> (dernière tentative en échec, relevé précédent conservé)</span>}
+            {x.source} {x.lastOk ? dateTimeFr(x.lastOk) : "aucun relevé réussi"}
+            {x.lastFailed && <span className="text-warn"> (dernière tentative en échec{x.lastOk ? ", relevé précédent conservé" : ""})</span>}
           </span>
         ))}
       </p>
@@ -542,17 +586,16 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
         {leads.length === 1 ? "Notre piste" : <>Nos <span className="text-red">{leads.length} pistes</span></>} pour toi
       </h2>
       <p className="mt-3 text-muted max-w-3xl">
-        Aucune offre vérifiée à {euros(answers.budget)} ou moins ne correspond à ta recherche.
+        {`Aucune offre vérifiée à ${euros(answers.budget)} ou moins ne correspond à ta recherche. `}
         {older ? "Voici des modèles plus anciens à rechercher en seconde main. Vérifie la santé de la batterie et les mises à jour restantes." :
-          "Ces modèles respectent tes critères obligatoires. Leur gamme est estimée d’après leur puce."}
-        <strong className="text-text"> Leur prix reste à vérifier.</strong>
-        {answers.priorities.includes("prix") && " Sans tarif connu, impossible de les classer par prix."}
+          "Ces modèles respectent tes critères obligatoires. « Haut de gamme » n’est indiqué que s’il est prouvé par leurs performances, leur photo ou leur vidéo."}
+        <strong className="text-text"> Leur prix reste à vérifier : ce sont des pistes, sans classement.</strong>
+        {answers.priorities.includes("prix") && " Sans tarif connu, impossible de les comparer sur le prix."}
       </p>
       <div className="mt-4"><Priorities a={answers} notice={notice} /></div>
       <GamingAdvice a={answers} models={leads} unpriced />
-      <Podium count={leads.length}>
+      <Podium count={leads.length} unranked>
         {leads.map((m, i) => {
-          const seg = segmentOf(m.specs);
           const screen = m.specs.screen_in;
           const links = [
             ...shopLinks(m.brand_name, m.name).filter((l) => conditions.includes("neuf") && (l.id === "google" || l.id === "idealo")),
@@ -560,21 +603,21 @@ function CatalogPicks({ answers, leads, today, notice }: { answers: Answers; lea
               conditions.includes(l.id === "backmarket" ? "reconditionne" : "occasion")),
           ];
           return (
-            <PodiumCard key={m.id} count={leads.length} index={i} model={m}>
-              <Link href={`/telephone/${m.id}`} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${i === 0 ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
+            <PodiumCard key={m.id} count={leads.length} index={i} model={m} unranked>
+              <Link href={`/telephone/${m.id}`} tabIndex={-1} aria-hidden className="pj-product block mx-auto overflow-hidden rounded-2xl w-[144px] aspect-[4/5]">
                 <PhoneVisual visual={cardVisual(m.thumb, m.form_factor, m.brand_id, m.id)} alt={m.name} className="w-full h-full" stage bare caption={false} eager />
               </Link>
               <div className="pj-pick-head">
-                <h3 className={i === 0 ? "display text-3xl sm:text-4xl leading-tight" : "font-extrabold text-2xl leading-tight"}>
+                <h3 className="font-extrabold text-2xl leading-tight">
                   <Link href={`/telephone/${m.id}`} className="hover:underline">{m.name}</Link>
                 </h3>
                 <p className="text-sm text-muted mt-1">
-                  {[galaxyRange(m)?.label ?? (seg && SEGMENT_LABELS[seg]), typeof screen === "number" && screen.toLocaleString("fr-FR") + "″"].filter(Boolean).join(" · ")}
+                  {[galaxyRange(m)?.label ?? RANGE_LABEL[rangeEvidence(m, today).level], typeof screen === "number" && screen.toLocaleString("fr-FR") + "″"].filter(Boolean).join(" · ")}
                 </p>
                 <span className="tag text-muted mt-2">Prix à vérifier</span>
               </div>
-              <Tradeoffs a={answers} model={m} norms={m.norms} today={today} unpriced />
-              <Link href={`/telephone/${m.id}`} className={`btn mt-auto min-h-[44px] text-sm ${i === 0 ? "btn-primary" : "btn-ghost"}`}>Voir la fiche<span className="sr-only"> du {m.name}</span></Link>
+              <Tradeoffs a={answers} model={m} norms={m.norms} today={today} unpriced best={bestNorms(leads)} />
+              <Link href={`/telephone/${m.id}`} className="btn btn-ghost mt-auto min-h-[44px] text-sm">Voir la fiche<span className="sr-only"> du {m.name}</span></Link>
               <details className="border-t border-line">
                 <summary className="cursor-pointer pt-3 min-h-[44px] text-sm font-semibold">
                   Vérifier le prix<span className="sr-only"> du {m.name}</span> chez les vendeurs

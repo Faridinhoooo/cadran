@@ -7,11 +7,16 @@
 
 import { securityDeadline, keepYearsVerdict, untilPhrase, type SupportRow, type Deadline } from "./support";
 import { addEuros, withinCents } from "./money";
+import { datedWithinBudget, latestDated, type DatedPrice, type PriceObservation } from "./dated-prices";
 import { reviewSign, type PressReviews } from "./reviews";
-import { PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, USAGES_WEIGHT } from "./weights";
+import { PREMIUM_AUTO_FROM, PRIORITY_RANK_WEIGHTS, PROFILE_WEIGHT, RANGE_MARKS, RANGE_MIN_DISTINCT, RANGE_MIN_STRONG, SCALES, SIZE_TOLERANCE_IN, UNKNOWN_PROFILE, UNKNOWN_VALUE, USAGES_WEIGHT } from "./weights";
+import { sizeClass, sizeDistance } from "./size";
+export { sizeClass, SIZE_BOUNDS, SIZE_HELP } from "./size";
 
 /** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
 export const OFFER_MAX_AGE_DAYS = 3;
+/** Relevés conservés en base : déjà filtrés aux sources approuvées à l'import (scripts/prix). */
+const ALL_APPROVED: ReadonlySet<string> = { has: () => true } as unknown as ReadonlySet<string>;
 /** Rapport médian heures d'autonomie / mAh sur les fiches de l'étiquette énergie UE (39 modèles, novembre 2026). */
 export const AUTONOMY_H_PER_MAH = 0.0103;
 
@@ -69,10 +74,21 @@ export interface Answers {
   needDualSim?: boolean;
   /** Le format choisi (size) devient indispensable. */
   sizeStrict?: boolean;
+  /** « Prix vérifiés uniquement » : le classement ignore les prix datés (à confirmer). */
+  verifiedOnly?: boolean;
+  /**
+   * Intention de gamme (question budget) : « meilleur » (le meilleur dans le budget, sans préférence de gamme),
+   * « haut » (haut de gamme uniquement), « eco » (économiser au maximum). Absent : réglage automatique
+   * (préférence haut de gamme à partir de PREMIUM_AUTO_FROM €, sauf priorité prix).
+   */
+  range?: RangeChoice | null;
 }
 
+export type RangeChoice = "meilleur" | "haut" | "eco";
+
 export type Usage = "leger" | "moyen" | "intensif";
-export type SizePref = "compact" | "standard" | "grand" | "pliable";
+export type { SizePref } from "./size";
+import type { SizePref } from "./size";
 export type ForWho = "enfant" | "senior";
 
 /** Chiffre d'étanchéité de l'indice IP (IP68 → 8, IPX8 → 8, IP66/IP68 → 8) ; null si inconnu. */
@@ -118,6 +134,11 @@ export interface ConfigLite {
   storage_gb: number;
   ram_gb: number | null;
   offers: OfferLite[];
+  /**
+   * Relevés de prix conservés (sources approuvées), y compris expirés : servent UNIQUEMENT aux prix datés
+   * (dated-prices.ts). Jamais lus comme offres actuelles.
+   */
+  observations?: PriceObservation[];
 }
 
 export interface CandidateModel {
@@ -144,7 +165,19 @@ export interface Entry {
   config: ConfigLite;
   offer: OfferLite;
   total: number;
+  /**
+   * « verifie » (absent = verifie) : offre récente validée, seule source des prix actuels.
+   * « date » : dernier relevé admissible (> 3 j, ≤ 30 j), à confirmer ; `offer` est alors une trace NON disponible
+   * (available=false) construite depuis `dated`, pour qu'aucun calcul d'offre actuelle ne puisse la retenir.
+   */
+  kind?: PriceKindEntry;
+  dated?: DatedPrice;
 }
+
+/** « verifie » : offre récente au total complet ; « frais » : offre récente, livraison inconnue (total non confirmé) ;
+ *  « date » : dernier prix relevé de 3 à 30 jours (à confirmer). Trois natures distinctes, jamais mélangées. */
+export type PriceKindEntry = "verifie" | "frais" | "date";
+export const isDatedEntry = (e: { kind?: PriceKindEntry }) => e.kind === "date";
 
 export interface Recommendation extends Entry {
   margin: number;
@@ -217,11 +250,7 @@ type Constraint = "budget" | "etat" | "systeme" | "stockage" | "esim" | "5g" | "
 
 /** Le format correspond-il, d'après une donnée publiée ? Inconnu = non (une donnée inconnue ne valide jamais une exigence). */
 export function formatMatches(m: Pick<CandidateModel, "form_factor" | "specs">, size: SizePref): boolean {
-  if (size === "pliable") return m.form_factor === "pliable";
-  if (m.form_factor === "pliable") return false;
-  const inch = typeof m.specs.screen_in === "number" ? m.specs.screen_in : null;
-  if (inch === null) return false;
-  return size === "compact" ? inch <= 6.3 : size === "grand" ? inch >= 6.7 : inch > 6.3 && inch < 6.7;
+  return sizeClass(m) === size;
 }
 
 /** Exigences liées au modèle (pas à l'offre). Renvoie la première exigence non satisfaite, sinon null. */
@@ -268,6 +297,47 @@ export function admissibleEntries(answers: Answers, models: CandidateModel[], to
   return out;
 }
 
+/**
+ * Prix datés admissibles (étape 3) : pour chaque variante exacte et chaque état coché,
+ *  1. s'il existe une offre RÉCENTE confirmée de cet état (même au-dessus du budget), c'est elle qui compte : la
+ *     variante n'est jamais repêchée grâce à un prix passé plus bas ;
+ *  2. sinon, le dernier relevé fiable de 3 à 30 jours inclus (dated-prices.ts : latestDated), si son total constaté,
+ *     frais inclus, respectait le plafond.
+ * L'entrée porte kind « date » et une trace d'offre non disponible : elle ne devient jamais une offre actuelle.
+ */
+export function datedEntries(answers: Answers, models: CandidateModel[], today: Date, ignore: Constraint[] = []): Entry[] {
+  if (answers.verifiedOnly) return [];
+  const skip = new Set(ignore);
+  const out: Entry[] = [];
+  for (const model of models) {
+    if (modelBlock(model, answers, skip)) continue;
+    for (const config of model.configs) {
+      if (!config.observations?.length) continue;
+      if (!skip.has("stockage") && answers.minStorage && config.storage_gb < answers.minStorage) continue;
+      for (const condition of CONDITIONS_ALL) {
+        if (!skip.has("etat") && !answers.conditions.includes(condition)) continue;
+        if (config.offers.some((o) => o.condition === condition && isFresh(o, today))) continue;
+        const d = latestDated(config.observations.filter((o) => o.condition === condition), today, ALL_APPROVED);
+        if (!d) continue;
+        if (!skip.has("budget") && !datedWithinBudget(d, answers.budget)) continue;
+        out.push({ model, config, offer: datedTrace(d), total: d.amount, kind: "date", dated: d });
+      }
+    }
+  }
+  return out;
+}
+
+const CONDITIONS_ALL: Condition[] = ["neuf", "reconditionne", "occasion"];
+
+/** Trace d'offre d'un prix daté : NON disponible, pour qu'aucun calcul d'offre actuelle ne la retienne. */
+function datedTrace(d: DatedPrice): OfferLite {
+  return {
+    id: `date:${d.id}`, condition: d.condition, seller: d.seller, platform: null, price: d.price, mandatory_fees: d.mandatoryFees,
+    shipping: d.shipping, available: false, checked_at: d.observedAt, url: d.url, grade: null, battery_note: null, warranty: null,
+    returns_policy: null, stock: "inconnu", capacity_status: "confirmee", variant_check: "ok", currency: "EUR", price_conditions: null,
+  };
+}
+
 // ───────────── Métriques ─────────────
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -280,6 +350,20 @@ export const REVIEW_PHOTO_WEIGHT = 0.35;
 export const REVIEW_AUTONOMY_FACTOR = 0.15;
 const ZOOM_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.65, ois: 0.18, uw: 0.10, chip: 0.07 };
 const PHOTO_WEIGHTS: Record<PhotoKey, number> = { zoom: 0.45, ois: 0.28, uw: 0.17, chip: 0.1 };
+/** Part de l'avis des tests dans la note photo ou vidéo (0,35 / 1,35 : même rapport équipement/avis qu'avant). */
+const REVIEW_SHARE = REVIEW_PHOTO_WEIGHT / (1 + REVIEW_PHOTO_WEIGHT);
+/** Équipement (0..1) + avis des tests (très bon 1, neutre ou absent 0,5, faible 0) → note 0..1. */
+function withReview(equipment: number, verdict: Parameters<typeof reviewSign>[0]): number {
+  return (1 - REVIEW_SHARE) * equipment + REVIEW_SHARE * (0.5 + reviewSign(verdict) / 2);
+}
+/**
+ * Format vidéo : la cadence compte autant que la définition (4K à 30 i/s devant le 1080p, à mi-chemin de la 4K à 60).
+ * Poids : sans option, passer de 4K à 30 à 4K à 60 (0,45 × 0,5) pèse un peu plus que la stabilisation optique (0,2),
+ * comme en 4.20.22 ; avec l'option « stabilisation », elle devient le premier élément (0,45).
+ */
+const VIDEO_CLASS_SCORE: Record<VideoClass, number> = { "4k60": 1, "4k30": 0.5, "1080p60": 0.35, "1080p": 0.2 };
+const VIDEO_WEIGHTS = { res: 0.45, ois: 0.2, front: 0.1, chip: 0.25 };
+const VIDEO_WEIGHTS_OIS = { res: 0.3, ois: 0.45, front: 0.07, chip: 0.18 };
 
 /** Critères photo dont la valeur est connue (publiée, même si elle est « non ») pour ce modèle. */
 export function photoKnown(s: Record<string, unknown>): Set<PhotoKey> {
@@ -327,8 +411,9 @@ export function rawMetric(p: Priority, e: TechnicalEntry, answers: Answers, toda
       // Avec un masque (classement), seuls les critères connus chez tous les modèles comparés comptent.
       const weights = answers.preferZoom && (!mask || mask.has("zoom")) ? ZOOM_WEIGHTS : PHOTO_WEIGHTS;
       const equipment = (Object.keys(weights) as PhotoKey[]).filter((k) => !mask || mask.has(k)).reduce((t, k) => t + weights[k] * parts[k], 0);
-      // Avis des tests publiés : corrige l'équipement annoncé (très bon +, faible −) ; sans test retenu, ni bonus ni pénalité.
-      return equipment + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.photo?.verdict);
+      // Avis des tests publiés : corrige l'équipement annoncé (très bon +, faible −) ; sans test retenu ou avis partagés,
+      // valeur neutre identique pour tous (ni bonus ni pénalité). Résultat sur une échelle fixe de 0 à 1.
+      return withReview(equipment, e.model.reviews?.photo?.verdict);
     }
     case "autonomie": {
       // Heures d'autonomie selon l'étiquette énergie UE (protocole commun à toutes les marques). Sans fiche : estimation
@@ -366,11 +451,16 @@ export function rawMetric(p: Priority, e: TechnicalEntry, answers: Answers, toda
       return d.monthsLeft;
     }
     case "video": {
-      // Vidéo 4K à 60 i/s, stabilisation optique, gamme de la puce, avis des tests (sans test : ni bonus ni pénalité).
-      const hasVideo = typeof s.video === "string" && s.video.trim() !== "";
-      if (!hasVideo && typeof s.ois !== "boolean") return null;
-      const oisWeight = answers.preferOis ? 0.50 : 0.30;
-      return (video4k60(s) ? 0.75 - oisWeight : 0) + (s.ois === true ? oisWeight : 0) + ((num(s.chip_tier) ?? 0) / 5) * 0.25 + REVIEW_PHOTO_WEIGHT * reviewSign(e.model.reviews?.video?.verdict);
+      // Format annoncé (définition ET cadence : 4K à 60 > 4K à 30 > 1080p à 60 > 1080p), stabilisation optique,
+      // caméra avant en 4K, gamme de la puce (traitement), puis avis des tests vidéo. La définition seule ne fait
+      // jamais gagner : elle pèse moins de la moitié de l'équipement, et les tests corrigent l'équipement annoncé.
+      const vc = videoClass(s);
+      if (vc === null && typeof s.ois !== "boolean") return null;
+      const w = answers.preferOis ? VIDEO_WEIGHTS_OIS : VIDEO_WEIGHTS;
+      const res = vc === null ? 0 : VIDEO_CLASS_SCORE[vc];
+      const front = typeof s.front_video === "string" && /\b4K\b/i.test(s.front_video) ? 1 : 0;
+      const equipment = w.res * res + w.ois * (s.ois === true ? 1 : 0) + w.front * front + w.chip * ((num(s.chip_tier) ?? 0) / 5);
+      return withReview(equipment, e.model.reviews?.video?.verdict);
     }
     case "fluidite": {
       // Puissance mesurée (indice PickJust) ou gamme de puce, écran rapide, mémoire vive. Puce inconnue : non évalué.
@@ -412,49 +502,137 @@ export function normalizeAll(values: (number | null)[]): (number | null)[] {
 // ───────────── Classement ─────────────
 
 /**
- * Adéquation au profil (0 à 1) : taille d'écran, intensité d'usage, durée de conservation. Sert de critère
- * complémentaire aux priorités ; une donnée inconnue compte pour 0,5 (ni bonus ni pénalité).
+ * Qualité d'un modèle pour un critère, sur une ÉCHELLE FIXE de 0 à 1 (bornes dans weights.ts : SCALES), identique quel
+ * que soit l'ensemble des candidats comparés. value = null : aucune donnée ni estimation. coverage dit d'où vient la
+ * valeur : « mesure » (protocole commun : étiquette UE, indice de puissance mesuré, échéance de sécurité),
+ * « fiche » (caractéristiques publiées), « estimation » (déduite d'une autre donnée, ex. capacité → autonomie),
+ * « partielle » (une partie des sous-critères seulement est publiée ; les sous-critères inconnus comptent comme absents).
  */
-export function profileFit(e: TechnicalEntry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> } {
+export type Coverage = "mesure" | "fiche" | "estimation" | "partielle" | "inconnu";
+export interface Quality { value: number | null; coverage: Coverage }
+
+export function quality(p: Priority, e: TechnicalEntry, answers: Answers, today: Date): Quality {
   const s = e.model.specs;
-  const parts: Partial<Record<"taille" | "usage" | "duree" | "pour", number>> = {};
-  const inch = num(s.screen_in);
-  if (answers.size) {
-    if (answers.size === "pliable") parts.taille = e.model.form_factor === "pliable" ? 1 : 0;
-    else if (inch === null || e.model.form_factor === "pliable") parts.taille = 0.5;
-    else if (answers.size === "compact") parts.taille = clamp01(1 - Math.max(0, inch - 6.3) / 0.5);
-    else if (answers.size === "grand") parts.taille = clamp01(1 - Math.max(0, 6.7 - inch) / 0.5);
-    else parts.taille = clamp01(1 - (inch < 6.3 ? 6.3 - inch : inch > 6.69 ? inch - 6.69 : 0) / 0.4);
+  const raw = rawMetric(p, e, answers, today);
+  if (raw === null) return { value: null, coverage: "inconnu" };
+  switch (p) {
+    case "autonomie": {
+      const v = clamp01((raw - SCALES.autonomie.min) / (SCALES.autonomie.max - SCALES.autonomie.min));
+      return { value: v, coverage: num(e.model.measured.autonomy_h) !== null ? "mesure" : "estimation" };
+    }
+    case "longevite": {
+      const m = securityDeadline(e.model.support, today).monthsLeft!;
+      const scaled = clamp01(m / SCALES.longevite.max);
+      // Durée de conservation demandée : couvrir cette durée vaut au moins 0,8 ; au-delà, chaque mois compte encore un peu.
+      const v = answers.keepYears ? (m >= answers.keepYears * 12 ? 0.8 + 0.2 * scaled : 0.8 * (m / (answers.keepYears * 12))) : scaled;
+      return { value: v, coverage: "mesure" };
+    }
+    case "prix":
+      return { value: e.total === null ? null : clamp01(1 - e.total / answers.budget), coverage: "mesure" };
+    case "photo": {
+      const k = photoKnown(s);
+      return { value: clamp01(raw), coverage: k.size >= 3 ? "fiche" : "partielle" };
+    }
+    case "fluidite":
+      return { value: clamp01(raw), coverage: num(s.chip_score) !== null ? "mesure" : "estimation" };
+    case "jeux":
+      return { value: clamp01(raw), coverage: num(s.chip_gaming) !== null ? "mesure" : "estimation" };
+    default:
+      return { value: clamp01(raw), coverage: "fiche" };
   }
-  if (answers.usage === "intensif") {
-    const sc = num(s.chip_score) ?? (num(s.chip_tier) !== null ? num(s.chip_tier)! * 20 : null);
-    const mah = num(s.battery_mah);
-    const a = sc === null ? 0.5 : sc / 100;
-    const b = mah === null ? 0.5 : clamp01((mah - 4000) / 3000);
-    parts.usage = (a + b) / 2;
-  } else if (answers.usage === "leger" && e.total !== null) {
-    parts.usage = clamp01(1 - e.total / answers.budget);
+}
+
+/** Valeur retenue dans le score : la qualité connue, sinon la valeur prudente du critère (UNKNOWN_VALUE, weights.ts). */
+export function scoredValue(p: Priority, q: Quality): number {
+  return q.value ?? UNKNOWN_VALUE[p];
+}
+
+/** Ce qui alimente chaque poids effectif, pour la trace et les explications. */
+export type WeightSource = "priorite" | "usage" | "intensite" | "pour" | "economie";
+export interface EffectiveWeights {
+  /** Poids de chaque qualité dans le score (priorités + précisions secondaires sans recouvrement). */
+  quality: Partial<Record<Priority, number>>;
+  /** D'où vient chaque poids. */
+  sources: Partial<Record<Priority, WeightSource[]>>;
+  /** Parts du profil qui ne sont pas des qualités : taille souhaitée, durée de conservation, lisibilité (senior). */
+  profile: { taille?: number; duree?: number; lisible?: number };
+  /** Précisions ignorées parce que déjà couvertes par une priorité (aucune double contribution). */
+  covered: { from: WeightSource; quality: Priority }[];
+}
+
+/**
+ * Poids effectifs : partent de l'ordre des priorités (PRIORITY_RANK_WEIGHTS). Les usages cochés, l'intensité et
+ * « pour qui » ajoutent seulement les qualités qui ne sont PAS déjà demandées (une qualité ne contribue qu'une fois).
+ * - besoins secondaires : USAGES_WEIGHT réparti à parts égales sur les qualités nouvelles qu'apportent les usages,
+ *   l'intensité « intensif » (fluidité, autonomie) et « pour qui » (enfant : résistance ; senior : autonomie) ;
+ *   « appels » n'apporte plus de part prix, « usage léger » et « pour un enfant » plus de bonus de prix ;
+ * - profil : PROFILE_WEIGHT réparti sur les parts qui ne sont pas des qualités (taille, durée, lisibilité).
+ * Le mode économie (gamme « eco ») ne crée aucun poids : il trie par prix les offres qui satisfont la priorité
+ * principale (rank), départage transparent plutôt que bonus caché.
+ */
+export function effectiveWeights(answers: Answers): EffectiveWeights {
+  const out: EffectiveWeights = { quality: {}, sources: {}, profile: {}, covered: [] };
+  const add = (q: Priority, w: number, from: WeightSource) => {
+    out.quality[q] = (out.quality[q] ?? 0) + w;
+    (out.sources[q] ??= []).push(from);
+  };
+  const prios = answers.priorities.slice(0, 3);
+  const rw = PRIORITY_RANK_WEIGHTS[(prios.length || 1) as 1 | 2 | 3];
+  prios.forEach((p, k) => add(p, rw[k], "priorite"));
+  const taken = new Set<Priority>(prios);
+  const fresh = (list: Priority[], from: WeightSource) => {
+    const keep: Priority[] = [];
+    for (const q of new Set(list)) {
+      if (taken.has(q)) out.covered.push({ from, quality: q });
+      else keep.push(q);
+    }
+    return keep;
+  };
+
+  // Besoins secondaires (usages cochés, intensité, « pour qui ») : USAGES_WEIGHT réparti à parts égales sur les
+  // qualités NOUVELLES qu'ils apportent ; une qualité déjà demandée en priorité ne reçoit rien de plus.
+  const secondary: { q: Priority; from: WeightSource }[] = [];
+  const push = (list: Priority[], from: WeightSource) => {
+    for (const q of fresh(list, from)) if (!secondary.some((x) => x.q === q)) secondary.push({ q, from });
+  };
+  push((answers.usages ?? []).flatMap((u) => USAGE_METRICS[u]), "usage");
+  if (answers.usage === "intensif") push(["fluidite", "autonomie"], "intensite");
+  if (answers.forWho === "enfant") push(["resistance"], "pour");
+  if (answers.forWho === "senior") push(["autonomie"], "pour");
+  secondary.forEach(({ q, from }) => add(q, USAGES_WEIGHT / secondary.length, from));
+
+  // Profil hors qualités : taille souhaitée, durée de conservation, lisibilité (senior), PROFILE_WEIGHT à parts égales.
+  const parts: ("taille" | "duree" | "lisible")[] = [];
+  if (answers.size) parts.push("taille");
+  if (answers.keepYears && !taken.has("longevite")) parts.push("duree");
+  if (answers.forWho === "senior") parts.push("lisible");
+  for (const k of parts) out.profile[k] = PROFILE_WEIGHT / parts.length;
+  return out;
+}
+
+/**
+ * Parts du profil qui ne sont pas des qualités : taille souhaitée (même classification que le filtre : sizeClass),
+ * durée de conservation, lisibilité pour un senior. Une donnée inconnue vaut UNKNOWN_PROFILE (prudent, pas neutre).
+ */
+export function profileFit(e: TechnicalEntry, answers: Answers, today: Date): { fit: number; parts: Partial<Record<"taille" | "duree" | "lisible", number>> } {
+  const parts: Partial<Record<"taille" | "duree" | "lisible", number>> = {};
+  if (answers.size) {
+    const d = sizeDistance(e.model, answers.size);
+    // Dans le format : 1. Hors format : décroît sur SIZE_TOLERANCE_IN pouces. Pliable ≠ écran classique : 0. Inconnu : prudent.
+    parts.taille = d === null ? (sizeClass(e.model) === null ? UNKNOWN_PROFILE : 0) : clamp01(1 - d / SIZE_TOLERANCE_IN);
   }
   if (answers.keepYears && !answers.priorities.includes("longevite")) {
     const d = securityDeadline(e.model.support, today);
-    // Échéance connue : part couverte. Durée seule annoncée (sans date de départ) couvrant la durée souhaitée :
-    // crédit modéré (0,75), jamais celui d'une échéance confirmée. Rien de publié : neutre (0,5).
+    // Échéance connue : part couverte. Durée seule annoncée couvrant la durée souhaitée : crédit modéré (0,75).
     parts.duree = d.monthsLeft !== null ? clamp01(d.monthsLeft / (answers.keepYears * 12))
-      : d.announcedYears && d.announcedYears >= answers.keepYears ? 0.75 : 0.5;
+      : d.announcedYears && d.announcedYears >= answers.keepYears ? 0.75 : UNKNOWN_PROFILE;
   }
-  if (answers.forWho === "enfant") {
-    // Robustesse (étanchéité annoncée) et prix contenu. Indice inconnu : neutre.
-    const w = waterDigit(s.ip);
-    const robust = w === null ? 0.5 : w >= 7 ? 1 : w >= 5 ? 0.75 : w >= 4 ? 0.5 : 0.35;
-    parts.pour = e.total === null ? robust : (robust + clamp01(1 - e.total / answers.budget)) / 2;
-  } else if (answers.forWho === "senior") {
-    // Grand écran lisible et grosse batterie (moins de recharges à penser).
-    const mah = num(s.battery_mah);
-    const screen = inch === null || e.model.form_factor === "pliable" ? 0.5 : clamp01((inch - 6.0) / 0.6);
-    parts.pour = (screen + (mah === null ? 0.5 : clamp01((mah - 4000) / 1500))) / 2;
+  if (answers.forWho === "senior") {
+    const inch = sizeClass(e.model) === "pliable" ? null : num(e.model.specs.screen_in);
+    parts.lisible = inch === null ? UNKNOWN_PROFILE : clamp01((inch - 6.0) / 0.6);
   }
   const vals = Object.values(parts);
-  return { fit: vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0.5, parts };
+  return { fit: vals.length ? vals.reduce((x, y) => x + y, 0) / vals.length : 0, parts };
 }
 
 /** Contributions au score, pour expliquer ce qui départage deux modèles. */
@@ -478,49 +656,102 @@ export function video4k60(specs: Record<string, unknown>): boolean {
   return rates4k(specs).some(r => r >= 60);
 }
 
+export type VideoClass = "4k60" | "4k30" | "1080p60" | "1080p";
+/**
+ * Meilleure définition et cadence annoncées par la caméra arrière. 8K annoncé sans cadence 4K : compté 4K à 30 i/s
+ * (un capteur 8K filme au moins en 4K). null : rien de publié. Ne dit rien de la qualité d'image, seulement du format.
+ */
+export function videoClass(specs: Record<string, unknown>): VideoClass | null {
+  const v = typeof specs.video === "string" ? specs.video : "";
+  if (!v.trim()) return null;
+  if (video4k60(specs)) return "4k60";
+  if (/\b[48]K\b|UHD|3\s?840/i.test(v)) return "4k30";
+  const hd = v.split(/(?=\b(?:[248]K|1080p|720p|Full HD|FHD|HD)\b)|;/i).filter((x) => /^(1080p|Full HD|FHD)/i.test(x.trim()));
+  if (hd.some((x) => [...x.matchAll(/(\d+)\s*(?:fps|ips|i\/s|images)/gi)].some((m) => Number(m[1]) >= 60))) return "1080p60";
+  if (hd.length || /1080|1440|full hd|fhd|\b2(?:,5)?K\b/i.test(v)) return "1080p";
+  return null;
+}
+
 /** Critères mesurés associés à chaque usage déclaré. */
 export const USAGE_METRICS: Record<UseCase, Priority[]> = {
-  photo: ["photo"], video: ["video"], jeux: ["jeux"], media: ["ecran", "autonomie"], travail: ["fluidite", "autonomie"], appels: ["autonomie", "prix"],
+  // « appels » : l'autonomie seulement. Le prix n'est jamais une qualité implicite (priorité prix ou mode économie).
+  photo: ["photo"], video: ["video"], jeux: ["jeux"], media: ["ecran", "autonomie"], travail: ["fluidite", "autonomie"], appels: ["autonomie"],
 };
+
+/** Score détaillé d'une entrée : contribution de chaque qualité et de chaque part du profil (somme = score). */
+export interface Scored<E extends TechnicalEntry = Entry> {
+  e: E;
+  score: number;
+  /** Qualité sur l'échelle fixe (null = inconnue) pour chaque critère pesé. */
+  norms: Partial<Record<Priority, number | null>>;
+  coverage: Partial<Record<Priority, Coverage>>;
+  /** Points apportés par chaque qualité (poids effectif × valeur retenue). */
+  contrib: Partial<Record<Priority | "taille" | "duree" | "lisible", number>>;
+  parts: ScoreParts;
+}
+
+/** Calcule le score de chaque entrée, sans tri. Indépendant des autres candidats (aucune normalisation relative). */
+export function scoreEntries<E extends TechnicalEntry>(answers: Answers, entries: E[], today: Date): Scored<E>[] {
+  const w = effectiveWeights(answers);
+  return entries.map((e) => {
+    const norms: Scored["norms"] = {}, coverage: Scored["coverage"] = {}, contrib: Scored["contrib"] = {};
+    const parts: ScoreParts = { priorities: 0, usages: 0, profile: 0 };
+    for (const [p, weight] of Object.entries(w.quality) as [Priority, number][]) {
+      const q = quality(p, e, answers, today);
+      norms[p] = q.value; coverage[p] = q.coverage;
+      const pts = weight * scoredValue(p, q);
+      contrib[p] = pts;
+      // Répartition par origine (pour l'affichage historique priorités / usages / profil).
+      const src = w.sources[p]!;
+      const prioShare = src.includes("priorite") ? PRIORITY_RANK_WEIGHTS[(answers.priorities.length || 1) as 1 | 2 | 3][answers.priorities.indexOf(p)] ?? 0 : 0;
+      const prioPts = weight ? pts * (prioShare / weight) : 0;
+      parts.priorities += prioPts;
+      if (src.some((x) => x === "usage" || x === "economie")) parts.usages += pts - prioPts;
+      else parts.profile += pts - prioPts;
+    }
+    const fit = profileFit(e, answers, today).parts;
+    for (const k of ["taille", "duree", "lisible"] as const) {
+      const share = w.profile[k];
+      if (share === undefined) continue;
+      const pts = share * (fit[k] ?? UNKNOWN_PROFILE);
+      contrib[k] = pts;
+      parts.profile += pts;
+    }
+    const score = parts.priorities + parts.usages + parts.profile;
+    return { e, score, norms, coverage, contrib, parts };
+  });
+}
+
+/** Totaux comparables d'abord : total complet, puis total non confirmé (livraison inconnue), puis prix daté. */
+const kindRank = (x: { e: { kind?: PriceKindEntry } }) => (x.e.kind === "date" ? 2 : x.e.kind === "frais" ? 1 : 0);
 
 export function rank(answers: Answers, entries: Entry[], today: Date) {
   const prios = answers.priorities.slice(0, 3);
-  const weights = PRIORITY_RANK_WEIGHTS[(prios.length || 1) as 1 | 2 | 3];
-  // Usages cochés → critères mesurés correspondants (préférence, jamais un filtre).
-  const useMetrics = [...new Set((answers.usages ?? []).flatMap((u) => USAGE_METRICS[u]))];
-  const mask = prios.includes("photo") || useMetrics.includes("photo") ? photoMask(entries.map((e) => e.model.specs)) : undefined;
-  const raws = prios.map((p) => entries.map((e) => rawMetric(p, e, answers, today, mask)));
-  const norms = raws.map(normalizeAll);
-  const useNorms = useMetrics.map((p) => normalizeAll(entries.map((e) => rawMetric(p, e, answers, today, mask))));
-  let scored = entries.map((e, i) => {
-    const n: Partial<Record<Priority, number | null>> = {};
-    const parts: ScoreParts = { priorities: 0, usages: 0, profile: 0 };
-    let score = 0;
-    prios.forEach((p, k) => {
-      n[p] = norms[k][i];
-      score += weights[k] * (norms[k][i] ?? 0);
-    });
-    parts.priorities = score;
-    // Usages : moyenne des critères correspondants ; une donnée inconnue compte 0 (n'avantage jamais un modèle).
-    if (useNorms.length) score += parts.usages = USAGES_WEIGHT * (useNorms.reduce((t, n) => t + (n[i] ?? 0), 0) / useNorms.length);
-    // Profil (taille, intensité d'usage, durée, pour qui) : critère complémentaire, moins fort que les priorités.
-    if (answers.size || answers.usage || answers.keepYears || answers.forWho) score += parts.profile = PROFILE_WEIGHT * profileFit(e, answers, today).fit;
-    // Le prix départage les scores égaux au moment du tri.
-    return { e, score, norms: n, parts };
-  });
+  let scored = scoreEntries(answers, entries, today);
 
-  if (prios[0] === "prix") {
+  if (rangeMode(answers) === "eco" && prios[0] !== "prix") {
+    // Économiser au maximum : l'offre la moins chère parmi celles qui satisfont la priorité principale (au moins la
+    // moitié de l'échelle fixe). Si aucune ne la satisfait, classement normal (la page le signale).
+    // Prix datés : jamais un « moins cher » ; les offres vérifiées passent devant (kindRank).
+    const ok = scored.filter((x) => (x.norms[prios[0]] ?? 0) >= 0.5);
+    const rest = scored.filter((x) => !ok.includes(x)).sort((a, b) => b.score - a.score || kindRank(a) - kindRank(b) || a.e.total - b.e.total);
+    scored = ok.length ? [...ok.sort((a, b) => kindRank(a) - kindRank(b) || a.e.total - b.e.total || b.score - a.score || b.e.config.storage_gb - a.e.config.storage_gb), ...rest] : scored.sort((a, b) => b.score - a.score || kindRank(a) - kindRank(b) || a.e.total - b.e.total);
+  } else if (prios[0] === "prix") {
     // Le plafond n'est pas un montant à dépenser : l'offre la moins chère qui satisfait le besoin secondaire.
     const second = prios[1];
     let pool = scored;
     if (second) {
+      // « Satisfait le besoin » : au moins la moitié de l'échelle fixe du critère (donnée inconnue : non prouvé).
       const ok = scored.filter((x) => (x.norms[second] ?? 0) >= 0.5);
       if (ok.length) pool = ok;
     }
-    scored = [...pool].sort((a, b) => a.e.total - b.e.total || b.score - a.score || b.e.config.storage_gb - a.e.config.storage_gb);
+    // Prix daté : jamais classé comme le moins cher ; les offres vérifiées d'abord (kindRank), puis par prix.
+    scored = [...pool].sort((a, b) => kindRank(a) - kindRank(b) || a.e.total - b.e.total || b.score - a.score || b.e.config.storage_gb - a.e.config.storage_gb);
   } else {
     // À score et prix égaux, la plus grande capacité passe devant (ex. 256 et 512 Go affichés au même prix).
-    scored.sort((a, b) => b.score - a.score || a.e.total - b.e.total || b.e.config.storage_gb - a.e.config.storage_gb);
+    // À pertinence égale, l'offre vérifiée passe devant le prix daté ; puis le moins cher, puis la plus grande capacité.
+    // L'ancienneté d'un relevé ne change jamais la qualité technique (aucune pénalité sur le score).
+    scored.sort((a, b) => b.score - a.score || kindRank(a) - kindRank(b) || a.e.total - b.e.total || b.e.config.storage_gb - a.e.config.storage_gb);
   }
 
   // Une seule ligne par modèle : sa meilleure offre (déjà en tête après le tri).
@@ -692,7 +923,7 @@ function admissibleEntriesRaw(answers: Answers, models: CandidateModel[], today:
 export function verifyEntries(answers: Answers, models: CandidateModel[], today: Date, ignore: Constraint[] = []): Entry[] {
   return admissibleEntriesRaw(answers, models, today, ignore).filter(
     (e) => offerTotal(e.offer) === null && (ignore.includes("budget") || withinCents(shownPrice(e.offer), answers.budget)),
-  );
+  ).map((e) => ({ ...e, kind: "frais" as const }));
 }
 
 /** Toute offre exploitable (confirmée ou à vérifier) pour ces critères. */
@@ -706,10 +937,12 @@ const dec = (v: unknown) => String(v).replace(".", ",");
 /** Une phrase : pourquoi ce modèle ressort pour les réponses données (mêmes métriques que le classement). */
 export function whyOneLiner(e: Entry, answers: Answers, rankIndex: number, today: Date): string {
   const s = e.model.specs;
-  const price = euros(shownPrice(e.offer));
+  const dated = e.kind === "date" && e.dated ? e.dated : null;
+  const price = dated ? `dernier prix relevé le ${dated.observedAt.slice(8, 10)}/${dated.observedAt.slice(5, 7)} : ${euros(dated.amount)}, à vérifier` : euros(shownPrice(e.offer));
   const fallback = `Données insuffisantes pour évaluer ce critère. Vérifie ce point avant de choisir.`;
   switch (answers.priorities[0]) {
     case "prix":
+      if (dated) return `Piste à vérifier : ${price}. Ce n'est pas une offre vérifiée aujourd'hui.`;
       return rankIndex === 0 && answers.priorities.length === 1
         ? `C'est le prix le plus bas parmi les offres qui respectent tes critères : ${price}.`
         : `Il fait partie des prix les plus bas pour tes critères (${price}).`;
@@ -810,9 +1043,72 @@ export interface Choice {
   diversity?: "ios" | "android";
   /** L'offre est dans un état non coché (reconditionné ou occasion), proposée pour avoir un iPhone ou un Android. */
   otherCondition?: boolean;
+  /** « date » : prix daté à confirmer (jamais une offre actuelle) ; absent ou « verifie » : offre récente validée. */
+  kind?: PriceKindEntry;
+  dated?: DatedPrice;
+  /** Priorité prix ou économie sans aucune offre vérifiée : piste datée, jamais présentée comme « la moins chère ». */
+  datedLead?: boolean;
   /** Détail du score de classement (mêmes critères que le tri). */
   parts?: ScoreParts;
   norms?: Partial<Record<Priority, number | null>>;
+  /** Points apportés par chaque qualité et chaque part du profil (somme = score) : source des explications. */
+  contrib?: Scored["contrib"];
+  coverage?: Partial<Record<Priority, Coverage>>;
+  score?: number;
+}
+
+// ───────────── Intention de gamme ─────────────
+
+export type RangeMode = "meilleur" | "haut-exige" | "haut-auto" | "eco";
+
+/** Mode de gamme effectif. Une priorité prix neutralise la préférence automatique (jamais un choix explicite). */
+export function rangeMode(a: Answers): RangeMode {
+  if (a.range === "haut") return "haut-exige";
+  if (a.range === "eco") return "eco";
+  if (a.range === "meilleur") return "meilleur";
+  return a.budget >= PREMIUM_AUTO_FROM && !a.priorities.includes("prix") ? "haut-auto" : "meilleur";
+}
+
+export type RangeLevel = "haut" | "non" | "incertain";
+const DISTINCT = new Set(["puce puissante", "téléobjectif stabilisé", "vidéo 4K à 60 i/s"]);
+export interface RangeEvidence { level: RangeLevel; strengths: string[]; known: number }
+
+/**
+ * Gamme ACTUELLE d'un modèle, jugée sur des preuves de qualité, jamais sur la seule puce, le prix ou la marque.
+ * Six repères (seuils dans RANGE_MARKS) : puissance mesurée, écran, photo (téléobjectif + stabilisation), vidéo 4K à
+ * 60 i/s, endurance mesurée, suivi restant. Haut de gamme : au moins RANGE_MIN_STRONG repères atteints, dont
+ * RANGE_MIN_DISTINCT parmi puissance, téléobjectif stabilisé et vidéo 4K à 60 i/s. Moins de
+ * RANGE_MIN_STRONG repères connus sans atteindre le seuil : gamme incertaine (signalée, jamais validée).
+ * Un ancien haut de gamme soldé reste haut de gamme s'il atteint encore les repères (le suivi restant en est un).
+ */
+export function rangeEvidence(m: Pick<CandidateModel, "specs" | "measured" | "support">, today: Date): RangeEvidence {
+  const s = m.specs;
+  const strengths: string[] = [];
+  let known = 0, possible = 0;
+  const mark = (isKnown: boolean, ok: boolean, label: string) => {
+    if (!isKnown) { possible++; return; }
+    known++;
+    if (ok) strengths.push(label);
+  };
+  const sc = num(s.chip_score);
+  mark(sc !== null, (sc ?? 0) >= RANGE_MARKS.chipScore, "puce puissante");
+  const tech = typeof s.screen_tech === "string" ? s.screen_tech : null, hz = num(s.refresh_hz);
+  mark(tech !== null && hz !== null, !!tech && /OLED/i.test(tech) && (hz ?? 0) >= RANGE_MARKS.refreshHz, "écran OLED 120 Hz");
+  const zoom = num(s.optical_zoom);
+  mark(zoom !== null && typeof s.ois === "boolean", (zoom ?? 0) >= RANGE_MARKS.opticalZoom && s.ois === true, "téléobjectif stabilisé");
+  const vc = videoClass(s);
+  mark(vc !== null, vc === "4k60", "vidéo 4K à 60 i/s");
+  const h = num(m.measured.autonomy_h);
+  mark(h !== null, (h ?? 0) >= RANGE_MARKS.autonomyH, "endurance mesurée élevée");
+  const months = securityDeadline(m.support, today).monthsLeft;
+  mark(months !== null, (months ?? 0) >= RANGE_MARKS.monthsLeft, "suivi long");
+  // Repères distinctifs : l'écran OLED 120 Hz et le suivi long sont devenus courants en milieu de gamme ; il faut aussi
+  // au moins RANGE_MIN_DISTINCT repères parmi puissance, téléobjectif stabilisé et vidéo 4K à 60 i/s.
+  const distinct = strengths.filter((x) => DISTINCT.has(x)).length;
+  const distinctUnknown = [sc === null, zoom === null || typeof s.ois !== "boolean", vc === null].filter(Boolean).length;
+  const level: RangeLevel = strengths.length >= RANGE_MIN_STRONG && distinct >= RANGE_MIN_DISTINCT ? "haut"
+    : strengths.length + possible >= RANGE_MIN_STRONG && distinct + distinctUnknown >= RANGE_MIN_DISTINCT ? "incertain" : "non";
+  return { level, strengths, known };
 }
 
 /**
@@ -824,13 +1120,19 @@ export function topChoices(answers: Answers, models: CandidateModel[], today: Da
   // dispose déjà d'une offre admissible dont les frais sont connus.
   const confirmed = admissibleEntries(answers, models, today);
   const confirmedIds = new Set(confirmed.map(e => e.model.id));
-  const entries = [...confirmed, ...verifyEntries(answers, models, today).filter(e => !confirmedIds.has(e.model.id))];
+  // Intention de gamme appliquée AVANT le classement : le tri par prix (priorité prix) se fait parmi les admissibles.
+  // Prix datés (à confirmer) : mêmes contraintes techniques, même gamme (rangeFilter s'applique à tous), jamais une
+  // variante dont une offre récente existe. « Prix vérifiés uniquement » les retire (datedEntries).
+  const dated = datedEntries(answers, models, today);
+  // « Prix vérifiés uniquement » : total obligatoire connu ET récent. Les offres à livraison inconnue en sont exclues.
+  const unconfirmed = answers.verifiedOnly ? [] : verifyEntries(answers, models, today).filter(e => !confirmedIds.has(e.model.id));
+  const entries = rangeFilter(answers, [...confirmed, ...unconfirmed, ...dated], today);
   if (!entries.length) return [];
   const ranked = rank(answers, entries, today);
   const pick = (x: (typeof ranked)[number], i: number, extra: Partial<Choice> = {}): Choice => ({
     model: x.e.model, config: x.e.config, offer: x.e.offer,
-    total: offerTotal(x.e.offer), shown: shownPrice(x.e.offer),
-    why: whyOneLiner(x.e, answers, i, today), parts: x.parts, norms: x.norms, ...extra,
+    total: offerTotal(x.e.offer), shown: shownPrice(x.e.offer), kind: x.e.kind ?? "verifie", ...(x.e.dated ? { dated: x.e.dated } : {}),
+    why: whyOneLiner(x.e, answers, i, today), parts: x.parts, norms: x.norms, contrib: x.contrib, coverage: x.coverage, score: x.score, ...extra,
   });
   const out = ranked.slice(0, count).map((x, i) => pick(x, i));
 
@@ -847,13 +1149,49 @@ export function topChoices(answers: Answers, models: CandidateModel[], today: Da
       out[replaceAt] = pick(alt, replaceAt, { diversity: sys, otherCondition: other });
     }
   }
+  // Priorité prix ou économie sans AUCUN total confirmé (seulement des prix datés ou des livraisons inconnues) :
+  // pistes à vérifier, aucun gagnant économique (les totaux ne sont pas comparables).
+  const priceMode = answers.priorities[0] === "prix" || rangeMode(answers) === "eco";
+  if (priceMode && out.length && ranked.every((x) => x.e.kind === "date" || x.e.kind === "frais")) for (const c of out) c.datedLead = true;
   return out;
 }
 
+/**
+ * Applique l'intention de gamme aux offres admissibles (avant le classement) :
+ * - haut-exige : seuls les modèles dont le haut de gamme est prouvé (rangeEvidence « haut ») restent ; aucun → liste vide ;
+ * - haut-auto : s'il existe au moins un haut de gamme prouvé, le podium s'y limite (podium réduit à 1 ou 2 si besoin) ;
+ *   sinon le classement est inchangé (la page le signale) ;
+ * - eco et meilleur : classement inchangé ici (le tri économie est fait par rank()).
+ */
+export function rangeFilter<T extends { model: Pick<CandidateModel, "specs" | "measured" | "support"> }>(answers: Answers, entries: T[], today: Date): T[] {
+  const mode = rangeMode(answers);
+  if (mode !== "haut-exige" && mode !== "haut-auto") return entries;
+  const premium = entries.filter((x) => rangeEvidence(x.model, today).level === "haut");
+  return mode === "haut-exige" || premium.length ? premium : entries;
+}
+
+/**
+ * Économies possibles, à présenter À PART du podium haut de gamme : meilleurs modèles hors haut de gamme, moins chers
+ * que le moins cher du podium, classés avec les mêmes critères (au plus 2). Vide hors des modes haut de gamme.
+ */
+export function rangeSavings(answers: Answers, models: CandidateModel[], today: Date, podium: Choice[], count = 2): Choice[] {
+  const mode = rangeMode(answers);
+  if ((mode !== "haut-exige" && mode !== "haut-auto") || !podium.length) return [];
+  const ids = new Set(podium.map((c) => c.model.id));
+  const cheapest = Math.min(...podium.map((c) => c.total ?? c.shown));
+  if (!podium.every((c) => rangeEvidence(c.model, today).level === "haut")) return [];
+  // Aucune économie hypothétique : seules des offres vérifiées, comparées à un podium dont le moins cher est vérifié.
+  return topChoices({ ...answers, range: "meilleur", verifiedOnly: true }, models, today, 12)
+    .filter((c) => !ids.has(c.model.id) && rangeEvidence(c.model, today).level !== "haut" && (c.total ?? c.shown) < cheapest)
+    .slice(0, count);
+}
+
 export function recommend(answers: Answers, models: CandidateModel[], today: Date): Result {
-  const funnel = offerFunnel(answers, models, today);
+  // « Prix vérifiés uniquement » s'applique aussi au détail et aux compteurs : aucune offre à total non confirmé.
+  const rawFunnel = offerFunnel(answers, models, today);
+  const funnel = answers.verifiedOnly ? { ...rawFunnel, a_verifier: 0 } : rawFunnel;
   const entries = admissibleEntries(answers, models, today);
-  const toVerify = toVerifyCards(answers, models, today);
+  const toVerify = answers.verifiedOnly ? [] : toVerifyCards(answers, models, today);
   if (!entries.length) {
     if (toVerify.length) return { status: "ok", picks: [], toVerify, admissibleModels: new Set(toVerify.map((v) => v.model.id)).size, funnel };
     const active = funnel.total - funnel.indisponible - funnel.perime - funnel.demo - funnel.variante;

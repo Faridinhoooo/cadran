@@ -11,12 +11,15 @@ type Params = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const list = (v: string | string[] | undefined) => (one(v) ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 
+const rangeOf = (v: string | undefined) => (["meilleur", "haut", "eco"] as const).find((r) => r === v);
+
 export function parseAnswers(p: Params): Answers | null {
   const parsed = parseBudget(one(p.budget));
   if (!parsed.ok) return null;
   const budget = parsed.value;
   const conditions = list(p.etat).filter((c): c is Condition => CONDITIONS.includes(c as Condition));
-  const priorities = list(p.prio).filter((c): c is Priority => PRIORITIES.includes(c as Priority)).slice(0, 3);
+  // Doublons d'un lien modifié à la main : la première occurrence garde son rang.
+  const priorities = [...new Set(list(p.prio).filter((c): c is Priority => PRIORITIES.includes(c as Priority)))].slice(0, 3);
   // Les anciens liens « plutôt » deviennent des choix exclusifs.
   const explicit = one(p.os);
   const osRaw = explicit === "any" || !explicit ? one(p.ospref) : explicit;
@@ -39,11 +42,15 @@ export function parseAnswers(p: Params): Answers | null {
     usage: (["leger", "moyen", "intensif"] as const).find((u) => u === one(p.usage)) ?? null,
     size: (["compact", "standard", "grand", "pliable"] as const).find((u) => u === one(p.taille)) ?? null,
     forWho: (["enfant", "senior"] as const).find((u) => u === one(p.pour)) ?? null,
-    usages: list(p.usages).filter((u): u is UseCase => USES.includes(u as UseCase)),
+    usages: [...new Set(list(p.usages).filter((u): u is UseCase => USES.includes(u as UseCase)))],
     needWireless: one(p.sansfil) === "1",
     needWater: one(p.etanche) === "1",
     needDualSim: one(p.doublesim) === "1",
     sizeStrict: one(p.format) === "1" && !!one(p.taille),
+    // « Prix vérifiés uniquement » : absent des anciens liens (podium commun, prix datés compris).
+    ...(one(p.prix) === "verifies" ? { verifiedOnly: true } : {}),
+    // Anciens liens (sans « gamme ») : réglage automatique (préférence haut de gamme dès PREMIUM_AUTO_FROM €).
+    ...(rangeOf(one(p.gamme)) ? { range: rangeOf(one(p.gamme)) } : {}),
   };
 }
 
@@ -69,9 +76,36 @@ export function toParams(a: Answers): URLSearchParams {
   if (a.needWater) q.set("etanche", "1");
   if (a.needDualSim) q.set("doublesim", "1");
   if (a.sizeStrict && a.size) q.set("format", "1");
+  if (a.range) q.set("gamme", a.range);
+  if (a.verifiedOnly) q.set("prix", "verifies");
   return q;
 }
 
 export function withPatch(a: Answers, patch: Partial<Answers>): string {
   return toParams({ ...a, ...patch }).toString();
+}
+
+/**
+ * Priorité choisie à un rang (0, 1 ou 2), sans perdre les autres réponses.
+ * - Critère déjà choisi à un autre rang : les deux rangs sont échangés (aucun doublon, rien n'est perdu).
+ * - null : le rang est retiré, seuls les rangs suivants remontent d'un cran.
+ * - Rang au-delà de la liste : le critère est ajouté à la fin (au plus 3).
+ * La priorité principale ne peut pas être retirée.
+ */
+export function setPriorityAt(list: Priority[], index: number, p: Priority | null): Priority[] {
+  const out = list.slice(0, 3);
+  if (p === null) return index === 0 || index >= out.length ? out : out.filter((_, i) => i !== index);
+  const at = out.indexOf(p);
+  if (at === index) return out;
+  if (index >= out.length) return at >= 0 ? out : [...out, p].slice(0, 3);
+  if (at >= 0) [out[at], out[index]] = [out[index], p];
+  else out[index] = p;
+  return out;
+}
+
+/** Coche ou décoche un usage, dans l'ordre du questionnaire. */
+export function toggleUsage(list: UseCase[] | undefined, u: UseCase): UseCase[] {
+  const cur = new Set(list ?? []);
+  if (cur.has(u)) cur.delete(u); else cur.add(u);
+  return USES.filter((x) => cur.has(x));
 }

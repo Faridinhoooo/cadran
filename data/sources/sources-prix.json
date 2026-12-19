@@ -1,0 +1,137 @@
+{
+  "_about": "Registre des sources de prix et de leur statut de réutilisation (étape 3). Toute source nouvelle est « en_attente » tant qu'une personne ne l'a pas validée : le logiciel ne conclut jamais seul à la légalité d'une source, et un prix visible ne donne pas le droit de réutiliser un catalogue. Seules les sources « approuvee » alimentent les prix (actuels ou datés). basis = ce qui fonde le statut ; à faire confirmer par Farid (voir RESUME-ETAPE-3, points juridiques).",
+  "sources": [
+    {
+      "id": "apple-store-fr",
+      "label": "Apple Store (neuf)",
+      "kind": "boutique_officielle",
+      "reuse": "approuvee",
+      "basis": "Collecteur configuré et publié en production depuis la version 4.x (scripts/import.ts, importAppleStore).",
+      "conditions": "Prix public comptant de la boutique officielle ; livraison standard annoncée gratuite.",
+      "scope": "iPhone neufs vendus par Apple en France",
+      "frequency": "quotidienne (GitHub Actions, 06:00)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "apple-refurb-fr",
+      "label": "Apple — produits reconditionnés",
+      "kind": "boutique_officielle",
+      "reuse": "approuvee",
+      "basis": "Collecteur configuré et publié en production (importAppleRefurb).",
+      "conditions": "Prix public comptant ; livraison annoncée gratuite.",
+      "scope": "iPhone reconditionnés par Apple",
+      "frequency": "quotidienne",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "samsung-fr",
+      "label": "Samsung Shop",
+      "kind": "boutique_officielle",
+      "reuse": "approuvee",
+      "basis": "Collecteur configuré et publié en production (importSamsung).",
+      "conditions": "Prix public comptant ; livraison des mobiles offerte (shipping-policies.json). Remises avec reprise ou coupon exclues.",
+      "scope": "Galaxy neufs vendus par Samsung France",
+      "frequency": "quotidienne",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "google-store-fr",
+      "label": "Google Store",
+      "kind": "boutique_officielle",
+      "reuse": "approuvee",
+      "basis": "Collecteur configuré et publié en production (importGoogleStore).",
+      "conditions": "Prix public comptant ; livraison non documentée dans shipping-policies.json (total incomplet tant qu'elle n'est pas relevée).",
+      "scope": "Pixel neufs vendus par Google",
+      "frequency": "quotidienne",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-electro-depot",
+      "label": "Electro Dépôt (relevé manuel)",
+      "kind": "revendeur",
+      "reuse": "approuvee",
+      "basis": "Relevés manuels déjà publiés en production (data/sources/offers-manual.json, 17-12-2026). Statut à reconfirmer par Farid.",
+      "conditions": "Prix public comptant lu sur la fiche produit, page par page, dans le navigateur (une fiche toutes les 1,5 s, aucune connexion, aucun contournement) ; offres de remboursement jamais déduites.",
+      "scope": "Smartphones neufs et reconditionnés vendus par Electro Dépôt (reconditionnés : vendus par Electro Dépôt, remis en état par ses partenaires)",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-boulanger",
+      "label": "Boulanger (relevé manuel)",
+      "kind": "revendeur",
+      "reuse": "approuvee",
+      "basis": "Relevés manuels déjà publiés en production (offers-manual.json, 17-12-2026). Statut à reconfirmer par Farid.",
+      "conditions": "Prix public comptant vendu et expédié par Boulanger ; vendeurs tiers de la place de marché exclus. Méthode (lot 02, 19-12-2026) : lecture dans le navigateur des fiches produit, une fiche à la fois avec pause, sans connexion ni contournement ; prix et disponibilité lus dans les données structurées schema.org de la fiche ; prix de la livraison à domicile non affiché sur la fiche : laissé inconnu (offre « frais à vérifier », jamais un prix daté) ; offres de remboursement jamais déduites. Lot 03 (19-12-2026, 13:42–13:45 UTC) : relecture du bloc « Options de livraison » des 45 fiches à livraison inconnue ; livraison 0 € enregistrée seulement quand la fiche affiche « Livraison à domicile · OFFERTE » pour un produit vendu et expédié par Boulanger (12 fiches) ; aucune gratuité déduite de la FAQ « livraison de petits produits » (règle non appliquée : la fiche de 31 produits ne montre que l'express payant ou Club+).",
+      "scope": "Smartphones neufs vendus par Boulanger",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "xiaomi-fr",
+      "label": "Xiaomi Store France (mi.com/fr)",
+      "kind": "boutique_officielle",
+      "reuse": "en_attente",
+      "basis": "Lecture des fiches autorisée le 16-12-2026 pour les caractéristiques ; aucune décision sur la réutilisation des PRIX.",
+      "conditions": "À définir.",
+      "scope": "Xiaomi, REDMI, POCO",
+      "frequency": "—",
+      "reviewedAt": null
+    },
+    {
+      "id": "ebay-fr",
+      "label": "eBay (API Browse, vendeurs professionnels)",
+      "kind": "api",
+      "reuse": "en_attente",
+      "basis": "Intégration présente mais désactivée : clés absentes et notification de suppression de compte à valider.",
+      "conditions": "Conditions de l'API eBay (stockage et réaffichage limités) à relire avant activation.",
+      "scope": "Occasion et reconditionné",
+      "frequency": "—",
+      "reviewedAt": null
+    },
+    {
+      "id": "flux-affiliation",
+      "label": "Flux d'affiliation (Awin, Kwanko, Effinity, Rakuten…)",
+      "kind": "flux_marchand",
+      "reuse": "en_attente",
+      "basis": "Aucun flux configuré (MERCHANT_FEEDS vide) ; architecture prête.",
+      "conditions": "Conditions de chaque annonceur.",
+      "scope": "—",
+      "frequency": "—",
+      "reviewedAt": null
+    },
+    {
+      "id": "manuel-fnac",
+      "label": "Fnac (relevé manuel, vendu par Fnac)",
+      "kind": "revendeur",
+      "reuse": "en_attente",
+      "basis": "Mentions légales fnac.com (lues le 19-12-2026, https://www.fnac.com/mentions_legales) : « L'usage de tout ou partie des sites, notamment par téléchargement, reproduction […] à d'autres fins que pour usage personnel et privé dans un but non commercial est strictement interdit. » Programme d'affiliation via Awin (https://www.fnac.com/affiliation/outils) : flux produit XML/TXT « contenant l'ensemble de nos produits avec […] le prix de vente » proposé aux affiliés. Réutilisation des prix non établie hors flux d'affiliation.",
+      "conditions": "Lot 04 (19-12-2026) : fiches produit lues une à une dans Chrome, offres vendues ET expédiées par FNAC.COM seulement ; livraison standard « Gratuit » lue sur la fiche. Vendeurs de la place de marché : file candidats-tiers-3c.csv, jamais importés.",
+      "scope": "Smartphones neufs vendus par Fnac",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-motorola",
+      "label": "Motorola France (boutique officielle, relevé manuel)",
+      "kind": "boutique_officielle",
+      "reuse": "en_attente",
+      "basis": "Conditions d'utilisation (https://www.motorola.com/fr/fr/legal/terms-of-use, lues le 19-12-2026) : accès autorisé « exclusivement à des fins d'utilisation personnelle et non commerciale ». Conditions de vente : frais d'expédition « affichés sur la page de synthèse de la commande ». Aucune option de flux ou d'affiliation trouvée. Réutilisation des prix non établie.",
+      "conditions": "Lot 04 : prix affiché et capacité sélectionnée lus sur la fiche ; livraison 0 € seulement si la fiche affiche « Livraison gratuite à partir de 90 € d'achats » et que le prix dépasse ce seuil.",
+      "scope": "Smartphones neufs Motorola",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-oppo",
+      "label": "OPPO France (boutique officielle, relevé manuel)",
+      "kind": "boutique_officielle",
+      "reuse": "en_attente",
+      "basis": "Conditions d'utilisation d'oppo.com non lues lors du lot 04 (à vérifier) ; aucune option de flux trouvée. Réutilisation des prix non établie ; incertitude, pas interdiction établie.",
+      "conditions": "Lot 04 : prix affiché, variante sélectionnée et bouton « Ajouter au panier » lus sur la fiche ; coût de livraison non affiché : inconnu.",
+      "scope": "Smartphones neufs OPPO",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    }
+  ]
+}

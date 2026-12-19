@@ -12,12 +12,20 @@ it("distingue gamme et année dans les deux sens",()=>{
   expect(transition(mid,positioning("samsung-galaxy-s23-ultra","2023"),true)).toContain("ancien");
   expect(positioning("inconnu").tier).toBeUndefined();
 });
-it("tranche la photo et la vidéo par l’écart de gamme quand aucun test ne les compare",()=>{
+// Étape 2 : la gamme seule ne prouve rien en photo ni en vidéo (en 4.20.22, deux fiches vides donnaient « Avantage
+// majeur » au S25 Ultra au seul titre de sa gamme). Sans test commun, seul l'équipement publié peut départager.
+it("sans test commun, ne tranche la photo et la vidéo que sur l’équipement publié, jamais sur la seule gamme",()=>{
   const mid=phone("samsung-galaxy-a56-5g"), high=phone("samsung-galaxy-s25-ultra");
   mid.evidence=high.evidence=undefined;
+  const empty=summary(mid,high,"general",true);
+  for(const title of ["Photo","Vidéo"]) expect(empty.rows.find(r=>r.title===title)?.win??"").toBe("");
+  expect(JSON.stringify(empty)).not.toMatch(/comme le veut sa gamme|écart de gamme suffit/);
+  high.specs={optical_zoom:5,ois:true,video:"8K à 30 i/s, 4K à 60 i/s",cameras:"200 Mpx + 50 Mpx ultra grand-angle + téléobjectif"};
+  mid.specs={optical_zoom:1,ois:false,video:"4K à 30 i/s",cameras:"50 Mpx principal"};
   const rows=summary(mid,high,"general",true).rows;
-  for(const title of ["Photo","Vidéo"]) expect(rows.find(r=>r.title===title)).toMatchObject({win:high.name,label:"Avantage majeur"});
+  for(const title of ["Photo","Fluidité en 4K"]) expect(rows.find(r=>r.title===title)).toMatchObject({win:high.name});
   expect(rows.find(r=>r.title==="Photo")?.body).toContain("Aucun test ne compare directement");
+  expect(rows.find(r=>r.title==="Photo")?.body).toContain("téléobjectif");
   expect(advantage(false)).toBe("");
   expect(advantage(false,2,4)).toBe("Très proches");
 });

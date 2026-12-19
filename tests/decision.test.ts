@@ -37,11 +37,11 @@ describe("Prix : une seule présentation", () => {
     expect(p.withinBudget).toBe(true);
     expect(priceText({ price: 399, mandatory_fees: 0, shipping: 0 })).toBe("399 € frais inclus · livraison gratuite");
   });
-  it("399 € avec frais inconnus : hors frais, budget respecté si les frais ne dépassent pas 1 €", () => {
+  it("399 € avec frais inconnus : total non confirmé, aucune garantie de budget (dépassé si la livraison coûte plus de 1 €)", () => {
     const p = priceStatus({ price: 399, mandatory_fees: 0, shipping: null }, 400);
-    expect(priceText({ price: 399, mandatory_fees: 0, shipping: null })).toBe("399 € hors frais · livraison à vérifier");
+    expect(priceText({ price: 399, mandatory_fees: 0, shipping: null })).toBe("399 € Livraison à vérifier · total non confirmé");
     expect(p.headroom).toBe(1);
-    expect(p.budgetNote).toBe("Cette offre respecte ton budget si les frais ne dépassent pas 1 €.");
+    expect(p.budgetNote).toBe("Total non confirmé : il dépasse ton budget si la livraison coûte plus de 1 €.");
   });
   it("399 € avec 5 € de frais : 404 € frais inclus, au-dessus du plafond", () => {
     const p = priceStatus({ price: 399, mandatory_fees: 0, shipping: 5 }, 400);
@@ -78,20 +78,30 @@ describe("Explications : pourquoi le N°1 passe devant", () => {
     expect(ex.shared).toMatch(/Les 3 disposent d'une stabilisation optique/);
     for (const it of ex.items) expect(`${it.lead} ${it.versus ?? ""}`).not.toMatch(/stabilisation optique/);
   });
-  it("le N°1 : ce qu'il apporte concrètement face au N°2, et l'écart de prix", () => {
+  // Étape 2 : les motifs du rang viennent des contributions réelles du score (ici, seule la photo est demandée ;
+  // à équipement identique, la puce départage de peu). Les autres différences du comparateur (6 ans de mises à jour)
+  // sont présentées à part, « hors de tes critères » : elles n'ont pas compté dans le classement.
+  it("le N°1 : ce qui le fait réellement passer devant face au N°2, et l'écart de prix", () => {
     const t = `${ex.items[0].lead} ${ex.items[0].versus ?? ""}`;
-    expect(t).toMatch(/Face au REDMI Note 15 Pro\+ 5G, il t'apporte une puce plus puissante/);
-    expect(t).toMatch(/Il coûte aussi 40 € de moins\./);
-    expect(t).toMatch(/En face, le REDMI Note 15 Pro\+ 5G t'apporte 6 ans de mises à jour de sécurité annoncés par Xiaomi/);
-    expect(t).not.toMatch(/Mpx|mégapixel|niveau \d\/5|indice/i);
+    expect(t).toMatch(/De peu devant le REDMI Note 15 Pro\+ 5G grâce à une puce plus puissante pour traiter les photos, à équipement photo identique\./);
+    // Étape 3 bis : livraisons inconnues (shipping null) → aucun écart chiffré entre totaux non confirmés.
+    expect(t).not.toMatch(/de moins|de plus/);
+    expect(t).not.toMatch(/Mpx|mégapixel|niveau \d\/5|indice|gamme/i);
   });
-  it("l'alternative à 399 € : ce que rapportent les 40 € de plus, et pourquoi elle est derrière", () => {
+  it("l'alternative à 399 € : les 40 € de plus n'apportent rien sur tes critères, le reste est dit à part", () => {
     const it1 = ex.items[1];
-    expect(it1.versus).toMatch(/^Pour 40 € de plus, il t'apporte 6 ans de mises à jour de sécurité annoncés par Xiaomi\./);
-    expect(it1.behind).toMatch(/^Le POCO X8 Pro t'apporte une puce plus puissante/);
+    expect(it1.versus).toMatch(/^Il ne fait pas mieux que le POCO X8 Pro sur tes critères\./);
+    expect(it1.versus).not.toMatch(/40 €/);
+    expect(it1.behind).toMatch(/^Le POCO X8 Pro passe devant grâce à une puce plus puissante/);
+    expect(it1.others).toMatch(/Hors de tes critères, il a aussi 6 ans de mises à jour de sécurité annoncés par Xiaomi/);
+  });
+  it("totaux confirmés (livraison gratuite connue) : l'écart de prix est de nouveau chiffré", () => {
+    const withShip = (m: typeof poco) => ({ ...m, configs: m.configs.map((c) => ({ ...c, offers: c.offers.map((o) => ({ ...o, shipping: 0 })) })) });
+    const ex2 = explainChoices(topChoices(photo400, [withShip(poco), withShip(plus), withShip(note17)], TODAY), photo400, TODAY);
+    expect(`${ex2.items[0].lead} ${ex2.items[0].versus ?? ""}`).toMatch(/Il coûte 40 € de moins, livraison comprise\./);
   });
   it("le N°3 dit aussi pourquoi le N°1 reste devant", () => {
-    expect(ex.items[2].behind).toMatch(/Le POCO X8 Pro t'apporte/);
+    expect(ex.items[2].behind).toMatch(/Le POCO X8 Pro passe devant grâce à/);
     expect(`${ex.items[2].lead} ${ex.items[2].versus}`).not.toMatch(/caractéristiques annoncées|pas une mesure/);
   });
   it("profil longévité : le suivi de sécurité vient en premier", () => {

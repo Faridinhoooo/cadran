@@ -1,0 +1,315 @@
+{
+ "_about": "Tentatives de recherche de prix par source, modèle, variante, état et campagne (étape 3C). Jamais effacées.",
+ "tentatives": [
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "xiaomi-17t",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "vendu par Fnac, livraison standard gratuite lue"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "xiaomi-18-pro-max",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "vendu par Fnac, livraison standard gratuite lue"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "redmi-note-17-pro-max-5g",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "vendu par Fnac, livraison standard gratuite lue"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "xiaomi-17",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "vendu par Fnac, livraison standard gratuite lue"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a16",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a16-5g",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a26-5g",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a26-5g",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a36-5g",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a36-5g",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-fnac",
+   "modelId": "samsung-galaxy-a07",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "place de marché uniquement : candidats-tiers-3c.csv"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-moto-g87",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-moto-e15",
+   "storageGb": 64,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-razr-70-ultra",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-razr-70-plus",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-razr-70",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-razr-fold",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-signature-27",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-moto-g57-power",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-signature",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-edge-70",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "prix seulement dans les données structurées ou en conflit avec le prix affiché"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-moto-g67",
+   "storageGb": 128,
+   "condition": "neuf",
+   "resultat": "ecart_variante",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "fiche officielle en 4/256 Go, catalogue en 128 Go"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-edge-70-pro",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "prix seulement dans les données structurées ou en conflit avec le prix affiché"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-motorola",
+   "modelId": "motorola-edge-70-max",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "prix seulement dans les données structurées ou en conflit avec le prix affiché"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-reno16-pro",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-reno16-fs",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-reno16-f",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-a6-pro-5g",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-a6-5g",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:15:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-find-x9-pro",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "pas de bouton Ajouter au panier : stock non établi"
+  },
+  {
+   "campagne": "3C-lot-04",
+   "source": "manuel-oppo",
+   "modelId": "oppo-find-x9",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:15:00Z",
+   "note": "pas de bouton Ajouter au panier : stock non établi"
+  }
+ ]
+}

@@ -35,6 +35,7 @@ import { OFFICIAL_URL } from "../src/lib/site-config";
 import { ebayConfigured, importEbayUsed } from "./ebay";
 import { OFFER_ADAPTERS } from "./offer-adapters";
 import { applyShippingPolicy, loadShippingPolicies } from "./shipping";
+import { loadObservationsIntoDb } from "./prix/charger";
 import { importFreePhotos } from "./free-photos";
 import { configuredFeeds, downloadFeed, feedToOffers, loadAdvertiserRules, parseFeed, saveFeedImages, setAsideCsv, type SetAside } from "./feeds";
 import { importValidatedMatches, recordProposals } from "./feed-matching";
@@ -822,6 +823,20 @@ async function importSamsung(db: DatabaseSync) {
 }
 
 /** Offres vérifiées manuellement (data/sources/offers-manual.json), même format que OfferInput. */
+/**
+ * Relevés de prix conservés (étape 3) : chargés dans price_observations pour les prix datés. Les relevés manuels ou
+ * importés (CSV) encore récents deviennent aussi des offres « releve-manuel », soumises aux mêmes règles que toutes les
+ * offres (isFresh : 3 jours) ; ceux des collecteurs y sont déjà. Seules les sources approuvées sont chargées.
+ */
+export function importPriceObservations(db: DatabaseSync) {
+  const run = startRun(db, "Relevés de prix conservés (data/sources/releves-prix.json)");
+  const loaded = loadObservationsIntoDb(db, ROOT);
+  run.stats.added = loaded.observations;
+  run.stats.updated = loaded.offers;
+  run.stats.notes.push(`${loaded.observations} relevé(s) de sources approuvées, ${loaded.offers} offre(s) récente(s) issue(s) de relevés manuels, ${loaded.skipped} ignoré(s) (source non approuvée ou variante absente)`);
+  run.finish();
+}
+
 export function importManualOffers(db: DatabaseSync) {
   const f = path.join(SRC, "offers-manual.json");
   if (!fs.existsSync(f)) return;
@@ -1115,7 +1130,9 @@ export function parseGoogleStorePage(html: string, modelName: string): { price: 
   // La page doit bien être celle du modèle (pas une redirection vers un autre Pixel).
   const norm = (x: string) => x.toLowerCase().replace(/\s+/g, " ").trim();
   if (!norm(title).includes(norm(modelName))) return null;
-  const m = html.match(/data-test="price">\s*À partir de ([\d\s  ]+(?:,\d{2})?)\s*€/);
+  // Deux balisages connus : data-test="price" (jusqu'en 2026) et le bloc pricing_price_base (constaté le 19-12-2026).
+  const m = html.match(/data-test="price">\s*À partir de ([\d\s  ]+(?:,\d{2})?)\s*€/)
+    ?? html.match(/pricing_price_base[^>]*>(?:\s*<[^>]+>){0,8}\s*À partir de ([\d\s  ]+(?:,\d{2})?)\s*€/);
   if (!m) return null;
   const price = Number(m[1].replace(/[\s  ]/g, "").replace(",", "."));
   if (!price) return null;
@@ -1287,6 +1304,7 @@ async function main() {
       });
     }
     importManualOffers(db);
+    importPriceObservations(db);
   }
   if (want("offers") || want("verify")) await verifyOffers(db);
   // Cote d'occasion : API officielle eBay, active seulement si EBAY_CLIENT_ID / EBAY_CLIENT_SECRET sont configurés.

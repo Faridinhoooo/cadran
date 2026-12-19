@@ -1,4 +1,7 @@
 import "server-only";
+import { latestDated, type DatedPrice, type PriceObservation } from "./dated-prices";
+/** La base ne contient que des relevés de sources approuvées (scripts/prix/charger.ts) : tous admis ici. */
+const DATED_ALL: ReadonlySet<string> = { has: () => true } as unknown as ReadonlySet<string>;
 import { videoSources } from "./galaxy";
 import { video4k60 } from "./engine";
 import { getDb } from "./db";
@@ -292,9 +295,41 @@ export function usedMarketOptions(budget: number, today: Date, filter: (o: UsedM
 }
 
 /** Tous les modèles qui ont au moins une offre (les seuls recommandables), prêts pour le moteur. */
+/** Relevés de prix conservés par variante (prix datés). Table absente d'une base ancienne : aucun relevé. */
+function observationsByConfig(): Map<string, PriceObservation[]> {
+  const out = new Map<string, PriceObservation[]>();
+  try {
+    for (const r of rows<{ config_id: string; data: string }>("SELECT config_id, data FROM price_observations")) {
+      out.set(r.config_id, [...(out.get(r.config_id) ?? []), JSON.parse(r.data) as PriceObservation]);
+    }
+  } catch { /* base sans relevés conservés */ }
+  return out;
+}
+
+/** Dernier prix relevé admissible (> 3 j et ≤ 30 j, total connu) d'une capacité et d'un état, sinon null. */
+export function datedFor(configId: string, condition: PriceObservation["condition"], today = new Date()): DatedPrice | null {
+  const list = (observationsByConfig().get(configId) ?? []).filter((o) => o.condition === condition);
+  return list.length ? latestDated(list, today, DATED_ALL) : null;
+}
+
+/** Par modèle : le prix daté le plus bas parmi ses capacités (neuf ou reconditionné), pour le catalogue. */
+function datedByModel(today = new Date()): Map<string, DatedPrice> {
+  const out = new Map<string, DatedPrice>();
+  for (const [, list] of observationsByConfig()) for (const cond of ["neuf", "reconditionne"] as const) {
+    const sub = list.filter((o) => o.condition === cond);
+    const d = sub.length ? latestDated(sub, today, DATED_ALL) : null;
+    if (!d) continue;
+    const modelId = sub[0].modelId, cur = out.get(modelId);
+    if (!cur || d.amount < cur.amount) out.set(modelId, d);
+  }
+  return out;
+}
+
 export function candidates(): CandidateModel[] {
-  const ids = rows<{ id: string }>(`SELECT DISTINCT c.model_id id FROM offers o JOIN configs c ON c.id=o.config_id
-    JOIN models m ON m.id=c.model_id WHERE o.is_test=0 AND m.is_test=0 AND ${excludedSql("m.brand_id")} AND ${publishedModelSql()}`);
+  const obs = observationsByConfig();
+  const ids = rows<{ id: string }>(`SELECT DISTINCT c.model_id id FROM configs c JOIN models m ON m.id=c.model_id
+    WHERE m.is_test=0 AND ${excludedSql("m.brand_id")} AND ${publishedModelSql()}
+      AND (EXISTS (SELECT 1 FROM offers o WHERE o.config_id=c.id AND o.is_test=0) OR c.id IN (${[...obs.keys()].map(() => "?").join(",") || "NULL"}))`, ...obs.keys());
   const policy = catalogPolicy();
   const thumbs = thumbnails();
   const net = new Map(rows<{ model_id: string; net5g: string }>("SELECT model_id, net5g FROM catalog_audit").map((r) => [r.model_id, r.net5g]));
@@ -310,7 +345,7 @@ export function candidates(): CandidateModel[] {
       net5g: net.get(id) === "oui" ? "oui" : net.get(id) === "non" ? "non" : null,
       reviews: pressReviewsFor(id),
       // Un prix « à partir de » n'est pas rattaché à une capacité : écarté si la règle de publication l'exige.
-      configs: configsFor(id).map((c) => ({ ...c, offers: c.offers.filter((o) => policy.acceptStartingPrices || o.capacity_status !== "prix_de_depart") })),
+      configs: configsFor(id).map((c) => ({ ...c, offers: c.offers.filter((o) => policy.acceptStartingPrices || o.capacity_status !== "prix_de_depart"), observations: obs.get(c.id) ?? [] })),
     };
   });
 }
@@ -338,6 +373,8 @@ export interface ModelSummary extends ModelRow {
   staleOffers: number;
   /** Sans prix fiable : ce qu'on sait quand même (rupture chez le vendeur, prix « à partir de », prix ancien). */
   priceNote: { kind: "rupture" | "depart" | "ancien"; price: number; seller: string } | null;
+  /** Sans offre du jour : dernier prix relevé admissible (> 3 j, ≤ 30 j), à vérifier. Jamais un prix actuel. */
+  dated?: DatedPrice | null;
 }
 
 /** Données légères pour le catalogue (une requête par table, pas par modèle). */
@@ -395,6 +432,7 @@ export function catalogSummaries(): ModelSummary[] {
   for (const c of rows<{ model_id: string; storage_gb: number }>("SELECT model_id, storage_gb FROM configs ORDER BY storage_gb")) {
     storages.set(c.model_id, [...(storages.get(c.model_id) ?? []), c.storage_gb]);
   }
+  const datedMap = datedByModel();
   return allModels().map((m) => {
     const s = sup.get(m.id);
     return {
@@ -406,6 +444,7 @@ export function catalogSummaries(): ModelSummary[] {
       reliable: reliable.get(m.id) ?? {},
       staleOffers: fresh.has(m.id) ? 0 : staleCount.get(m.id) ?? 0,
       priceNote: prices.has(m.id) ? null : notes.get(m.id) ?? null,
+      dated: prices.has(m.id) ? null : datedMap.get(m.id) ?? null,
     };
   });
 }

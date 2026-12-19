@@ -1197,6 +1197,10 @@ body { letter-spacing: -0.011em; }
 @media (max-width: 639px) {
   .pj-quiz { padding-top: 12px !important; padding-bottom: 0 !important; }
   .pj-quiz .pj-quiz-top { flex-wrap: nowrap; margin-bottom: 10px; gap: 8px; }
+  /* Choix de gamme : seul élément renvoyé à la ligne, aussi compact que le champ budget. */
+  .pj-quiz .pj-quiz-top:has(.pj-quiz-range) { flex-wrap: wrap; row-gap: 6px; }
+  .pj-quiz .pj-quiz-range { font-size: 13px; gap: 6px; }
+  .pj-quiz .pj-quiz-range select { min-height: 0; padding-top: 5px; padding-bottom: 5px; }
   .pj-quiz .pj-quiz-top > p { font-size: 13px; }
   .pj-quiz .pj-quiz-budget { gap: 6px; font-size: 13px; }
   .pj-quiz .pj-quiz-budget .pj-long { display: none; }

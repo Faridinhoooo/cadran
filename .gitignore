@@ -50,3 +50,12 @@ data/icecat-index/
 
 # photos WebP produites à l'import (scripts/photos-webp.ts)
 /public/photos/
+
+# relevés de prix sans droit de redistribution établi : restent locaux (étape 3C)
+/data/prix-import/lots/
+/data/prix-import/sauvegardes/
+/data/prix-import/journal-*.csv
+/data/prix-import/en-attente.json
+/data/prix-import/candidats-tiers-*.csv
+/data/prix-import/file-renouvellement.csv
+/data/prix-import/historique-seul.json

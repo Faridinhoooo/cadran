@@ -1,0 +1,2 @@
+modele;capacite_go;ram_go;libelle_variante;etat;grade;vendeur;plateforme;url;pays;devise;prix_ttc;livraison;frais_obligatoires;stock;type_prix;conditions;valable_jusqu_au;constate_le;methode;source;preuve;variante_controlee;lot
+samsung-galaxy-a17;128;4;"Galaxy A17 4G 128 Go Noir";neuf;;Exemple Vendeur;;https://www.exemple.fr/fiche-produit-precise;FR;EUR;199,00;0;0;en_stock;comptant;;;2026-12-19T10:42:00+01:00;manuel;manuel-exemple;"Fiche produit lue le 19-12-2026 à 10 h 42 : prix, livraison standard gratuite, « en stock »";oui;lot-01

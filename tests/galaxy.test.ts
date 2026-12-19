@@ -20,8 +20,11 @@ it("garde le S23 FE hors frais comme référence au lieu de basculer sur le A17"
   expect(b.base.model.id).toBe(s.id);
   expect(b.base.total).toBeNull();
   expect(b.base.shown).toBe(262);
-  expect(b.options).toHaveLength(0);
-  expect(topChoices({...ask,budget:350},models,TODAY)[0].model.id).toBe(s.id);
+  // Étape 2 (échelles fixes) : à 350 €, l'A27 (sécurité jusqu'en 2032 contre 2028, puce 48 contre 65) peut passer
+  // devant ; en 4.20.22 la normalisation min–max donnait à l'écart de puce tout l'écart disponible. Le supplément
+  // est alors proposé avec son compromis explicite (gain : suivi ; perte : fluidité), jamais présenté comme un gain pur.
+  expect(b.options.map(o => [o.next.model.id, o.gains, o.losses])).toEqual([[a27.id, ["longevite"], ["fluidite"]]]);
+  expect(topChoices({...ask,budget:300},models,TODAY)[0].model.id).toBe(s.id);
 });
 it("signale le compromis si le suivi passe avant la fluidité",()=>{
   const priority: Answers = {...ask, priorities:["longevite","fluidite"]};

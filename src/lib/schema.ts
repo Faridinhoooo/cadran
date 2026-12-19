@@ -143,6 +143,17 @@ CREATE TABLE IF NOT EXISTS market_observations (
   is_test INTEGER NOT NULL DEFAULT 0
 );
 
+-- Relevés de prix conservés (data/sources/releves-prix.json, sources approuvées seulement) : servent aux prix datés
+-- (à confirmer) après l'expiration d'une offre. Jamais lus comme offres actuelles (src/lib/dated-prices.ts).
+CREATE TABLE IF NOT EXISTS price_observations (
+  id TEXT PRIMARY KEY,
+  config_id TEXT NOT NULL,
+  model_id TEXT NOT NULL,
+  observed_at TEXT NOT NULL,         -- instant du constat (jamais la date d'import)
+  source_id TEXT NOT NULL,
+  data TEXT NOT NULL                 -- relevé complet (JSON, PriceObservation)
+);
+
 CREATE TABLE IF NOT EXISTS import_runs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   source TEXT NOT NULL,

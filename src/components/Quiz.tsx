@@ -4,8 +4,10 @@ import { IconBack, IconCheck, IconCross } from "@/components/Icons";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { localCount } from "./LocalStats";
-import type { Answers, Condition, Priority, SizePref, Usage, UseCase } from "@/lib/engine";
+import type { Answers, Condition, Priority, RangeChoice, SizePref, Usage, UseCase } from "@/lib/engine";
+import { PREMIUM_AUTO_FROM } from "@/lib/weights";
 import { toParams } from "@/lib/answers";
+import { SIZE_HELP } from "@/lib/size";
 import { budgetInput, parseBudget } from "@/lib/money";
 
 const KEY = "pickjust-questionnaire-v4";
@@ -45,10 +47,10 @@ const PRIORITIES: { id: Priority; label: string; help?: string }[] = [
 ];
 
 const SIZES: { id: SizePref | null; label: string; help: string }[] = [
-  { id: "compact", label: "Compact", help: "Écran de 6,3″ ou moins, s'utilise à une main." },
-  { id: "standard", label: "Standard", help: "Écran de 6,3″ à 6,7″ : le bon compromis." },
-  { id: "grand", label: "Grand écran", help: "Écran de 6,7″ ou plus, idéal pour les vidéos et les jeux." },
-  { id: "pliable", label: "Pliable", help: "Se déplie en grand écran ou se replie en clapet." },
+  { id: "compact", label: "Compact", help: SIZE_HELP.compact },
+  { id: "standard", label: "Standard", help: SIZE_HELP.standard },
+  { id: "grand", label: "Grand écran", help: SIZE_HELP.grand },
+  { id: "pliable", label: "Pliable", help: SIZE_HELP.pliable },
   { id: null, label: "Sans préférence", help: "La taille ne compte pas pour moi." },
 ];
 const SIZE_LABEL: Record<SizePref, string> = { compact: "compact", standard: "standard", grand: "grand écran", pliable: "pliable" };
@@ -108,6 +110,8 @@ interface State {
   answered: Step[];
   includeBrands: string[];
   excludeBrands: string[];
+  /** Intention de gamme (null = automatique). */
+  range: RangeChoice | null;
   step: number;
 }
 
@@ -153,6 +157,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       answered: fromResults ? (["intensite", "taille", "os"] as Step[]).filter((x) => x !== "intensite" || !!initial.usage) : [],
       includeBrands: initial.includeBrands ?? [],
       excludeBrands: initial.excludeBrands ?? [],
+      range: initial.range ?? null,
       step: 0,
     };
   });
@@ -281,6 +286,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       needDualSim: s.needDualSim,
       includeBrands: s.includeBrands,
       excludeBrands: s.excludeBrands,
+      range: s.range,
+      // Réponses venues des résultats que le questionnaire ne repose pas : conservées telles quelles.
+      keepYears: initial.keepYears ?? null,
+      forWho: initial.forWho ?? null,
     };
     if (process.env.NODE_ENV === "development") localCount({ kind: "quiz", budget: answers.budget, brands: answers.includeBrands ?? [] });
     router.push(`/resultats?${toParams(answers).toString()}`);
@@ -322,6 +331,21 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
             />
             <span aria-hidden className="absolute right-2.5 top-1/2 -translate-y-1/2 font-bold">€</span>
           </span>
+        </label>
+        <label className="pj-quiz-range flex items-center gap-2 text-sm w-full sm:w-auto order-last sm:order-none">
+          <span className="text-muted shrink-0">Gamme</span>
+          <select
+            value={s.range ?? ""}
+            onChange={(e) => set({ range: (e.target.value || null) as RangeChoice | null })}
+            className="bg-page border border-line rounded-xl px-3 py-2 font-semibold min-w-0 flex-1 sm:flex-none sm:max-w-[15rem] min-h-[44px]"
+            aria-describedby="gamme-aide"
+          >
+            <option value="">{s.budget >= PREMIUM_AUTO_FROM ? "Automatique · haut de gamme" : "Automatique"}</option>
+            <option value="meilleur">Le meilleur dans mon budget</option>
+            <option value="haut">Haut de gamme uniquement</option>
+            <option value="eco">Économiser au maximum</option>
+          </select>
+          <span id="gamme-aide" className="sr-only">Automatique : haut de gamme privilégié à partir de {PREMIUM_AUTO_FROM} euros, sauf si le prix est ta priorité.</span>
         </label>
       </div>
 

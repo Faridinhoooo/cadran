@@ -3,19 +3,54 @@ import { Podium, PodiumCard } from "@/components/Podium";
 import { galaxyRange } from "@/lib/galaxy";
 import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
-import { CONDITION_LABELS, waterDigit } from "@/lib/engine";
+import { CONDITION_LABELS, formatMatches, rangeEvidence, rangeMode, waterDigit } from "@/lib/engine";
+import { PREMIUM_AUTO_FROM } from "@/lib/weights";
+import { SIZE_LABELS } from "@/lib/size";
 import { dateFr, euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
-import { GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
+import { bestNorms, GamingAdvice, Priorities, Tradeoffs } from "@/components/Advice";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
 import { ShopLinks } from "@/components/ShopLinks";
 import { usedLinks } from "@/lib/shop-links";
 import type { MediaRow, UsedMarketOption } from "@/lib/queries";
-import { explainChoices } from "@/lib/explain";
-import { toParams } from "@/lib/answers";
+import { concessions, explainChoices } from "@/lib/explain";
+import { toParams, withPatch } from "@/lib/answers";
 import { PriceTag } from "@/components/PriceTag";
+import { DATED_LABELS } from "@/lib/dated-prices";
+
+/** Prix daté : montant relevé, date, et l'avertissement, affichés ensemble sans clic (jamais « dans ton budget »). */
+export function DatedPriceTag({ c, size = "lg" }: { c: Choice; size?: "lg" | "xl" }) {
+  if (!c.dated) return null;
+  return (
+    <div className="leading-tight" data-price-kind="date">
+      <p className={`font-extrabold tabular-nums ${size === "xl" ? "text-3xl" : "text-2xl"}`}>{euros(c.dated.amount)}</p>
+      <p className="text-sm mt-1">{DATED_LABELS.lastSeenDate(dateFr(c.dated.observedAt))}</p>
+      <p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p>
+    </div>
+  );
+}
+
+/** Nombre de prix vérifiés, de totaux non confirmés (livraison inconnue) et de prix datés, près du titre. */
+function PriceKinds({ choices }: { choices: Choice[] }) {
+  const dated = choices.filter((c) => c.kind === "date").length;
+  const frais = choices.filter((c) => c.kind !== "date" && c.total === null).length;
+  if (!dated && !frais) return null;
+  const ok = choices.length - dated - frais;
+  const parts = [
+    ok ? `${ok} prix vérifié${ok > 1 ? "s" : ""}` : null,
+    frais ? `${frais} livraison${frais > 1 ? "s" : ""} à vérifier` : null,
+    dated ? `${dated} prix daté${dated > 1 ? "s" : ""} à confirmer` : null,
+  ].filter(Boolean).join(" · ");
+  const lead = ok === 0 ? (frais ? "Aucun total vérifié aujourd'hui." : `${DATED_LABELS.noneToday}.`) : null;
+  return (
+    <p role="note" className="mt-2 text-sm" data-price-counts={`${ok}/${frais}/${dated}`}>
+      {lead && <span className="font-semibold">{lead} </span>}<span className="font-semibold">{parts}.</span>{" "}
+      <span className="text-muted">{ok === 0 && choices.some((c) => c.datedLead) ? "Pistes sans total comparable : aucune n'est désignée comme la moins chère." : [frais ? "Livraison à vérifier : le total n'est pas confirmé, le budget n'est pas garanti." : null, dated ? "Un prix relevé à une date passée peut avoir changé : vérifie-le chez le vendeur." : null].filter(Boolean).join(" ")}</span>{" "}
+    </p>
+  );
+}
 
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const dec = (v: number) => String(v).replace(".", ",");
@@ -68,10 +103,11 @@ function profileNotes(c: Choice, answers: Answers, s: Scales): string[] {
   } else if (answers.usage === "leger") {
     out.push("Pour un usage léger, inutile de payer une puissance que tu n'utiliserais pas : il couvre tes besoins.");
   }
-  if (answers.size && inch !== null) {
-    const ok = answers.size === "compact" ? inch <= 6.3 : answers.size === "grand" ? inch >= 6.7 : inch >= 6.3 && inch < 6.7;
-    out.push(ok ? `Écran de ${dec(inch)}″ : la taille ${answers.size === "compact" ? "compacte" : answers.size === "grand" ? "grand écran" : "standard"} que tu cherches.`
-      : `Écran de ${dec(inch)}″ : un peu hors de la taille souhaitée, mais c'est le meilleur compromis pour le reste.`);
+  if (answers.size && (inch !== null || c.model.form_factor === "pliable")) {
+    const ok = formatMatches(c.model, answers.size);
+    const shown = inch !== null ? `Écran de ${dec(inch)}″` : "Format pliable";
+    out.push(ok ? `${shown} : le format ${SIZE_LABELS[answers.size]} que tu cherches.`
+      : `${shown} : hors du format ${SIZE_LABELS[answers.size]} souhaité.`);
   }
   if (answers.forWho === "enfant") {
     const w = waterDigit(sp.ip);
@@ -83,7 +119,7 @@ function profileNotes(c: Choice, answers: Answers, s: Scales): string[] {
     if (bits.length) out.push(`Pour un proche âgé : ${bits.join(" et ")}.`);
   }
   if (answers.minStorage && c.config.storage_gb >= answers.minStorage) out.push(`${storageLabel(c.config.storage_gb)} de stockage, pour ton minimum de ${storageLabel(answers.minStorage)}.`);
-  if (c.total !== null) {
+  if (c.total !== null && c.kind !== "date") {
     const left = Math.round((answers.budget - c.total) * 100) / 100;
     if (left > 0) out.push(`${euros(left)} sous ton budget, frais inclus.`);
   }
@@ -163,15 +199,75 @@ function highlights(c: Choice, answers: Answers): string[] {
   ].filter((x): x is string => !!x);
 }
 
-export function ChoicesSection({ choices, answers, scales, thumbs, today, notice }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; notice?: string }) {
-  const lowest=Math.min(...choices.map(c=>c.total??Infinity));
+/** Intention de gamme : ce qui a été appliqué, et comment le désactiver (au-dessus des cartes). */
+export function RangeNote({ answers, choices, today }: { answers: Answers; choices: Choice[]; today: Date }) {
+  const mode = rangeMode(answers);
+  const premium = choices.filter((c) => rangeEvidence(c.model, today).level === "haut").length;
+  const off = <Link href={`/resultats?${withPatch(answers, { range: "meilleur" })}`} className="underline underline-offset-2">Voir le meilleur dans mon budget, toutes gammes</Link>;
+  if (mode === "haut-auto") {
+    if (premium === choices.length) return (
+      <p role="note" className="mt-2 text-sm">
+        <span className="font-semibold">Sélection haut de gamme.</span>{" "}
+        <span className="text-muted">À partir de {euros(PREMIUM_AUTO_FROM)}, on retient les modèles dont la puissance, la photo ou la vidéo le prouvent{choices.length < 3 ? ` (${choices.length === 1 ? "un seul convient" : "seuls deux conviennent"} à tes critères)` : ""}.</span>{" "}{off}
+      </p>
+    );
+    return <p role="note" className="mt-2 text-sm"><span className="font-semibold">Aucun haut de gamme confirmé</span> <span className="text-muted">dans ton budget avec tes critères : voici les meilleurs choix disponibles.</span></p>;
+  }
+  if (mode === "haut-exige") return (
+    <p role="note" className="mt-2 text-sm">
+      <span className="font-semibold">Haut de gamme uniquement.</span>{" "}
+      <span className="text-muted">{choices.length < 3 ? `${choices.length === 1 ? "Un seul modèle" : "Seuls deux modèles"} haut de gamme prouvé${choices.length === 1 ? "" : "s"} correspond${choices.length === 1 ? "" : "ent"} à tes critères.` : "Seuls les modèles dont la gamme est prouvée sont proposés."}{answers.priorities[0] === "prix" ? " Le moins cher passe devant." : ""}</span>
+    </p>
+  );
+  if (mode === "eco") {
+    const p0 = answers.priorities[0];
+    const met = p0 === "prix" || (choices[0]?.norms?.[p0] ?? 0) >= 0.5;
+    return (
+      <p role="note" className="mt-2 text-sm">
+        <span className="font-semibold">Économiser au maximum.</span>{" "}
+        <span className="text-muted">{met ? "La moins chère des offres qui répondent à ta priorité principale passe devant." : "Aucune offre ne répond pleinement à ta priorité principale : classement par pertinence."}</span>
+      </p>
+    );
+  }
+  return null;
+}
+
+/** Économies possibles hors haut de gamme, présentées à part du podium, avec leurs concessions. */
+export function SavingsList({ savings, reference, answers }: { savings: Choice[]; reference: Choice; answers: Answers }) {
+  if (!savings.length) return null;
+  const ref = reference.total ?? reference.shown;
+  return (
+    <aside aria-labelledby="economies" className="rounded-3xl bg-panel border border-line p-5 sm:p-6">
+      <h3 id="economies" className="font-bold text-lg">Économiser, avec des concessions</h3>
+      <p className="text-sm text-muted mt-1">Hors haut de gamme, moins chers que la sélection ci-dessus. Ce ne sont pas des équivalents.</p>
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {savings.map((c) => {
+          const lost = concessions(c, reference, answers);
+          const price = c.total ?? c.shown;
+          return (
+            <li key={c.model.id} className="rounded-2xl bg-panel-2 p-4 text-sm grid gap-1">
+              <Link href={ficheHref(c)} className="font-bold text-base hover:underline">{c.model.name}</Link>
+              <span>{euros(price)}{c.total === null ? " (frais à vérifier)" : ""} · {euros(Math.round((ref - price) * 100) / 100)} de moins que le {reference.model.name}</span>
+              <span className="text-muted">{lost.length ? `Concession : moins bon sur ${lost.map((p) => PRIO_PROFILE[p]).join(", ")}.` : "Pas de recul net sur tes priorités d'après les données disponibles ; la gamme reste inférieure."}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+  );
+}
+
+export function ChoicesSection({ choices, answers, scales, thumbs, today, notice, savings = [] }: { choices: Choice[]; answers: Answers; scales: Scales; thumbs: Map<string, MediaRow>; today: Date; notice?: string; savings?: Choice[] }) {
+  const lowest=Math.min(...choices.map(c=>c.kind==="date"?Infinity:c.total??Infinity));
+  const leads = choices.length > 0 && choices.every((c) => c.datedLead);
   const ex = explainChoices(choices, answers, today);
+  const best = bestNorms(choices);
   return (
     <section aria-labelledby="choix" className="grid gap-5">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="choix" className="display text-2xl sm:text-4xl">
-            {choices.length > 1 ? <>Nos <span className="text-red">{choices.length} choix</span> pour toi</> : <>Notre choix pour toi</>}
+            {leads ? <>Pistes à vérifier</> : choices.length > 1 ? <>Nos <span className="text-red">{choices.length} choix</span> pour toi</> : <>Notre choix pour toi</>}
           </h2>
           {choices.length > 1 ? (
             <Link href={compareHref(choices, answers)} className="btn btn-ghost min-h-[44px] text-sm">Comparer mes {choices.length} choix</Link>
@@ -182,14 +278,30 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
         <div className="mt-2 text-muted"><ProfileSummary answers={answers} /></div>
         <div className="mt-3"><Priorities a={answers} notice={notice} /></div>
         <GamingAdvice a={answers} models={choices.map(c => c.model)} />
+        <RangeNote answers={answers} choices={choices} today={today} />
+        <PriceKinds choices={choices} />
+        {(() => {
+          // Préférence de format (non exigée) que tout ou partie du podium ne respecte pas : le dire avant les cartes.
+          if (!answers.size || answers.sizeStrict) return null;
+          const ok = choices.filter((c) => formatMatches(c.model, answers.size!)).length;
+          if (ok === choices.length) return null;
+          return (
+            <p role="note" className="mt-2 text-sm">
+              <span className="font-semibold">{ok} sur {choices.length} au format {SIZE_LABELS[answers.size]}.</span>{" "}
+              <span className="text-muted">{ok === 0 ? "Aucun choix ne respecte ta préférence de format : le reste de tes critères a primé." : "Les autres ne respectent pas ta préférence de format."}</span>{" "}
+              <Link href={`/resultats?${withPatch(answers, { sizeStrict: true })}`} className="underline underline-offset-2">N&apos;afficher que le format {SIZE_LABELS[answers.size]}</Link>
+            </p>
+          );
+        })()}
         {ex.shared && <p className="mt-2 text-sm text-muted"><span className="font-semibold text-text">Point commun :</span> {ex.shared}</p>}
       </div>
-      <Podium count={choices.length}>
+      <Podium count={choices.length} unranked={leads}>
         {choices.map((c, i) => {
           const sp = c.model.specs;
           const first = i === 0;
-          const margin=c.total!==null?Math.round((answers.budget-c.total)*100)/100:null;
-          const cheapest = !first && c.total === lowest && choices.every(v => v.total !== null) && lowest < (choices[0].total ?? Infinity);
+          const isDated = c.kind === "date";
+          const margin=c.total!==null&&!isDated?Math.round((answers.budget-c.total)*100)/100:null;
+          const cheapest = !first && !isDated && c.total === lowest && choices.every(v => v.total !== null && v.kind !== "date") && lowest < (choices[0].total ?? Infinity);
           const chip = normalizeChip(sp.chip) ?? (typeof sp.chip === "string" ? sp.chip : null);
           const tier = num(sp.chip_tier);
           const score = num(sp.chip_score);
@@ -200,7 +312,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
           const item = ex.items[i];
           const chips = highlights(c, answers);
           return (
-            <PodiumCard key={c.model.id} count={choices.length} index={i} model={c.model}>
+            <PodiumCard key={c.model.id} count={choices.length} index={i} model={c.model} unranked={leads}>
                 <Link href={href} tabIndex={-1} aria-hidden className={`pj-product block mx-auto overflow-hidden rounded-2xl ${first ? "w-[166px] sm:w-[178px]" : "w-[144px]"} aspect-[4/5]`}>
                   <PhoneVisual visual={cardVisual(thumbs.get(c.model.id) ?? null, c.model.form_factor, c.model.brand_id, c.model.id)} alt={c.model.name} stage bare caption refurb={c.offer.condition === "reconditionne"} className="w-full h-full" />
                 </Link>
@@ -208,7 +320,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
                 <div className="pj-pick-head">
                   <h3 className={`leading-tight ${first ? "display text-3xl sm:text-4xl" : "font-extrabold text-2xl"}`}><Link href={href} className="hover:underline">{c.model.name}</Link></h3>
                   <p className="text-sm text-muted mt-1">{[galaxyRange(c.model)?.label, c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier", CONDITION_LABELS[c.offer.condition]].filter(Boolean).join(" · ")}</p>
-                  <div className="mt-3"><PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} stacked /></div>
+                  <div className="mt-3">{isDated ? <DatedPriceTag c={c} size={first ? "xl" : "lg"} /> : <PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} stacked />}</div>
                   {cheapest && <p className="text-sm font-semibold">Le prix le plus bas du podium</p>}
                   {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}
                 </div>
@@ -227,19 +339,20 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
                     </p>
                   )}
                   <p className={`font-semibold leading-snug ${first ? "text-[1.05rem]" : ""}`}>{item.lead}</p>
-                  <Tradeoffs a={answers} model={c.model} norms={c.norms} today={today} />
+                  <Tradeoffs a={answers} model={c.model} norms={c.norms} today={today} best={best} />
                   {item.tradeoff && !item.tradeoff.startsWith("moins bien placé") && !item.tradeoff.startsWith("le critère") && <p className="pj-limit"><strong>Compromis</strong> · {item.tradeoff}</p>}
-                  {(item.versus||item.behind||item.press||item.limit)&&<div className="pj-why grid gap-2 text-sm leading-snug" aria-label="Pourquoi ce classement">
+                  {(item.versus||item.behind||item.press||item.limit||item.others)&&<div className="pj-why grid gap-2 text-sm leading-snug" aria-label="Pourquoi ce classement">
                     {item.versus && <p className="pj-why-up"><span className="font-semibold text-text">{first ? "Pourquoi il est N°1" : "Pourquoi le choisir"}</span> {item.versus}</p>}
-                    {item.behind && <p className="pj-why-down"><span className="font-semibold text-text">Pourquoi il est N°{i + 1}</span> {item.behind}</p>}
+                    {item.behind && !leads && <p className="pj-why-down"><span className="font-semibold text-text">Pourquoi il est N°{i + 1}</span> {item.behind}</p>}
                     {item.press && <p className="text-muted"><span className="font-semibold text-text/80">Ce qu&apos;en dit la presse · </span>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</p>}
                     {item.limit && <p className="text-xs text-muted">{item.limit}</p>}
+                    {item.others && <p className="text-xs text-muted">{item.others}</p>}
                   </div>}
                 </div>
 
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
-                  <a href={c.offer.url} target="_blank" rel="noopener noreferrer" className={`btn ${first ? "btn-primary" : "btn-ghost"} min-h-[44px] text-sm !whitespace-normal text-center`}>
-                    {c.total !== null ? `Voir l'offre chez ${c.offer.seller}` : `Vérifier chez ${c.offer.seller}`}<span className="sr-only"> ({storageLabel(c.config.storage_gb)}, nouvel onglet)</span>
+                  <a href={isDated && c.dated ? c.dated.url : c.offer.url} target="_blank" rel="noopener noreferrer" className={`btn ${first && !isDated ? "btn-primary" : "btn-ghost"} min-h-[44px] text-sm !whitespace-normal text-center`}>
+                    {isDated ? `${DATED_LABELS.button} chez ${c.offer.seller}` : c.total !== null ? `Voir l'offre chez ${c.offer.seller}` : `Vérifier chez ${c.offer.seller}`}<span className="sr-only"> ({storageLabel(c.config.storage_gb)}, nouvel onglet)</span>
                   </a>
                   <Link href={href} className="btn btn-ghost min-h-[44px] text-sm">Voir la fiche</Link>
                 </div>
@@ -294,6 +407,7 @@ export function ChoicesSection({ choices, answers, scales, thumbs, today, notice
           );
         })}
       </Podium>
+      <SavingsList savings={savings} reference={choices[0]} answers={answers} />
       <p className="text-xs text-muted">
         Les jauges situent chaque téléphone entre le moins et le plus performant de notre catalogue. La batterie indiquée est la capacité annoncée par le fabricant.
       </p>

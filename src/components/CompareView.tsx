@@ -6,11 +6,12 @@ import {CurrentPhone} from "@/components/StudioControls";
 import {allModels} from "@/lib/queries";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, displaySupportFor } from "@/lib/queries";
+import { configsFor, getBrand, getModel, mediaFor, specsFor, specMap, displaySupportFor, datedFor } from "@/lib/queries";
+import { DATED_LABELS } from "@/lib/dated-prices";
 import { CONDITION_LABELS, OFFER_MAX_AGE_DAYS, PRIORITY_LABELS, isFresh, offerTotal } from "@/lib/engine";
 import { parseAnswers, toParams } from "@/lib/answers";
 import { priceStatus, priceText } from "@/lib/price";
-import { NR, euros, releaseLabel, storageLabel } from "@/lib/format";
+import { NR, dateFr, euros, releaseLabel, storageLabel } from "@/lib/format";
 import { securityDeadline, securityHeadline, upgradesDeadline } from "@/lib/support";
 import { PhoneVisual } from "@/components/PhoneVisual";
 import { cardVisual } from "@/lib/visual";
@@ -22,6 +23,9 @@ import { DiffTable, type DiffRow } from "@/components/DiffTable";
 
 import { comparisonSpecs, networkValue } from "@/lib/comparisonSpecs";
 import { elide } from "@/lib/elide";
+
+/** Ligne du tableau quand aucune offre n'est récente : dernier relevé daté avec sa date et l'avertissement, sinon « Aucune offre récente ». */
+const datedLine = (d: ReturnType<typeof datedFor>) => (d ? `${DATED_LABELS.lastSeen(dateFr(d.observedAt), euros(d.amount))} · ${DATED_LABELS.verify}` : "Aucune offre récente");
 
 /** Couleur de chaque modèle comparé (en-tête, radar, tableau). */
 export const COMPARE_COLORS = ["var(--cmp-violet)", "#4f8cff", "#ff5fd2"];
@@ -59,8 +63,10 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     // Offre de référence : celle de l'état recommandé, sinon la moins chère des deux.
     const ref = cond === "neuf" ? neuf : cond === "reconditionne" ? reco
       : [neuf, reco].filter((o): o is NonNullable<typeof o> => !!o).sort((x, y) => priceStatus(x).amount - priceStatus(y).amount)[0] ?? null;
+    // Sans offre récente : dernier relevé admissible (3 à 30 jours, total connu), même date et même avertissement que la fiche.
+    const dated = !ref && sel ? (cond ? datedFor(sel.id, cond as "neuf" | "reconditionne", today) : (datedFor(sel.id, "neuf", today) ?? datedFor(sel.id, "reconditionne", today))) : null;
     const fields = specsFor(id);
-    return { m, configs, sel, cond, specs: specMap(fields), measured: specMap(fields,"mesure"), support: displaySupportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref };
+    return { m, configs, sel, cond, specs: specMap(fields), measured: specMap(fields,"mesure"), support: displaySupportFor(id), thumb: mediaFor(id)[0] ?? null, brand: getBrand(m.brand_id), neuf, reco, ref, dated };
   }).filter((x): x is NonNullable<typeof x> => !!x);
 
   const context = answers ? toParams(answers).toString() : "";
@@ -89,9 +95,9 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   const budget = answers?.budget ?? null;
 
   const priceRows: DiffRow[] = [
-    ...(answers ? [{ group: "Prix", label: `Offre recommandée (budget ${euros(answers.budget)})`, values: items.map((i) => (i.ref ? `${priceText(i.ref, budget)} · ${CONDITION_LABELS[i.ref.condition]} · ${i.ref.seller}` : "Aucune offre récente")) }] : []),
-    { group: "Prix", label: "Neuf", values: items.map((i) => (i.neuf ? `${priceText(i.neuf)} · ${i.neuf.seller}` : "Aucune offre récente")) },
-    { group: "Prix", label: "Reconditionné", values: items.map((i) => (i.reco ? `${priceText(i.reco)} · ${i.reco.seller}` : "Aucune offre récente")) },
+    ...(answers ? [{ group: "Prix", label: `Offre recommandée (budget ${euros(answers.budget)})`, values: items.map((i) => (i.ref ? `${priceText(i.ref, budget)} · ${CONDITION_LABELS[i.ref.condition]} · ${i.ref.seller}` : datedLine(i.dated))) }] : []),
+    { group: "Prix", label: "Neuf", values: items.map((i) => (i.neuf ? `${priceText(i.neuf)} · ${i.neuf.seller}` : datedLine(i.dated?.condition === "neuf" ? i.dated : null))) },
+    { group: "Prix", label: "Reconditionné", values: items.map((i) => (i.reco ? `${priceText(i.reco)} · ${i.reco.seller}` : datedLine(i.dated?.condition === "reconditionne" ? i.dated : null))) },
   ];
   const followRows: DiffRow[] = [
     { group: "Suivi logiciel", label: "Correctifs de sécurité", values: items.map((i) => securityHeadline(securityDeadline(i.support, today))) },
@@ -122,8 +128,9 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   };
   const strengths = items.map((_, k) => {
     const out: string[] = [];
-    const prices = items.map((i) => (i.ref ? priceStatus(i.ref).amount : null));
-    if (winners(prices, false)[k] && items[k].ref) out.push(`Le moins cher : ${priceText(items[k].ref!)}`);
+    // « Le moins cher » seulement entre totaux comparables : chaque modèle a une offre récente au total confirmé.
+    const prices = items.map((i) => (i.ref ? offerTotal(i.ref) : null));
+    if (prices.every((p) => p !== null) && winners(prices, false)[k]) out.push(`Le moins cher : ${priceText(items[k].ref!)}`);
     for (const { a, vals } of known) if (a.key!=="battery_mah" && winners(vals, a.up)[k]) out.push(`${a.best} : ${a.fmt(vals[k])}`);
     return out;
   });
@@ -133,8 +140,10 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
     if (ax && ax in directed) r.win = winners(items.map((i) => valueOf(i, ax)), directed[ax]);
   }
   for (const r of priceRows) {
-    if (r.label === "Neuf") r.win = winners(items.map((i) => (i.neuf ? priceStatus(i.neuf).amount : null)), false);
-    if (r.label === "Reconditionné") r.win = winners(items.map((i) => (i.reco ? priceStatus(i.reco).amount : null)), false);
+    // Mise en avant du prix le plus bas seulement si tous les totaux sont confirmés (aucune livraison inconnue).
+    const comparable = (offers: (typeof items)[number]["neuf"][]) => { const t = offers.map((o) => (o ? offerTotal(o) : null)); return t.every((x) => x !== null) ? t : t.map(() => null); };
+    if (r.label === "Neuf") r.win = winners(comparable(items.map((i) => i.neuf)), false);
+    if (r.label === "Reconditionné") r.win = winners(comparable(items.map((i) => i.reco)), false);
   }
   const sizes=items.map(i=>({name:i.m.name,h:toNum(i.specs.height_mm),w:toNum(i.specs.width_mm)}));
   const names = items.map((i) => i.m.name);
@@ -175,7 +184,9 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
             <div>
               <p className="text-sm font-semibold" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
-              {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p> : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
+              {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p>
+                : i.dated ? <div className="mt-1" data-price-kind="date"><p className="font-semibold tabular-nums">{euros(i.dated.amount)}</p><p className="text-sm text-muted">{DATED_LABELS.lastSeenDate(dateFr(i.dated.observedAt))} · {i.dated.condition === "neuf" ? "Neuf" : "Reconditionné"}</p><p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p></div>
+                : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
             {i.configs.length > 0 && (
               <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={elide(`Capacité du ${i.m.name}`)}>

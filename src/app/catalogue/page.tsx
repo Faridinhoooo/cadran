@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brandAliases, brands, catalogSummaries, type ModelSummary } from "@/lib/queries";
 import { searchModels } from "@/lib/search";
-import { euros } from "@/lib/format";
+import { dateFr, euros } from "@/lib/format";
 import { SEGMENT_LABELS, segmentOf } from "@/lib/chips";
 import { Crumbs } from "@/components/ui";
 import { PhoneVisual } from "@/components/PhoneVisual";
@@ -339,7 +339,11 @@ function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSumma
             ))}
           </ul>
         ) : (
-          <p className={`${SUB} mt-0.5`}>{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote ? "Prix à actualiser" : "Prix non relevé"}</p>
+          m.dated ? (
+            <p className={`${SUB} mt-0.5`} data-price-kind="date">Dernier prix relevé le {dateFr(m.dated.observedAt)} · <span className="tabular-nums font-semibold">{euros(m.dated.amount)}</span> · <span className="text-warn font-semibold">Prix et disponibilité à vérifier</span></p>
+          ) : (
+            <p className={`${SUB} mt-0.5`}>{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote?.kind === "depart" ? "Prix « à partir de » à vérifier" : "Prix inconnu"}</p>
+          )
         )}
         <SpecGrid r={m.reliable} storages={m.storages} />
       </div>

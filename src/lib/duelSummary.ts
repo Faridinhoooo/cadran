@@ -391,6 +391,24 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     add("frontale","Caméra frontale",side,"une caméra frontale plus complète","filme en 4K avec sa caméra frontale",
       "La caméra frontale du "+better(side)+" filme en 4K, celle du "+better(side==="a"?"b":"a")+" se limite au 1080p. Ça compte pour les appels vidéo, les stories et les vlogs.");
   }
+  // Petits écarts de capteurs entre modèles proches (ex. version FE ou « plus ») : téléobjectif, ultra grand-angle, selfie.
+  const sensor=(p:DuelPhone,k:"tele"|"wide"|"selfie")=>{
+    const t=k==="selfie"?str(p.specs.front_camera):str(p.specs.cameras);
+    const m=t===null?null:k==="selfie"?/(\d+)\s*Mpx/i.exec(t):new RegExp("(\\d+)\\s*Mpx\\s*"+(k==="tele"?"(?:t[ée]l[ée]objectif|p[ée]riscope)":"ultra"),"i").exec(t);
+    return m?Number(m[1]):null;
+  };
+  const sensorNames={tele:"téléobjectif",wide:"ultra grand-angle",selfie:"caméra selfie"} as const;
+  const sensorGaps=(["tele","wide","selfie"] as const).map(k=>({k,x:sensor(a,k),y:sensor(b,k)}))
+    .filter((g):g is {k:"tele"|"wide"|"selfie";x:number;y:number}=>g.x!==null && g.y!==null && Math.abs(g.x-g.y)>=2);
+  for(const side of ["a","b"] as const){
+    const mine=sensorGaps.filter(g=>side==="a"?g.x>g.y:g.y>g.x);
+    if(!mine.length) continue;
+    const parts=mine.map(g=>sensorNames[g.k]+" ("+Math.max(g.x,g.y)+" Mpx contre "+Math.min(g.x,g.y)+")");
+    const names=joinList(mine.map(g=>(g.k==="selfie"?"une ":"un ")+sensorNames[g.k]));
+    add("capteurs","Capteurs photo",side,"des capteurs un peu plus définis",
+      "a "+names+" un peu plus défini"+(mine.length>1?"s":""),
+      "Le "+better(side)+" a "+(mine.length>1?"des capteurs":"un capteur")+" un peu plus défini"+(mine.length>1?"s":"")+" : "+joinList(parts)+". Plus de mégapixels ne fait pas tout, mais sur deux modèles proches, c’est souvent un peu plus de détails.");
+  }
   // Les Pixel sont réputés en photo de nuit, y compris les anciens (Pixel 7, 8), face aux modèles de leur gamme.
   const pixel=(p:DuelPhone)=>/^google-pixel-\d+/.test(p.id) && !/fold/.test(p.id) && Number(/^google-pixel-(\d+)/.exec(p.id)![1])>=6;
   if(pixel(a)!==pixel(b) && rows.find(r=>r.key==="photo")?.side!==(pixel(a)?"b":"a")){
@@ -419,7 +437,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     else rows.push({key:"lenses",title:"Photos de groupe",side,benefit:"les photos de groupe",body:note});
     strengths[side].push({key:"lenses",phrase:"permet de cadrer plus large grâce à son ultra grand-angle"});
   }
-  // Sans test commun, l’écart de gamme tranche la photo et la vidéo (un entrée de gamme ne rattrape pas un haut de gamme).
+  // Sans test commun : l’équipement publié (téléobjectif, ultra grand-angle, stabilisation, 4K à 60, puce) peut départager
+  // la photo et la vidéo ; la gamme seule ne le peut pas (étape 2 du chantier « pertinence »).
   const brandOf=(id:string)=>id.split("-")[0];
   const range=labA && labB || benchmarkA && benchmarkB ? null : rangeGap(posA,posB,brandOf(a.id)===brandOf(b.id));
   const presumed=new Set<string>();
@@ -431,7 +450,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const strong=range.gap>=2;
     const frame=range.gap<1
       ? "Même famille, mais le "+H.name+" en est la version supérieure."
-      : "Aucun test ne compare directement ces deux téléphones, mais l’écart de gamme suffit à trancher.";
+      : "Aucun test ne compare directement ces deux téléphones : l’avantage repose sur l’équipement publié.";
     const photoWhy=[
       zh>1 && zl<=1 ? "un téléobjectif que le "+L.name+" n’a pas" : "",
       hasWide(H) && singleLens(L) ? "un ultra grand-angle" : "",
@@ -446,7 +465,8 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const list=(items:string[])=>items.length<2?items[0]??"":items.slice(0,-1).join(", ")+" et "+items.at(-1);
     for(const [index,why] of [[0,photoWhy],[1,videoWhy]] as const){
       const row=rows[index];
-      if(row.side) continue;
+      // La gamme seule ne prouve rien en photo ni en vidéo : sans équipement supérieur publié, pas de gagnant.
+      if(row.side || !why.length) continue;
       row.side=high; presumed.add(row.key);
       row.benefit=index===0?"la photo":"la vidéo";
       const verdict=index===1
@@ -458,7 +478,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
       const notes=row.body.split("\n").filter(l=>l.includes(" — "));
       row.body=[lead,...notes].join("\n");
     }
-    strengths[high].push({key:"photo",phrase:strong?"est largement au-dessus en photo et en vidéo":"fait mieux en photo et en vidéo, comme le veut sa gamme"});
+    if(presumed.size) strengths[high].push({key:"photo",phrase:"a un équipement photo et vidéo plus complet ("+list([...new Set([...photoWhy,...videoWhy])].slice(0,3))+")"});
   }
   // Même lignée : la génération suivante progresse, sauf concessions visibles dans les fiches (puce, mémoire).
   const family=lineage(a.id,b.id,a.release,b.release);
@@ -483,7 +503,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     strengths[family.newer].push({key:"photo",phrase:"progresse un peu en photo et en vidéo, comme souvent d’une génération à l’autre"});
   }
   const focusKey = ({ format: "une_main", suivi: "longevite" } as Record<string, string>)[priority] ?? priority;
-  const order=["photo","nuit","video","power","soleil","charge","contraste","defilement","zoom","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","frontale","longevite","jeux","wifi","os","prix","une_main"];
+  const order=["photo","nuit","video","power","soleil","charge","contraste","defilement","zoom","colors","lenses","zoom_quality","filmMain","filmZoom","filmWide","autonomie","battery_video","battery_web","offline","frontale","capteurs","longevite","jeux","wifi","os","prix","une_main"];
   rows.sort((x,y)=>order.indexOf(x.key)-order.indexOf(y.key));
   const focus = focusKey==="ecran" ? rows.find(r=>["contraste","defilement","ecran"].includes(r.key)) : rows.find(row => row.key === focusKey);
   const visible = rows.filter(r=>r!==focus);
@@ -673,7 +693,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
     const phrase=(row:Criterion):string|null=>{
       const side=row.side as "a"|"b";
       switch(row.key){
-        case "photo": case "mainPhoto": return presumed.has(row.key)?"de meilleures photos, comme le veut sa gamme":progressed.has(row.key)?(leaped?"une photo plus aboutie":"une légère progression en photo"):"de meilleures photos dans les tests";
+        case "photo": case "mainPhoto": return presumed.has(row.key)?"un équipement photo plus complet":progressed.has(row.key)?(leaped?"une photo plus aboutie":"une légère progression en photo"):"de meilleures photos dans les tests";
         case "video": return row.title==="Fluidité en 4K"?"la 4K à 60 images par seconde":presumed.has(row.key)?"une meilleure vidéo":progressed.has(row.key)?(leaped?"une vidéo plus aboutie":"une légère progression en vidéo"):"une meilleure vidéo dans les tests";
         case "nuit": return "des photos de nuit réputées";
         case "zoom": return (side==="a"?tb:ta).length?"plus de choix de cadrage en zoom":"un téléobjectif pour photographier de loin";
@@ -699,12 +719,16 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
         }
         case "lenses": return "de meilleures photos de groupe (ultra grand-angle)";
         case "frontale": return "une caméra frontale qui filme en 4K";
+        case "capteurs": {
+          const mine=sensorGaps.filter(g=>row.side==="a"?g.x>g.y:g.y>g.x);
+          return mine.length?joinList(mine.map(g=>(g.k==="selfie"?"une ":"un ")+sensorNames[g.k]+" un peu plus défini"+(g.k==="selfie"?"e":"")+" ("+Math.max(g.x,g.y)+" Mpx contre "+Math.min(g.x,g.y)+")")):null;
+        }
         case "prix": return "un prix plus bas";
         case "jeux": return rows.some(r=>r.key==="power" && r.side)?null:"plus de puissance en jeu";
         default: return null;
       }
     };
-    const order=["photo","mainPhoto","video","power","fluidite","autonomie","charge","soleil","zoom","nuit","longevite","defilement","contraste","lenses","frontale","jeux","prix"];
+    const order=["photo","mainPhoto","video","power","fluidite","autonomie","charge","soleil","zoom","nuit","longevite","defilement","contraste","lenses","frontale","capteurs","jeux","prix"];
     const strong=(key:string)=>key==="charge" ? Math.max(qa??0,qb??0)>=Math.min(qa??0,qb??0)*2 && Math.max(qa??0,qb??0)>=65
       : key==="soleil" ? Math.max(na??0,nb??0)>=2500 && Math.min(na??0,nb??0)<=1800 : false;
     const weight=(key:string)=>strong(key)?2.5:key==="charge"?4.5:order.indexOf(key);
@@ -826,7 +850,7 @@ export function summary(a: DuelPhone, b: DuelPhone, priority: string, change: bo
         : "";
     if(body) shown.unshift({key:"generation",title:spread && spread.gap<1?"Même famille, version supérieure":"Pas la même gamme",side:null,benefit:"",body});
     if(spread && spread.gap>=1 && !/même gamme/.test(advice))
-      advice=advice.startsWith("Le "+H+" ") ? "Une gamme au-dessus, le "+H+" "+advice.slice(("Le "+H+" ").length) : "Le "+H+" joue dans une gamme au-dessus. "+advice;
+      advice=advice.startsWith("Le "+H+" t’apporte ") ? "Une gamme au-dessus, le "+H+" "+advice.slice(("Le "+H+" ").length) : "Le "+H+" joue dans une gamme au-dessus. "+advice;
   }
   if(family && evolution && !evolution.regression && (focusKey==="video" || focusKey==="photo") && /pas d’avantage clair/.test(advice)
      && shown.some(r=>progressed.has(r.key) && r.side===family.newer)){

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { gamingLevel, mostlyLight } from "@/lib/gaming";
 import { budgetOptions } from "@/lib/advice";
 import { withPatch } from "@/lib/answers";
+import { MEANINGFUL_GAP } from "@/lib/explain";
 import { CONDITION_LABELS, formatMatches, PRIORITY_LABELS, video4k60, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "@/lib/engine";
 import { dateFr, euros, storageLabel } from "@/lib/format";
 import { galaxyRange } from "@/lib/galaxy";
@@ -82,12 +83,21 @@ function evidence(p: Priority, s: Record<string, unknown>) {
   }
 }
 
-export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
+/** Meilleure valeur de chaque critère parmi une sélection (échelle fixe) : repère pour « En retrait ». */
+export function bestNorms(list: { norms?: Partial<Record<Priority, number | null>> }[]): Partial<Record<Priority, number>> {
+  const out: Partial<Record<Priority, number>> = {};
+  for (const c of list) for (const [p, v] of Object.entries(c.norms ?? {}) as [Priority, number | null][]) if (v != null) out[p] = Math.max(out[p] ?? -Infinity, v);
+  return out;
+}
+
+export function Tradeoffs({ a, model, norms, today, unpriced = false, best }: {
   a: Answers; model: TechnicalEntry["model"] & { id: string }; norms?: Partial<Record<Priority, number | null>>; today: Date; unpriced?: boolean;
+  /** Meilleures valeurs de la sélection affichée : « En retrait » = nettement derrière le meilleur (MEANINGFUL_GAP). */
+  best?: Partial<Record<Priority, number>>;
 }) {
   const priorities = a.priorities.filter(p => p !== "prix" && !(p === "longevite" && a.keepYears));
   const unknown = priorities.filter(p => p !== "jeux" && norms?.[p] == null);
-  const weak = priorities.filter(p => (norms?.[p] ?? 1) < 0.5);
+  const weak = priorities.filter(p => norms?.[p] != null && best?.[p] !== undefined && best[p]! - norms[p]! >= MEANINGFUL_GAP);
   const security = a.keepYears && keepYearsVerdict(a.keepYears, securityDeadline(model.support, today));
   const size = a.size && !a.sizeStrict && !formatMatches(model, a.size);
   const known = typeof model.specs.screen_in === "number" || a.size === "pliable";
@@ -95,7 +105,7 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false }: {
   const facts = unpriced ? [...new Set(priorities.map(p => evidence(p, model.specs)).filter(Boolean))] : [];
   const points = [
     facts.length && facts.join(" · "),
-    weak.length && `En retrait sur ${labels(weak)} parmi les ${unpriced ? "modèles de cette gamme" : "offres retenues"}.`,
+    weak.length && `En retrait sur ${labels(weak)} face au meilleur de cette sélection.`,
     unknown.length && `Données insuffisantes pour évaluer ${labels(unknown)}.`,
     size && (known ? "Format différent de ta préférence." : "Taille d’écran à confirmer."),
     security && security.text,

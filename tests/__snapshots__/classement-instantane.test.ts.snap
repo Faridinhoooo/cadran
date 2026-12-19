@@ -1,0 +1,958 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Instantané du classement — cas A à G > A-fictif 1`] = `
+{
+  "classement": [
+    "Fictif haut equilibre 1 · 999 € · 0.636",
+    "Fictif haut equilibre 2 · 899 € · 0.634",
+    "Fictif haut equilibre 3 · 749 € · 0.576",
+    "Fictif entree batterie · 300 € · 0.452",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 5 000 mAh, jusqu'à 52 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif haut equilibre 1",
+      "prix": 999,
+      "sousCarte": [],
+      "versus": "Quasi à égalité avec le Fictif haut equilibre 2 sur tes critères : un téléobjectif 5x le place de justesse devant. Il coûte 100 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 100 mAh, jusqu'à 54 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Quasi à égalité sur tes critères : le Fictif haut equilibre 1 passe de justesse devant grâce à un téléobjectif 5x.",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [],
+      "versus": "Il coûte 100 € de moins que le Fictif haut equilibre 1, livraison comprise, et il a une autonomie mesurée de 54 h contre 52 h (étiquette énergie UE).",
+    },
+    {
+      "accroche": "Batterie de 4 900 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif haut equilibre 1 passe devant grâce à une puce environ 13 % plus puissante et à une autonomie mesurée de 52 h contre 50 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 3",
+      "prix": 749,
+      "sousCarte": [],
+      "versus": "Il coûte 250 € de moins que le Fictif haut equilibre 1, livraison comprise.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > A-reel 1`] = `
+{
+  "classement": [
+    "REDMI Note 17 Pro 5G · 359 € · 0.751",
+    "Galaxy S26 FE · 799 € · 0.547",
+    "REDMI Note 17 · 248 € · 0.501",
+    "REDMI 15 5G · 229 € · 0.501",
+    "Moto G77 · 274 € · 0.48",
+  ],
+  "entonnoir": {
+    "a_verifier": 1,
+    "confirmee": 19,
+    "etat": 13,
+    "hors_budget": 7,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 4 900 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Galaxy S26 FE",
+      "prix": 799,
+      "sousCarte": [],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > A-toutes-gammes 1`] = `
+{
+  "classement": [
+    "Fictif haut equilibre 1 · 999 € · 0.636",
+    "Fictif haut equilibre 2 · 899 € · 0.634",
+    "Fictif haut equilibre 3 · 749 € · 0.576",
+    "Fictif entree batterie · 300 € · 0.452",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 5 000 mAh, jusqu'à 52 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif haut equilibre 1",
+      "prix": 999,
+      "sousCarte": [],
+      "versus": "Quasi à égalité avec le Fictif haut equilibre 2 sur tes critères : un téléobjectif 5x le place de justesse devant. Il coûte 100 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 100 mAh, jusqu'à 54 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Quasi à égalité sur tes critères : le Fictif haut equilibre 1 passe de justesse devant grâce à un téléobjectif 5x.",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [],
+      "versus": "Il coûte 100 € de moins que le Fictif haut equilibre 1, livraison comprise, et il a une autonomie mesurée de 54 h contre 52 h (étiquette énergie UE).",
+    },
+    {
+      "accroche": "Batterie de 4 900 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif haut equilibre 1 passe devant grâce à une puce environ 13 % plus puissante et à une autonomie mesurée de 52 h contre 50 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 3",
+      "prix": 749,
+      "sousCarte": [],
+      "versus": "Il coûte 250 € de moins que le Fictif haut equilibre 1, livraison comprise.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > B-eco 1`] = `
+{
+  "classement": [
+    "Fictif entree batterie · 300 € · 0.452",
+    "Fictif haut equilibre 1 · 999 € · 0.636",
+    "Fictif haut equilibre 2 · 899 € · 0.634",
+    "Fictif haut equilibre 3 · 749 € · 0.576",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 7 000 mAh, jusqu'à 60 h annoncées sur l'étiquette européenne.",
+      "compromis": "plutôt lourd (215 g).",
+      "derriere": null,
+      "nom": "Fictif entree batterie",
+      "prix": 300,
+      "sousCarte": [
+        "En retrait sur fluidite, photo",
+      ],
+      "versus": "Devant le Fictif haut equilibre 1 grâce à une autonomie mesurée de 60 h contre 52 h (étiquette énergie UE). En retrait sur la photo et la fluidité. Il coûte 699 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 000 mAh, jusqu'à 52 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif entree batterie passe devant grâce à une autonomie mesurée de 60 h contre 52 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 1",
+      "prix": 999,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Pour 699 € de plus, livraison comprise, il a un téléobjectif 5x, une stabilisation optique, un ultra grand-angle et une puce environ 153 % plus puissante.",
+    },
+    {
+      "accroche": "Batterie de 5 100 mAh, jusqu'à 54 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif entree batterie passe devant grâce à une autonomie mesurée de 60 h contre 54 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Pour 599 € de plus, livraison comprise, il a un téléobjectif 3x, une stabilisation optique, un ultra grand-angle et une puce environ 142 % plus puissante.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > B-economie 1`] = `
+{
+  "classement": [
+    "Fictif entree batterie · 300 € · 0.56",
+    "Fictif haut equilibre 2 · 899 € · 0.493",
+    "Fictif haut equilibre 3 · 749 € · 0.469",
+    "Fictif haut equilibre 1 · 999 € · 0.462",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 7 000 mAh, jusqu'à 60 h annoncées sur l'étiquette européenne.",
+      "compromis": "plutôt lourd (215 g).",
+      "derriere": null,
+      "nom": "Fictif entree batterie",
+      "prix": 300,
+      "sousCarte": [
+        "En retrait sur fluidite",
+      ],
+      "versus": "Devant le Fictif haut equilibre 2 grâce à un prix plus bas et à une autonomie mesurée de 60 h contre 54 h (étiquette énergie UE). En retrait sur la fluidité. Il coûte 599 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 100 mAh, jusqu'à 54 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif entree batterie passe devant grâce à un prix plus bas et à une autonomie mesurée de 60 h contre 54 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Pour 599 € de plus, livraison comprise, il a une puce environ 142 % plus puissante.",
+    },
+    {
+      "accroche": "Batterie de 4 900 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif entree batterie passe devant grâce à une autonomie mesurée de 60 h contre 50 h (étiquette énergie UE) et à un prix plus bas.",
+      "nom": "Fictif haut equilibre 3",
+      "prix": 749,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Pour 449 € de plus, livraison comprise, il a une puce environ 124 % plus puissante.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > B-economie-1re 1`] = `
+{
+  "classement": [
+    "Fictif entree batterie · 300 € · 0.613",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "C'est le prix le plus bas parmi les offres qui respectent tes critères.",
+      "compromis": "plutôt lourd (215 g).",
+      "derriere": null,
+      "nom": "Fictif entree batterie",
+      "prix": 300,
+      "sousCarte": [],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > B-haut-de-gamme 1`] = `
+{
+  "classement": [
+    "Fictif haut equilibre 1 · 999 € · 0.636",
+    "Fictif haut equilibre 2 · 899 € · 0.634",
+    "Fictif haut equilibre 3 · 749 € · 0.576",
+    "Fictif entree batterie · 300 € · 0.452",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 5 000 mAh, jusqu'à 52 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif haut equilibre 1",
+      "prix": 999,
+      "sousCarte": [],
+      "versus": "Quasi à égalité avec le Fictif haut equilibre 2 sur tes critères : un téléobjectif 5x le place de justesse devant. Il coûte 100 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 100 mAh, jusqu'à 54 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Quasi à égalité sur tes critères : le Fictif haut equilibre 1 passe de justesse devant grâce à un téléobjectif 5x.",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [],
+      "versus": "Il coûte 100 € de moins que le Fictif haut equilibre 1, livraison comprise, et il a une autonomie mesurée de 54 h contre 52 h (étiquette énergie UE).",
+    },
+    {
+      "accroche": "Batterie de 4 900 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif haut equilibre 1 passe devant grâce à une puce environ 13 % plus puissante et à une autonomie mesurée de 52 h contre 50 h (étiquette énergie UE).",
+      "nom": "Fictif haut equilibre 3",
+      "prix": 749,
+      "sousCarte": [],
+      "versus": "Il coûte 250 € de moins que le Fictif haut equilibre 1, livraison comprise.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > B-haut-prix 1`] = `
+{
+  "classement": [
+    "Fictif entree batterie · 300 € · 0.613",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "C'est le prix le plus bas parmi les offres qui respectent tes critères.",
+      "compromis": "moins bien placé que d'autres pour l'autonomie.",
+      "derriere": null,
+      "nom": "Fictif haut equilibre 3",
+      "prix": 749,
+      "sousCarte": [],
+      "versus": "Devant le Fictif haut equilibre 2 grâce à un prix plus bas. En retrait sur l'autonomie et la fluidité. Il coûte 150 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Pour 150 € de plus, livraison comprise, il a une autonomie mesurée de 54 h contre 50 h (étiquette énergie UE) et une puce environ 8 % plus puissante.",
+      "compromis": "moins bien placé que d'autres pour l'autonomie.",
+      "derriere": "Le Fictif haut equilibre 3 passe devant grâce à un prix plus bas.",
+      "nom": "Fictif haut equilibre 2",
+      "prix": 899,
+      "sousCarte": [],
+      "versus": null,
+    },
+    {
+      "accroche": "Pour 250 € de plus, livraison comprise, il a une puce environ 13 % plus puissante et une autonomie mesurée de 52 h contre 50 h (étiquette énergie UE).",
+      "compromis": "moins bien placé que d'autres pour l'autonomie.",
+      "derriere": "Le Fictif haut equilibre 3 passe devant grâce à un prix plus bas.",
+      "nom": "Fictif haut equilibre 1",
+      "prix": 999,
+      "sousCarte": [],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > C-compact 1`] = `
+{
+  "classement": [
+    "Galaxy S26 · 1119 € · 1.133",
+    "Galaxy S26 FE · 799 € · 0.876",
+  ],
+  "entonnoir": {
+    "confirmee": 2,
+    "etat": 13,
+    "exigences": 19,
+    "hors_budget": 6,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Correctifs de sécurité annoncés jusqu'au 28 février 2033 (encore 6 ans et 2 mois).",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Galaxy S26",
+      "prix": 1119,
+      "sousCarte": [],
+      "versus": "Moins bon que le Galaxy S26 FE sur la durée de suivi (le Galaxy S26 FE a 7 mois de correctifs de sécurité en plus, 81 contre 74), il passe devant grâce au format compact que tu as demandé (6,3″) et à une puce environ 8 % plus puissante, qui pèsent davantage dans tes réponses. Il coûte 320 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Correctifs de sécurité annoncés jusqu'au 30 septembre 2033 (encore 6 ans et 9 mois).",
+      "compromis": null,
+      "derriere": "Le Galaxy S26 passe devant grâce au format compact que tu as demandé (6,3″) et à une puce environ 8 % plus puissante.",
+      "nom": "Galaxy S26 FE",
+      "prix": 799,
+      "sousCarte": [
+        "Format différent de ta préférence",
+      ],
+      "versus": "Il coûte 320 € de moins que le Galaxy S26, livraison comprise, et il a 7 mois de correctifs de sécurité en plus (81 contre 74).",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > C-libre 1`] = `
+{
+  "classement": [
+    "Galaxy S26 FE · 799 € · 0.806",
+    "Galaxy S26 · 1119 € · 0.783",
+  ],
+  "entonnoir": {
+    "confirmee": 2,
+    "etat": 13,
+    "exigences": 19,
+    "hors_budget": 6,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Correctifs de sécurité annoncés jusqu'au 30 septembre 2033 (encore 6 ans et 9 mois).",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Galaxy S26 FE",
+      "prix": 799,
+      "sousCarte": [],
+      "versus": "De peu devant le Galaxy S26 grâce à 7 mois de correctifs de sécurité en plus (81 contre 74). En retrait sur la fluidité. Il coûte 320 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Correctifs de sécurité annoncés jusqu'au 28 février 2033 (encore 6 ans et 2 mois).",
+      "compromis": null,
+      "derriere": "Le Galaxy S26 FE passe devant grâce à 7 mois de correctifs de sécurité en plus (81 contre 74).",
+      "nom": "Galaxy S26",
+      "prix": 1119,
+      "sousCarte": [],
+      "versus": "Pour 320 € de plus, livraison comprise, il a une puce environ 8 % plus puissante.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > D-jeu 1`] = `
+{
+  "classement": [
+    "REDMI Note 17 Pro 5G · 359 € · 0.938",
+    "REDMI 15 5G · 229 € · 0.838",
+    "Galaxy A27 5G · 329 € · 0.827",
+    "Moto G77 · 274 € · 0.793",
+    "Galaxy A17 5G · 279 € · 0.594",
+  ],
+  "entonnoir": {
+    "confirmee": 5,
+    "etat": 13,
+    "hors_budget": 10,
+    "net5g": 12,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Puce Snapdragon 6s Gen 4 et écran 120 Hz.",
+      "compromis": "plutôt lourd (223 g).",
+      "derriere": null,
+      "nom": "REDMI Note 17 Pro 5G",
+      "prix": 359,
+      "sousCarte": [],
+      "versus": "Devant le REDMI 15 5G grâce à une autonomie mesurée de 72 h (celle du REDMI 15 5G est estimée d'après sa batterie) et à une puce environ 60 % plus puissante en graphisme. Il coûte 130 € de plus, livraison comprise. Données incomplètes sur l'autonomie : l'écart repose en partie sur une estimation.",
+    },
+    {
+      "accroche": "Puce Snapdragon 6s Gen 3 et écran 144 Hz.",
+      "compromis": "plutôt lourd (224 g).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à une autonomie mesurée de 72 h (celle du REDMI 15 5G est estimée d'après sa batterie) et à une puce environ 60 % plus puissante en graphisme.",
+      "nom": "REDMI 15 5G",
+      "prix": 229,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Il coûte 130 € de moins que le REDMI Note 17 Pro 5G, livraison comprise.",
+    },
+    {
+      "accroche": "Puce Snapdragon 6 Gen 3 et écran 120 Hz.",
+      "compromis": "large en main (78,2 mm).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à une autonomie mesurée de 72 h contre 51,2 h (étiquette énergie UE).",
+      "nom": "Galaxy A27 5G",
+      "prix": 329,
+      "sousCarte": [
+        "En retrait sur autonomie",
+      ],
+      "versus": "Il coûte 30 € de moins que le REDMI Note 17 Pro 5G, livraison comprise, et il a une puce environ 7 % plus puissante en graphisme.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > D-video 1`] = `
+{
+  "classement": [
+    "REDMI Note 17 Pro 5G · 359 € · 0.751",
+    "Galaxy A57 5G · 509 € · 0.745",
+    "Galaxy A37 5G · 539 € · 0.738",
+    "Galaxy A27 5G · 329 € · 0.686",
+    "Galaxy A17 · 199 € · 0.552",
+  ],
+  "entonnoir": {
+    "a_verifier": 1,
+    "confirmee": 18,
+    "etat": 13,
+    "hors_budget": 8,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Vidéo 1080p, avec stabilisation optique.",
+      "compromis": "plutôt lourd (223 g).",
+      "derriere": null,
+      "nom": "REDMI Note 17 Pro 5G",
+      "prix": 359,
+      "sousCarte": [
+        "En retrait sur video",
+      ],
+      "versus": "Moins bon que le Galaxy A57 5G sur la vidéo (le Galaxy A57 5G a la vidéo 4K à 30 i/s, contre 1080p), il passe devant grâce à une autonomie mesurée de 72 h contre 52 h (étiquette énergie UE) et à un ultra grand-angle, qui pèsent davantage dans tes réponses. En retrait sur la fluidité. Il coûte 150 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Vidéo 4K à 30 i/s, avec stabilisation optique.",
+      "compromis": "moins bien placé que d'autres pour la photo.",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à une autonomie mesurée de 72 h contre 52 h (étiquette énergie UE) et à un ultra grand-angle.",
+      "nom": "Galaxy A57 5G",
+      "prix": 509,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Pour 150 € de plus, livraison comprise, il a la vidéo 4K à 30 i/s (contre 1080p) et une puce environ 39 % plus puissante.",
+    },
+    {
+      "accroche": "Vidéo 4K à 30 i/s, avec stabilisation optique.",
+      "compromis": "moins bien placé que d'autres pour la photo.",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à une autonomie mesurée de 72 h contre 53 h (étiquette énergie UE) et à un ultra grand-angle.",
+      "nom": "Galaxy A37 5G",
+      "prix": 539,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Pour 180 € de plus, livraison comprise, il a la vidéo 4K à 30 i/s (contre 1080p) et une puce environ 15 % plus puissante.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-50 1`] = `
+{
+  "classement": [],
+  "entonnoir": {
+    "etat": 23,
+    "hors_budget": 47,
+    "total": 70,
+  },
+  "pistes": [
+    "POCO C95 Pro",
+    "realme Note 50",
+    "POCO C81 Pro",
+  ],
+  "podium": [],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-200 1`] = `
+{
+  "classement": [
+    "Galaxy A17 · 199 € · 0.367",
+    "OPPO A6k · 177.99 € · 0.159",
+    "REDMI 15C · 126.99 € · 0.144",
+    "REDMI A5 · 139 € · 0.144",
+    "REDMI A7 Pro · 146.89 € · 0.144",
+  ],
+  "entonnoir": {
+    "confirmee": 7,
+    "etat": 13,
+    "hors_budget": 20,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Pour la photo, il réunit une stabilisation optique.",
+      "compromis": "large en main (77,9 mm).",
+      "derriere": null,
+      "nom": "Galaxy A17",
+      "prix": 199,
+      "sousCarte": [],
+      "versus": "Devant l'OPPO A6k grâce à une stabilisation optique. Il coûte 21,01 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Pour la photo, sa fiche n'annonce ni téléobjectif, ni stabilisation optique, ni ultra grand-angle.",
+      "compromis": "large en main (78,51 mm).",
+      "derriere": "Le Galaxy A17 passe devant grâce à une stabilisation optique.",
+      "nom": "OPPO A6k",
+      "prix": 177.99,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Il coûte 21,01 € de moins que le Galaxy A17, livraison comprise.",
+    },
+    {
+      "accroche": "Pour la photo, sa fiche n'annonce ni téléobjectif, ni stabilisation optique, ni ultra grand-angle.",
+      "compromis": "large en main (81,07 mm).",
+      "derriere": "Le Galaxy A17 passe devant grâce à une stabilisation optique.",
+      "nom": "REDMI 15C",
+      "prix": 126.99,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Il coûte 72,01 € de moins que le Galaxy A17, livraison comprise.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-200-ios 1`] = `
+{
+  "classement": [],
+  "entonnoir": {
+    "etat": 10,
+    "hors_budget": 20,
+    "systeme": 40,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-400 1`] = `
+{
+  "classement": [
+    "REDMI Note 17 Pro 5G · 359 € · 0.507",
+    "Galaxy A27 5G · 329 € · 0.381",
+    "Galaxy A17 · 199 € · 0.367",
+    "Moto G77 · 274 € · 0.285",
+    "Galaxy A17 5G · 279 € · 0.237",
+  ],
+  "entonnoir": {
+    "a_verifier": 1,
+    "confirmee": 16,
+    "etat": 13,
+    "hors_budget": 10,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Devant le Galaxy A27 5G grâce à un ultra grand-angle.",
+      "compromis": "plutôt lourd (223 g).",
+      "derriere": null,
+      "nom": "REDMI Note 17 Pro 5G",
+      "prix": 359,
+      "sousCarte": [],
+      "versus": "Il coûte 30 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Il coûte 30 € de moins que le REDMI Note 17 Pro 5G, livraison comprise.",
+      "compromis": "large en main (78,2 mm).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à un ultra grand-angle.",
+      "nom": "Galaxy A27 5G",
+      "prix": 329,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": null,
+    },
+    {
+      "accroche": "Il coûte 160 € de moins que le REDMI Note 17 Pro 5G, livraison comprise.",
+      "compromis": "large en main (77,9 mm).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à un ultra grand-angle.",
+      "nom": "Galaxy A17",
+      "prix": 199,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-compact 1`] = `
+{
+  "classement": [
+    "REDMI Note 17 Pro 5G · 359 € · 0.507",
+    "Galaxy A27 5G · 329 € · 0.451",
+    "Galaxy A17 · 199 € · 0.437",
+    "Galaxy A17 5G · 279 € · 0.307",
+    "Moto G77 · 274 € · 0.285",
+  ],
+  "entonnoir": {
+    "a_verifier": 1,
+    "confirmee": 16,
+    "etat": 13,
+    "hors_budget": 10,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Devant le Galaxy A27 5G grâce à un ultra grand-angle.",
+      "compromis": "plutôt lourd (223 g).",
+      "derriere": null,
+      "nom": "REDMI Note 17 Pro 5G",
+      "prix": 359,
+      "sousCarte": [
+        "Format différent de ta préférence",
+      ],
+      "versus": "En retrait sur le format. Il coûte 30 € de plus, livraison comprise.",
+    },
+    {
+      "accroche": "Il coûte 30 € de moins que le REDMI Note 17 Pro 5G, livraison comprise, et il a un écran plus proche du format compact (6,7″ contre 6,83″).",
+      "compromis": "large en main (78,2 mm).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à un ultra grand-angle.",
+      "nom": "Galaxy A27 5G",
+      "prix": 329,
+      "sousCarte": [
+        "En retrait sur photo",
+        "Format différent de ta préférence",
+      ],
+      "versus": null,
+    },
+    {
+      "accroche": "Il coûte 160 € de moins que le REDMI Note 17 Pro 5G, livraison comprise, et il a un écran plus proche du format compact (6,7″ contre 6,83″).",
+      "compromis": "large en main (77,9 mm).",
+      "derriere": "Le REDMI Note 17 Pro 5G passe devant grâce à un ultra grand-angle.",
+      "nom": "Galaxy A17",
+      "prix": 199,
+      "sousCarte": [
+        "En retrait sur photo",
+        "Format différent de ta préférence",
+      ],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > E-compact-exige 1`] = `
+{
+  "classement": [],
+  "entonnoir": {
+    "etat": 13,
+    "exigences": 26,
+    "hors_budget": 1,
+    "systeme": 30,
+    "total": 70,
+  },
+  "pistes": [
+    "Pixel 7a",
+    "Sony Xperia 10 VII",
+    "Pixel 6a",
+  ],
+  "podium": [],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > F-contradictoire 1`] = `
+{
+  "classement": [
+    "Fictif photo avis partages · 500 € · 0.789",
+    "Fictif photo sans test · 500 € · 0.789",
+  ],
+  "entonnoir": {
+    "confirmee": 2,
+    "total": 2,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "À égalité avec le Fictif photo sans test : même prix et même résultat sur tes critères.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif photo avis partages",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": null,
+    },
+    {
+      "accroche": "Même équipement photo que le N°1.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif photo sans test",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": "Au même prix, il fait jeu égal avec le Fictif photo avis partages sur tes critères.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > F-divergent 1`] = `
+{
+  "classement": [
+    "Fictif photo teste bon · 500 € · 0.908",
+    "Fictif photo teste faible · 500 € · 0.649",
+  ],
+  "entonnoir": {
+    "confirmee": 2,
+    "total": 2,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Devant le Fictif photo teste faible grâce à de meilleurs résultats dans les tests photo et à de meilleurs résultats dans les tests vidéo.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif photo teste bon",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": null,
+    },
+    {
+      "accroche": "Même équipement photo que le N°1.",
+      "compromis": null,
+      "derriere": "Le Fictif photo teste bon passe devant grâce à de meilleurs résultats dans les tests photo et à de meilleurs résultats dans les tests vidéo.",
+      "nom": "Fictif photo teste faible",
+      "prix": 500,
+      "sousCarte": [
+        "En retrait sur photo, video",
+      ],
+      "versus": "Au même prix, il ne fait pas mieux que le Fictif photo teste bon sur tes critères.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > F-manquant 1`] = `
+{
+  "classement": [
+    "Fictif photo teste bon · 500 € · 0.919",
+    "Fictif photo sans test · 500 € · 0.789",
+    "Fictif photo sans ois publiee · 500 € · 0.581",
+  ],
+  "entonnoir": {
+    "confirmee": 3,
+    "total": 3,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Devant le Fictif photo sans test grâce à de meilleurs résultats dans les tests photo.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif photo teste bon",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": null,
+    },
+    {
+      "accroche": "Sa fiche mentionne aussi une stabilisation optique.",
+      "compromis": null,
+      "derriere": "Le Fictif photo teste bon passe devant grâce à de meilleurs résultats dans les tests photo.",
+      "nom": "Fictif photo sans test",
+      "prix": 500,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Au même prix, il ne fait pas mieux que le Fictif photo teste bon sur tes critères.",
+    },
+    {
+      "accroche": "Sa fiche ne précise pas sa stabilisation optique : équipement comparable au N°1 sur le reste.",
+      "compromis": null,
+      "derriere": "Le Fictif photo teste bon passe devant grâce à de meilleurs résultats dans les tests photo.",
+      "nom": "Fictif photo sans ois publiee",
+      "prix": 500,
+      "sousCarte": [
+        "En retrait sur photo",
+      ],
+      "versus": "Au même prix, il ne fait pas mieux que le Fictif photo teste bon sur tes critères.",
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > G-ancien-solde 1`] = `
+{
+  "classement": [
+    "Fictif milieu 2 · 399 € · 0.522",
+    "Fictif ancien haut solde · 500 € · 0.513",
+    "Fictif milieu 1 · 449 € · 0.507",
+    "Fictif entree 1 · 229 € · 0.29",
+  ],
+  "entonnoir": {
+    "confirmee": 4,
+    "total": 4,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 4 500 mAh, jusqu'à 44 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif ancien haut solde",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > G-couteux-faible 1`] = `
+{
+  "classement": [
+    "Fictif milieu 2 · 399 € · 0.522",
+    "Fictif ancien haut solde · 500 € · 0.513",
+    "Fictif milieu 1 · 449 € · 0.507",
+    "Fictif entree 1 · 229 € · 0.29",
+    "Fictif couteux faible · 950 € · 0.27",
+  ],
+  "entonnoir": {
+    "confirmee": 5,
+    "total": 5,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 4 500 mAh, jusqu'à 44 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif ancien haut solde",
+      "prix": 500,
+      "sousCarte": [],
+      "versus": null,
+    },
+  ],
+}
+`;
+
+exports[`Instantané du classement — cas A à G > G-sans-premium 1`] = `
+{
+  "classement": [
+    "Fictif milieu 2 · 399 € · 0.522",
+    "Fictif milieu 1 · 449 € · 0.507",
+    "Fictif entree 1 · 229 € · 0.29",
+  ],
+  "entonnoir": {
+    "confirmee": 3,
+    "total": 3,
+  },
+  "pistes": [],
+  "podium": [
+    {
+      "accroche": "Batterie de 6 000 mAh, jusqu'à 58 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": null,
+      "nom": "Fictif milieu 2",
+      "prix": 399,
+      "sousCarte": [],
+      "versus": "De peu devant le Fictif milieu 1 grâce à une autonomie mesurée de 58 h contre 55 h (étiquette énergie UE). En retrait sur la fluidité. Il coûte 50 € de moins, livraison comprise.",
+    },
+    {
+      "accroche": "Batterie de 5 500 mAh, jusqu'à 55 h annoncées sur l'étiquette européenne.",
+      "compromis": null,
+      "derriere": "Le Fictif milieu 2 passe devant grâce à une autonomie mesurée de 58 h contre 55 h (étiquette énergie UE).",
+      "nom": "Fictif milieu 1",
+      "prix": 449,
+      "sousCarte": [],
+      "versus": "Pour 50 € de plus, livraison comprise, il a une puce environ 15 % plus puissante.",
+    },
+    {
+      "accroche": "Batterie de 5 000 mAh, jusqu'à 50 h annoncées sur l'étiquette européenne.",
+      "compromis": "moins bien placé que d'autres pour la fluidité.",
+      "derriere": "Le Fictif milieu 2 passe devant grâce à une puce environ 60 % plus puissante et à une autonomie mesurée de 58 h contre 50 h (étiquette énergie UE).",
+      "nom": "Fictif entree 1",
+      "prix": 229,
+      "sousCarte": [
+        "En retrait sur autonomie, fluidite, photo",
+      ],
+      "versus": "Il coûte 170 € de moins que le Fictif milieu 2, livraison comprise.",
+    },
+  ],
+}
+`;
