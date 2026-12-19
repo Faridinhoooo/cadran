@@ -73,7 +73,7 @@
       "kind": "boutique_officielle",
       "reuse": "en_attente",
       "basis": "Lecture des fiches autorisée le 16-12-2026 pour les caractéristiques ; aucune décision sur la réutilisation des PRIX.",
-      "conditions": "À définir.",
+      "conditions": "À définir. Lot 05 (19-12-2026) : prix lus sur les fiches d'achat mi.com (variante sélectionnée, récapitulatif « Total ») ; CGV (https://www.mi.com/fr/support/terms/terms-of-use/) : livraison incluse « sauf indication contraire » mais « détaillée au cours du processus de commande » : laissée inconnue. Réutilisation des PRIX toujours non décidée.",
       "scope": "Xiaomi, REDMI, POCO",
       "frequency": "—",
       "reviewedAt": null
@@ -130,6 +130,28 @@
       "basis": "Conditions d'utilisation d'oppo.com non lues lors du lot 04 (à vérifier) ; aucune option de flux trouvée. Réutilisation des prix non établie ; incertitude, pas interdiction établie.",
       "conditions": "Lot 04 : prix affiché, variante sélectionnée et bouton « Ajouter au panier » lus sur la fiche ; coût de livraison non affiché : inconnu.",
       "scope": "Smartphones neufs OPPO",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-honor",
+      "label": "HONOR France (boutique officielle, relevé manuel)",
+      "kind": "boutique_officielle",
+      "reuse": "en_attente",
+      "basis": "Conditions générales d'achat (https://www.honor.com/fr/legal/terms-of-purchase/, lues le 19-12-2026) : aucune clause sur l'extraction ou la réutilisation trouvée ; conditions d'utilisation de la plateforme (agreement.itsec.honor.com) non lues. Politique de livraison : Chronopost gratuit pour toute commande. Réutilisation des prix non établie : incertitude, pas interdiction.",
+      "conditions": "Lot 05 : prix et variante lus sur la fiche d'achat ; prix des packs (600 Pro, Magic V6) exclus.",
+      "scope": "Smartphones neufs HONOR",
+      "frequency": "ponctuelle (lots)",
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "manuel-ldlc",
+      "label": "LDLC (relevé manuel, vendu par LDLC)",
+      "kind": "revendeur",
+      "reuse": "en_attente",
+      "basis": "Informations légales (https://www.ldlc.com/aide/53-informations-legales/, lues le 19-12-2026) : « toute reproduction ou représentation totale ou partielle, par quelque procédé que ce soit, de ce site […] est interdite sans l'autorisation expresse du Groupe LDLC ». Réutilisation non autorisée sans accord.",
+      "conditions": "Lot 05 : offres vendues par LDLC seulement (schema.org seller LDLC) ; livraison gratuite liée au code promo ZOU : non retenue. Offres reconditionnées de vendeurs tiers : file candidats-tiers-3c.csv.",
+      "scope": "Smartphones neufs vendus par LDLC",
       "frequency": "ponctuelle (lots)",
       "reviewedAt": "2026-12-19"
     }

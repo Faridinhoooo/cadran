@@ -310,6 +310,706 @@
    "resultat": "ambigu",
    "date": "2026-12-19T14:15:00Z",
    "note": "pas de bouton Ajouter au panier : stock non établi"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-600",
+   "storageGb": 256,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-600",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "prix d’option non sélectionnée"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-magic8-lite",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "rupture"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-400-lite",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "rupture"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-400-smart-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "rupture"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-600-pro",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "prix de pack"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-magic-v6",
+   "storageGb": 512,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "prix possiblement de pack"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-400",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "ambigu",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "rupture, capacité non lue"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-magic-v5",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "bouton « Me prévenir » sur la liste, fiche non lue"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-magic7-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "bouton « Me prévenir » sur la liste, fiche non lue"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-honor",
+   "modelId": "honor-magic7-lite",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "bouton « Me prévenir » sur la liste, fiche non lue"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-12-plus-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-12-pro-plus-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-14-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-14-pro-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-14-pro-plus-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-14t-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-16-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-16-pro-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-16-pro-plus-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-6",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-6t",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-7",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-7-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-7t",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-gt-8-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "realme-fr",
+   "modelId": "realme-note-50",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "bloque",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "realme.com/fr sans boutique : seuls des prix conseillés dans le menu"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-x8",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-x8s",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-c95-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f9-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f9-ultra",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-17c-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f8-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f8-ultra",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f7-ultra",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-x8-pro-max",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-m8-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-x8-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-x7",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-m8",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-c81-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-14",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-14-ultra",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-14t",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-14t-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-15",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-15-ultra",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-15t-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "xiaomi-mix-flip",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f7",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "poco-f7-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-15",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-15c-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-a5",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-14",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-14-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-14-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-14-pro-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-15-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-15-pro",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "xiaomi-fr",
+   "modelId": "redmi-note-15-pro-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "absent de la liste des produits de https://www.mi.com/fr/store/ le 19-12-2026 (fiche non ouverte)"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-a56-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-z-flip7-fe",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-a16",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "trouve",
+   "date": "2026-12-19T14:35:00Z",
+   "note": ""
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-s25-fe",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "reconditionné vendeur tiers"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-s25-plus",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "reconditionné vendeur tiers"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-z-flip6",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "reconditionné vendeur tiers"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-a16-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "tiers_seulement",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "reconditionné vendeur tiers"
+  },
+  {
+   "campagne": "3C-lot-05",
+   "source": "manuel-ldlc",
+   "modelId": "samsung-galaxy-a36-5g",
+   "storageGb": null,
+   "condition": "neuf",
+   "resultat": "absent",
+   "date": "2026-12-19T14:35:00Z",
+   "note": "recherche : pièces détachées seulement"
   }
  ]
 }
